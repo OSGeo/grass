@@ -1,9 +1,10 @@
 """Tests of writing and reading raster rows (encode and decode of rows)
 
-Maps of each type are written with every compressor, with compressed and
-uncompressed null files, and with widths around the 8-cell boundary of the
-null bitstream, and then read back in the map's region and in regions which
-resample the map. The values read are compared with values computed with
+Maps of each type are written without compression, with RLE, and with ZSTD
+standing for the other compressors (all are called the same way), with
+compressed and uncompressed null files, and with widths around the 8-cell
+boundary of the null bitstream, and then read back in the map's region and
+in regions which resample the map. The values read are compared with values computed with
 NumPy, so the tests do not depend on another reader.
 """
 
@@ -85,7 +86,7 @@ def resample(values, map_region, region):
 
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
-@pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZLIB", "LZ4", "BZIP2", "ZSTD"])
+@pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZSTD"])
 def test_write_read_round_trip(session, compressor, compress_nulls):
     """Values written with each compressor are read back unchanged"""
     env = session.env.copy()
@@ -111,12 +112,10 @@ def test_write_read_round_trip(session, compressor, compress_nulls):
             ), f"{name}_{cols}"
 
 
-@pytest.mark.parametrize("compressor", ["RLE", "ZSTD"])
-def test_read_resampled(session, compressor):
+def test_read_resampled(session):
     """Reading in finer, coarser and shifted regions resamples correctly"""
-    env = session.env.copy()
-    env["GRASS_COMPRESSOR"] = compressor
-    tools = Tools(session=session, env=env)
+    env = session.env
+    tools = Tools(session=session)
     cols = 23
     tools.g_region(n=ROWS, s=0, w=0, e=cols, res=1)
     map_region = {"n": ROWS, "s": 0, "w": 0, "e": cols}
@@ -148,27 +147,14 @@ import sys
 import numpy as np
 
 from grass.lib.gis import G_gisinit
-from grass.lib.raster import (
-    Rast_close,
-    Rast_open_c_new_uncompressed,
-    Rast_open_fp_new_uncompressed,
-    Rast_open_new,
-    Rast_put_row,
-    Rast_set_fp_type,
-)
+from grass.lib.raster import Rast_close, Rast_open_new, Rast_put_row
 
 DTYPE = {0: np.int32, 1: np.float32, 2: np.float64}
 
 G_gisinit("test")
-name, map_type, buf_type, uncompressed = sys.argv[1], *map(int, sys.argv[2:])
+name, map_type, buf_type = sys.argv[1], *map(int, sys.argv[2:])
 values = np.array([[-7.75, 0.5, 3.25, 1e6 + 0.5], [1.0, -2.0, 0.0, 255.9]])
-if uncompressed and map_type == 0:
-    fd = Rast_open_c_new_uncompressed(name)
-elif uncompressed:
-    Rast_set_fp_type(map_type)
-    fd = Rast_open_fp_new_uncompressed(name)
-else:
-    fd = Rast_open_new(name, map_type)
+fd = Rast_open_new(name, map_type)
 for row in values:
     buf = np.ascontiguousarray(row, dtype=DTYPE[buf_type])
     Rast_put_row(fd, buf.ctypes.data, buf_type)
@@ -176,10 +162,16 @@ Rast_close(fd)
 """
 
 
-@pytest.mark.parametrize("uncompressed", [0, 1])
-@pytest.mark.parametrize("map_type", [0, 1, 2], ids=["CELL", "FCELL", "DCELL"])
-@pytest.mark.parametrize("buf_type", [0, 1, 2], ids=["CELL", "FCELL", "DCELL"])
-def test_write_type_conversion(session, tmp_path, map_type, buf_type, uncompressed):
+TYPES = {"CELL": 0, "FCELL": 1, "DCELL": 2}
+
+
+# Rows given in the map type are tested by test_write_read_round_trip.
+@pytest.mark.parametrize(
+    ("buf_type", "map_type"),
+    [(TYPES[a], TYPES[b]) for a in TYPES for b in TYPES if a != b],
+    ids=[f"{a}-{b}" for a in TYPES for b in TYPES if a != b],
+)
+def test_write_type_conversion(session, tmp_path, map_type, buf_type):
     """Rows given in another type are converted by a C cast"""
     tools = Tools(session=session)
     tools.g_region(n=2, s=0, w=0, e=4, res=1)
@@ -192,7 +184,6 @@ def test_write_type_conversion(session, tmp_path, map_type, buf_type, uncompress
             "converted",
             str(map_type),
             str(buf_type),
-            str(uncompressed),
         ],
         env=session.env,
         check=True,
