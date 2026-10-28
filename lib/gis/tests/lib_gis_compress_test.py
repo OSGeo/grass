@@ -4,7 +4,8 @@ Each method must expand what it compressed and report errors. ZLIB and BZIP2
 must write standard streams, whatever implementation the library uses, which
 the tests check with Python's zlib and bz2 modules. Compressing and expanding
 from several threads at once must give the same bytes as in one thread, also
-with threads which exit after one use.
+with threads which exit after one use, and ZSTD the same bytes as a new ZSTD
+context. Threads which exit must not leave memory allocated.
 """
 
 import bz2
