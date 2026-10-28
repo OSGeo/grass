@@ -1,4 +1,6 @@
 import os
+import subprocess
+import sys
 
 import pytest
 
@@ -25,3 +27,24 @@ def session(session_for_module):
     """A session in a temporary mapset"""
     with TemporaryMapsetSession(env=session_for_module.env) as session:
         yield session
+
+
+@pytest.fixture(scope="session")
+def run_library_script():
+    """Function which runs a Python script calling the C libraries
+
+    The function takes the environment of a session, the script, and its
+    command line arguments, and returns what the script wrote to standard
+    output. The script runs in its own process, so it can call G_gisinit()
+    for the session, and a fatal error in the library does not end pytest.
+    """
+
+    def run(env, script, *args):
+        return subprocess.run(
+            [sys.executable, "-c", script, *args],
+            env=env,
+            stdout=subprocess.PIPE,
+            check=True,
+        ).stdout
+
+    return run

@@ -8,10 +8,6 @@ in regions which resample the map. The values read are compared with values comp
 NumPy, so the tests do not depend on another reader.
 """
 
-import os
-import subprocess
-import sys
-
 import numpy as np
 import pytest
 
@@ -171,22 +167,12 @@ TYPES = {"CELL": 0, "FCELL": 1, "DCELL": 2}
     [(TYPES[a], TYPES[b]) for a in TYPES for b in TYPES if a != b],
     ids=[f"{a}-{b}" for a in TYPES for b in TYPES if a != b],
 )
-def test_write_type_conversion(session, tmp_path, map_type, buf_type):
+def test_write_type_conversion(session, run_library_script, map_type, buf_type):
     """Rows given in another type are converted by a C cast"""
     tools = Tools(session=session)
     tools.g_region(n=2, s=0, w=0, e=4, res=1)
-    script = tmp_path / "write.py"
-    script.write_text(WRITE_SCRIPT, encoding="utf-8")
-    subprocess.run(
-        [
-            sys.executable,
-            os.fspath(script),
-            "converted",
-            str(map_type),
-            str(buf_type),
-        ],
-        env=session.env,
-        check=True,
+    run_library_script(
+        session.env, WRITE_SCRIPT, "converted", str(map_type), str(buf_type)
     )
     values = np.array([[-7.75, 0.5, 3.25, 1e6 + 0.5], [1.0, -2.0, 0.0, 255.9]])
     dtypes = [np.int32, np.float32, np.float64]
