@@ -19,7 +19,7 @@ import numpy as np
 import pytest
 
 import grass.script as gs
-from grass.script import array as garray
+from grass.experimental import TemporaryMapsetSession
 from grass.tools import Tools
 
 ROWS = 5
@@ -277,6 +277,7 @@ def test_read_resampled(session, run_library_script):
 
 
 WRITE_SCRIPT = """\
+import json
 import sys
 
 import numpy as np
@@ -284,34 +285,58 @@ import numpy as np
 from grass.lib.gis import G_gisinit
 from grass.lib.raster import Rast_close, Rast_open_new, Rast_put_row
 
-DTYPE = {0: np.int32, 1: np.float32, 2: np.float64}
-
-G_gisinit("test")
-name, map_type, buf_type = sys.argv[1], *map(int, sys.argv[2:])
-values = np.array([[-7.75, 0.5, 3.25, 1e6 + 0.5], [1.0, -2.0, 0.0, 255.9]])
-fd = Rast_open_new(name, map_type)
-for row in values:
-    buf = np.ascontiguousarray(row, dtype=DTYPE[buf_type])
-    Rast_put_row(fd, buf.ctypes.data, buf_type)
-Rast_close(fd)
+G_gisinit("lib_raster_row_codec_test")
+values = np.array(json.loads(sys.argv[1]))
+nulls = np.isnan(values)
+for buf_type, map_type in json.loads(sys.argv[2]):
+    dtype = [np.int32, np.float32, np.float64][buf_type]
+    rows = np.where(nulls, 0, values).astype(dtype)
+    rows[nulls] = np.iinfo(np.int32).min if buf_type == 0 else np.nan
+    fd = Rast_open_new(f"converted_{buf_type}_{map_type}", map_type)
+    for row in rows:
+        Rast_put_row(fd, row.ctypes.data, buf_type)
+    Rast_close(fd)
 """
 
+# Pairs of buffer type and map type. Rows given in the map type are tested
+# by test_write_read_round_trip.
+CONVERSIONS = [(a, b) for a in range(3) for b in range(3) if a != b]
+CONVERSION_VALUES = [
+    [-7.75, 0.5, 3.25, 1e6 + 0.5, np.nan],
+    [1.0, -2.0, 0.0, 255.9, np.nan],
+]
 
-# Rows given in the map type are tested by test_write_read_round_trip.
+
+@pytest.fixture(scope="module")
+def converted_maps(session_for_module, run_library_script):
+    """Values read from the maps written from rows of CONVERSIONS"""
+    with TemporaryMapsetSession(env=session_for_module.env) as session:
+        rows, cols = np.shape(CONVERSION_VALUES)
+        Tools(session=session).g_region(n=rows, s=0, w=0, e=cols, res=1)
+        run_library_script(
+            session.env,
+            WRITE_SCRIPT,
+            json.dumps(CONVERSION_VALUES),
+            json.dumps(CONVERSIONS),
+        )
+        region = {"north": rows, "south": 0, "west": 0, "east": cols}
+        region |= {"rows": rows, "cols": cols}
+        names = [f"converted_{a}_{b}" for a, b in CONVERSIONS]
+        (maps,) = read(run_library_script, session.env, [(region, names)])
+        return maps
+
+
 @pytest.mark.parametrize(
     ("buf_type", "map_type"),
-    [(a, b) for a in range(3) for b in range(3) if a != b],
-    ids=[f"{a}-{b}" for a in TYPES for b in TYPES if a != b],
+    CONVERSIONS,
+    ids=[f"{TYPES[a]}-{TYPES[b]}" for a, b in CONVERSIONS],
 )
-def test_write_type_conversion(session, run_library_script, map_type, buf_type):
-    """Rows given in another type are converted by a C cast"""
-    tools = Tools(session=session)
-    tools.g_region(n=2, s=0, w=0, e=4, res=1)
-    run_library_script(
-        session.env, WRITE_SCRIPT, "converted", str(map_type), str(buf_type)
-    )
-    values = np.array([[-7.75, 0.5, 3.25, 1e6 + 0.5], [1.0, -2.0, 0.0, 255.9]])
-    dtypes = [np.int32, np.float32, np.float64]
-    expected = values.astype(dtypes[buf_type]).astype(dtypes[map_type])
-    actual = garray.array("converted", null=np.nan, dtype=np.float64, env=session.env)
-    assert np.array_equal(actual, expected)
+def test_write_type_conversion(converted_maps, buf_type, map_type):
+    """Rows given in another type are converted by a C cast, nulls kept"""
+    values = np.array(CONVERSION_VALUES)
+    nulls = np.isnan(values)
+    expected = np.where(nulls, 0, values).astype(DTYPES[buf_type])
+    expected = expected.astype(DTYPES[map_type]).astype(np.float64)
+    expected[nulls] = np.nan
+    name = f"converted_{buf_type}_{map_type}"
+    check_read(converted_maps[name], expected, map_type, name)
