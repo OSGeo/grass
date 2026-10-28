@@ -190,8 +190,10 @@ def check_rows_compressed(mapset, cols, compress_nulls):
     checks that the round trip reaches the decompression code.
     """
     rows = stored_rows(mapset / "cell" / f"cell_{cols}", ROWS)
-    # Rows 2, 4 and 5 have runs for RLE. A CELL row starts with its bytes
-    # per value.
+    # A CELL row starts with its number of bytes per value, the least which
+    # holds all values of the row.
+    assert [row[0] for row in rows] == [1, 1, 4, 2, 3]
+    # Rows 2, 4 and 5 have runs for RLE.
     for row in rows[1], rows[3], rows[4]:
         assert len(row) < 1 + row[0] * cols
     if compress_nulls == "1":
@@ -199,6 +201,29 @@ def check_rows_compressed(mapset, cols, compress_nulls):
             path = mapset / "cell_misc" / f"{name}_{cols}" / "nullcmpr"
             for row in stored_rows(path, ROWS):
                 assert len(row) < (cols + 7) // 8
+
+
+def check_uncompressed_files(mapset, name, cols, compress_nulls):
+    """Check the files of an uncompressed map against a NumPy encoding
+
+    Reading back the values does not check that null cells have zeros in the
+    data file or that the uncompressed null file has the expected bits.
+    """
+    values = expected_values(name, cols)
+    nulls = np.isnan(values)
+    values[nulls] = 0
+    if name == "cell":
+        # Big-endian sign and magnitude, 4 bytes because of row 3.
+        magnitude = np.abs(values).astype(np.uint32)
+        data = np.where(values < 0, magnitude | 0x80000000, magnitude)
+        data = data.astype(">u4")
+    else:
+        data = values.astype(">f4" if name == "fcell" else ">f8")
+    element = "cell" if name == "cell" else "fcell"
+    assert (mapset / element / f"{name}_{cols}").read_bytes() == data.tobytes()
+    if compress_nulls == "0":
+        path = mapset / "cell_misc" / f"{name}_{cols}" / "null"
+        assert path.read_bytes() == np.packbits(nulls, axis=1).tobytes()
 
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
@@ -233,7 +258,10 @@ def test_write_read_round_trip(session, run_library_script, compressor, compress
                 used,
                 "YES" if compress_nulls == "1" else "NO",
             ]
-        if compressor != "NONE" and cols == WIDTHS[-1]:
+        if compressor == "NONE":
+            for name in EXPRESSIONS:
+                check_uncompressed_files(mapset, name, cols, compress_nulls)
+        elif cols == WIDTHS[-1]:
             check_rows_compressed(mapset, cols, compress_nulls)
     for cols, maps in zip(WIDTHS, read(run_library_script, env, regions), strict=True):
         for map_type, name in enumerate(EXPRESSIONS):
