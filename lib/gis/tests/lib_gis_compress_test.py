@@ -30,15 +30,15 @@ from grass.lib.gis import (
 )
 
 
-def number(name):
-    """Compressor number, or a skip mark when it is not compiled in"""
+def compressor_param(name):
+    """Compressor name as a test parameter, skipped when not compiled in"""
     value = G_compressor_number(name.encode())
     if value < 1 or G_check_compressor(value) != 1:
         return pytest.param(name, marks=pytest.mark.skip(f"no {name} support"))
     return name
 
 
-COMPRESSORS = [number(name) for name in ["ZLIB", "LZ4", "BZIP2", "ZSTD"]]
+COMPRESSORS = [compressor_param(name) for name in ["ZLIB", "LZ4", "BZIP2", "ZSTD"]]
 STANDARD = {"ZLIB": zlib, "BZIP2": bz2}
 
 # One row of 10000 FCELL values, compressible but not trivially
@@ -117,7 +117,7 @@ def compressed(xy_session_for_module):
 @pytest.mark.parametrize("name", COMPRESSORS)
 def test_compress_not_smaller(xy_session_for_module, name):
     """Output not smaller than input is reported as not compressible (-2)"""
-    size, unused = compress(xy_session_for_module, name, RANDOM_DATA)
+    size, _ = compress(xy_session_for_module, name, RANDOM_DATA)
     # BZIP2 reports the full output buffer as an error (-1). Both make the
     # caller write the row uncompressed.
     assert size == -2 or (name == "BZIP2" and size == -1)
@@ -128,17 +128,19 @@ def test_compress_not_smaller(xy_session_for_module, name):
 def test_expand_size_mismatch(xy_session_for_module, compressed, name, difference):
     """Expanded size different from the expected one is an error (-1)"""
     stream = compressed(name)
-    size, unused = expand(xy_session_for_module, name, stream, len(DATA) + difference)
+    size, _ = expand(xy_session_for_module, name, stream, len(DATA) + difference)
     assert size == -1
 
 
-# LZ4 and ZSTD streams are written without checksums, so they are not here.
 @pytest.mark.parametrize("name", ["ZLIB", "BZIP2"])
 def test_expand_corrupt_stream(xy_session_for_module, name):
-    """Corrupt data is an error (-1)"""
+    """Corrupt data is an error (-1)
+
+    LZ4 and ZSTD streams are written without checksums, so they are not tested.
+    """
     stream = bytearray(STANDARD[name].compress(DATA))
     stream[len(stream) // 2] ^= 0xFF
-    size, unused = expand(xy_session_for_module, name, bytes(stream), len(DATA))
+    size, _ = expand(xy_session_for_module, name, bytes(stream), len(DATA))
     assert size == -1
 
 
@@ -159,7 +161,7 @@ def test_expand_reads_standard_stream(xy_session_for_module, name, level):
 
 def test_zlib_level(xy_session_for_module):
     """ZLIB compresses better at a higher GRASS_ZLIB_LEVEL"""
-    size_1, unused = compress(xy_session_for_module, "ZLIB", DATA, level=1)
+    size_1, _ = compress(xy_session_for_module, "ZLIB", DATA, level=1)
     size_9, stream_9 = compress(xy_session_for_module, "ZLIB", DATA, level=9)
     assert 0 < size_9 < size_1 < len(DATA)
     assert zlib.decompress(stream_9) == DATA
@@ -167,7 +169,7 @@ def test_zlib_level(xy_session_for_module):
 
 def test_zlib_level_0_not_smaller(xy_session_for_module):
     """ZLIB level 0 does not compress, which is reported as -2"""
-    size, unused = compress(xy_session_for_module, "ZLIB", DATA, level=0)
+    size, _ = compress(xy_session_for_module, "ZLIB", DATA, level=0)
     assert size == -2
 
 
