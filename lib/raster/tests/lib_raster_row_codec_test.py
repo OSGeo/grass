@@ -5,9 +5,9 @@ with compressed and uncompressed null files, and with widths around the
 8-cell boundary of the null bitstream and wide enough for rows to be stored
 compressed. ZSTD stands for the other compressors, which the library calls
 the same way. The maps are read back into buffers of each type, in the
-map's region and in regions which resample the map. The expected values are computed with NumPy from
-the expressions which created the maps, so they do not come from the
-library.
+map's region and in regions which resample the map. The expected values
+are computed with NumPy from the expressions which created the maps, so
+they do not come from the library.
 """
 
 import io
@@ -24,9 +24,9 @@ from grass.tools import Tools
 
 ROWS = 5
 # 1 is less than one byte of the null bitstream, 9 is one byte and a part,
-# and 200 is 25 whole bytes. At 200 columns, null rows are compressed with
-# LZ4 and CELL rows with the data compressor (shorter rows are stored raw
-# because compression would not make them smaller).
+# and 200 is 25 whole bytes. At 200 columns, the null rows and the CELL rows
+# with runs are stored compressed. Rows which compression would not make
+# smaller are stored raw, which is the case for all shorter null rows.
 WIDTHS = [1, 9, 200]
 
 # Row 1 has small values (1 byte per CELL), row 2 only nulls, row 3 large
