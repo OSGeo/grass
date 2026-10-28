@@ -154,12 +154,12 @@ def test_expand_reads_standard_stream(xy_session_for_module, name, level):
     assert data == DATA
 
 
-@pytest.mark.parametrize("level", [1, 9])
-def test_zlib_level(xy_session_for_module, level):
-    """ZLIB compresses at the level from GRASS_ZLIB_LEVEL"""
-    size, stream = compress(xy_session_for_module, "ZLIB", DATA, level=level)
-    assert 0 < size < len(DATA)
-    assert zlib.decompress(stream) == DATA
+def test_zlib_level(xy_session_for_module):
+    """ZLIB compresses better at a higher GRASS_ZLIB_LEVEL"""
+    size_1, unused = compress(xy_session_for_module, "ZLIB", DATA, level=1)
+    size_9, stream_9 = compress(xy_session_for_module, "ZLIB", DATA, level=9)
+    assert 0 < size_9 < size_1 < len(DATA)
+    assert zlib.decompress(stream_9) == DATA
 
 
 def test_zlib_level_0_not_smaller(xy_session_for_module):
