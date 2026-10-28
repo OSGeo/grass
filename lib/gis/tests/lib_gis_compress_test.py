@@ -48,7 +48,8 @@ RANDOM_DATA = random.Random(42).randbytes(len(DATA))
 
 # Single calls are made in a separate process in the session because
 # G_gisinit() reads GRASS_ZLIB_LEVEL only once per process and warnings
-# (on errors) need the session environment.
+# (on errors) need the session environment. The process gets the default
+# level 1 unless a test sets another one, whatever the level of pytest is.
 SCRIPT = """
 import ctypes
 import sys
@@ -71,11 +72,10 @@ sys.stdout.buffer.write(b"%d\\n" % result + bytes(dst[: max(result, 0)]))
 """
 
 
-def run_script(session, args, data, level=None):
+def run_script(session, args, data, level=1):
     """Run the script and return its result (size or error code) and data"""
     env = session.env.copy()
-    if level is not None:
-        env["GRASS_ZLIB_LEVEL"] = str(level)
+    env["GRASS_ZLIB_LEVEL"] = str(level)
     output = subprocess.run(
         [sys.executable, "-c", SCRIPT, *args],
         input=data,
@@ -87,7 +87,7 @@ def run_script(session, args, data, level=None):
     return int(result), data
 
 
-def compress(session, name, data, level=None):
+def compress(session, name, data, level=1):
     """Compress data with G_compress() in a separate process"""
     args = ["compress", str(G_compressor_number(name.encode()))]
     return run_script(session, args, data, level=level)
@@ -178,23 +178,40 @@ def make_rows(count, size):
     return rows
 
 
-def round_trip_in_process(name, data):
-    """Compress and expand data in this process, return both results"""
+def compress_in_process(name, data):
+    """Compress data in this process, return the result and the stream"""
     number = G_compressor_number(name.encode())
     src = (ctypes.c_ubyte * len(data)).from_buffer_copy(data)
     dst = (ctypes.c_ubyte * G_compress_bound(len(data), number))()
     size = G_compress(src, len(data), dst, len(dst), number)
+    return size, bytes(dst[: max(size, 0)])
+
+
+def round_trip_in_process(name, data):
+    """Compress and expand data in this process, return both results"""
+    number = G_compressor_number(name.encode())
+    size, compressed = compress_in_process(name, data)
     assert 0 < size < len(data)
-    compressed = bytes(dst[:size])
     src = (ctypes.c_ubyte * size).from_buffer_copy(compressed)
     dst = (ctypes.c_ubyte * len(data))()
     assert G_expand(src, size, dst, len(data), number) == len(data)
     return compressed, bytes(dst)
 
 
+def skip_without_compression(name):
+    """Skip ZLIB when GRASS_ZLIB_LEVEL of this process turns compression off
+
+    The thread tests run in this process, where importing grass.lib.gis
+    already read GRASS_ZLIB_LEVEL, so the level cannot be set by the test.
+    """
+    if compress_in_process(name, DATA)[0] == -2:
+        pytest.skip(f"{name} does not compress with the settings of this process")
+
+
 @pytest.mark.parametrize("name", COMPRESSORS)
 def test_thread_pool(name):
     """Threads of a pool give the same bytes as one thread"""
+    skip_without_compression(name)
     rows = make_rows(count=32, size=20000)
     expected = [round_trip_in_process(name, row)[0] for row in rows]
     with ThreadPoolExecutor(max_workers=8) as executor:
@@ -209,6 +226,7 @@ def test_thread_pool(name):
 @pytest.mark.parametrize("name", COMPRESSORS)
 def test_short_lived_threads(name):
     """Threads which exit after one row give the same bytes as one thread"""
+    skip_without_compression(name)
     rows = make_rows(count=16, size=20000)
     expected = [round_trip_in_process(name, row)[0] for row in rows]
     results = [None] * len(rows)
