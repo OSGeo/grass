@@ -232,13 +232,19 @@ def test_short_lived_threads(name):
     results = [None] * len(rows)
 
     def run(i):
-        results[i] = round_trip_in_process(name, rows[i])
+        # An exception in a thread would be lost, so it is kept as the result.
+        try:
+            results[i] = round_trip_in_process(name, rows[i])
+        except BaseException as error:
+            results[i] = error
 
     threads = [threading.Thread(target=run, args=(i,)) for i in range(len(rows))]
     for thread in threads:
         thread.start()
     for thread in threads:
         thread.join()
-    for i, (compressed, expanded) in enumerate(results):
+    for i, result in enumerate(results):
+        assert not isinstance(result, BaseException), result
+        compressed, expanded = result
         assert compressed == expected[i]
         assert expanded == rows[i]
