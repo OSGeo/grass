@@ -290,3 +290,53 @@ def test_short_lived_threads(name):
         compressed, expanded = result
         assert compressed == expected[i]
         assert expanded == rows[i]
+
+
+def heap_in_use():
+    """Bytes allocated by malloc in all arenas of this process (glibc only)"""
+
+    class Mallinfo2(ctypes.Structure):
+        _fields_ = [
+            (name, ctypes.c_size_t)
+            for name in (
+                "arena",
+                "ordblks",
+                "smblks",
+                "hblks",
+                "hblkhd",
+                "usmblks",
+                "fsmblks",
+                "uordblks",
+                "fordblks",
+                "keepcost",
+            )
+        ]
+
+    libc = ctypes.CDLL(None)
+    if not hasattr(libc, "mallinfo2"):
+        pytest.skip("mallinfo2 from glibc is not available")
+    libc.mallinfo2.restype = Mallinfo2
+    info = libc.mallinfo2()
+    return info.uordblks + info.hblkhd
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="needs glibc")
+@pytest.mark.parametrize("name", COMPRESSORS)
+def test_short_lived_threads_free_memory(name):
+    """Memory which a thread used for compression is freed when it exits"""
+    skip_without_compression(name)
+    row = make_rows(count=2)[1]
+    count = 64
+
+    def run_threads():
+        for _ in range(count):
+            thread = threading.Thread(target=round_trip_in_process, args=(name, row))
+            thread.start()
+            thread.join()
+
+    # The first run warms up the allocator and Python.
+    run_threads()
+    before = heap_in_use()
+    run_threads()
+    # A compressor context kept per thread takes hundreds of kilobytes.
+    assert heap_in_use() - before < count * 10_000
