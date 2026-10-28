@@ -4,12 +4,14 @@ Maps of each type are written without compression, with RLE, and with ZSTD,
 with compressed and uncompressed null files, and with widths around the
 8-cell boundary of the null bitstream and wide enough for rows to be stored
 compressed. ZSTD stands for the other compressors, which the library calls
-the same way. The maps are read back in the map's region and in regions
-which resample the map. The expected values are computed with NumPy from
+the same way. The maps are read back into buffers of each type, in the
+map's region and in regions which resample the map. The expected values are computed with NumPy from
 the expressions which created the maps, so they do not come from the
 library.
 """
 
+import io
+import json
 from itertools import pairwise
 from pathlib import Path
 
@@ -30,6 +32,8 @@ WIDTHS = [1, 9, 200]
 # Row 1 has small values (1 byte per CELL), row 2 only nulls, row 3 large
 # values (4 bytes per CELL, some negative) with some nulls, and rows 4 and 5
 # values with 2 and 3 bytes per CELL in runs of 3 (several runs for RLE).
+# The DCELL values of row 3 need double precision. All FP values are within
+# the range of CELL, because the maps are also read as CELL.
 EXPRESSIONS = {
     "cell": "if(row() == 1, col() % 5, if(row() == 2, null(), "
     "if(row() == 3, if(col() % 4 == 0, null(), col() * 1000003 - 5000000), "
@@ -38,7 +42,7 @@ EXPRESSIONS = {
     "if(row() == 3, if(col() % 4 == 0, null(), float(col() * 0.37 - 2)), "
     "if(row() == 4, float(col() / 3), float(col() / 3 * 70000)))))",
     "dcell": "if(row() == 1, double(col()), if(row() == 2, null(), "
-    "if(row() == 3, if(col() % 4 == 0, null(), col() * 0.001 + 10000000000.0), "
+    "if(row() == 3, if(col() % 4 == 0, null(), col() * 0.001 + 1000000.0), "
     "if(row() == 4, double(col() / 3), double(col() / 3 * 70000)))))",
 }
 
@@ -52,7 +56,7 @@ def expected_values(name, cols):
         first, third = np.full(cols, 1.5), (col * 0.37 - 2).astype(np.float32)
         fourth = col // 3
     else:
-        first, third, fourth = col, col * 0.001 + 1e10, col // 3
+        first, third, fourth = col, col * 0.001 + 1e6, col // 3
     nulls = np.full(cols, np.nan)
     rows = [first, nulls, third, fourth, col // 3 * 70000]
     values = np.array(rows, dtype=np.float64)
@@ -60,29 +64,111 @@ def expected_values(name, cols):
     return values
 
 
-def read(name, env):
-    return np.array(garray.array(name, null=np.nan, dtype=np.float64, env=env))
+READ_SCRIPT = """\
+import ctypes
+import io
+import json
+import sys
+
+import numpy as np
+
+from grass.lib.gis import Cell_head, G_adjust_Cell_head, G_get_window, G_gisinit
+from grass.lib.raster import Rast_close, Rast_get_row, Rast_open_old, Rast_set_window
+
+G_gisinit("lib_raster_row_codec_test")
+for region, names in json.loads(sys.argv[1]):
+    window = Cell_head()
+    G_get_window(ctypes.byref(window))
+    for key, value in region.items():
+        setattr(window, key, value)
+    G_adjust_Cell_head(ctypes.byref(window), 1, 1)
+    Rast_set_window(ctypes.byref(window))
+    for name in names:
+        fd = Rast_open_old(name, "")
+        for buf_type, dtype in enumerate([np.int32, np.float32, np.float64]):
+            values = np.empty((window.rows, window.cols), dtype=dtype)
+            for row, buf in enumerate(values):
+                Rast_get_row(fd, buf.ctypes.data, row, buf_type)
+            # NumPy needs a seekable file to save to.
+            output = io.BytesIO()
+            np.save(output, values)
+            sys.stdout.buffer.write(output.getbuffer())
+        Rast_close(fd)
+"""
+
+# Map and buffer types in the order of CELL_TYPE, FCELL_TYPE and DCELL_TYPE
+TYPES = ["CELL", "FCELL", "DCELL"]
+DTYPES = [np.int32, np.float32, np.float64]
 
 
-def resample(values, map_region, region):
-    """Nearest neighbor resampling of values to region, as the library does
+def map_region(cols):
+    """Region of the maps with cols columns, as given to read()"""
+    return {
+        "north": ROWS,
+        "south": 0,
+        "west": 0,
+        "east": cols,
+        "rows": ROWS,
+        "cols": cols,
+    }
 
-    A cell of the region gets the value of the map cell containing its
-    center, cells outside of the map are null.
+
+def read(run_library_script, env, regions):
+    """Read maps with Rast_get_row() into CELL, FCELL and DCELL buffers
+
+    The regions are pairs of a region (north, south, west, east, rows, cols)
+    and the names of the maps to read in it. Returns for each pair a
+    dictionary of the map name and a list of its values in each buffer type.
+    """
+    output = io.BytesIO(run_library_script(env, READ_SCRIPT, json.dumps(regions)))
+    return [
+        {name: [np.load(output) for _ in DTYPES] for name in names}
+        for _, names in regions
+    ]
+
+
+def as_read(values, buf_type, map_type):
+    """Values (NaN for nulls) as Rast_get_row() gives them in buf_type"""
+    if TYPES[buf_type] == "CELL":
+        if TYPES[map_type] != "CELL":
+            # The quantization rules which the library writes for new FP
+            # maps round half away from zero.
+            values = np.trunc(values + np.copysign(0.5, values))
+        return np.where(np.isnan(values), np.iinfo(np.int32).min, values).astype(
+            np.int32
+        )
+    return values.astype(DTYPES[buf_type])
+
+
+def check_read(values, expected, map_type, message):
+    """Check values read into each buffer type against expected values"""
+    for buf_type, actual in enumerate(values):
+        np.testing.assert_array_equal(
+            actual,
+            as_read(expected, buf_type, map_type),
+            err_msg=f"{message}, read as {TYPES[buf_type]}",
+        )
+
+
+def resample(values, region):
+    """Nearest neighbor resampling of a map's values to region, as the library does
+
+    The map's cells are 1 by 1 with the south-west corner at 0, 0. A cell of
+    the region gets the value of the map cell containing its center, cells
+    outside of the map are null.
     """
     rows, cols = values.shape
-    ns_res = (map_region["n"] - map_region["s"]) / rows
-    ew_res = (map_region["e"] - map_region["w"]) / cols
-    y = region["n"] - (np.arange(region["rows"]) + 0.5) * region["nsres"]
-    x = region["w"] + (np.arange(region["cols"]) + 0.5) * region["ewres"]
-    map_rows = np.floor((map_region["n"] - y) / ns_res).astype(int)
-    map_cols = np.floor((x - map_region["w"]) / ew_res).astype(int)
+    ns_res = (region["north"] - region["south"]) / region["rows"]
+    ew_res = (region["east"] - region["west"]) / region["cols"]
+    y = region["north"] - (np.arange(region["rows"]) + 0.5) * ns_res
+    x = region["west"] + (np.arange(region["cols"]) + 0.5) * ew_res
+    map_rows = np.floor(rows - y).astype(int)
+    map_cols = np.floor(x).astype(int)
     out = np.full((region["rows"], region["cols"]), np.nan)
+    inside = (map_cols >= 0) & (map_cols < cols)
     for i, r in enumerate(map_rows):
-        if not 0 <= r < rows:
-            continue
-        inside = (map_cols >= 0) & (map_cols < cols)
-        out[i, inside] = values[r, map_cols[inside]]
+        if 0 <= r < rows:
+            out[i, inside] = values[r, map_cols[inside]]
     return out
 
 
@@ -117,7 +203,7 @@ def check_rows_compressed(mapset, cols, compress_nulls):
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
 @pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZSTD"])
-def test_write_read_round_trip(session, compressor, compress_nulls):
+def test_write_read_round_trip(session, run_library_script, compressor, compress_nulls):
     """Values written with each compressor are read back unchanged"""
     env = session.env.copy()
     env["GRASS_COMPRESS_NULLS"] = compress_nulls
@@ -126,9 +212,11 @@ def test_write_read_round_trip(session, compressor, compress_nulls):
     tools = Tools(session=session, env=env)
     gisenv = gs.gisenv(env=env)
     mapset = Path(gisenv["GISDBASE"], gisenv["LOCATION_NAME"], gisenv["MAPSET"])
+    regions = []
     for cols in WIDTHS:
         tools.g_region(n=ROWS, s=0, w=0, e=cols, res=1)
         names = [f"{name}_{cols}" for name in EXPRESSIONS]
+        regions.append((map_region(cols), names))
         tools.r_mapcalc(
             expression="\n".join(
                 f"{name} = {expression}"
@@ -147,43 +235,45 @@ def test_write_read_round_trip(session, compressor, compress_nulls):
             ]
         if compressor != "NONE" and cols == WIDTHS[-1]:
             check_rows_compressed(mapset, cols, compress_nulls)
-        for name in EXPRESSIONS:
-            np.testing.assert_array_equal(
-                read(f"{name}_{cols}", env),
+    for cols, maps in zip(WIDTHS, read(run_library_script, env, regions), strict=True):
+        for map_type, name in enumerate(EXPRESSIONS):
+            check_read(
+                maps[f"{name}_{cols}"],
                 expected_values(name, cols),
-                err_msg=f"{name}_{cols}",
+                map_type,
+                f"{name}_{cols}",
             )
 
 
-def test_read_resampled(session):
-    """Reading in finer, coarser and shifted regions resamples correctly"""
-    env = session.env
-    tools = Tools(session=session)
+def test_read_resampled(session, run_library_script):
+    """Reading in regions other than the map's region resamples correctly"""
     cols = 23
+    tools = Tools(session=session)
     tools.g_region(n=ROWS, s=0, w=0, e=cols, res=1)
-    map_region = {"n": ROWS, "s": 0, "w": 0, "e": cols}
-    for name, expression in EXPRESSIONS.items():
-        tools.r_mapcalc(expression=f"{name} = {expression}")
+    tools.r_mapcalc(
+        expression="\n".join(f"{name} = {e}" for name, e in EXPRESSIONS.items())
+    )
+    full = map_region(cols)
     regions = [
-        {"n": ROWS, "s": 0, "w": 0, "e": cols, "rows": ROWS * 3, "cols": cols * 3},
-        {"n": ROWS, "s": 0, "w": 0, "e": cols, "rows": 1, "cols": 5},
-        {"n": ROWS + 1.3, "s": -0.7, "w": -2.4, "e": cols + 1.6, "rows": 4, "cols": 26},
+        {**full, "rows": ROWS * 3, "cols": cols * 3},
+        {**full, "rows": 1, "cols": 5},
+        # Not aligned with the map's cells and partly outside of the map.
+        {"north": ROWS + 1.3, "south": -0.7, "west": -2.4, "east": cols + 1.6}
+        | {"rows": 4, "cols": 26},
+        # The map's number of columns, but shifted by one cell.
+        {**full, "west": -1, "east": cols - 1},
+        # The map's columns, with rows outside of the map and finer rows.
+        {**full, "north": ROWS + 1, "south": -1, "rows": (ROWS + 2) * 2},
     ]
-    for region in regions:
-        tools.g_region(
-            n=region["n"],
-            s=region["s"],
-            w=region["w"],
-            e=region["e"],
-            rows=region["rows"],
-            cols=region["cols"],
-        )
-        region.update(gs.region(env=env))
-        for name in EXPRESSIONS:
-            expected = resample(expected_values(name, cols), map_region, region)
-            np.testing.assert_array_equal(
-                read(name, env), expected, err_msg=f"{name} {region}"
-            )
+    results = read(
+        run_library_script,
+        session.env,
+        [(region, list(EXPRESSIONS)) for region in regions],
+    )
+    for region, maps in zip(regions, results, strict=True):
+        for map_type, name in enumerate(EXPRESSIONS):
+            expected = resample(expected_values(name, cols), region)
+            check_read(maps[name], expected, map_type, f"{name} in {region}")
 
 
 WRITE_SCRIPT = """\
@@ -207,13 +297,10 @@ Rast_close(fd)
 """
 
 
-TYPES = {"CELL": 0, "FCELL": 1, "DCELL": 2}
-
-
 # Rows given in the map type are tested by test_write_read_round_trip.
 @pytest.mark.parametrize(
     ("buf_type", "map_type"),
-    [(TYPES[a], TYPES[b]) for a in TYPES for b in TYPES if a != b],
+    [(a, b) for a in range(3) for b in range(3) if a != b],
     ids=[f"{a}-{b}" for a in TYPES for b in TYPES if a != b],
 )
 def test_write_type_conversion(session, run_library_script, map_type, buf_type):
@@ -226,4 +313,5 @@ def test_write_type_conversion(session, run_library_script, map_type, buf_type):
     values = np.array([[-7.75, 0.5, 3.25, 1e6 + 0.5], [1.0, -2.0, 0.0, 255.9]])
     dtypes = [np.int32, np.float32, np.float64]
     expected = values.astype(dtypes[buf_type]).astype(dtypes[map_type])
-    assert np.array_equal(read("converted", session.env), expected)
+    actual = garray.array("converted", null=np.nan, dtype=np.float64, env=session.env)
+    assert np.array_equal(actual, expected)
