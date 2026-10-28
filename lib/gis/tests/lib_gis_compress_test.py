@@ -9,6 +9,7 @@ with threads which exit after one use.
 
 import bz2
 import ctypes
+import ctypes.util
 import math
 import random
 import struct
@@ -170,14 +171,53 @@ def test_zlib_level_0_not_smaller(xy_session_for_module):
     assert size == -2
 
 
-def make_rows(count, size):
-    """Return rows of bytes which compress, but each one differently"""
+def make_rows(count):
+    """Return rows of bytes which compress, each with different values
+
+    Row sizes cycle through 100, 20000, and 300000 bytes, so that compressors
+    which keep state between calls get rows of a different size each time.
+    For ZSTD, the sizes fall into different groups of compression parameters.
+    """
     rows = []
     for seed in range(count):
         generator = random.Random(seed)
-        values = [generator.randrange(seed % 7 + 2) for unused in range(size // 4)]
-        rows.append(bytes(value for value in values for unused in range(4)))
+        size = (100, 20_000, 300_000)[seed % 3]
+        alphabet = bytes(value % (seed % 7 + 2) for value in range(256))
+        values = generator.randbytes(size // 4).translate(alphabet)
+        row = bytearray(size)
+        for offset in range(4):
+            row[offset::4] = values
+        rows.append(bytes(row))
     return rows
+
+
+def zstd_compress_fresh(data):
+    """Compress data by libzstd with a new context, as ZSTD in the library does"""
+    path = ctypes.util.find_library("zstd")
+    if not path:
+        pytest.skip("libzstd not found")
+    library = ctypes.CDLL(path)
+    library.ZSTD_compressBound.restype = ctypes.c_size_t
+    library.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
+    library.ZSTD_compress.restype = ctypes.c_size_t
+    library.ZSTD_compress.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_size_t,
+        ctypes.c_void_p,
+        ctypes.c_size_t,
+        ctypes.c_int,
+    ]
+    dst = ctypes.create_string_buffer(library.ZSTD_compressBound(len(data)))
+    # The library compresses at level 3.
+    size = library.ZSTD_compress(dst, len(dst), data, len(data), 3)
+    return dst.raw[:size]
+
+
+def expected_streams(name, rows):
+    """Compressed rows as made by a new ZSTD context or by one thread"""
+    if name == "ZSTD":
+        return [zstd_compress_fresh(row) for row in rows]
+    return [round_trip_in_process(name, row)[0] for row in rows]
 
 
 def compress_in_process(name, data):
@@ -214,8 +254,8 @@ def skip_without_compression(name):
 def test_thread_pool(name):
     """Threads of a pool give the same bytes as one thread"""
     skip_without_compression(name)
-    rows = make_rows(count=32, size=20000)
-    expected = [round_trip_in_process(name, row)[0] for row in rows]
+    rows = make_rows(count=32)
+    expected = expected_streams(name, rows)
     with ThreadPoolExecutor(max_workers=8) as executor:
         results = list(
             executor.map(lambda row: round_trip_in_process(name, row), rows * 4)
@@ -229,8 +269,8 @@ def test_thread_pool(name):
 def test_short_lived_threads(name):
     """Threads which exit after one row give the same bytes as one thread"""
     skip_without_compression(name)
-    rows = make_rows(count=16, size=20000)
-    expected = [round_trip_in_process(name, row)[0] for row in rows]
+    rows = make_rows(count=16)
+    expected = expected_streams(name, rows)
     results = [None] * len(rows)
 
     def run(i):
