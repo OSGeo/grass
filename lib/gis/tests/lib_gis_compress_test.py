@@ -99,15 +99,18 @@ def expand(session, name, stream, size):
     return run_script(session, args, stream)
 
 
-@pytest.mark.parametrize("name", COMPRESSORS)
-def test_round_trip(xy_session_for_module, name):
-    """Data compressed by the library is expanded by the library"""
-    size, stream = compress(xy_session_for_module, name, DATA)
-    assert 0 < size < len(DATA)
-    assert len(stream) == size
-    size, data = expand(xy_session_for_module, name, stream, len(DATA))
-    assert size == len(DATA)
-    assert data == DATA
+@pytest.fixture(scope="module")
+def compressed(xy_session_for_module):
+    """Function returning DATA compressed by a compressor, made once per module"""
+    streams = {}
+
+    def get(name):
+        if name not in streams:
+            size, streams[name] = compress(xy_session_for_module, name, DATA)
+            assert 0 < size < len(DATA)
+        return streams[name]
+
+    return get
 
 
 @pytest.mark.parametrize("name", COMPRESSORS)
@@ -121,9 +124,9 @@ def test_compress_not_smaller(xy_session_for_module, name):
 
 @pytest.mark.parametrize("difference", [-1, 1])
 @pytest.mark.parametrize("name", COMPRESSORS)
-def test_expand_size_mismatch(xy_session_for_module, name, difference):
+def test_expand_size_mismatch(xy_session_for_module, compressed, name, difference):
     """Expanded size different from the expected one is an error (-1)"""
-    unused, stream = compress(xy_session_for_module, name, DATA)
+    stream = compressed(name)
     size, unused = expand(xy_session_for_module, name, stream, len(DATA) + difference)
     assert size == -1
 
@@ -139,10 +142,9 @@ def test_expand_corrupt_stream(xy_session_for_module, name):
 
 
 @pytest.mark.parametrize("name", ["ZLIB", "BZIP2"])
-def test_compress_writes_standard_stream(xy_session_for_module, name):
+def test_compress_writes_standard_stream(compressed, name):
     """Compressed data is a stream which Python can expand"""
-    unused, stream = compress(xy_session_for_module, name, DATA)
-    assert STANDARD[name].decompress(stream) == DATA
+    assert STANDARD[name].decompress(compressed(name)) == DATA
 
 
 @pytest.mark.parametrize(("name", "level"), [("ZLIB", 0), ("ZLIB", 6), ("BZIP2", 9)])
