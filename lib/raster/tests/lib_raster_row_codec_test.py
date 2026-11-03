@@ -10,15 +10,14 @@ are computed with NumPy from the expressions which created the maps, so
 they do not come from the library.
 """
 
+import functools
 import io
 import json
 from itertools import pairwise
-from pathlib import Path
 
 import numpy as np
 import pytest
 
-import grass.script as gs
 from grass.experimental import TemporaryMapsetSession
 from grass.tools import Tools
 
@@ -183,13 +182,13 @@ def stored_rows(path, rows):
     return [data[start:end] for start, end in pairwise(offsets)]
 
 
-def check_rows_compressed(mapset, cols, compress_nulls):
+def check_rows_compressed(map_file, cols, compress_nulls):
     """Check that the rows which should be compressed at cols are compressed
 
     Rows which compression would not make smaller are stored raw, so this
     checks that the round trip reaches the decompression code.
     """
-    rows = stored_rows(mapset / "cell" / f"cell_{cols}", ROWS)
+    rows = stored_rows(map_file(f"cell_{cols}", "cell"), ROWS)
     # A CELL row starts with its number of bytes per value, the least which
     # holds all values of the row.
     assert [row[0] for row in rows] == [1, 1, 4, 2, 3]
@@ -198,12 +197,12 @@ def check_rows_compressed(mapset, cols, compress_nulls):
         assert len(row) < 1 + row[0] * cols
     if compress_nulls == "1":
         for name in EXPRESSIONS:
-            path = mapset / "cell_misc" / f"{name}_{cols}" / "nullcmpr"
+            path = map_file(f"{name}_{cols}", "cell_misc", "nullcmpr")
             for row in stored_rows(path, ROWS):
                 assert len(row) < (cols + 7) // 8
 
 
-def check_uncompressed_files(mapset, name, cols, compress_nulls):
+def check_uncompressed_files(map_file, name, cols, compress_nulls):
     """Check the files of an uncompressed map against a NumPy encoding
 
     Reading back the values does not check that null cells have zeros in the
@@ -220,23 +219,24 @@ def check_uncompressed_files(mapset, name, cols, compress_nulls):
     else:
         data = values.astype(">f4" if name == "fcell" else ">f8")
     element = "cell" if name == "cell" else "fcell"
-    assert (mapset / element / f"{name}_{cols}").read_bytes() == data.tobytes()
+    assert map_file(f"{name}_{cols}", element).read_bytes() == data.tobytes()
     if compress_nulls == "0":
-        path = mapset / "cell_misc" / f"{name}_{cols}" / "null"
+        path = map_file(f"{name}_{cols}", "cell_misc", "null")
         assert path.read_bytes() == np.packbits(nulls, axis=1).tobytes()
 
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
 @pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZSTD"])
-def test_write_read_round_trip(session, run_library_script, compressor, compress_nulls):
+def test_write_read_round_trip(
+    session, run_library_script, map_file, compressor, compress_nulls
+):
     """Values written with each compressor are read back unchanged"""
     env = session.env.copy()
     env["GRASS_COMPRESS_NULLS"] = compress_nulls
     if compressor != "NONE":
         env["GRASS_COMPRESSOR"] = compressor
     tools = Tools(session=session, env=env)
-    gisenv = gs.gisenv(env=env)
-    mapset = Path(gisenv["GISDBASE"], gisenv["LOCATION_NAME"], gisenv["MAPSET"])
+    path_of = functools.partial(map_file, env)
     regions = []
     for cols in WIDTHS:
         tools.g_region(n=ROWS, s=0, w=0, e=cols, res=1)
@@ -260,9 +260,9 @@ def test_write_read_round_trip(session, run_library_script, compressor, compress
             ]
         if compressor == "NONE":
             for name in EXPRESSIONS:
-                check_uncompressed_files(mapset, name, cols, compress_nulls)
+                check_uncompressed_files(path_of, name, cols, compress_nulls)
         elif cols == WIDTHS[-1]:
-            check_rows_compressed(mapset, cols, compress_nulls)
+            check_rows_compressed(path_of, cols, compress_nulls)
     for cols, maps in zip(WIDTHS, read(run_library_script, env, regions), strict=True):
         for map_type, name in enumerate(EXPRESSIONS):
             check_read(

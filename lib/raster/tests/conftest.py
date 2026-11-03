@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -48,3 +49,45 @@ def run_library_script():
         ).stdout
 
     return run
+
+
+MAP_FILE_SCRIPT = """
+import ctypes
+import sys
+
+import grass.lib.gis as libgis
+
+libgis.G_gisinit("map_file")
+path = ctypes.create_string_buffer(libgis.GPATH_MAX)
+name, element, file = (arg.encode() for arg in sys.argv[1:])
+if file:
+    libgis.G_file_name_misc(path, element, file, name, libgis.G_mapset())
+else:
+    libgis.G_file_name(path, element, name, libgis.G_mapset())
+print(path.value.decode())
+"""
+
+
+@pytest.fixture(scope="session")
+def map_file():
+    """Function which gives the path of a file of a raster map, see map_path"""
+    return map_path
+
+
+def map_path(env, name, element, file=""):
+    """Path of a file of a raster map in the current mapset
+
+    The path comes from G_file_name() or, with file, G_file_name_misc(), so
+    it follows the layout of the mapset. The file does not need to exist.
+    For example, map_path(env, "a", "fcell") for the data of an FCELL map and
+    map_path(env, "a", "cell_misc", "null") for its null file.
+    """
+    return Path(
+        subprocess.run(
+            [sys.executable, "-c", MAP_FILE_SCRIPT, name, element, file],
+            env=env,
+            stdout=subprocess.PIPE,
+            text=True,
+            check=True,
+        ).stdout.strip()
+    )
