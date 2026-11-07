@@ -14,7 +14,7 @@ context. Threads which exit must not leave memory allocated.
 
 import bz2
 import ctypes
-import ctypes.util
+import functools
 import math
 import random
 import struct
@@ -26,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
+import grass.lib.gis
 from grass.lib.gis import (
     G_check_compressor,
     G_compress,
@@ -197,12 +198,15 @@ def make_rows(count):
     return rows
 
 
-def zstd_compress_fresh(data):
-    """Compress data by libzstd with a new context, as ZSTD in the library does"""
-    path = ctypes.util.find_library("zstd")
-    if not path:
-        pytest.skip("libzstd not found")
-    library = ctypes.CDLL(path)
+@functools.cache
+def zstd_library():
+    """Return the libzstd which the GRASS library is linked with
+
+    Symbols are looked up through the GRASS library, which also searches the
+    libraries it depends on, so that another copy of libzstd with a different
+    output is not used.
+    """
+    library = ctypes.CDLL(next(iter(grass.lib.gis._libs.values()))._name)
     library.ZSTD_compressBound.restype = ctypes.c_size_t
     library.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     library.ZSTD_compress.restype = ctypes.c_size_t
@@ -213,6 +217,12 @@ def zstd_compress_fresh(data):
         ctypes.c_size_t,
         ctypes.c_int,
     ]
+    return library
+
+
+def zstd_compress_fresh(data):
+    """Compress data by libzstd with a new context, as ZSTD in the library does"""
+    library = zstd_library()
     dst = ctypes.create_string_buffer(library.ZSTD_compressBound(len(data)))
     # 3 is the ZSTD level of the library.
     size = library.ZSTD_compress(dst, len(dst), data, len(data), 3)
