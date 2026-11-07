@@ -331,12 +331,22 @@ def heap_in_use():
 def test_short_lived_threads_free_memory(name):
     """Memory which a thread used for compression is freed when it exits"""
     skip_without_compression(name)
+    # Skip before the threads run when the heap size is not available.
+    heap_in_use()
     row = make_rows(count=2)[1]  # a row of 20000 bytes
     count = 64
+    errors = []
+
+    def run():
+        # An exception in a thread would be lost, so it is kept.
+        try:
+            round_trip_in_process(name, row)
+        except BaseException as error:
+            errors.append(error)
 
     def run_threads():
         for _ in range(count):
-            thread = threading.Thread(target=round_trip_in_process, args=(name, row))
+            thread = threading.Thread(target=run)
             thread.start()
             thread.join()
 
@@ -344,5 +354,7 @@ def test_short_lived_threads_free_memory(name):
     run_threads()
     before = heap_in_use()
     run_threads()
+    after = heap_in_use()
+    assert not errors, errors[0]
     # The limit is far below the size of a compressor context kept per thread.
-    assert heap_in_use() - before < count * 10_000
+    assert after - before < count * 10_000
