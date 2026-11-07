@@ -7,8 +7,8 @@
 Each method must expand what it compressed and report errors. ZLIB and BZIP2
 must write standard streams, whatever implementation the library uses, which
 the tests check with Python's zlib and bz2 modules. Compressing and expanding
-from several threads at once must give the same bytes as in one thread, also
-with threads which exit after one use, and ZSTD the same bytes as a new ZSTD
+from several threads, including threads which exit after one use, must give the
+same bytes as in one thread. ZSTD must give the same bytes as a new ZSTD
 context. Threads which exit must not leave memory allocated.
 """
 
@@ -52,10 +52,9 @@ DATA = b"".join(
 )
 RANDOM_DATA = random.Random(42).randbytes(len(DATA))
 
-# Single calls are made in a separate process in the session because
-# G_gisinit() reads GRASS_ZLIB_LEVEL only once per process and warnings
-# (on errors) need the session environment. The process gets the default
-# level 1 unless a test sets another one, whatever the level of pytest is.
+# Single calls run in a separate process in the session because G_gisinit()
+# reads GRASS_ZLIB_LEVEL only once per process and warnings on errors need the
+# session. The process always gets a level, 1 unless a test sets another one.
 SCRIPT = """
 import ctypes
 import sys
@@ -215,7 +214,7 @@ def zstd_compress_fresh(data):
         ctypes.c_int,
     ]
     dst = ctypes.create_string_buffer(library.ZSTD_compressBound(len(data)))
-    # The library compresses at level 3.
+    # 3 is the ZSTD level of the library.
     size = library.ZSTD_compress(dst, len(dst), data, len(data), 3)
     return dst.raw[:size]
 
@@ -332,7 +331,7 @@ def heap_in_use():
 def test_short_lived_threads_free_memory(name):
     """Memory which a thread used for compression is freed when it exits"""
     skip_without_compression(name)
-    row = make_rows(count=2)[1]
+    row = make_rows(count=2)[1]  # a row of 20000 bytes
     count = 64
 
     def run_threads():
@@ -345,5 +344,5 @@ def test_short_lived_threads_free_memory(name):
     run_threads()
     before = heap_in_use()
     run_threads()
-    # A compressor context kept per thread takes hundreds of kilobytes.
+    # The limit is far below the size of a compressor context kept per thread.
     assert heap_in_use() - before < count * 10_000
