@@ -1,3 +1,7 @@
+# Author: Vaclav Petras
+# Copyright (C) 2026 by the GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Tests of the compression methods in the library
 
 Each method must expand what it compressed and report errors. ZLIB and BZIP2
