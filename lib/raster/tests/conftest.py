@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sys
@@ -51,43 +52,40 @@ def run_library_script():
     return run
 
 
-MAP_FILE_SCRIPT = """
+MAP_FILES_SCRIPT = """
 import ctypes
+import json
 import sys
 
 import grass.lib.gis as libgis
 
-libgis.G_gisinit("map_file")
+libgis.G_gisinit("map_files")
 path = ctypes.create_string_buffer(libgis.GPATH_MAX)
-name, element, file = (arg.encode() for arg in sys.argv[1:])
-if file:
-    libgis.G_file_name_misc(path, element, file, name, libgis.G_mapset())
-else:
-    libgis.G_file_name(path, element, name, libgis.G_mapset())
-print(path.value.decode())
+for name, element, file in json.loads(sys.argv[1]):
+    name, element, file = name.encode(), element.encode(), file.encode()
+    if file:
+        libgis.G_file_name_misc(path, element, file, name, libgis.G_mapset())
+    else:
+        libgis.G_file_name(path, element, name, libgis.G_mapset())
+    print(path.value.decode())
 """
 
 
 @pytest.fixture(scope="session")
-def map_file():
-    """Function which gives the path of a file of a raster map, see map_path"""
-    return map_path
+def map_files(run_library_script):
+    """Function which gives the paths of files of raster maps in the current mapset
 
-
-def map_path(env, name, element, file=""):
-    """Path of a file of a raster map in the current mapset
-
-    The path comes from G_file_name() or, with file, G_file_name_misc(), so
-    it follows the layout of the mapset. The file does not need to exist.
-    For example, map_path(env, "a", "fcell") for the data of an FCELL map and
-    map_path(env, "a", "cell_misc", "null") for its null file.
+    The function takes the environment of a session and a list of (name,
+    element, file) triples, and returns a list of paths. The paths come from
+    G_file_name() or, with a non-empty file, G_file_name_misc(), so they
+    follow the layout of the mapset. The files do not need to exist. For
+    example, ("a", "fcell", "") is the data of an FCELL map and
+    ("a", "cell_misc", "null") its null file. All paths are looked up in one
+    process.
     """
-    return Path(
-        subprocess.run(
-            [sys.executable, "-c", MAP_FILE_SCRIPT, name, element, file],
-            env=env,
-            stdout=subprocess.PIPE,
-            text=True,
-            check=True,
-        ).stdout.strip()
-    )
+
+    def map_paths(env, files):
+        output = run_library_script(env, MAP_FILES_SCRIPT, json.dumps(files))
+        return [Path(line) for line in output.decode().splitlines()]
+
+    return map_paths

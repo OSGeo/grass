@@ -10,7 +10,6 @@ are computed with NumPy from the expressions which created the maps, so
 they do not come from the library.
 """
 
-import functools
 import io
 import json
 from itertools import pairwise
@@ -182,13 +181,13 @@ def stored_rows(path, rows):
     return [data[start:end] for start, end in pairwise(offsets)]
 
 
-def check_rows_compressed(map_file, cols, compress_nulls):
+def check_rows_compressed(paths, cols, compress_nulls):
     """Check that the rows which should be compressed at cols are compressed
 
     Rows which compression would not make smaller are stored raw, so this
     checks that the round trip reaches the decompression code.
     """
-    rows = stored_rows(map_file(f"cell_{cols}", "cell"), ROWS)
+    rows = stored_rows(paths[f"cell_{cols}", "cell", ""], ROWS)
     # A CELL row starts with its number of bytes per value, the least which
     # holds all values of the row.
     assert [row[0] for row in rows] == [1, 1, 4, 2, 3]
@@ -197,12 +196,12 @@ def check_rows_compressed(map_file, cols, compress_nulls):
         assert len(row) < 1 + row[0] * cols
     if compress_nulls == "1":
         for name in EXPRESSIONS:
-            path = map_file(f"{name}_{cols}", "cell_misc", "nullcmpr")
+            path = paths[f"{name}_{cols}", "cell_misc", "nullcmpr"]
             for row in stored_rows(path, ROWS):
                 assert len(row) < (cols + 7) // 8
 
 
-def check_uncompressed_files(map_file, name, cols, compress_nulls):
+def check_uncompressed_files(paths, name, cols, compress_nulls):
     """Check the files of an uncompressed map against a NumPy encoding
 
     Reading back the values does not check that null cells have zeros in the
@@ -219,16 +218,16 @@ def check_uncompressed_files(map_file, name, cols, compress_nulls):
     else:
         data = values.astype(">f4" if name == "fcell" else ">f8")
     element = "cell" if name == "cell" else "fcell"
-    assert map_file(f"{name}_{cols}", element).read_bytes() == data.tobytes()
+    assert paths[f"{name}_{cols}", element, ""].read_bytes() == data.tobytes()
     if compress_nulls == "0":
-        path = map_file(f"{name}_{cols}", "cell_misc", "null")
+        path = paths[f"{name}_{cols}", "cell_misc", "null"]
         assert path.read_bytes() == np.packbits(nulls, axis=1).tobytes()
 
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
 @pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZSTD"])
 def test_write_read_round_trip(
-    session, run_library_script, map_file, compressor, compress_nulls
+    session, run_library_script, map_files, compressor, compress_nulls
 ):
     """Values written with each compressor are read back unchanged"""
     env = session.env.copy()
@@ -236,7 +235,18 @@ def test_write_read_round_trip(
     if compressor != "NONE":
         env["GRASS_COMPRESSOR"] = compressor
     tools = Tools(session=session, env=env)
-    path_of = functools.partial(map_file, env)
+    # The data and null files of all maps, looked up in one process
+    files = [
+        (f"{name}_{cols}", element, file)
+        for cols in WIDTHS
+        for name in EXPRESSIONS
+        for element, file in [
+            ("cell" if name == "cell" else "fcell", ""),
+            ("cell_misc", "null"),
+            ("cell_misc", "nullcmpr"),
+        ]
+    ]
+    paths = dict(zip(files, map_files(env, files), strict=True))
     regions = []
     for cols in WIDTHS:
         tools.g_region(n=ROWS, s=0, w=0, e=cols, res=1)
@@ -260,9 +270,9 @@ def test_write_read_round_trip(
             ]
         if compressor == "NONE":
             for name in EXPRESSIONS:
-                check_uncompressed_files(path_of, name, cols, compress_nulls)
+                check_uncompressed_files(paths, name, cols, compress_nulls)
         elif cols == WIDTHS[-1]:
-            check_rows_compressed(path_of, cols, compress_nulls)
+            check_rows_compressed(paths, cols, compress_nulls)
     for cols, maps in zip(WIDTHS, read(run_library_script, env, regions), strict=True):
         for map_type, name in enumerate(EXPRESSIONS):
             check_read(
