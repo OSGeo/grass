@@ -1,3 +1,7 @@
+# Author: Vaclav Petras
+# Copyright (C) 2026 by the GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Tests of writing and reading raster rows
 
 Maps of each type are written without compression, with RLE, and with ZSTD,
