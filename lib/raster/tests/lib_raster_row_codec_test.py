@@ -1,8 +1,8 @@
-"""Tests of writing and reading raster rows (encode and decode of rows)
+"""Tests of writing and reading raster rows
 
 Maps of each type are written without compression, with RLE, and with ZSTD,
 with compressed and uncompressed null files, and with widths around the
-8-cell boundary of the null bitstream and wide enough for rows to be stored
+8 cells of a byte of null bits and wide enough for rows to be stored
 compressed. ZSTD stands for the other compressors, which the library calls
 the same way. The maps are read back into buffers of each type, in the
 map's region and in regions which resample the map. The expected values
@@ -21,14 +21,13 @@ from grass.experimental import TemporaryMapsetSession
 from grass.tools import Tools
 
 ROWS = 5
-# 1 is less than one byte of the null bitstream, 9 is one byte and a part,
-# and 200 is 25 whole bytes. At 200 columns, the null rows and the CELL rows
-# with runs are stored compressed. Rows which compression would not make
-# smaller are stored raw, which is the case for all shorter null rows.
+# 1 is less than one byte of null bits, 9 is one byte and a part, and 200
+# is 25 whole bytes. At 200 columns, the null rows and the CELL rows with
+# runs are stored compressed.
 WIDTHS = [1, 9, 200]
 
-# Row 1 has small values (1 byte per CELL), row 2 only nulls, row 3 large
-# values (4 bytes per CELL, some negative) with some nulls, and rows 4 and 5
+# Row 1 has small values (1 byte per CELL), row 2 only nulls, row 3 negative
+# values (4 bytes per CELL) and large values with some nulls, and rows 4 and 5
 # values with 2 and 3 bytes per CELL in runs of 3 (several runs for RLE).
 # The DCELL values of row 3 need double precision. All FP values are within
 # the range of CELL, because the maps are also read as CELL.
@@ -191,7 +190,7 @@ def check_rows_compressed(paths, cols, compress_nulls):
     # A CELL row starts with its number of bytes per value, the least which
     # holds all values of the row.
     assert [row[0] for row in rows] == [1, 1, 4, 2, 3]
-    # Rows 2, 4 and 5 have runs for RLE.
+    # Rows 2, 4 and 5 have runs, so they are stored compressed.
     for row in rows[1], rows[3], rows[4]:
         assert len(row) < 1 + row[0] * cols
     if compress_nulls == "1":
@@ -211,7 +210,7 @@ def check_uncompressed_files(paths, name, cols, compress_nulls):
     nulls = np.isnan(values)
     values[nulls] = 0
     if name == "cell":
-        # Big-endian sign and magnitude, 4 bytes because of row 3.
+        # Big-endian sign and magnitude, 4 bytes because row 3 has negative values.
         magnitude = np.abs(values).astype(np.uint32)
         data = np.where(values < 0, magnitude | 0x80000000, magnitude)
         data = data.astype(">u4")
@@ -260,7 +259,7 @@ def test_write_read_round_trip(
         )
         if compressor == "NONE":
             tools.r_compress(map=names, flags="u")
-        # map|type|compressor|compressed nulls; FP maps do not use RLE
+        # Output is map|type|compressor|compressed nulls. FP maps do not use RLE.
         info = tools.r_compress(map=names, flags="g").text.splitlines()
         for name, line in zip(EXPRESSIONS, info, strict=True):
             used = "ZLIB" if compressor == "RLE" and name != "cell" else compressor
