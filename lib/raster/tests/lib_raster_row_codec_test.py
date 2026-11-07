@@ -299,8 +299,14 @@ def test_read_resampled(session, run_library_script):
         {**full, "rows": ROWS * 3, "cols": cols * 3},
         {**full, "rows": 1, "cols": 5},
         # Not aligned with the map's cells and partly outside of the map.
-        {"north": ROWS + 1.3, "south": -0.7, "west": -2.4, "east": cols + 1.6}
-        | {"rows": 4, "cols": 26},
+        {
+            "north": ROWS + 1.3,
+            "south": -0.7,
+            "west": -2.4,
+            "east": cols + 1.6,
+            "rows": 4,
+            "cols": 26,
+        },
         # The map's number of columns, but shifted by one cell.
         {**full, "west": -1, "east": cols - 1},
         # The map's columns, with rows outside of the map and finer rows.
@@ -342,8 +348,11 @@ for buf_type, map_type in json.loads(sys.argv[2]):
 # Pairs of buffer type and map type. Rows given in the map type are tested
 # by test_write_read_round_trip.
 CONVERSIONS = [(a, b) for a in range(3) for b in range(3) if a != b]
+# Fractions which a cast truncates and rounding does not (-7.75 and 255.9),
+# halves, which reading FP maps as CELL rounds away from zero (0.5 and
+# -2.5), and nulls.
 CONVERSION_VALUES = [
-    [-7.75, 0.5, 3.25, 1e6 + 0.5, np.nan],
+    [-7.75, 0.5, 3.25, -2.5, np.nan],
     [1.0, -2.0, 0.0, 255.9, np.nan],
 ]
 
@@ -360,8 +369,14 @@ def converted_maps(session_for_module, run_library_script):
             json.dumps(CONVERSION_VALUES),
             json.dumps(CONVERSIONS),
         )
-        region = {"north": rows, "south": 0, "west": 0, "east": cols}
-        region |= {"rows": rows, "cols": cols}
+        region = {
+            "north": rows,
+            "south": 0,
+            "west": 0,
+            "east": cols,
+            "rows": rows,
+            "cols": cols,
+        }
         names = [f"converted_{a}_{b}" for a, b in CONVERSIONS]
         (maps,) = read(run_library_script, session.env, [(region, names)])
         return maps
@@ -373,7 +388,11 @@ def converted_maps(session_for_module, run_library_script):
     ids=[f"{TYPES[a]}-{TYPES[b]}" for a, b in CONVERSIONS],
 )
 def test_write_type_conversion(converted_maps, buf_type, map_type):
-    """Rows given in another type are converted by a C cast, nulls kept"""
+    """Rows given in another type are converted by a C cast, nulls kept
+
+    This is the current implementation. Rast_put_row() does not document
+    the conversion.
+    """
     values = np.array(CONVERSION_VALUES)
     nulls = np.isnan(values)
     expected = np.where(nulls, 0, values).astype(DTYPES[buf_type])
