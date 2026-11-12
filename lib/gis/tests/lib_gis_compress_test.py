@@ -36,16 +36,17 @@ from grass.lib.gis import (
 )
 
 
-def compressor_param(name):
-    """Compressor name as a test parameter, skipped when not compiled in"""
+def compressor_param(name, *values):
+    """Compressor name and values as a test parameter, skipped when not compiled in"""
     value = G_compressor_number(name.encode())
     if value < 1 or G_check_compressor(value) != 1:
-        return pytest.param(name, marks=pytest.mark.skip(f"no {name} support"))
-    return name
+        return pytest.param(name, *values, marks=pytest.mark.skip(f"no {name} support"))
+    return pytest.param(name, *values)
 
 
 COMPRESSORS = [compressor_param(name) for name in ["ZLIB", "LZ4", "BZIP2", "ZSTD"]]
 STANDARD = {"ZLIB": zlib, "BZIP2": bz2}
+STANDARD_COMPRESSORS = [compressor_param(name) for name in STANDARD]
 
 # One row of 10000 FCELL values, compressible but not trivially
 DATA = b"".join(
@@ -137,7 +138,7 @@ def test_expand_size_mismatch(xy_session_for_module, compressed, name, differenc
     assert size == -1
 
 
-@pytest.mark.parametrize("name", ["ZLIB", "BZIP2"])
+@pytest.mark.parametrize("name", STANDARD_COMPRESSORS)
 def test_expand_corrupt_stream(xy_session_for_module, name):
     """Corrupt data is an error (-1)
 
@@ -149,13 +150,20 @@ def test_expand_corrupt_stream(xy_session_for_module, name):
     assert size == -1
 
 
-@pytest.mark.parametrize("name", ["ZLIB", "BZIP2"])
+@pytest.mark.parametrize("name", STANDARD_COMPRESSORS)
 def test_compress_writes_standard_stream(compressed, name):
     """Compressed data is a stream which Python can expand"""
     assert STANDARD[name].decompress(compressed(name)) == DATA
 
 
-@pytest.mark.parametrize(("name", "level"), [("ZLIB", 0), ("ZLIB", 6), ("BZIP2", 9)])
+@pytest.mark.parametrize(
+    ("name", "level"),
+    [
+        compressor_param("ZLIB", 0),
+        compressor_param("ZLIB", 6),
+        compressor_param("BZIP2", 9),
+    ],
+)
 def test_expand_reads_standard_stream(xy_session_for_module, name, level):
     """Data compressed by Python is expanded"""
     stream = STANDARD[name].compress(DATA, level)
