@@ -214,6 +214,8 @@ def zstd_library():
     libraries it depends on, so that another copy of libzstd with a different
     output is not used.
     """
+    # _libs is private to the ctypesgen output, but it is where the bindings
+    # keep the GRASS library they loaded.
     library = ctypes.CDLL(next(iter(grass.lib.gis._libs.values()))._name)
     library.ZSTD_compressBound.restype = ctypes.c_size_t
     library.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
