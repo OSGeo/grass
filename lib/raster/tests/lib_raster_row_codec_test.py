@@ -262,6 +262,7 @@ def test_write_read_round_trip(
             )
         )
         if compressor == "NONE":
+            # GRASS_COMPRESSOR=NONE falls back to the default, so uncompress here.
             tools.r_compress(map=names, flags="u")
         # Output is map|type|compressor|compressed nulls. FP maps do not use RLE.
         info = tools.r_compress(map=names, flags="g").text.splitlines()
