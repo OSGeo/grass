@@ -124,9 +124,7 @@ def compressed(xy_session_for_module):
 def test_compress_not_smaller(xy_session_for_module, name):
     """Output not smaller than input is reported as not compressible (-2)"""
     size, _ = compress(xy_session_for_module, name, RANDOM_DATA)
-    # BZIP2 reports the full output buffer as an error (-1). Both make the
-    # caller write the row uncompressed.
-    assert size == -2 or (name == "BZIP2" and size == -1)
+    assert size == -2
 
 
 @pytest.mark.parametrize("difference", [-1, 1])
