@@ -99,7 +99,11 @@ function(build_module)
     endforeach()
 
     if(NOT G_SOURCES)
-        file(GLOB ${G_NAME}_SRCS "${G_SRC_DIR}/${G_SRC_REGEX}")
+        file(
+            GLOB ${G_NAME}_SRCS
+            CONFIGURE_DEPENDS
+            "${G_SRC_DIR}/${G_SRC_REGEX}"
+        )
     else()
         set(${G_NAME}_SRCS ${G_SOURCES})
     endif()
@@ -247,6 +251,14 @@ function(build_module)
             PUBLIC "$<BUILD_INTERFACE:${${G_NAME}_INCLUDE_DIRS}>"
         )
     endforeach()
+
+    target_include_directories(
+        ${G_NAME}
+        PRIVATE "${OUTDIR}/${GRASS_INSTALL_INCLUDEDIR}"
+    )
+    if(MSVC)
+        target_include_directories(${G_NAME} PRIVATE "${CMAKE_SOURCE_DIR}/msvc")
+    endif()
 
     foreach(G_DEF ${G_DEFS})
         target_compile_definitions(${G_NAME} PUBLIC "${G_DEF}")
