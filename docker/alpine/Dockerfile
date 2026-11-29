@@ -80,7 +80,7 @@ RUN echo "Install main packages";\
     apk add --no-cache $GRASS_RUN_PACKAGES
 
 
-FROM common AS build
+FROM common AS build_deps
 
 # ================
 # CONFIG VARIABLES
@@ -155,6 +155,8 @@ RUN echo "Install main packages";\
     # Add packages just for the GRASS build process
     apk add --no-cache --virtual .build-deps $GRASS_BUILD_PACKAGES
     # echo LANG="en_US.UTF-8" > /etc/default/locale;
+
+FROM build_deps AS build
 
 # Copy and install GRASS
 COPY . /src/grass_build/

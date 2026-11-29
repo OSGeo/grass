@@ -279,11 +279,6 @@ ARG GRASS_GUI_CONFIG="\
   --with-x \
 "
 
-COPY . /src/grass_build/
-
-# copy grass source
-WORKDIR /src/grass_build
-
 ENV LD_LIBRARY_PATH="/usr/local/lib:/usr/lib" \
     LDFLAGS="-s -Wl,--no-undefined -lblas" \
     CFLAGS="-O2 -std=gnu99" \
@@ -339,6 +334,10 @@ ARG GRASS_CONFIG="$GRASS_CONFIG $GRASS_NO_GUI_CONFIG"
 
 # hadolint ignore=DL3006
 FROM build_grass_${GUI}_gui AS build_grass
+
+# Copy the source last to keep the layers above cacheable.
+COPY . /src/grass_build/
+WORKDIR /src/grass_build
 
 # Configure compile and install GRASS
 # hadolint ignore=SC2086,DL3008
