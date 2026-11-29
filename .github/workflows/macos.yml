@@ -208,19 +208,3 @@ jobs:
           name: testreport-macOS
           path: testreport
           retention-days: 3
-
-      # Temporary: compare the tools with and without worker processes.
-      - name: Benchmark the start methods
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        timeout-minutes: 90
-        shell: micromamba-shell {0}
-        run: |
-          PYTHONPATH="$(grass --config python_path):${PYTHONPATH}"
-          LD_LIBRARY_PATH="$(grass --config path)/lib:${LD_LIBRARY_PATH}"
-          export PYTHONPATH
-          export LD_LIBRARY_PATH
-          grass --tmp-project XY --exec python \
-            .github/workflows/benchmark_start_methods.py
-        env:
-          OLD_REF: f482a0cd974a9fb0f6839d92bc2a70730def23a8
