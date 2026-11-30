@@ -233,10 +233,10 @@ class ParallelModuleQueue:
 
         :param nprocs: The maximum number of Module processes that can be
                        run in parallel. A positive value is used as-is,
-                       ``0`` or ``None`` means the default number
-                       (``None`` respects NPROCS set with g.gisenv), and
-                       a negative value reserves that many CPUs (clamped
-                       to at least 1).
+                       ``0`` means use all available CPUs, ``None`` means
+                       NPROCS set with g.gisenv (all available CPUs when
+                       not set), and a negative value reserves that many
+                       CPUs (clamped to at least 1).
         :type nprocs: int
         """
         nprocs = resolve_nprocs(nprocs)
@@ -297,7 +297,8 @@ class ParallelModuleQueue:
         in parallel
 
         :param nprocs: The maximum number of Module processes that can be
-                       run in parallel
+                       run in parallel. Values are resolved as in the
+                       constructor.
         :type nprocs: int
         """
         self._num_procs = resolve_nprocs(nprocs)
