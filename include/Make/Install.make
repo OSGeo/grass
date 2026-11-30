@@ -51,18 +51,18 @@ install-check-built:
 	fi
 
 # The documentation site ships with the installation: build it into the dist
-# tree so the install copy includes it. When mkdocs is not available (e.g.
+# tree so the install copy includes it. When zensical is not available (e.g.
 # it is in a user environment but the install runs under sudo), a site built
 # earlier by "make -C man build-mkdocs" is still installed; otherwise the
 # site is skipped with a warning and the help system uses its fallbacks.
 build-mkdocs:
-	@ if command -v mkdocs >/dev/null 2>&1 ; then \
+	@ if command -v zensical >/dev/null 2>&1 ; then \
 		$(MAKE) -C man build-mkdocs || \
-		echo "WARNING: mkdocs build failed, the documentation site will be incomplete or missing." >&2 ; \
+		echo "WARNING: zensical build failed, the documentation site will be incomplete or missing." >&2 ; \
 	elif [ -d "$(MDDIR)/site" ] ; then \
-		echo "mkdocs not found; using the previously built documentation site." ; \
+		echo "zensical not found; using the previously built documentation site." ; \
 	else \
-		echo "WARNING: mkdocs not found, the documentation site will not be" >&2 ; \
+		echo "WARNING: zensical not found, the documentation site will not be" >&2 ; \
 		echo "  installed. To include it, install the Python packages listed" >&2 ; \
 		echo "  in man/mkdocs/requirements.txt and run make install again." >&2 ; \
 	fi
@@ -148,8 +148,9 @@ $(DESTDIR)$(INST_DIR) $(DESTDIR)$(UNIX_BIN):
 	$(MAKE_DIR_CMD) $@
 
 $(STARTUP): $(ARCH_DISTDIR)/$(GRASS_NAME).tmp
-	sed -e 's#'@GRASS_PYDIR@'#'$(INST_DIR)/etc/python'#g' \
-	    $< > $@
+	sed \
+	-e 's#'@GRASS_PYDIR@'#'$(INST_DIR)/etc/python'#g' \
+	$< > $@
 	-$(CHMOD) a+x $@
 
 $(DESTDIR)$(INST_DIR)/$(RESOURCE_PATHS): $(ARCH_DISTDIR)/resource_paths.py
@@ -166,8 +167,23 @@ $(DESTDIR)$(INST_DIR)/$(RESOURCE_PATHS): $(ARCH_DISTDIR)/resource_paths.py
 	-e 's#'@GRASS_VERSION_MAJOR@'#$(GRASS_VERSION_MAJOR)#' \
 	-e 's#'@GRASS_VERSION_MINOR@'#$(GRASS_VERSION_MINOR)#' \
 	-e 's#'@GRASS_VERSION_NUMBER@'#$(GRASS_VERSION_NUMBER)#' \
+	-e 's#'@GRASS_HEADERS_GIT_HASH@'#$(GRASS_HEADERS_GIT_HASH)#' \
+	-e 's#'@GRASS_HEADERS_GIT_DATE@'#$(GRASS_HEADERS_GIT_DATE)#' \
+	-e 's#'@BUILD_ARCH@'#$(ARCH)#' \
 	-e 's#'@LD_LIBRARY_PATH_VAR@'#$(LD_LIBRARY_PATH_VAR)#' \
 	-e 's#'@START_UP@'#$(GRASS_NAME)#' \
+	-e 's#'@GRASS_COLORSDIR@'#etc/colors#' \
+	-e 's#'@GRASS_DOCDIR@'#docs/html#' \
+	-e 's#'@GRASS_ETCBINDIR@'#etc#' \
+	-e 's#'@GRASS_ETCDIR@'#etc#' \
+	-e 's#'@GRASS_FONTSDIR@'#fonts#' \
+	-e 's#'@GRASS_GRAPHICSDIR@'#docs/html#' \
+	-e 's#'@GRASS_GUIRESDIR@'#gui#' \
+	-e 's#'@GRASS_GUISCRIPTDIR@'#gui/scripts#' \
+	-e 's#'@GRASS_GUIWXDIR@'#gui/wxpython#' \
+	-e 's#'@GRASS_LOCALEDIR@'#locale#' \
+	-e 's#'@GRASS_MISCDIR@'##' \
+	-e 's#'@GRASS_MKDOCSDIR@'#docs/mkdocs#' \
 	$< > $@
 	$(PYTHON) -m py_compile $@
 

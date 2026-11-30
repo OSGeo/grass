@@ -5,8 +5,7 @@
 # PURPOSE:      CMakeLists.txt root that adds options to activate/deactivate
 #               3rd party libraries
 #
-# COPYRIGHT:    (C) 2020-2025 by the GRASS Development Team
-#
+# SPDX-FileCopyrightText: 2020-2025 GRASS Development Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
 ################################################################################
@@ -19,8 +18,10 @@ if(DEFINED ENV{VCPKG_DEFAULT_TRIPLET} AND NOT DEFINED VCPKG_TARGET_TRIPLET)
 set(VCPKG_TARGET_TRIPLET "$ENV{VCPKG_DEFAULT_TRIPLET}" CACHE STRING "")
 endif()
 ]]
-set(CMAKE_MODULE_PATH
-    "${CMAKE_SOURCE_DIR}/cmake/find_scripts;${CMAKE_SOURCE_DIR}/cmake/modules;${CMAKE_MODULE_PATH}"
+list(
+    PREPEND CMAKE_MODULE_PATH
+    "${CMAKE_SOURCE_DIR}/cmake/find_scripts"
+    "${CMAKE_SOURCE_DIR}/cmake/modules"
 )
 
 include(get_versions)
@@ -59,7 +60,7 @@ if(MSVC)
 endif()
 
 if(NOT CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 11)
+    set(CMAKE_CXX_STANDARD 17)
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endif()
 
@@ -78,21 +79,25 @@ elseif(APPLE)
 endif()
 set(lfs_default_option_enabled ON)
 
-# Configure CCache if available
+# Opt-in ccache, unless the user already chose a compiler launcher.
 if(NOT MSVC)
-    option(USE_CCACHE "Use ccache" ON)
+    option(USE_CCACHE "Use ccache to cache compiler output" OFF)
     if(USE_CCACHE)
-        find_program(CCACHE_FOUND ccache)
-        if(CCACHE_FOUND)
-            set_property(GLOBAL PROPERTY RULE_LAUNCH_COMPILE ccache)
-            set_property(GLOBAL PROPERTY RULE_LAUNCH_LINK ccache)
-            message(STATUS "ccache found")
-        endif(CCACHE_FOUND)
-    endif(USE_CCACHE)
-endif(NOT MSVC)
-
-if(USE_ALTERNATE_LINKER)
-    include("cmake/modules/linker.cmake")
+        find_program(CCACHE_PROGRAM ccache)
+        if(CCACHE_PROGRAM)
+            foreach(lang C CXX)
+                if(NOT CMAKE_${lang}_COMPILER_LAUNCHER)
+                    set(CMAKE_${lang}_COMPILER_LAUNCHER "${CCACHE_PROGRAM}")
+                endif()
+                message(
+                    STATUS
+                    "${lang} compiler launcher: ${CMAKE_${lang}_COMPILER_LAUNCHER}"
+                )
+            endforeach()
+        else()
+            message(WARNING "USE_CCACHE is ON, but ccache was not found")
+        endif()
+    endif()
 endif()
 
 if(CMAKE_BUILD_TYPE)
@@ -169,8 +174,13 @@ option(WITH_FHS "Install with FHS" OFF)
 include(check_target)
 include(CheckDependentLibraries)
 
-include(get_host_arch)
-get_host_arch(BUILD_ARCH)
+# Set target architecture, as displayed by e.g. `g.version -g` or `grass --config arch`
+string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" BUILD_CPU)
+string(TOLOWER "${CMAKE_SYSTEM_NAME}" BUILD_OS)
+set(BUILD_ARCH "${BUILD_CPU}-${BUILD_OS}")
+if(CMAKE_SYSTEM_VERSION)
+    set(BUILD_ARCH "${BUILD_ARCH}${CMAKE_SYSTEM_VERSION}")
+endif()
 
 # Setup GRASS install directories
 include(GRASSInstallDirs)
@@ -192,9 +202,6 @@ elseif(NOT CMAKE_ARCHIVE_OUTPUT_DIRECTORY)
 endif()
 
 if(APPLE)
-    if(POLICY CMP0042)
-        cmake_policy(SET CMP0042 NEW)
-    endif()
     set(CMAKE_MACOSX_RPATH TRUE)
 endif()
 
@@ -209,38 +216,11 @@ if(WITH_FHS)
             ${RUNTIME_GISBASE}/demolocation
         SYMBOLIC
     )
-    file(
-        CREATE_LINK ${OUTDIR}/${GRASS_INSTALL_FONTSDIR} ${RUNTIME_GISBASE}/fonts
-        SYMBOLIC
-    )
+    file(MAKE_DIRECTORY "${RUNTIME_GISBASE}/gui/wxpython")
     file(
         CREATE_LINK
-            ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/colors
-            ${RUNTIME_GISBASE}/etc/colors
-        SYMBOLIC
-    )
-    file(
-        CREATE_LINK
-            ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/colors.desc
-            ${RUNTIME_GISBASE}/etc/colors.desc
-        SYMBOLIC
-    )
-    file(
-        CREATE_LINK
-            ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/element_list
-            ${RUNTIME_GISBASE}/etc/element_list
-        SYMBOLIC
-    )
-    file(
-        CREATE_LINK
-            ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/renamed_options
-            ${RUNTIME_GISBASE}/etc/renamed_options
-        SYMBOLIC
-    )
-    file(
-        CREATE_LINK
-            ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/VERSIONNUMBER
-            ${RUNTIME_GISBASE}/etc/VERSIONNUMBER
+            ${OUTDIR}/${GRASS_INSTALL_GUIDIR}/wxpython/xml
+            ${RUNTIME_GISBASE}/gui/wxpython/xml
         SYMBOLIC
     )
 endif()
@@ -268,68 +248,62 @@ set(MKMARKDOWN_PY ${CMAKE_BINARY_DIR}/utils/mkmarkdown.py)
 set(THUMBNAILS_PY ${CMAKE_BINARY_DIR}/utils/thumbnails.py)
 set(MD2MAN ${CMAKE_BINARY_DIR}/utils/g.md2man.py)
 
+set(sep ":")
 set(env_path "$ENV{PATH}")
-
+set(env_pythonpath "$ENV{PYTHONPATH}")
 if(WIN32)
     set(sep "\\\;")
     string(REPLACE ";" "${sep}" env_path "${env_path}")
-    set(env_pythonpath "$ENV{PYTHONPATH}")
     string(REPLACE ";" "${sep}" env_pythonpath "${env_pythonpath}")
-    set(grass_env_command
-        ${CMAKE_COMMAND}
-        -E
-        env
-        "PATH=${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}${sep}${LIB_DIR}"
-        "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}${env_pythonpath}"
-        "GRASS_PYTHON=${PYTHON_EXECUTABLE}"
-        "GISBASE=${RUN_GISBASE_NATIVE}"
-        "GISRC=${GISRC}"
-        "LC_ALL=C"
-        "LANG=C"
-        "ARCH=${BUILD_ARCH}"
-        "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
-        "LANGUAGE=C"
-        "MODULE_TOPDIR=${MODULE_TOPDIR}"
-        "HTMLDIR=${DOC_DIR}"
-        "LC_ALL=C"
-        "LANG=C"
-        "LANGUAGE=C"
-        "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
-        "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
+    set(path_env
+        "${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}${sep}${LIB_DIR}"
     )
+    set(platform_env "GRASS_PYTHON=${Python3_EXECUTABLE}")
 else()
-    set(sep ":")
-    set(grass_env_command
-        ${CMAKE_COMMAND}
-        -E
-        env
-        "PATH=${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}"
-        "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}$ENV{PYTHONPATH}"
-        "LD_LIBRARY_PATH=${LIB_DIR}${sep}$ENV{LD_LIBRARY_PATH}"
-        "GISBASE=${RUN_GISBASE_NATIVE}"
-        "GISRC=${GISRC}"
-        "LC_ALL=C"
-        "LANG=C"
-        "ARCH=${BUILD_ARCH}"
-        "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
-        "LANGUAGE=C"
-        "MODULE_TOPDIR=${MODULE_TOPDIR}"
-        "HTMLDIR=${DOC_DIR}"
-        "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
-        "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
+    set(path_env
+        "${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}"
+    )
+    set(platform_env
+        "LD_LIBRARY_PATH=${LIB_DIR}/$<CONFIG>${sep}${LIB_DIR}${sep}$ENV{LD_LIBRARY_PATH}"
     )
 endif()
+
+set(grass_env_command
+    ${CMAKE_COMMAND}
+    -E
+    env
+    "PATH=${path_env}"
+    ${platform_env}
+    "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}${env_pythonpath}"
+    "GISBASE=${RUN_GISBASE_NATIVE}"
+    "GISRC=${GISRC}"
+    "LC_ALL=C"
+    "LANG=C"
+    "GRASS_COLORSDIR=${RUNTIME_GRASS_COLORSDIR}"
+    "GRASS_DOCDIR=${RUNTIME_GRASS_DOCDIR}"
+    "GRASS_ETCDIR=${RUNTIME_GRASS_ETCDIR}"
+    "GRASS_FONTSDIR=${RUNTIME_GRASS_FONTSDIR}"
+    "GRASS_GRAPHICSDIR=${RUNTIME_GRASS_GRAPHICSDIR}"
+    "GRASS_GUIRESDIR=${RUNTIME_GRASS_GUIRESDIR}"
+    "GRASS_GUISCRIPTDIR=${RUNTIME_GRASS_GUISCRIPTDIR}"
+    "GRASS_GUIWXDIR=${GUI_WXPYTHON_DIR}"
+    "GRASS_LOCALEDIR=${RUNTIME_GRASS_LOCALEDIR}"
+    "GRASS_MISCDIR=${RUNTIME_GRASS_MISCDIR}"
+    "GRASS_MKDOCSDIR=${RUNTIME_GRASS_MKDOCSDIR}"
+    "ARCH=${BUILD_ARCH}"
+    "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
+    "LANGUAGE=C"
+    "MODULE_TOPDIR=${MODULE_TOPDIR}"
+    "HTMLDIR=${DOC_DIR}"
+    "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
+    "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
+)
 
 set(NO_HTML_DESCR_TARGETS "g.parser;ximgview;test.raster3d.lib")
 
 add_subdirectory(demolocation)
 
 add_subdirectory(include)
-
-include_directories("${OUTDIR}/${GRASS_INSTALL_INCLUDEDIR}")
-if(MSVC)
-    include_directories("${CMAKE_SOURCE_DIR}/msvc")
-endif()
 
 set(modules_list "" CACHE INTERNAL "list of modules")
 
@@ -374,7 +348,7 @@ if(WITH_DOCS)
         DESTINATION ${GRASS_INSTALL_DOCDIR}
     )
     # The documentation site ships with the installation: build it at install
-    # time so the default build does not need mkdocs. When mkdocs is not
+    # time so the default build does not need zensical. When zensical is not
     # available (e.g. it is in a user environment but the install runs under
     # sudo), a site built earlier by the build-mkdocs target is still
     # installed; otherwise the site is skipped with a warning and the help
@@ -383,29 +357,32 @@ if(WITH_DOCS)
         install(
             CODE
                 "
-            find_program(MKDOCS_EXECUTABLE mkdocs)
-            if(MKDOCS_EXECUTABLE)
-                message(STATUS \"Building the MkDocs documentation site\")
+            find_program(ZENSICAL_EXECUTABLE zensical)
+            if(ZENSICAL_EXECUTABLE)
+                message(STATUS \"Building the documentation site\")
                 set(ENV{SITE_NAME} \"GRASS ${GRASS_VERSION_MAJOR}.${GRASS_VERSION_MINOR} Documentation\")
                 set(ENV{COPYRIGHT} \"&copy; 2003-${GRASS_VERSION_DATE} GRASS Development Team, GRASS ${GRASS_VERSION_NUMBER} Documentation\")
+                set(ENV{PYTHONPATH} \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/scripts\")
                 execute_process(
-                    COMMAND \${MKDOCS_EXECUTABLE} build
+                    COMMAND \${ZENSICAL_EXECUTABLE} build
                     WORKING_DIRECTORY ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}
-                    RESULT_VARIABLE mkdocs_status)
-                if(NOT mkdocs_status EQUAL 0)
-                    message(WARNING \"mkdocs build failed; the documentation site will be incomplete or missing\")
+                    RESULT_VARIABLE zensical_status)
+                if(NOT zensical_status EQUAL 0)
+                    message(WARNING \"zensical build failed; the documentation site will be incomplete or missing\")
                 endif()
             elseif(EXISTS \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/site\")
-                message(STATUS \"mkdocs not found; installing the previously built documentation site\")
+                message(STATUS \"zensical not found; installing the previously built documentation site\")
             else()
-                message(WARNING \"mkdocs not found, the documentation site will not be installed. To include it, install the Python packages listed in man/mkdocs/requirements.txt and run cmake --install again.\")
+                message(WARNING \"zensical not found, the documentation site will not be installed. To include it, install the Python packages listed in man/mkdocs/requirements.txt and run cmake --install again.\")
             endif()
             "
         )
     endif()
+    # Building the site leaves a cache of the site generator there.
     install(
         DIRECTORY ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/
         DESTINATION ${GRASS_INSTALL_MKDOCSDIR}
+        PATTERN ".cache" EXCLUDE
     )
     install(
         DIRECTORY ${OUTDIR}/${GRASS_INSTALL_MANDIR}/
@@ -418,23 +395,29 @@ add_custom_target(
     ALL
     COMMAND
         ${CMAKE_COMMAND} -E make_directory
-        ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+        ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMAND
-        ${grass_env_command} ${PYTHON_EXECUTABLE} ${THUMBNAILS_PY}
-        ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+        ${grass_env_command} ${Python3_EXECUTABLE} ${THUMBNAILS_PY}
+        ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMAND
         ${CMAKE_COMMAND} -E copy_directory
-        ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+        ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
         ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
-    BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+    BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMENT "Creating thumbnails"
-    DEPENDS ALL_MODULES
+    DEPENDS ALL_MODULES generate_fontcap
 )
 set_target_properties(r_colors_thumbnails PROPERTIES FOLDER Misc)
 install(
-    DIRECTORY ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
-    DESTINATION ${GRASS_INSTALL_DOCDIR}
+    DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+    DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
 )
+if(WITH_FHS AND WITH_DOCS)
+    install(
+        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+        DESTINATION ${GRASS_INSTALL_DOCDIR}
+    )
+endif()
 
 set(misc_files
     AUTHORS
