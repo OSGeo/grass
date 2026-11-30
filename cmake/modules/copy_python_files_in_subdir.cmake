@@ -3,8 +3,7 @@ AUTHOR(S):  Rashad Kanavath <rashad km gmail>
 PURPOSE:    Simply copy python file in given subdirectory
             Destination will be relative to GISBASE directory set in root
             CMakeLists.txt
-COPYRIGHT:  (C) 2020 by the GRASS Development Team
-
+SPDX-FileCopyrightText: 2020 GRASS Development Team
 SPDX-License-Identifier: GPL-2.0-or-later
 #]]
 
@@ -17,7 +16,11 @@ function(copy_python_files_in_subdir dir_name dst_prefix)
         ${ARGN}
     )
 
-    file(GLOB PY_FILES "${CMAKE_CURRENT_SOURCE_DIR}/${dir_name}/*.py")
+    file(
+        GLOB PY_FILES
+        CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/${dir_name}/*.py"
+    )
     foreach(exclude_file ${G_EXCLUDE})
         list(FILTER PY_FILES EXCLUDE REGEX ".*/${exclude_file}")
     endforeach()
