@@ -75,21 +75,21 @@ ifneq (@(type sphinx-build > /dev/null),)
 SPHINXBUILD   = sphinx-build
 endif
 
-# The documentation site is part of the default build when zensical is
-# available, so that the installation, which only copies the built tree,
-# includes it. Use WITH_DOCS_SITE=no to build it only on demand.
+# The documentation site is part of the default build when configure finds
+# zensical, so that the installation, which only copies the built tree,
+# includes it. Otherwise, or when configured using --without-docs-site, the
+# site is built only on demand with the build-mkdocs target, which then uses
+# zensical available at that time.
+ZENSICAL_COMMAND := $(or $(ZENSICAL),zensical)
+
 default: $(DSTFILES)
 	@echo "Generating manual pages index (help system)..."
 	$(MAKE) $(INDICES)
 	$(call build,check)
 	$(MAKE) $(INDICES_MD)
 	$(MAKE) manpages
-ifneq ($(WITH_DOCS_SITE),no)
-	@if command -v zensical >/dev/null 2>&1 ; then \
-		$(MAKE) build-mkdocs ; \
-	else \
-		echo "zensical not found, the documentation site will not be built" ; \
-	fi
+ifneq ($(ZENSICAL),)
+	$(MAKE) build-mkdocs
 endif
 
 # The sweep script is shared with the CMake build, so both builds convert
@@ -342,10 +342,10 @@ build-mkdocs:
 	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	zensical build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
+	$(ZENSICAL_COMMAND) build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
 	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	zensical serve
+	$(ZENSICAL_COMMAND) serve
