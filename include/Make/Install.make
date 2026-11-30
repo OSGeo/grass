@@ -33,13 +33,14 @@ strip-check:
 install:
 	@ echo $(ARCH_BINDIR)/$(GRASS_NAME)
 	$(MAKE) install-check-built
-	$(MAKE) build-mkdocs
 ifeq ($(strip $(MACOSX_APP)),1)
+	$(MAKE) build-mkdocs
 	$(MAKE) install-macosx
 else
 	$(MAKE) install-check-parent
 	$(MAKE) install-check-writable
 	$(MAKE) install-check-prefix
+	$(MAKE) build-mkdocs
 	$(MAKE) real-install
 endif
 
