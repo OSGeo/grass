@@ -67,6 +67,10 @@ build-mkdocs:
 		echo "  in man/mkdocs/requirements.txt and run make install again." >&2 ; \
 	fi
 
+# Building the site leaves a cache of the site generator there, which is not
+# part of the installation.
+MKDOCS_CACHE = docs/mkdocs/.cache
+
 install-check-parent: | $(DESTDIR)
 	@ INST_PATH=`dirname $(DESTDIR)$(INST_DIR)`; \
 	while [ ! -d "$(DESTDIR)$$INST_PATH" ]; do \
@@ -116,7 +120,7 @@ GRASSMAKE = include/Make/Grass.make
 RESOURCE_PATHS = etc/python/grass/app/resource_paths.py
 
 real-install: | $(DESTDIR) $(DESTDIR)$(INST_DIR) $(DESTDIR)$(UNIX_BIN)
-	-tar cBCf $(GISBASE) - . | tar xBCf $(DESTDIR)$(INST_DIR) - 2>/dev/null
+	-tar cBCf $(GISBASE) - --exclude=./$(MKDOCS_CACHE) . | tar xBCf $(DESTDIR)$(INST_DIR) - 2>/dev/null
 	-rm $(DESTDIR)$(INST_DIR)/$(GRASS_NAME).tmp
 	-rm $(DESTDIR)$(INST_DIR)/$(RESOURCE_PATHS)
 	$(MAKE) $(STARTUP)
@@ -231,7 +235,7 @@ endif
 BINDISTNAME = grass-$(GRASS_VERSION_NUMBER)-$(ARCH)-$(DATE)
 
 real-bindist:
-	-tar cCBf $(ARCH_DISTDIR) - $(BIN_DIST_FILES) | gzip -fc > $(BINDISTNAME).tar.gz
+	-tar cCBf $(ARCH_DISTDIR) - --exclude=$(MKDOCS_CACHE) $(BIN_DIST_FILES) | gzip -fc > $(BINDISTNAME).tar.gz
 	-size=`ls -l $(BINDISTNAME).tar.gz | awk '{print $$5}'`; \
 	    sed -e "s/BIN_DIST_VERSION/$(GRASS_VERSION_NUMBER)-$(ARCH)-$(DATE)/" \
 	    -e "s/GRASSPRG_NAME/$(GRASS_NAME)/" \
