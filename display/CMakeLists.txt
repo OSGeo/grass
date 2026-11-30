@@ -91,10 +91,6 @@ if(WITH_DOCS)
             ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/barscales
         BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/barscales
     )
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/barscales
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
-    )
 endif()
 
 build_program_in_subdir(
@@ -184,10 +180,6 @@ if(WITH_DOCS)
     file(
         COPY ${d_northarrow_png}
         DESTINATION ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/northarrows
-    )
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/northarrows
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
     )
 endif()
 build_program_in_subdir(d.path DEPENDS grass_gis grass_display grass_vector)

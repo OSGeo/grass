@@ -12,13 +12,14 @@ include $(MODULE_TOPDIR)/include/Make/Multi.make
 
 default: multi thumbnails
 
-# The copy in $(GUIDIR)/images is used by the GUI at runtime (the color
-# table selection widget); the documentation trees have their own copies.
-thumbnails: $(BIN)/r.mapcalc$(EXE) $(BIN)/r.colors$(EXE) $(HTMLDIR)/colortables $(MDDIR)/source/colortables $(GUIDIR)/images/colortables
+# The thumbnails are rendered once into $(GUIDIR)/images, where the GUI
+# reads them at runtime (the color table selection widget), and copied from
+# there to the documentation trees.
+thumbnails: $(BIN)/r.mapcalc$(EXE) $(BIN)/r.colors$(EXE) $(GUIDIR)/images/colortables $(HTMLDIR)/colortables $(MDDIR)/source/colortables
 ifndef CROSS_COMPILING
-	$(call run_grass, $(GRASS_HOME)/utils/thumbnails.py $(MDDIR)/source/colortables)
-	$(call run_grass, $(GRASS_HOME)/utils/thumbnails.py $(HTMLDIR)/colortables)
 	$(call run_grass, $(GRASS_HOME)/utils/thumbnails.py $(GUIDIR)/images/colortables)
+	$(INSTALL_DATA) $(GUIDIR)/images/colortables/*.png $(HTMLDIR)/colortables
+	$(INSTALL_DATA) $(GUIDIR)/images/colortables/*.png $(MDDIR)/source/colortables
 endif
 
 $(HTMLDIR)/colortables: $(HTMLDIR)

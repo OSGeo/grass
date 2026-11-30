@@ -394,10 +394,6 @@ if(WITH_DOCS)
             ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
         COMMENT "Copying thumbnails to the documentation trees"
     )
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
-    )
 endif()
 
 set(misc_files
