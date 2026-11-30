@@ -38,7 +38,9 @@ for other platforms you may have to install some of them.
   [https://www.python.org](https://www.python.org)
 - **Zensical** Python package for the documentation site built and
   installed with GRASS: See `man/mkdocs/requirements.txt`. When Zensical is
-  not available, GRASS is built and installed without the site.
+  not available, GRASS is built and installed without the site. To build
+  without the site when Zensical is available, use `--without-docs-site`
+  with Autotools or `-DWITH_DOCS_SITE=OFF` with CMake.
 
 ## Optional packages
 

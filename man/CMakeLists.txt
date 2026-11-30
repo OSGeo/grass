@@ -245,6 +245,22 @@ if(NOT WITH_FHS)
             )
         endif()
     endif()
+    # Targets outside of the build_check dependencies which also write pages
+    # and images into the markdown tree. Without depending on them, a parallel
+    # build can render the site before their files are there.
+    set(site_source_targets
+        ADD_DOC_DEV_DOCS
+        ADD_DOC_DOCS
+        ADD_INIT_DOCS
+        ALL_DATABASE_MODULES
+        ALL_DISPLAY_MODULES
+        ALL_IMAGERY_MODULES
+        ALL_RASTER3D_MODULES
+        ALL_RASTER_MODULES
+        ALL_TEMPORAL_MODULES
+        ALL_VECTOR_MODULES
+        r_colors_thumbnails
+    )
     # $<SEMICOLON> keeps the ; of &copy; from being parsed as a list separator.
     set(mkdocs_env
         ${CMAKE_COMMAND}
@@ -261,7 +277,7 @@ if(NOT WITH_FHS)
             ${mkdocs_env} ${CMAKE_COMMAND} -DZENSICAL=${zensical}
             -DDOCS_DIR=${mkdocs_dir} -P
             ${CMAKE_SOURCE_DIR}/cmake/build_docs_site.cmake
-        DEPENDS copy_mkdocs_files build_check
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         VERBATIM
         COMMENT "Building the documentation site"
     )
@@ -271,7 +287,7 @@ if(NOT WITH_FHS)
         serve-mkdocs
         COMMAND ${mkdocs_env} ${zensical} serve
         WORKING_DIRECTORY ${mkdocs_dir}
-        DEPENDS copy_mkdocs_files build_check
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         USES_TERMINAL
         VERBATIM
         COMMENT "Serving the documentation site"

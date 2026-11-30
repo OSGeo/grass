@@ -342,10 +342,10 @@ build-mkdocs:
 	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	$(ZENSICAL_COMMAND) build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
+	"$(ZENSICAL_COMMAND)" build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
 	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	$(ZENSICAL_COMMAND) serve
+	"$(ZENSICAL_COMMAND)" serve
