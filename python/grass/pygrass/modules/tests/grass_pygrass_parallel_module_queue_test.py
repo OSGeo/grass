@@ -15,7 +15,7 @@ from grass.tools import Tools
 
 @pytest.mark.needs_solo_run
 def test_worker_count_follows_nprocs(tmp_path, monkeypatch):
-    """0 gives the default and None gives NPROCS, also when set later"""
+    """0 gives all available CPUs and None gives NPROCS, also with set_max_num_procs()"""
     project = tmp_path / "test"
     gs.create_project(project)
     with gs.setup.init(project, env=os.environ.copy()) as session:
@@ -25,7 +25,7 @@ def test_worker_count_follows_nprocs(tmp_path, monkeypatch):
             if os.environ.get(key) != value:
                 monkeypatch.setenv(key, value)
         Tools(session=session).g_gisenv(set="NPROCS=3")
-        for nprocs, expected in [(0, gs.resolve_nprocs(0)), (None, 3)]:
+        for nprocs, expected in [(0, gs.available_cpus()), (None, 3)]:
             queue = ParallelModuleQueue(nprocs=nprocs)
             assert queue.get_max_num_procs() == expected
             queue.set_max_num_procs(nprocs)
