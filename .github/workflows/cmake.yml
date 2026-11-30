@@ -28,7 +28,6 @@ on:
       - "!.github/workflows/python-code-quality.yml"
       - "!.github/workflows/additional_checks.yml"
       - "!.github/workflows/documentation.yml"
-      - "!man/mkdocs/requirements.txt"
       - "!python/grass/docs/requirements.txt"
       - "doc/CMakeLists.txt"
       - "doc/**/CMakeLists.txt"
@@ -83,6 +82,11 @@ jobs:
       - name: Create installation directory
         run: |
           mkdir "${HOME}/install"
+      # With Zensical available when configuring, the documentation site is
+      # part of the build and of the installation.
+      - name: Install Zensical
+        run: |
+          pip install --break-system-packages -r man/mkdocs/requirements.txt
       - name: Configure
         run: |
           cmake -S "${GITHUB_WORKSPACE}" -B "${GITHUB_WORKSPACE}/build" -G Ninja \
@@ -106,6 +110,9 @@ jobs:
         run: .github/workflows/print_versions.sh
       - name: Test executing of the grass command
         run: .github/workflows/test_simple.sh
+      - name: Check that the documentation site is installed
+        run: |
+          test -f "$(grass --config path)/docs/mkdocs/site/index.html"
       - name: Install Python test dependencies
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
