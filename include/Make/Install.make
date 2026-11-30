@@ -55,10 +55,14 @@ install-check-built:
 # it is in a user environment but the install runs under sudo), a site built
 # earlier by "make -C man build-mkdocs" is still installed; otherwise the
 # site is skipped with a warning and the help system uses its fallbacks.
+# A failed build leaves an incomplete site, which is removed because the help
+# system uses the site whenever its directory exists.
 build-mkdocs:
 	@ if command -v zensical >/dev/null 2>&1 ; then \
-		$(MAKE) -C man build-mkdocs || \
-		echo "WARNING: zensical build failed, the documentation site will be incomplete or missing." >&2 ; \
+		$(MAKE) -C man build-mkdocs || { \
+			echo "WARNING: zensical build failed, the documentation site will not be installed." >&2 ; \
+			rm -rf "$(MDDIR)/site" ; \
+		} ; \
 	elif [ -d "$(MDDIR)/site" ] ; then \
 		echo "zensical not found; using the previously built documentation site." ; \
 	else \

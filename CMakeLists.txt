@@ -352,7 +352,9 @@ if(WITH_DOCS)
     # available (e.g. it is in a user environment but the install runs under
     # sudo), a site built earlier by the build-mkdocs target is still
     # installed; otherwise the site is skipped with a warning and the help
-    # system uses its fallbacks.
+    # system uses its fallbacks. A failed build leaves an incomplete site,
+    # which is removed because the help system uses the site whenever its
+    # directory exists.
     if(NOT WITH_FHS)
         install(
             CODE
@@ -368,7 +370,8 @@ if(WITH_DOCS)
                     WORKING_DIRECTORY ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}
                     RESULT_VARIABLE zensical_status)
                 if(NOT zensical_status EQUAL 0)
-                    message(WARNING \"zensical build failed; the documentation site will be incomplete or missing\")
+                    message(WARNING \"zensical build failed; the documentation site will not be installed\")
+                    file(REMOVE_RECURSE \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/site\")
                 endif()
             elseif(EXISTS \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/site\")
                 message(STATUS \"zensical not found; installing the previously built documentation site\")
