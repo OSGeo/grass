@@ -168,6 +168,11 @@ option(
     ${lfs_default_option_enabled}
 )
 option(WITH_DOCS "Build documentation" ON)
+option(
+    WITH_DOCS_SITE
+    "Build the documentation site if zensical is available"
+    ON
+)
 option(WITH_GUI "Build GUI" ON)
 option(WITH_FHS "Install with FHS" OFF)
 

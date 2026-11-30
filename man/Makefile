@@ -75,13 +75,22 @@ ifneq (@(type sphinx-build > /dev/null),)
 SPHINXBUILD   = sphinx-build
 endif
 
+# The documentation site is part of the default build when zensical is
+# available, so that the installation, which only copies the built tree,
+# includes it. Use WITH_DOCS_SITE=no to build it only on demand.
 default: $(DSTFILES)
 	@echo "Generating manual pages index (help system)..."
 	$(MAKE) $(INDICES)
 	$(call build,check)
 	$(MAKE) $(INDICES_MD)
 	$(MAKE) manpages
-# $(MAKE) build-mkdocs
+ifneq ($(WITH_DOCS_SITE),no)
+	@if command -v zensical >/dev/null 2>&1 ; then \
+		$(MAKE) build-mkdocs ; \
+	else \
+		echo "zensical not found, the documentation site will not be built" ; \
+	fi
+endif
 
 # The sweep script is shared with the CMake build, so both builds convert
 # the same set of pages. It skips pages whose man page is up to date, so
@@ -327,14 +336,16 @@ $(MDDIR)/overrides/fragments/tags/default:
 $(MDDIR)/overrides/fragments/tags/default/listing.html: mkdocs/overrides/fragments/tags/default/listing.html | $(MDDIR)/overrides/fragments/tags/default
 	$(INSTALL_DATA) $< $@
 
+# A failed build leaves an incomplete site, which is removed because the help
+# system uses the site whenever its directory exists.
 build-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	zensical build
+	zensical build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
 	zensical serve
