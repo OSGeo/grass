@@ -54,7 +54,8 @@ def test_compress_with_none(session):
     expected = read_array(session, "default_map")
 
     result = tools_with_compressor(session, "NONE").r_compress(map="default_map")
-    assert "with method NONE" in result.stderr
+    assert "Writing <default_map> uncompressed" in result.stderr
+    assert "DONE: uncompressed file is" in result.stderr
     assert (
         tools.r_compress(map="default_map", flags="g").text
         == "default_map|CELL|NONE|YES"

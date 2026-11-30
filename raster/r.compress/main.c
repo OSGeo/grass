@@ -118,6 +118,8 @@ static int process(char *name, int uncompress)
     const char *mapset;
     int data_fd;
     char *sizestr;
+    struct Cell_head cellhd;
+    int uncompressed;
 
     mapset = G_find_raster(name, G_mapset());
     if (mapset == NULL) {
@@ -172,6 +174,9 @@ static int process(char *name, int uncompress)
 
     if (doit(name, uncompress, map_type))
         return 1;
+    /* Compression method NONE writes the map uncompressed like -u. */
+    Rast_get_cellhd(name, G_mapset(), &cellhd);
+    uncompressed = cellhd.compressed == 0;
 
     if (colr_ok) {
         Rast_write_colors(name, G_mapset(), &colr);
@@ -226,13 +231,13 @@ static int process(char *name, int uncompress)
         diff = ULONG_MAX;
 
     if (newsize < oldsize)
-        G_message(uncompress
+        G_message(uncompressed
                       ? _("DONE: uncompressed file is %lu %s (%.2f%%) smaller")
                       : _("DONE: compressed file is %lu %s (%.2f%%) smaller"),
                   (unsigned long)diff, sizestr,
                   (double)100.0 - 100.0 * newsize / oldsize);
     else if (newsize > oldsize)
-        G_message(uncompress
+        G_message(uncompressed
                       ? _("DONE: uncompressed file is %lu %s (%.2f%%) larger")
                       : _("DONE: compressed file is %lu %s (%.2f%%) larger"),
                   (unsigned long)diff, sizestr,
@@ -269,7 +274,9 @@ static int doit(char *name, int uncompress, RASTER_MAP_TYPE map_type)
         }
         G_verbose_message(_("Uncompressing <%s>"), name);
     }
-    else { /* uncompress == 0 */
+    else if (G_compressor_number(cname) == 0)
+        G_message(_("Writing <%s> uncompressed..."), name);
+    else {
         if (cellhd.compressed > 0) {
             /*
                G_warning(_("[%s] already compressed"), name);

@@ -97,7 +97,7 @@ usually much larger, but may be faster to write and read on some
 hardware configurations. This suits floating-point maps, for example
 temporary ones. For integer maps, the time saved is often small. The
 NULL file is still compressed unless `GRASS_COMPRESS_NULLS=0` is set.
-With NONE, *r.compress* writes the map uncompressed, as with **-u**.
+With NONE, *r.compress* writes the map uncompressed.
 
 **RLE**  
 **DEPRECATED** Run-Length Encoding, poor compression ratio but fast. It
