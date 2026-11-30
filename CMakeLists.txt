@@ -367,7 +367,7 @@ if(WITH_DOCS)
                 set(ENV{PYTHONPATH} \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/scripts\")
                 execute_process(
                     COMMAND \${ZENSICAL_EXECUTABLE} build
-                    WORKING_DIRECTORY ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}
+                    WORKING_DIRECTORY \"${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}\"
                     RESULT_VARIABLE zensical_status)
                 if(NOT zensical_status EQUAL 0)
                     message(WARNING \"zensical build failed; the documentation site will not be installed\")
