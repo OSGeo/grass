@@ -44,8 +44,11 @@ int G_nprocs_from_option(const struct Option *nprocs)
     char *end;
     errno = 0;
     long value = strtol(answer, &end, 10);
-    if (errno || end == answer || end[strspn(end, " \t\n\v\f\r")] != '\0' ||
-        value > INT_MAX || value < INT_MIN)
+    if (errno || end == answer || end[strspn(end, " \t\n\v\f\r")] != '\0'
+#if LONG_MAX > INT_MAX
+        || value > INT_MAX || value < INT_MIN
+#endif
+    )
         G_fatal_error(
             _("Invalid value <%s> for option <%s>. Use an integer number of "
               "threads."),
