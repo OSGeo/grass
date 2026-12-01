@@ -92,8 +92,12 @@ def test_resolve_nprocs(monkeypatch):
     assert gs.resolve_nprocs(0) == 8
     assert gs.resolve_nprocs(-2) == 6
     assert gs.resolve_nprocs(-10) == 1
-    with pytest.raises(ValueError, match="invalid literal for int"):
-        gs.resolve_nprocs("not-a-number")
+    for nprocs in ("not-a-number", "2.5"):
+        with pytest.raises(ValueError, match="invalid literal for int"):
+            gs.resolve_nprocs(nprocs)
+    for nprocs in (2.5, 2.0):
+        with pytest.raises(ValueError, match="must be an integer"):
+            gs.resolve_nprocs(nprocs)
 
 
 def test_resolve_nprocs_from_gisenv(empty_session):

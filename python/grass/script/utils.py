@@ -146,6 +146,9 @@ def resolve_nprocs(nprocs: int | str | None = None, env=None) -> int:
         from .core import gisenv  # core imports this module
 
         nprocs = gisenv(env=env).get("NPROCS") or 0
+    if isinstance(nprocs, float):
+        msg = f"nprocs must be an integer, not {nprocs}"
+        raise ValueError(msg)
     n = int(nprocs)
     if n > 0:
         return n
