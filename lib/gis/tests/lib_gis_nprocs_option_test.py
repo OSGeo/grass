@@ -48,7 +48,7 @@ def nprocs_from_option(session, answer, omp_num_threads=None):
 
 
 # Answers which the parser lets through for an integer option
-PASS_THE_PARSER = ["2x", "50%"]
+PASS_THE_PARSER = ["2x", "50%", "2.5"]
 
 
 @pytest.mark.parametrize("answer", ["99999999999", "", " ", *PASS_THE_PARSER])
