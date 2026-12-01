@@ -92,7 +92,7 @@ def test_resolve_nprocs(monkeypatch):
     assert gs.resolve_nprocs(0) == 8
     assert gs.resolve_nprocs(-2) == 6
     assert gs.resolve_nprocs(-10) == 1
-    for nprocs in ("not-a-number", "2.5"):
+    for nprocs in ("not-a-number", "2x", "50%", "2.5"):
         with pytest.raises(ValueError, match="invalid literal for int"):
             gs.resolve_nprocs(nprocs)
     for nprocs in (2.5, 2.0):
