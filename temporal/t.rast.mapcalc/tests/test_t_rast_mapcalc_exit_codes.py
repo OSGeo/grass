@@ -33,7 +33,9 @@ class FakeProcess:
     ],
 )
 @pytest.mark.parametrize("nprocs", [2, 3])
-def test_failed_tool_is_reported(mapcalc_session, monkeypatch, exitcodes, nprocs):
+def test_failed_tool_is_reported(
+    mapcalc_session, monkeypatch, capfd, exitcodes, nprocs
+):
     """A nonzero exit code is a failure in a full and in the last, partial batch."""
     # tgis reads the session from os.environ.
     for key, value in mapcalc_session.env.items():
@@ -55,3 +57,5 @@ def test_failed_tool_is_reported(mapcalc_session, monkeypatch, exitcodes, nprocs
             method=["equal"],
             nprocs=nprocs,
         )
+    # Later steps fail too, because the fake tools create no maps.
+    assert "Error while mapcalc computation" in capfd.readouterr().err

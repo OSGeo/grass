@@ -220,7 +220,7 @@ class FakeProcess:
         [0, 0, 0, 0, 0, -9],
     ],
 )
-def test_failed_tool_is_reported(session, monkeypatch, exitcodes):
+def test_failed_tool_is_reported(session, monkeypatch, capfd, exitcodes):
     """A nonzero exit code is a failure in a full and in the last, partial batch.
 
     There are six maps and four processes, so the last batch has two maps.
@@ -246,3 +246,5 @@ def test_failed_tool_is_reported(session, monkeypatch, exitcodes):
             time_suffix="num",
             nprocs=4,
         )
+    # Later steps fail too, because the fake tools create no maps.
+    assert "Error in computation process" in capfd.readouterr().err
