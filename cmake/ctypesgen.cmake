@@ -1,8 +1,7 @@
 #[[
 AUTHOR(S):  Rashad Kanavath <rashad km gmail>
 PURPOSE:    Generation of Python interface to GRASS API
-COPYRIGHT:  (c) 2020-2025 by the GRASS Development Team
-
+SPDX-FileCopyrightText: 2020-2025 GRASS Development Team
 SPDX-License-Identifier: GPL-2.0-or-later
 #]]
 
@@ -68,7 +67,7 @@ endforeach()
 message(STATUS "Generating ${OUT_FILE}")
 execute_process(
     COMMAND
-        ${PYTHON_EXECUTABLE} ${CTYPESGEN_PY} --cpp ${CTYPESFLAGS}
+        ${Python3_EXECUTABLE} ${CTYPESGEN_PY} --cpp ${CTYPESFLAGS}
         --no-embed-preamble --strip-build-path ${RUNTIME_GISBASE} ${INC_HEADERS}
         ${LIBRARIES} ${DEFINES} -o ${OUT_FILE} ${HEADERS}
     OUTPUT_VARIABLE ctypesgen_OV

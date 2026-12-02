@@ -22,10 +22,8 @@ Usage:
     >>> dbif.close()
 
 
-(C) 2011-2014 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2011-2014 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 :author: Soeren Gebbert
 """
@@ -33,6 +31,7 @@ for details.
 from __future__ import annotations
 
 import atexit
+import multiprocessing.util  # noqa: F401
 import os
 import sqlite3
 from datetime import datetime
@@ -476,7 +475,7 @@ def get_tgis_database_string() -> str | None:
 
 
 def get_sql_template_path() -> str:
-    return str(Path(os.getenv("GISBASE"), "etc", "sql"))
+    return str(Path(os.getenv("GRASS_ETCDIR"), "sql"))
 
 
 ###############################################################################
@@ -493,7 +492,9 @@ def stop_subprocesses() -> None:
         c_library_interface.stop()
 
 
-# We register this function to be called at exit
+# Importing multiprocessing.util registers the multiprocessing exit handler,
+# so this function, registered later, runs before it (atexit is LIFO) and stops
+# the servers before multiprocessing terminates them.
 atexit.register(stop_subprocesses)
 
 
@@ -544,6 +545,28 @@ def get_available_temporal_mapsets(mapsets: str | None = None) -> dict:
 ###############################################################################
 
 
+def _get_dbmi(driver_string, msgr):
+    """Return the Python DBMI module for a temporal database driver name."""
+    if driver_string == "sqlite":
+        return sqlite3
+    if driver_string == "pg":
+        try:
+            import psycopg2
+        except ImportError:
+            msgr.error(
+                "Unable to locate the Postgresql SQL Python interface module psycopg2."
+            )
+            raise
+        return psycopg2
+    msgr.fatal(
+        _(
+            "Unable to initialize the temporal DBMI interface. "
+            "Please use t.connect to specify the driver and the"
+            " database string"
+        )
+    )
+
+
 def init(
     raise_fatal_error: bool = False,
     skip_db_version_check: bool = False,
@@ -581,7 +604,7 @@ def init(
     structure for raster, vector and raster3d maps as well as for the space-time
     dataset types strds, str3ds and stvds.
 
-        .. warning::
+    .. warning::
 
         This functions must be called before any spatio-temporal processing
         can be started
@@ -602,9 +625,10 @@ def init(
                          a temporal database in the current mapset.
                          Use this when the calling process only needs the
                          global TGIS state (backend, mapset, interfaces)
-                         but does not require a temporal database in the
-                         current mapset for operations (like listing
-                         datasets, getting metainformation, ...).
+                         but should not create a temporal database in the
+                         current mapset if none exists.
+                         The backend and SQL parameter style are taken from
+                         an existing temporal database connection, or the default.
     """
     # We need to set the correct database backend and several global variables
     # from the GRASS mapset specific environment variables of g.gisenv and t.connect
@@ -642,6 +666,7 @@ def init(
     # Set defaults for the TGIS DB (overwritten later if initialized)
     tgis_backend = "sqlite"
     tgis_database_string = None
+    tgis_dbmi_paramstyle = "qmark"
 
     # Set the global variable for faster access
     current_mapset = new_mapset
@@ -689,6 +714,11 @@ def init(
             msgr.warning("TGIS_DISABLE_TIMESTAMP_WRITE is True")
 
     if skip_db_init:
+        # Use an existing connection definition, but never create one
+        driver_string = ciface.get_driver_name(current_mapset)
+        if driver_string:
+            tgis_backend = decode(driver_string)
+            tgis_dbmi_paramstyle = _get_dbmi(tgis_backend, msgr).paramstyle
         return
 
     msgr.debug(1, "Initiate the temporal database")
@@ -701,35 +731,8 @@ def init(
 
     if driver_string is not None and driver_string != "":
         driver_string = decode(driver_string)
-        if driver_string == "sqlite":
-            tgis_backend = driver_string
-            try:
-                import sqlite3
-            except ImportError:
-                msgr.error(
-                    "Unable to locate the sqlite SQL Python interface module sqlite3."
-                )
-                raise
-            dbmi = sqlite3
-        elif driver_string == "pg":
-            tgis_backend = driver_string
-            try:
-                import psycopg2
-            except ImportError:
-                msgr.error(
-                    "Unable to locate the Postgresql SQL Python "
-                    "interface module psycopg2."
-                )
-                raise
-            dbmi = psycopg2
-        else:
-            msgr.fatal(
-                _(
-                    "Unable to initialize the temporal DBMI interface. "
-                    "Please use t.connect to specify the driver and the"
-                    " database string"
-                )
-            )
+        dbmi = _get_dbmi(driver_string, msgr)
+        tgis_backend = driver_string
     else:
         # Set the default sqlite3 connection in case nothing was defined
         gs.run_command("t.connect", flags="d", superquiet=True)
@@ -737,13 +740,6 @@ def init(
         driver_string = ciface.get_driver_name(current_mapset)
         database_string = ciface.get_database_name(current_mapset)
         tgis_backend = driver_string
-        try:
-            import sqlite3
-        except ImportError:
-            msgr.error(
-                "Unable to locate the sqlite SQL Python interface module sqlite3."
-            )
-            raise
         dbmi = sqlite3
 
     tgis_database_string = database_string
@@ -1171,6 +1167,31 @@ class SQLDatabaseInterfaceConnection:
 
         self.connected = False
 
+    def add_mapset(self, mapset):
+        """Ensure the temporal database of the given mapset is part of this
+        connection, so datasets can be accessed by fully qualified name
+        (name@mapset) even when the mapset is not on the current search path.
+
+        The method is idempotent: mapsets already known to the connection are
+        left untouched. If the mapset has no accessible temporal database, it
+        is not added and a later query against it fails with the usual error.
+        """
+        mapset = decode(mapset)
+        if mapset in self.tgis_mapsets:
+            return
+        new_mapsets = get_available_temporal_mapsets(mapset)
+        if mapset not in new_mapsets:
+            return
+        driver, dbstring = new_mapsets[mapset]
+        self.tgis_mapsets[mapset] = (driver, dbstring)
+        if dbstring not in self.unique_connections:
+            self.unique_connections[dbstring] = DBConnection(
+                backend=driver, dbstring=dbstring
+            )
+        self.connections[mapset] = self.unique_connections[dbstring]
+        if self.connected and not self.connections[mapset].is_connected():
+            self.connections[mapset].connect(dbstring)
+
     def mogrify_sql_statement(self, content, mapset=None):
         """Return the SQL statement and arguments as executable SQL string
 
@@ -1188,9 +1209,8 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _(
-                    "Unable to mogrify sql statement. "
-                    + self._create_mapset_error_message(mapset)
+                _("Unable to mogrify sql statement. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
                 )
             )
 
@@ -1215,7 +1235,9 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _("Unable to check table. " + self._create_mapset_error_message(mapset))
+                _("Unable to check table. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
+                )
             )
 
         return self.connections[mapset].check_table(table_name)
@@ -1233,9 +1255,8 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _(
-                    "Unable to execute sql statement. "
-                    + self._create_mapset_error_message(mapset)
+                _("Unable to execute sql statement. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
                 )
             )
 
@@ -1248,7 +1269,9 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _("Unable to fetch one. " + self._create_mapset_error_message(mapset))
+                _("Unable to fetch one. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
+                )
             )
 
         return self.connections[mapset].fetchone()
@@ -1260,7 +1283,9 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _("Unable to fetch all. " + self._create_mapset_error_message(mapset))
+                _("Unable to fetch all. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
+                )
             )
 
         return self.connections[mapset].fetchall()
@@ -1279,22 +1304,19 @@ class SQLDatabaseInterfaceConnection:
         mapset = decode(mapset)
         if mapset not in self.tgis_mapsets:
             self.msgr.fatal(
-                _(
-                    "Unable to execute transaction. "
-                    + self._create_mapset_error_message(mapset)
+                _("Unable to execute transaction. {reason}").format(
+                    reason=self._create_mapset_error_message(mapset)
                 )
             )
 
         return self.connections[mapset].execute_transaction(statement)
 
     def _create_mapset_error_message(self, mapset) -> str:
-        return (
-            "You have no permission to "
-            "access mapset <%(mapset)s>, or "
-            "mapset <%(mapset)s> has no temporal database. "
-            "Accessible mapsets are: <%(mapsets)s>"
-            % {"mapset": decode(mapset), "mapsets": ",".join(self.tgis_mapsets.keys())}
-        )
+        return _(
+            "You have no permission to access mapset <{mapset}>, or mapset"
+            " <{mapset}> has no temporal database."
+            " Accessible mapsets are: <{mapsets}>"
+        ).format(mapset=decode(mapset), mapsets=",".join(self.tgis_mapsets.keys()))
 
 
 ###############################################################################
@@ -1421,8 +1443,12 @@ class DBConnection:
         close all temporal databases that have been opened. Use a dictionary
         to manage different connections.
         """
+        if not self.connected:
+            return
+
         self.connection.commit()
         self.cursor.close()
+        self.connection.close()
         self.connected = False
 
     def mogrify_sql_statement(self, content):
