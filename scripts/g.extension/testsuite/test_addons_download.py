@@ -214,9 +214,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
             ),
         }
         for link_name, pattern in expected_patterns.items():
-            match = re.search(
-                rf'<a href="([^"]*)">{re.escape(link_name)}</a>', content
-            )
+            match = re.search(rf'<a href="([^"]*)">{re.escape(link_name)}</a>', content)
             self.assertIsNotNone(match)
             self.assertRegex(match.group(1), pattern)
 
