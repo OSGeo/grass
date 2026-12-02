@@ -39,6 +39,19 @@ def run_grid_module(
     GridModule(name, **kwargs).run(**run_kwargs)
 
 
+@pytest.fixture(autouse=True)
+def importable_test_module(
+    monkeypatch: pytest.MonkeyPatch, pytestconfig: pytest.Config
+) -> None:
+    """Make this module importable by name in spawn and forkserver workers
+
+    With --import-mode=importlib, pytest imports this module by its path
+    relative to the root directory without adding the root to sys.path,
+    so a worker could not import it to get the target function.
+    """
+    monkeypatch.syspath_prepend(str(pytestconfig.rootpath))
+
+
 # GridModule uses C libraries which can easily initialize only once
 # and thus can't easily change location/mapset, so we use a subprocess
 # to separate individual GridModule calls.

@@ -126,6 +126,19 @@ def write_environ_value(path: Path) -> None:
     path.write_text(os.environ["GRASS_TEST_ENVIRON_PROCESS"])
 
 
+@pytest.fixture(autouse=True)
+def importable_test_module(
+    monkeypatch: pytest.MonkeyPatch, pytestconfig: pytest.Config
+) -> None:
+    """Make this module importable by name in spawn and forkserver workers
+
+    With --import-mode=importlib, pytest imports this module by its path
+    relative to the root directory without adding the root to sys.path,
+    so a worker could not import it to get the target function.
+    """
+    monkeypatch.syspath_prepend(str(pytestconfig.rootpath))
+
+
 # Fork is unsafe on macOS, which is why spawn is the default there.
 START_METHODS = [
     method
