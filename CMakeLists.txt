@@ -359,6 +359,9 @@ if(WITH_DOCS)
     )
 endif()
 
+# The thumbnails in GRASS_GRAPHICSDIR are used by the GUI at runtime (the
+# color table selection widget), so they are generated regardless of
+# WITH_DOCS; the documentation trees get their own copies.
 add_custom_target(
     r_colors_thumbnails
     ALL
@@ -368,10 +371,6 @@ add_custom_target(
     COMMAND
         ${grass_env_command} ${Python3_EXECUTABLE} ${THUMBNAILS_PY}
         ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-    COMMAND
-        ${CMAKE_COMMAND} -E copy_directory
-        ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-        ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
     BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMENT "Creating thumbnails"
     DEPENDS ALL_MODULES generate_fontcap
@@ -381,10 +380,19 @@ install(
     DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
 )
-if(WITH_FHS AND WITH_DOCS)
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
+if(WITH_DOCS)
+    add_custom_command(
+        TARGET r_colors_thumbnails
+        POST_BUILD
+        COMMAND
+            ${CMAKE_COMMAND} -E copy_directory
+            ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+            ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+        COMMAND
+            ${CMAKE_COMMAND} -E copy_directory
+            ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+            ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
+        COMMENT "Copying thumbnails to the documentation trees"
     )
 endif()
 
