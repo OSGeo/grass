@@ -292,7 +292,8 @@ static int doit(char *name, int uncompress, RASTER_MAP_TYPE map_type)
 
     old = Rast_open_old(name, G_mapset());
 
-    if (uncompress) {
+    /* NONE keeps the bytes per cell of CELL maps like -u. */
+    if (uncompress || G_compressor_number(cname) == 0) {
         if (map_type == CELL_TYPE) {
             Rast_set_cell_format(cellhd.format);
             new = Rast_open_c_new_uncompressed(name);
