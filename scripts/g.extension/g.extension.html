@@ -132,11 +132,14 @@ On MS-Windows, <em>g.extension</em> downloads precompiled addon ZIPs from the
 GRASS project server (<code>https://grass.osgeo.org/addons/</code>) by default.
 The ZIPs for the GRASS version and the CPU architecture in use are taken from
 there, for example from
-<code>.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/</code>. A private addon
-server can be used instead by setting <code>ADDONS_BASE_URL</code>. The setting
-affects both the addon listing (<code>g.extension -l</code>, <code>-c</code>,
-<code>-g</code>) and the install download URL, so listing and install always
-come from the same place.
+<code>.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/</code>. The addon
+listing (<code>g.extension -l</code>, <code>-c</code>, <code>-g</code>) comes
+from the general addon index of the server, which also includes addons which
+did not compile for MS-Windows, so an addon from the listing may fail to
+install. A private addon server can be used instead by setting
+<code>ADDONS_BASE_URL</code>. The setting affects both the addon listing and
+the install download URL, so listing and install then always come from the
+same place.
 
 <p> The alternative server must host the precompiled addon ZIPs in the directory
 layout <code>{base}/grass{MM}/addons/grass-{M.M.P}/</code> (for example
@@ -199,8 +202,8 @@ g.extension r.stream.distance
 
 <h3>Installing from an alternative addon server (MS-Windows)</h3>
 
-On MS-Windows, redirect the addon server to a mirror or private host,
-then use <em>g.extension</em> the usual way. Listing and install both go through the
+On MS-Windows, redirect the addon server to a private addon server, then use
+<em>g.extension</em> the usual way. Listing and install both go through the
 configured server.
 
 <div class="code"><pre>
@@ -228,7 +231,8 @@ g.extension extension=r.tpi
 
 <h3>Download and install of an extension when behind a proxy</h3>
 
-Example for an open http proxy:
+Example for an open http proxy. The proxy given for <code>http</code> is used
+for <code>https</code> too unless one is given with <code>https=&lt;value&gt;</code>:
 <div class="code"><pre>
 # syntax: http://proxyurl:proxyport
 g.extension extension=r.stream.distance proxy="http=http://proxy.example.com:8080"

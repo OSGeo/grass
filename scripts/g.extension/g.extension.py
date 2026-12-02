@@ -1635,9 +1635,9 @@ def official_windows_addons_url():
     ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0``.
     The result has no trailing slash.
     """
-    # All GRASS builds for MS-Windows are OSGeo4W builds, the standalone
-    # installer contains one. The architecture is the first part of
-    # the build platform (x86_64-w64-mingw32).
+    # The architecture is the first part of the host type reported by
+    # configure (x86_64-w64-mingw32). No addons are built for CMake builds,
+    # which report it differently (amd64-windows...).
     arch = BUILD_PLATFORM.split("-")[0]
     return (
         f"https://grass.osgeo.org/addons/grass{VERSION[0]}/binaries/"
@@ -2959,6 +2959,9 @@ def main():
         PROXIES = {}
         for ptype, purl in (p.split("=") for p in options["proxy"].split(",")):
             PROXIES[ptype] = purl
+        # Downloads use HTTPS, but the documented syntax names only HTTP.
+        if "http" in PROXIES and "https" not in PROXIES:
+            PROXIES["https"] = PROXIES["http"]
         proxy = urlrequest.ProxyHandler(PROXIES)
         opener = urlrequest.build_opener(proxy)
         urlrequest.install_opener(opener)

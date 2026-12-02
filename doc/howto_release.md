@@ -441,10 +441,12 @@ distributed):
    curl -I "https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/$VERSION/build-info.txt"
    ```
 
-Keep the previous release in the list and remove the ones before it, e.g.,
-when adding 8.5.2, keep 8.5.1 and remove 8.5.0. Each version in the list adds
-a Windows build to every pull request in the addons repo. Addons of a removed
-version stay on the server, but are no longer updated.
+Keep the latest final release and its predecessor in the list, plus the current
+release candidate if there is one. Remove everything else, e.g., when adding
+8.5.2, remove 8.5.0, and when adding 8.6.0, remove 8.6.0RC2 and keep 8.5.2.
+Each version in the list adds a Windows build to every pull request in the
+addons repo. Addons of a removed version stay on the server, but are no longer
+updated.
 
 Nothing needs to be done for a new release branch: `main` is always built and
 its addons are published under the new development version (e.g., 8.7.0dev).
@@ -536,17 +538,7 @@ For new branches and final releases (see additional instructions in the repo):
      set PATCH=0RC1
 ```
 
-- Update addons (grass_addons.sh) rules, eg.
-
-```bash
-     compile $GIT_PATH/grass8 $GISBASE_PATH/grass840RC1  $ADDON_PATH/grass840RC1/addons
-```
-
-- Modify grass_copy_wwwroot.sh accordingly, eg.
-
-```bash
-     copy_addon 840RC1 8.4.0RC1
-```
+Addons for Windows are no longer built there, see _Addons for Windows_ above.
 
 ### Update grass.osgeo.org
 
