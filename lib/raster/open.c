@@ -446,9 +446,13 @@ void Rast_want_histogram(int flag)
    \brief Sets the format for subsequent opens on new integer cell files
    (uncompressed and random only).
 
-   Warning: subsequent put_row calls will only write n+1 bytes per
-   cell. If the data requires more, the cell file will be written
-   incorrectly (but with n+1 bytes per cell)
+   The format is the number of bytes per cell minus one. Compressed maps
+   ignore it and use as many bytes per row as the values need.
+
+   Warning: cells of fewer than 4 bytes have no sign bit. With a format
+   n below 3, all values must be non-negative and smaller than 256^(n+1).
+   Other values are written incorrectly without an error, e.g., -10 is
+   read back as 32778 with format 1.
 
    When writing float map: format is -1
 
