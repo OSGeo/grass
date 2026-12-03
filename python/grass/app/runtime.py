@@ -61,14 +61,30 @@ class RuntimePaths:
             env = os.environ
         self.env = env
         if prefix:
-            self._custom_prefix = os.path.normpath(prefix)
-            self._custom_prefix = self._custom_prefix.removesuffix(
-                resource_paths.GISBASE
-            )
+            self._custom_prefix = self._strip_gisbase(os.path.normpath(prefix))
         else:
             self._custom_prefix = None
         if set_env_variables:
             self.set_env_variables()
+
+    @staticmethod
+    def _strip_gisbase(prefix):
+        """Return the installation prefix for a path which may be GISBASE
+
+        GISBASE is the installation prefix with the GISBASE subdirectory
+        appended, which is empty for some builds. The build writes the
+        subdirectory with forward slashes even on Windows, so the components
+        are compared rather than the strings, ignoring case where the
+        file system does.
+        """
+        suffix = Path(resource_paths.GISBASE).parts
+        parts = Path(prefix).parts
+        if not suffix or len(parts) < len(suffix):
+            return prefix
+        tail = parts[len(parts) - len(suffix) :]
+        if list(map(os.path.normcase, tail)) != list(map(os.path.normcase, suffix)):
+            return prefix
+        return str(Path(*parts[: len(parts) - len(suffix)]))
 
     def set_env_variables(self):
         """Populate all GRASS-related environment variables."""
