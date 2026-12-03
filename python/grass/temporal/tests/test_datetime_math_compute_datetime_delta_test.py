@@ -295,7 +295,10 @@ def test_compute_datetime_delta_month_full() -> None:
 @pytest.mark.parametrize(
     ("start", "end", "expected"),
     [
-        # The interval is 28 hours, and the hour of the end is before the start.
+        # Here each unit holds the whole interval in that unit, not a remainder after
+        # the coarser units. A unit is zero when it is zero in both the start and
+        # the end, so the finest unit with a non-zero value gives the granularity.
+        # 28 hours, both on the full hour: no minutes are counted.
         (
             datetime(2001, 1, 1, 22, 0),
             datetime(2001, 1, 3, 2, 0),
@@ -303,7 +306,7 @@ def test_compute_datetime_delta_month_full() -> None:
                 year=0, month=0, day=1, hour=28, minute=0, second=0, max_days=1
             ),
         ),
-        # The interval is 26.5 hours, so the minutes are counted over the hours.
+        # 26.5 hours: the interval is also counted in minutes.
         (
             datetime(2001, 1, 1, 10, 0),
             datetime(2001, 1, 2, 12, 30),
@@ -311,7 +314,8 @@ def test_compute_datetime_delta_month_full() -> None:
                 year=0, month=0, day=1, hour=26, minute=1590, second=0, max_days=1
             ),
         ),
-        # Two days with the same minute: the minutes are counted over the days.
+        # Two days, both at hour zero but not at minute zero: no hours are
+        # counted, but the interval is counted in minutes.
         (
             datetime(2001, 1, 1, 0, 15),
             datetime(2001, 1, 3, 0, 15),
@@ -319,7 +323,8 @@ def test_compute_datetime_delta_month_full() -> None:
                 year=0, month=0, day=2, hour=0, minute=2880, second=0, max_days=2
             ),
         ),
-        # The interval is 26 hours, with the same minute at the start and end.
+        # 26 hours, both at minute 15: the minutes are counted although they
+        # are the same at the start and the end.
         (
             datetime(2001, 1, 1, 1, 15),
             datetime(2001, 1, 2, 3, 15),
