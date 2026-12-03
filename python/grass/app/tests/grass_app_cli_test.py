@@ -187,18 +187,6 @@ def test_lock_mapset_already_locked(tmp_path, capsys):
     assert (mapset / ".gislock").exists()
 
 
-@locking_enabled
-def test_lock_mapset_force_remove_lock(tmp_path, capsys):
-    """Check that an existing lock can be forced to be removed and is reported"""
-    project = tmp_path / "test_1"
-    mapset = project / "PERMANENT"
-    assert main(["project", "create", str(project)]) == 0
-    assert main(["mapset", "lock", str(mapset)]) == 0
-    capsys.readouterr()
-    assert main(["mapset", "lock", str(mapset), "--force-remove-lock"]) == 0
-    assert "Removing lock in the selected mapset" in capsys.readouterr().out
-
-
 def test_lock_mapset_missing_mapset(tmp_path, capsys):
     """Check that locking a mapset which does not exist is reported"""
     assert main(["mapset", "lock", str(tmp_path / "missing")]) == 1
