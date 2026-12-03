@@ -64,6 +64,30 @@ def test_gisbase_and_prefix_mix(custom_prefix):
     assert paths.gisbase == os.path.normpath(custom_prefix)
 
 
+@pytest.mark.parametrize(
+    "custom_prefix",
+    ["/custom/prefix/path", "/custom/prefix/path/", "/path with spaces"],
+)
+def test_gisbase_with_native_separators(custom_prefix, monkeypatch):
+    """A GISBASE written with the native separator is recognized as GISBASE
+
+    The build writes the GISBASE subdirectory with forward slashes even on
+    Windows, while a GISBASE from the environment has backslashes there.
+    """
+    monkeypatch.setattr(resource_paths, "GISBASE", "lib/grass86")
+    gisbase = os.path.join(custom_prefix, "lib", "grass86")
+    paths = RuntimePaths(env={}, prefix=gisbase)
+    assert paths.gisbase == os.path.normpath(gisbase)
+
+
+def test_gisbase_suffix_needs_whole_components(monkeypatch):
+    """A prefix which only ends with the text of the GISBASE suffix is kept"""
+    monkeypatch.setattr(resource_paths, "GISBASE", "lib/grass86")
+    prefix = os.path.join("/opt", "mylib", "grass86")
+    paths = RuntimePaths(env={}, prefix=prefix)
+    assert paths.prefix == os.path.normpath(prefix)
+
+
 @pytest.mark.parametrize("path_type", [str, Path])
 @pytest.mark.parametrize(
     "custom_prefix",
