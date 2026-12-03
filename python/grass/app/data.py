@@ -346,7 +346,14 @@ def lock_mapset(
                 )
             )
             gs.try_remove(lockfile)
-    elif ret != 0:
+            ret, lockfile = acquire_mapset_lock(
+                mapset_path,
+                timeout=0,
+                message_callback=message_callback,
+                process_id=process_id,
+                env=env,
+            )
+    if ret != 0 and not msg:
         msg = _(
             "Unable to properly access lock file '{name}' or run the lock program.\n"
             "Please resolve this with your system administrator. "
