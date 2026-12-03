@@ -1635,9 +1635,8 @@ def official_windows_addons_url():
     ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0``.
     The result has no trailing slash.
     """
-    # The architecture is the first part of the host type reported by
-    # configure (x86_64-w64-mingw32). No addons are built for CMake builds,
-    # which report it differently (amd64-windows...).
+    # The directory is named by the first part of the build platform
+    # (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
     arch = BUILD_PLATFORM.split("-")[0]
     return (
         f"https://grass.osgeo.org/addons/grass{VERSION[0]}/binaries/"
