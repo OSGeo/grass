@@ -297,7 +297,8 @@ def test_compute_datetime_delta_month_full() -> None:
     [
         # Here each unit holds the whole interval in that unit, not a remainder after
         # the coarser units. A unit is zero when it is zero in both the start and
-        # the end, so the finest unit with a non-zero value gives the granularity.
+        # the end, because compute_common_absolute_time_granularity takes the
+        # finest non-zero unit as the granularity.
         # 28 hours, both on the full hour: no minutes are counted.
         (
             datetime(2001, 1, 1, 22, 0),
