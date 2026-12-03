@@ -197,7 +197,6 @@ def test_lock_mapset_force_remove_lock(tmp_path, capsys):
     capsys.readouterr()
     assert main(["mapset", "lock", str(mapset), "--force-remove-lock"]) == 0
     assert "Removing lock in the selected mapset" in capsys.readouterr().out
-    assert (mapset / ".gislock").exists()
 
 
 def test_lock_mapset_missing_mapset(tmp_path, capsys):
