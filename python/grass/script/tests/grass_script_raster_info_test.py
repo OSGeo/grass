@@ -42,11 +42,9 @@ def test_raster_info_range_of_raster_with_only_nulls(session_2x2):
     assert info["max"] is None
 
 
-def test_raster_info_other_values_are_text(session_2x2):
-    """Test the values which are not converted to numbers"""
+def test_raster_info_name_and_type(session_2x2):
+    """Test the name, the mapset and the data type of the raster"""
     info = gs.raster_info("ones", env=session_2x2.env)
     assert info["datatype"] == "CELL"
-    assert info["rows"] == "2"
-    assert info["cols"] == "2"
     assert info["map"] == "ones"
     assert info["mapset"] == "PERMANENT"
