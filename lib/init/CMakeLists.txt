@@ -60,7 +60,7 @@ if(WIN32)
 
     file(TO_NATIVE_PATH ${GISBASE_DIR} gisbase_init_dir)
 
-    set(GRASS_PYTHON ${PYTHON_EXECUTABLE})
+    set(GRASS_PYTHON ${Python3_EXECUTABLE})
     configure_file(
         ${script_input_file_name}
         ${OUTDIR}/${CMAKE_INSTALL_BINDIR}/${script_file_name}
