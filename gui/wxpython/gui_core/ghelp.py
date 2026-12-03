@@ -807,7 +807,9 @@ class HelpWindow(HtmlWindow):
         return (wx.html.HTML_OPEN, url)
 
     def LoadPage(self, path):
-        if not self.markdown:
+        # Pages outside of the site, i.e., pages of addons and pages missing
+        # in the site, are plain HTML pages without the content to extract.
+        if not self.markdown or not path.startswith(self.fspath):
             super().LoadPage(path)
             return
         try:
@@ -863,6 +865,13 @@ class HelpPanel(wx.Panel):
         fMan = os.path.join(self.content.fspath, self.command + ".html")
         if Path(fMan).is_file():
             return fMan
+
+        # A page can be missing in the site, e.g., when a tool was compiled
+        # after the site was built.
+        if self.content.markdown:
+            fMan = os.path.join(os.getenv("GRASS_DOCDIR"), self.command + ".html")
+            if Path(fMan).is_file():
+                return fMan
 
         # check also addons
         faMan = os.path.join(
