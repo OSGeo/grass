@@ -62,7 +62,6 @@ class TestParserJson(TestCase):
         self.assertEqual(json_code["inputs"], inputs)
         self.assertEqual(json_code["outputs"], outputs)
 
-    @xfail_windows
     def test_v_out_ascii(self):
         args = [
             "v.out.ascii",
@@ -97,7 +96,6 @@ class TestParserJson(TestCase):
         self.assertEqual(json_code["inputs"], inputs)
         self.assertEqual(json_code["outputs"], outputs)
 
-    @xfail_windows
     def test_v_info(self):
         args = ["v.info", "map=hospitals@PERMANENT", "-c", "--json"]
 
