@@ -1,0 +1,198 @@
+---
+name: CMake MSVC
+
+# Builds GRASS with MSVC and dependencies from conda-forge, which is how the
+# conda-forge package is built. The OSGeo4W job builds with MinGW, so this is
+# the only job which compiles the MSVC-specific code paths. The tests run
+# from an installation with the launcher on PATH, like in the Linux CMake
+# job, and the pytest passes are the same as in the OSGeo4W job.
+#
+# Tests which fail only in this job are deselected in
+# pytest_args_msvc_deselect.txt, one line each, in this order:
+# - test_gis_lib_getl opens the file with msvcrt.dll, the C runtime of the
+#   MinGW build, while the MSVC build uses the Universal C Runtime.
+# - grass_pygrass_grid_test expects AttributeError where Python 3.14 raises
+#   PicklingError.
+# - test_grass_lib_usable_after_init is marked xfail on Windows, but the
+#   reason only applies to the MinGW build, so it passes here.
+
+# The path filters are the same as in the CMake workflow. The documentation
+# content under doc/ is not built here, only the CMakeLists.txt files there
+# are part of the configuration, so they are added back after the doc/**
+# exclusion (later patterns take precedence).
+on:
+  push:
+    paths:
+      - "**"
+      - "!doc/**"
+      - "doc/CMakeLists.txt"
+      - "doc/**/CMakeLists.txt"
+    branches:
+      - main
+      - releasebranch_*
+  pull_request:
+    paths:
+      - "**"
+      - "!doc/**"
+      - "!.pre-commit-config.yaml"
+      - "!renovate.json5"
+      - "!flake.lock"
+      - "!flake.nix"
+      - "!package.nix"
+      - "!Dockerfile"
+      - "!docker/**"
+      - "!.github/workflows/python-code-quality.yml"
+      - "!.github/workflows/additional_checks.yml"
+      - "!.github/workflows/documentation.yml"
+      - "!python/grass/docs/requirements.txt"
+      - "doc/CMakeLists.txt"
+      - "doc/**/CMakeLists.txt"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-msvc:
+    name: MSVC build
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Checkout GRASS
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install dependencies
+        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with:
+          environment-name: grass
+          init-shell: powershell
+          # Same packages as the conda-forge recipe, plus libintl-devel for
+          # the gettext import library, ninja, pytest, and what the tests
+          # use: the GDAL Python bindings and netCDF driver.
+          create-args: >-
+            -c conda-forge
+            bzip2
+            cairo
+            cmake
+            fftw
+            fontconfig
+            freetype
+            gdal
+            geos
+            gettext-tools
+            libgdal-core
+            libgdal-netcdf
+            libiconv
+            libintl-devel
+            libpdal-core
+            libpng
+            libpq
+            libsqlite
+            libtiff
+            m2-bison
+            m2-flex
+            ninja
+            numpy
+            openblas
+            pcre
+            pkg-config
+            proj
+            pytest
+            pytest-timeout
+            pytest-xdist
+            python
+            pywin32
+            wxpython
+            zlib
+            zstd
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+      - name: Print versions
+        run: |
+          Write-Host "MSVC $env:VCToolsVersion"
+          cmake --version
+          ninja --version
+          python --version
+      - name: Configure
+        # The paths use forward slashes because CMake writes them into the
+        # generated Python code.
+        run: |
+          $prefix = $env:CONDA_PREFIX.Replace('\', '/')
+          $install = "$env:GITHUB_WORKSPACE\install".Replace('\', '/')
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+            "-DCMAKE_INSTALL_PREFIX=$install" `
+            "-DCMAKE_PREFIX_PATH=$prefix/Library" `
+            "-DPython3_EXECUTABLE=$prefix/python.exe" `
+            -DWITH_OPENGL=OFF
+      - name: Build
+        # Keep going after a failure so that one run shows every error.
+        run: cmake --build build --config Release -j $env:NUMBER_OF_PROCESSORS -- -k 0
+      - name: Install
+        run: cmake --install build
+      - name: Set up the runtime environment for the tests
+        # PATH is reduced to the conda environment, GRASS and Windows. The
+        # runner image has over a hundred directories on PATH, several with
+        # their own copies of DLLs the GRASS libraries depend on (Git,
+        # Strawberry Perl, MinGW). The ctypes loader registers every PATH
+        # entry as a DLL directory and Windows searches those in an
+        # unspecified order, so a wrong DLL gets loaded and the library
+        # fails with "The specified procedure could not be found". The
+        # OSGeo4W launcher avoids this by resetting PATH the same way.
+        # The GRASS library directories are on PATH for the pytest process
+        # itself, as in the OSGeo4W job; the launcher sets them up only for
+        # what it runs.
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $conda = $env:CONDA_PREFIX
+          $env:PATH = @(
+            "$conda", "$conda\Library\bin",
+            "$env:GITHUB_WORKSPACE\install\bin",
+            "$env:ProgramFiles\PowerShell\7",
+            "$env:SystemRoot\System32", "$env:SystemRoot", "$env:SystemRoot\System32\Wbem",
+            "$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          ) -join ";"
+          $gisbase = grass --config path
+          "PATH=$gisbase\lib;$gisbase\bin;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "PYTHONPATH=$(grass --config python_path)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Test executing of the grass command
+        # Same as test_simple.sh in the Linux jobs. A Python tool checks that
+        # the launcher finds the scripts directory.
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          grass --tmp-project EPSG:4326 --exec g.region res=0.1 -p
+          grass --tmp-project EPSG:4326 --exec t.create --help
+      - name: Run pytest with multiple workers in parallel
+        run: |
+          python -m pytest `
+            '@.github/workflows/pytest_args_ci.txt' `
+            '@.github/workflows/pytest_args_parallel.txt' `
+            '@.github/workflows/pytest_args_msvc_deselect.txt' `
+            --junitxml=pytest.xdist.junit.xml `
+            -k "not testsuite"
+        env:
+          OMP_NUM_THREADS: 1
+      - name: Run pytest with a single worker (for tests marked with needs_solo_run)
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest `
+            '@.github/workflows/pytest_args_ci.txt' `
+            '@.github/workflows/pytest_args_not_parallel.txt' `
+            '@.github/workflows/pytest_args_msvc_deselect.txt' `
+            --junitxml=pytest.needs_solo_run.junit.xml `
+            -k "not testsuite"
+      - name: Run pytest with a single worker (for gunittest-based tests)
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest `
+            '@.github/workflows/pytest_args_ci.txt' `
+            '@.github/workflows/pytest_args_deselect.txt' `
+            '@.github/workflows/pytest_args_gunittest.txt' `
+            '@.github/workflows/pytest_args_msvc_deselect.txt' `
+            --junitxml=pytest.gunittest.junit.xml
