@@ -42,6 +42,18 @@ class RuntimePaths:
     # Mapping of attribute names to environment variable name except the prefix.
     _env_vars = {
         "gisbase": "GISBASE",
+        "colors_dir": "GRASS_COLORSDIR",
+        "doc_dir": "GRASS_DOCDIR",
+        "etc_dir": "GRASS_ETCDIR",
+        "etcbin_dir": "GRASS_ETCBINDIR",
+        "fonts_dir": "GRASS_FONTSDIR",
+        "graphics_dir": "GRASS_GRAPHICSDIR",
+        "guires_dir": "GRASS_GUIRESDIR",
+        "guiscript_dir": "GRASS_GUISCRIPTDIR",
+        "guiwx_dir": "GRASS_GUIWXDIR",
+        "locale_dir": "GRASS_LOCALEDIR",
+        "misc_dir": "GRASS_MISCDIR",
+        "mkdocs_dir": "GRASS_MKDOCSDIR",
     }
 
     def __init__(self, *, env=None, set_env_variables=False, prefix=None):
@@ -49,20 +61,41 @@ class RuntimePaths:
             env = os.environ
         self.env = env
         if prefix:
-            self._custom_prefix = os.path.normpath(prefix)
-            self._custom_prefix = self._custom_prefix.removesuffix(
-                resource_paths.GISBASE
-            )
+            self._custom_prefix = self._strip_gisbase(os.path.normpath(prefix))
         else:
             self._custom_prefix = None
         if set_env_variables:
             self.set_env_variables()
+
+    @staticmethod
+    def _strip_gisbase(prefix):
+        """Return the installation prefix for a path which may be GISBASE
+
+        GISBASE is the installation prefix with the GISBASE subdirectory
+        appended, which is empty for some builds. The build writes the
+        subdirectory with forward slashes even on Windows, so the components
+        are compared rather than the strings, ignoring case where the
+        file system does.
+        """
+        suffix = Path(resource_paths.GISBASE).parts
+        parts = Path(prefix).parts
+        if not suffix or len(parts) < len(suffix):
+            return prefix
+        tail = parts[len(parts) - len(suffix) :]
+        if list(map(os.path.normcase, tail)) != list(map(os.path.normcase, suffix)):
+            return prefix
+        return str(Path(*parts[: len(parts) - len(suffix)]))
 
     def set_env_variables(self):
         """Populate all GRASS-related environment variables."""
         self.env["GRASS_PREFIX"] = self.prefix
         for env_var in self._env_vars.values():
             self.env[env_var] = self.__get_dir(env_var, use_env_values=False)
+
+    @classmethod
+    def env_variable_names(cls):
+        """Return names of the environment variables holding the resource paths."""
+        return list(cls._env_vars.values())
 
     @property
     def version(self):

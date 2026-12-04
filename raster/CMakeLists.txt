@@ -259,6 +259,7 @@ build_program_in_subdir(r.his DEPENDS grass_gis grass_raster grass_gproj)
 build_program_in_subdir(
     r.horizon
     DEPENDS ${LIBM} grass_gis grass_gproj grass_parson grass_raster
+    OPTIONAL_DEPENDS OpenMP::OpenMP_C
 )
 
 build_program_in_subdir(r.in.ascii DEPENDS grass_gis grass_raster)
@@ -276,7 +277,12 @@ build_program_in_subdir(r.in.gridatb DEPENDS grass_gis grass_raster)
 build_program_in_subdir(r.in.mat DEPENDS grass_gis grass_raster)
 
 if(WITH_PDAL)
-    file(GLOB r_in_pdal_SOURCES "r.in.pdal/*.c" "r.in.pdal/*.cpp")
+    file(
+        GLOB r_in_pdal_SOURCES
+        CONFIGURE_DEPENDS
+        "r.in.pdal/*.c"
+        "r.in.pdal/*.cpp"
+    )
     build_program_in_subdir(
         r.in.pdal
         SOURCES "${r_in_pdal_SOURCES}"
@@ -417,7 +423,7 @@ build_program_in_subdir(
 
 build_program_in_subdir(
     r.profile
-    DEPENDS ${LIBM} grass_gis grass_parson grass_raster
+    DEPENDS ${LIBM} grass_gis grass_parson grass_raster grass_vector
 )
 
 build_program_in_subdir(
@@ -633,7 +639,11 @@ else()
     set(USER_NAME $ENV{USER})
 endif()
 
-build_program_in_subdir(r.texture DEPENDS grass_gis grass_raster ${LIBM})
+build_program_in_subdir(
+    r.texture
+    DEPENDS ${LIBM} grass_gis grass_raster
+    OPTIONAL_DEPENDS OpenMP::OpenMP_C
+)
 
 build_program_in_subdir(r.thin DEPENDS grass_gis grass_raster grass_rowio)
 

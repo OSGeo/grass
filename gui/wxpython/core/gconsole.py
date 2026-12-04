@@ -104,7 +104,6 @@ class CmdThread(threading.Thread):
         """
         CmdThread.requestId += 1
 
-        self.requestCmd = None
         self.requestQ.put((CmdThread.requestId, args, kwargs))
 
         return CmdThread.requestId
@@ -177,7 +176,9 @@ class CmdThread(threading.Thread):
             try:
                 returncode = self.requestCmd.module.returncode
             except AttributeError:
-                returncode = 0  # being optimistic
+                # CommandThread has no module when its process could not start;
+                # other callables are assumed to succeed.
+                returncode = 1 if isinstance(self.requestCmd, CommandThread) else 0
 
             try:
                 aborted = self.requestCmd.aborted
@@ -263,13 +264,20 @@ class GStdout:
         :param receiver: event receiver (used in PostEvent)
         """
         self.receiver = receiver
+        self._incomplete_line = ""
 
     def flush(self):
-        pass
+        if self._incomplete_line:
+            self.write("\n")
 
     def write(self, s):
-        if len(s) == 0 or s == "\n":
+        if len(s) == 0:
             return
+
+        # Python and tools may write a line in parts, so wait for \n or \r.
+        s = self._incomplete_line + s
+        end = max(s.rfind("\n"), s.rfind("\r")) + 1
+        s, self._incomplete_line = s[:end], s[end:]
 
         for line in s.splitlines():
             if len(line) == 0:
@@ -299,13 +307,20 @@ class GStderr:
         self.type = ""
         self.message = ""
         self.printMessage = False
+        self._incomplete_line = ""
 
     def flush(self):
-        pass
+        if self._incomplete_line:
+            self.write("\n")
 
     def write(self, s):
         if "GtkPizza" in s:
             return
+
+        # Python may write a line in parts (e.g., a traceback), so wait for \n or \r.
+        s = self._incomplete_line + s
+        end = max(s.rfind("\n"), s.rfind("\r")) + 1
+        s, self._incomplete_line = s[:end], s[end:]
 
         # remove/replace escape sequences '\b' or '\r' from stream
         progressValue = -1
