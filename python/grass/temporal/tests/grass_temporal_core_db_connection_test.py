@@ -89,6 +89,17 @@ def test_second_close_does_nothing():
 
 
 @pytest.mark.usefixtures("temporal_session")
+def test_close_counts_a_broken_connection_as_closed(table_path):
+    """close() leaves the object disconnected even if closing fails"""
+    db = connect_to(table_path)
+    db.connection.close()
+    with pytest.raises(sqlite3.ProgrammingError, match="closed database"):
+        db.close()
+    assert not db.is_connected()
+    db.close()
+
+
+@pytest.mark.usefixtures("temporal_session")
 def test_close_rolls_back_an_open_transaction(table_path):
     """close() does not commit a transaction that is still open"""
     db = connect_to(table_path)

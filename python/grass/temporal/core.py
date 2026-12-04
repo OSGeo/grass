@@ -1449,9 +1449,14 @@ class DBConnection:
         if not self.connected:
             return
 
-        self.cursor.close()
-        self.connection.close()
+        # Count the connection as closed even if closing it fails, for
+        # example when it was already closed, so that a later close()
+        # does not try again.
         self.connected = False
+        try:
+            self.cursor.close()
+        finally:
+            self.connection.close()
 
     def mogrify_sql_statement(self, content):
         """Return the SQL statement and arguments as executable SQL string
