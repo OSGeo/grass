@@ -123,16 +123,23 @@ def available_cpus() -> int:
 
 
 def resolve_nprocs(nprocs: int | str | None = None, env=None) -> int:
-    """Resolve G_OPT_M_NPROCS into a worker count.
+    """Resolve nprocs into a number of workers.
 
-    Mirrors the semantics of ``G_set_omp_num_threads()`` in
-    ``lib/gis/omp_threads.c``: 0 means use all available cores, a positive
-    number is used as-is, a negative number means cpu_count + nprocs
-    (clamped to at least 1).
+    A positive number is used as is. 0 means all CPUs available to this
+    process, as given by available_cpus(). A negative number tells how many
+    CPUs to leave free (-1 on 8 CPUs gives 7), but at least 1 worker is
+    used.
 
     When *nprocs* is None, it is NPROCS set with g.gisenv, which tools take
     as the default of their nprocs option, or 0 when NPROCS is not set. This
     needs a session, the current one or the one of *env*.
+
+    The function does not read or set OpenMP settings such as
+    OMP_NUM_THREADS. It mirrors G_nprocs_from_option() in
+    lib/gis/omp_threads.c, which C tools use for their nprocs option.
+
+    :raises ValueError: when *nprocs* is not an integer, or when it is None
+        and NPROCS is not an integer
 
     .. versionadded:: 8.6
     """
@@ -140,6 +147,9 @@ def resolve_nprocs(nprocs: int | str | None = None, env=None) -> int:
         from .core import gisenv  # core imports this module
 
         nprocs = gisenv(env=env).get("NPROCS") or 0
+    if isinstance(nprocs, float):
+        msg = f"nprocs must be an integer, not {nprocs}"
+        raise ValueError(msg)
     n = int(nprocs)
     if n > 0:
         return n
