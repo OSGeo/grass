@@ -367,7 +367,7 @@ int Rast__open_old(const char *name, const char *mapset)
                 G_open_old_misc("cell_misc", NULLC_FILE, r_name, r_mapset);
             if (fcb->null_fd >= 0) {
                 fcb->null_row_ptr =
-                    G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
+                    G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
                 if (Rast__read_null_row_ptrs(fd, fcb->null_fd) < 0) {
                     close(fcb->null_fd);
                     fcb->null_fd = -1;
@@ -666,8 +666,7 @@ static int open_raster_new(const char *name, int open_mode,
      */
 
     if (open_mode == OPEN_NEW_COMPRESSED && fcb->map_type == CELL_TYPE) {
-        fcb->row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
-        G_zero(fcb->row_ptr, (fcb->cellhd.rows + 1) * sizeof(off_t));
+        fcb->row_ptr = G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
         Rast__write_row_ptrs(fd);
         fcb->cellhd.compressed = R__.compression_type;
 
@@ -676,8 +675,8 @@ static int open_raster_new(const char *name, int open_mode,
     else {
         fcb->nbytes = nbytes;
         if (open_mode == OPEN_NEW_COMPRESSED) {
-            fcb->row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
-            G_zero(fcb->row_ptr, (fcb->cellhd.rows + 1) * sizeof(off_t));
+            fcb->row_ptr =
+                G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
             Rast__write_row_ptrs(fd);
             fcb->cellhd.compressed = R__.compression_type;
         }
@@ -720,8 +719,8 @@ static int open_raster_new(const char *name, int open_mode,
 
     fcb->null_row_ptr = NULL;
     if (R__.compress_nulls) {
-        fcb->null_row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
-        G_zero(fcb->null_row_ptr, (fcb->cellhd.rows + 1) * sizeof(off_t));
+        fcb->null_row_ptr =
+            G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
         Rast__write_null_row_ptrs(fd, fcb->null_fd);
     }
 
@@ -796,8 +795,8 @@ int Rast__open_null_write(const char *name)
     fcb->null_temp_name = tempname;
 
     if (R__.compress_nulls) {
-        fcb->null_row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
-        G_zero(fcb->null_row_ptr, (fcb->cellhd.rows + 1) * sizeof(off_t));
+        fcb->null_row_ptr =
+            G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
         Rast__write_null_row_ptrs(fd, fcb->null_fd);
     }
 
