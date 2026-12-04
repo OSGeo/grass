@@ -30,16 +30,6 @@ static double calc_label_overlap(label_t *label, int cc, int nc);
 static void do_label_overlap(label_t *label, int cc, int nc);
 
 /**
- * This is just a variable used to show statistics in the end.
- */
-static unsigned int overlaps_created = 0;
-
-/**
- * This is just a variable used to show statistics in the end.
- */
-static unsigned int overlaps_removed = 0;
-
-/**
  * This funxtion does the actual sumulated annealing process. Each round 30 x
  * n (the number of labels) a label is picked at random, and placed in a random
  * new position. Then the dE is calculated, and if dE is > 0 the new position is
@@ -194,7 +184,6 @@ static void do_label_overlap(label_t *label, int cc, int nc)
             ol->current_score -= LABEL_OVERLAP_WEIGHT;
             label->current_score -= LABEL_OVERLAP_WEIGHT;
             /* ol->candidates[oc].score -= LABEL_OVERLAP_WEIGHT; */
-            overlaps_removed++;
         }
     }
 
@@ -209,7 +198,6 @@ static void do_label_overlap(label_t *label, int cc, int nc)
             ol->current_score += LABEL_OVERLAP_WEIGHT;
             label->current_score += LABEL_OVERLAP_WEIGHT;
             /* ol->candidates[oc]->score += 40; */
-            overlaps_created++;
         }
     }
 }
