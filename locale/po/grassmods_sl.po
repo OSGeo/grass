@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_sl\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-11-28 22:16+0000\n"
 "PO-Revision-Date: 2026-10-31 19:27+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Slovenian <https://weblate.osgeo.org/projects/grass-gis/grassmods/sl/>\n"
@@ -20864,30 +20864,12 @@ msgid "Water diffusion constant"
 msgstr ""
 
 #, fuzzy
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Število nivojev, ki bo uporabljeno za vsako komponento"
-
-#, fuzzy
 msgid "Print run summary to standard output"
 msgstr "Ascii rastrski sloj, ki ga nameravate uvoziti"
 
 #, fuzzy, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "Tip zapisa kolone ni podprt"
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, fuzzy, c-format
-msgid "Number of threads: %d"
-msgstr ""
-"\n"
-"\n"
-" Število točk: %d\n"
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr ""
@@ -22151,10 +22133,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr "Lokalni (solarni) čas [ure v decimalkah]"
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computing"
-msgstr "Število nivojev, ki bo uporabljeno za vsako komponento"
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -22167,17 +22145,6 @@ msgstr "Vključi efekt senčenja zaradi reliefa"
 
 msgid "Use the low-memory version of the program"
 msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, fuzzy, c-format
-msgid "Number of threads <%d>"
-msgstr ""
-"\n"
-"\n"
-" Število točk: %d\n"
 
 msgid "You must give the longitude raster if you use civil time"
 msgstr ""
@@ -36868,10 +36835,6 @@ msgid "Name for output vector map showing overlapping windows"
 msgstr "Izhodna PPM datoteka (uporabi out=- za standardni izhod (stdout))"
 
 #, fuzzy
-msgid "Number of threads for parallel computing"
-msgstr "Število točk najbližjih točk, ki bodo upoštevane"
-
-#, fuzzy
 msgid "Name of raster map used as mask"
 msgstr "Ime rastrskega sloja za masko"
 
@@ -36900,9 +36863,6 @@ msgstr "Največja razdalja med točkami in enotami karte."
 #, fuzzy
 msgid "Conversion factor for values used for approximation"
 msgstr "Faktor spremembe z-vrednosti (v metre)"
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
-msgstr ""
 
 #, fuzzy, c-format
 msgid "Output vector map name <%s> is not valid map name"
@@ -38552,6 +38512,32 @@ msgstr ""
 #, fuzzy
 msgid "Image file"
 msgstr "Vhodni sloj"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Število nivojev, ki bo uporabljeno za vsako komponento"
+
+#, fuzzy, c-format
+#~ msgid "Number of threads: %d"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ " Število točk: %d\n"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computing"
+#~ msgstr "Število nivojev, ki bo uporabljeno za vsako komponento"
+
+#, fuzzy, c-format
+#~ msgid "Number of threads <%d>"
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ " Število točk: %d\n"
+
+#, fuzzy
+#~ msgid "Number of threads for parallel computing"
+#~ msgstr "Število točk najbližjih točk, ki bodo upoštevane"
 
 #, fuzzy
 #~ msgid "Unregister maps"
