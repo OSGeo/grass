@@ -11,14 +11,16 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Create and display visualizations for space-time datasets."""
 
+from __future__ import annotations
+
 import grass.script as gs
 from grass.tools import Tools
 
-from .region import RegionManagerForTimeSeries
 from .baseseriesmap import BaseSeriesMap
+from .region import RegionManagerForTimeSeries
 
 
-def fill_none_values(names):
+def fill_none_values(names: list[str | None]) -> list[str | None]:
     """Replace `None` values in array with previous item"""
     for i, name in enumerate(names):
         if name is None:
@@ -26,7 +28,9 @@ def fill_none_values(names):
     return names
 
 
-def collect_layers(timeseries, element_type, fill_gaps):
+def collect_layers(
+    timeseries: str, element_type: str, fill_gaps: bool
+) -> tuple[list[str | None], list[str]]:
     """Create lists of layer names and start_times for a
     space-time raster or vector dataset.
 
@@ -48,8 +52,8 @@ def collect_layers(timeseries, element_type, fill_gaps):
             _("Dataset {} must be element type 'strds' or 'stvds'").format(timeseries)
         )
     # Get layer names and start time from json
-    names = [item["name"] for item in result["data"]]
-    dates = [item["start_time"] for item in result["data"]]
+    names: list[str | None] = [item["name"] for item in result["data"]]
+    dates: list[str] = [item["start_time"] for item in result["data"]]
 
     # For datasets with variable time steps, fill in gaps with
     # previous time step value, if fill_gaps==True.
@@ -59,7 +63,7 @@ def collect_layers(timeseries, element_type, fill_gaps):
     return names, dates
 
 
-def check_timeseries_exists(timeseries, element_type):
+def check_timeseries_exists(timeseries: str, element_type: str) -> None:
     """Check that timeseries is time space dataset"""
     test = gs.read_command("t.list", type=element_type, where=f"name='{timeseries}'")
     if not test:
@@ -92,12 +96,12 @@ class TimeSeriesMap(BaseSeriesMap):
 
     def __init__(
         self,
-        width=None,
-        height=None,
-        env=None,
-        use_region=False,
-        saved_region=None,
-    ):
+        width: int | None = None,
+        height: int | None = None,
+        env: dict[str, str] | None = None,
+        use_region: bool = False,
+        saved_region: str | None = None,
+    ) -> None:
         """Creates an instance of the TimeSeriesMap visualizations class.
 
         :param int width: width of map in pixels
@@ -110,20 +114,22 @@ class TimeSeriesMap(BaseSeriesMap):
         """
         super().__init__(width, height, env)
 
-        self._element_type = None
-        self._fill_gaps = None
+        self._element_type: str | None = None
+        self._fill_gaps: bool | None = None
         self._legend = None
-        self._layers = None
-        self._date_layer_dict = {}
-        self._slider_description = _("Date/Time")
-        self._baseseries = None
+        self._layers: list[str | None] | None = None
+        self._date_layer_dict: dict[str, str | None] = {}
+        self._slider_description: str = _("Date/Time")
+        self._baseseries: str | None = None
 
         # Handle Regions
         self._region_manager = RegionManagerForTimeSeries(
             use_region, saved_region, self._env
         )
 
-    def add_raster_series(self, baseseries, fill_gaps=False, **kwargs):
+    def add_raster_series(
+        self, baseseries: str, fill_gaps: bool = False, **kwargs
+    ) -> None:
         """
         :param str baseseries: name of space-time dataset
         :param bool fill_gaps: fill empty time steps with data from previous step
@@ -154,7 +160,9 @@ class TimeSeriesMap(BaseSeriesMap):
         self._region_manager.set_region_from_timeseries(self._baseseries)
         self._indices = self._labels
 
-    def add_vector_series(self, baseseries, fill_gaps=False, **kwargs):
+    def add_vector_series(
+        self, baseseries: str, fill_gaps: bool = False, **kwargs
+    ) -> None:
         """
         :param str baseseries: name of space-time dataset
         :param bool fill_gaps: fill empty time steps with data from previous step
@@ -187,7 +195,7 @@ class TimeSeriesMap(BaseSeriesMap):
         )
         self._indices = self._labels
 
-    def d_legend(self, **kwargs):
+    def d_legend(self, **kwargs) -> None:
         """Display legend.
 
         Wraps d.legend and uses same keyword arguments.
