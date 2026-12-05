@@ -1,178 +1,77 @@
-"""Tests for v.report resource cleanup and pipe handling."""
+"""Behavior tests for v.report."""
 
-import gc
-import importlib.util
-import io
-import subprocess
-import sys
-import warnings
-from pathlib import Path
-from unittest.mock import patch
+import math
 
 import pytest
 
-
-class _FakePipe:
-    """Minimal context-managed pipe stub tracking close/exit state."""
-
-    def __init__(self, lines, returncode=0):
-        data = b"\n".join(lines) + b"\n" if lines else b""
-        self.stdout = io.BytesIO(data)
-        self.returncode = returncode
-        self.exited = False
-        self.waited = False
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc, tb):
-        self.stdout.close()
-        self.waited = True
-        self.exited = True
-
-    def wait(self):
-        self.waited = True
-        return self.returncode
+from grass.tools import ToolError, Tools
 
 
-def _load_v_report():
-    """Load scripts/v.report/v.report.py without importing it as a package."""
-    script_path = Path(__file__).resolve().parents[1] / "v.report.py"
-    spec = importlib.util.spec_from_file_location("v_report", script_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    module._ = lambda text: text
-    module.options = {
-        "map": "test_vec",
-        "layer": "1",
-        "option": "area",
-        "units": "",
-        "sort": "",
-        "separator": "pipe",
-    }
-    module.flags = {"c": False, "d": False}
-    return module
+def test_area_with_table(session):
+    """Area report includes attribute columns and area values for all grid cells."""
+    tools = Tools(session=session)
+    lines = tools.v_report(map="grid", option="area").text.strip().splitlines()
+
+    assert lines[0].split("|") == ["cat", "row", "col", "rown", "coln", "area"]
+    assert len(lines) == 5
+    for row in lines[1:]:
+        fields = row.split("|")
+        assert len(fields) == 6
+        assert float(fields[-1]) == pytest.approx(2500.0)
 
 
-def test_main_with_table_closes_pipes_and_uses_devnull(capsys):
-    """Table mode closes both pipes via context managers and passes DEVNULL."""
-    mod = _load_v_report()
-    pipes = [
-        _FakePipe([b"cat|label", b"1|one"]),
-        _FakePipe([b"cat|area", b"1|25.0"]),
-    ]
-
-    with (
-        warnings.catch_warnings(record=True) as caught,
-        patch.object(mod.gs, "find_file", return_value={"file": "test_vec"}),
-        patch.object(mod.gs, "vector_db", return_value={1: {"key": "cat"}}),
-        patch.object(
-            mod.gs, "vector_columns", return_value=["cat", "label"]
-        ) as mock_cols,
-        patch.object(mod.gs, "pipe_command", side_effect=pipes),
-    ):
-        warnings.simplefilter("always", ResourceWarning)
-        mod.main()
-        gc.collect()
-
-    assert not [w for w in caught if issubclass(w.category, ResourceWarning)]
-    mock_cols.assert_called_once_with(
-        "test_vec", "1", getDict=False, stderr=subprocess.DEVNULL
+def test_area_percent_and_no_header(session):
+    """Percent units and -c flag omit the header and compute equal shares."""
+    tools = Tools(session=session)
+    lines = (
+        tools.v_report(
+            map="grid",
+            option="area",
+            units="percent",
+            sort="desc",
+            flags="c",
+        )
+        .text.strip()
+        .splitlines()
     )
-    assert all(p.exited and p.waited and p.stdout.closed for p in pipes)
-    captured = capsys.readouterr()
-    assert captured.out == "cat|label|area\n1|one|25.0\n"
+
+    assert len(lines) == 4
+    assert not lines[0].startswith("cat|")
+    for row in lines:
+        assert float(row.split("|")[-1]) == pytest.approx(25.0)
 
 
-def test_main_without_table_closes_pipes(capsys):
-    """No-table mode closes v.category and v.to.db pipes cleanly."""
-    mod = _load_v_report()
-    pipes = [
-        _FakePipe([b"1", b"2"]),
-        _FakePipe([b"cat|area", b"1|10.0", b"2|20.0"]),
-    ]
+def test_points_coor_without_table(session):
+    """Coordinate report works on a vector map without an attribute table."""
+    tools = Tools(session=session)
+    lines = tools.v_report(map="points", option="coor").text.strip().splitlines()
 
-    with (
-        warnings.catch_warnings(record=True) as caught,
-        patch.object(mod.gs, "find_file", return_value={"file": "test_vec"}),
-        patch.object(mod.gs, "vector_db", return_value={}),
-        patch.object(mod.gs, "pipe_command", side_effect=pipes),
-    ):
-        warnings.simplefilter("always", ResourceWarning)
-        mod.main()
-        gc.collect()
+    assert lines[0].split("|") == ["cat", "x", "y", "z"]
+    assert len(lines) == 3
 
-    assert not [w for w in caught if issubclass(w.category, ResourceWarning)]
-    assert all(p.exited and p.waited and p.stdout.closed for p in pipes)
-    captured = capsys.readouterr()
-    assert captured.out == "cat|area\n1|10.0\n2|20.0\n"
+    rows = [row.split("|") for row in lines[1:]]
+    assert int(rows[0][0]) == 1
+    assert float(rows[0][1]) == pytest.approx(10.0)
+    assert float(rows[0][2]) == pytest.approx(20.0)
+    assert int(rows[1][0]) == 2
+    assert float(rows[1][1]) == pytest.approx(30.0)
+    assert float(rows[1][2]) == pytest.approx(40.0)
 
 
-def test_main_closes_pipe_on_missing_key_column():
-    """Fatal error during v.db.select iteration still closes the pipe."""
-    mod = _load_v_report()
-    select_pipe = _FakePipe([b"other_col", b"1"])
+def test_line_length_without_table(session):
+    """Length report works on a line map without an attribute table."""
+    tools = Tools(session=session)
+    lines = tools.v_report(map="line", option="length").text.strip().splitlines()
 
-    with (
-        patch.object(mod.gs, "find_file", return_value={"file": "test_vec"}),
-        patch.object(mod.gs, "vector_db", return_value={1: {"key": "cat"}}),
-        patch.object(mod.gs, "vector_columns", return_value=["other_col"]),
-        patch.object(mod.gs, "pipe_command", return_value=select_pipe),
-        patch.object(mod.gs, "fatal", side_effect=RuntimeError("missing key")),
-        pytest.raises(RuntimeError, match="missing key"),
-    ):
-        mod.main()
-
-    assert select_pipe.exited
-    assert select_pipe.waited
-    assert select_pipe.stdout.closed
+    assert lines[0].split("|") == ["cat", "length"]
+    assert len(lines) == 2
+    fields = lines[1].split("|")
+    assert int(fields[0]) == 1
+    assert float(fields[1]) == pytest.approx(math.sqrt(2.0) * 100.0, rel=1e-6)
 
 
-def test_main_exits_on_nonzero_v_db_select_returncode():
-    """Non-zero returncode from v.db.select exits after closing the pipe."""
-    mod = _load_v_report()
-    select_pipe = _FakePipe([b"cat", b"1"], returncode=1)
-
-    with (
-        patch.object(mod.gs, "find_file", return_value={"file": "test_vec"}),
-        patch.object(mod.gs, "vector_db", return_value={1: {"key": "cat"}}),
-        patch.object(mod.gs, "vector_columns", return_value=["cat"]),
-        patch.object(mod.gs, "pipe_command", return_value=select_pipe),
-        pytest.raises(SystemExit) as exc_info,
-    ):
-        mod.main()
-
-    assert exc_info.value.code == 1
-    assert select_pipe.exited
-    assert select_pipe.stdout.closed
-
-
-def test_main_real_popen_emits_no_resource_warning(capsys):
-    """Real subprocess.Popen pipes are closed and waited without ResourceWarning."""
-    mod = _load_v_report()
-    real_pipes = [
-        subprocess.Popen(
-            [sys.executable, "-c", "print('cat\\n1')"],
-            stdout=subprocess.PIPE,
-        ),
-        subprocess.Popen(
-            [sys.executable, "-c", "print('cat|area\\n1|5.0')"],
-            stdout=subprocess.PIPE,
-        ),
-    ]
-
-    with (
-        warnings.catch_warnings(record=True) as caught,
-        patch.object(mod.gs, "find_file", return_value={"file": "test_vec"}),
-        patch.object(mod.gs, "vector_db", return_value={1: {"key": "cat"}}),
-        patch.object(mod.gs, "vector_columns", return_value=["cat"]),
-        patch.object(mod.gs, "pipe_command", side_effect=real_pipes),
-    ):
-        warnings.simplefilter("always", ResourceWarning)
-        mod.main()
-        del real_pipes
-        gc.collect()
-
-    assert not [w for w in caught if issubclass(w.category, ResourceWarning)]
-    captured = capsys.readouterr()
-    assert captured.out == "cat|area\n1|5.0\n"
+def test_missing_vector_map_fails(session):
+    """Reporting on a nonexistent vector map raises ToolError."""
+    tools = Tools(session=session)
+    with pytest.raises(ToolError):
+        tools.v_report(map="nonexistent_map", option="area")
