@@ -85,12 +85,11 @@ def test_export_matches_reference(
 def test_import_matches_reference(volume_session, variant, null):
     """Imported reference text gives the same map as volume_double_null"""
     tools = Tools(session=volume_session)
-    options = {} if null is None else {"null_value": null}
     tools.r3_in_ascii(
         input=DATA_DIR / f"test_double_{variant}.ref",
         output="test_double_nsbt_null",
+        null_value=null,
         overwrite=True,
-        **options,
     )
     data = tools.r3_out_ascii(input="test_double_nsbt_null", precision=0).stdout
     assert data == (DATA_DIR / "test_double_nsbt_null.ref").read_text()
