@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1943,7 +1943,7 @@ msgstr ""
 #: ../raster/r.regression.multi/main.c:134 ../raster/r.relief/main.c:101
 #: ../raster/r.report/main.c:64 ../raster/r.resamp.bspline/main.c:74
 #: ../raster/r.resamp.filter/main.c:420 ../raster/r.resamp.interp/main.c:82
-#: ../raster/r.resamp.rst/main.c:131 ../raster/r.resamp.stats/main.c:393
+#: ../raster/r.resamp.rst/main.c:131 ../raster/r.resamp.stats/main.c:395
 #: ../raster/r.resample/main.c:50 ../raster/r.rescale.eq/main.c:50
 #: ../raster/r.rescale/main.c:45 ../raster/r.ros/main.c:204
 #: ../raster/r.series.accumulate/main.c:73 ../raster/r.series.interp/main.c:69
@@ -14550,7 +14550,7 @@ msgstr ""
 #: ../locale/scriptstrings/t.rast.series_to_translate.c:3
 #: ../raster/r.in.lidar/main.c:113 ../raster/r.in.pdal/main.cpp:93
 #: ../raster/r.in.xyz/main.c:156 ../raster/r.neighbors/main.c:181
-#: ../raster/r.patch/main.c:70 ../raster/r.resamp.stats/main.c:396
+#: ../raster/r.patch/main.c:70 ../raster/r.resamp.stats/main.c:398
 #: ../raster/r.series/main.c:151 ../raster3d/r3.in.lidar/main.c:162
 #: ../raster3d/r3.neighbors/main.c:205 ../vector/v.neighbors/main.c:119
 msgid "aggregation"
@@ -15771,7 +15771,7 @@ msgstr ""
 
 #: ../locale/scriptstrings/t.rast.neighbors_to_translate.c:15
 #: ../locale/scriptstrings/t.rast.series_to_translate.c:8
-#: ../raster/r.neighbors/main.c:265 ../raster/r.resamp.stats/main.c:417
+#: ../raster/r.neighbors/main.c:265 ../raster/r.resamp.stats/main.c:419
 #: ../raster/r.series/main.c:184 ../raster3d/r3.neighbors/main.c:121
 msgid "Quantile to calculate for method=quantile"
 msgstr ""
@@ -15858,7 +15858,7 @@ msgid "Do not assign the space time raster dataset start and end time to the out
 msgstr ""
 
 #: ../locale/scriptstrings/t.rast.series_to_translate.c:12
-#: ../raster/r.resamp.filter/main.c:478 ../raster/r.resamp.stats/main.c:426
+#: ../raster/r.resamp.filter/main.c:478 ../raster/r.resamp.stats/main.c:428
 #: ../raster/r.series.accumulate/main.c:157 ../raster/r.series/main.c:207
 msgid "Propagate NULLs"
 msgstr ""
@@ -15925,7 +15925,7 @@ msgstr ""
 #: ../raster/r.horizon/main.c:182 ../raster/r.mfilter/main.c:66
 #: ../raster/r.neighbors/main.c:185 ../raster/r.param.scale/interface.c:59
 #: ../raster/r.patch/main.c:72 ../raster/r.resamp.filter/main.c:435
-#: ../raster/r.resamp.interp/main.c:89 ../raster/r.resamp.stats/main.c:397
+#: ../raster/r.resamp.interp/main.c:89 ../raster/r.resamp.stats/main.c:399
 #: ../raster/r.series/main.c:153 ../raster/r.sim/r.sim.sediment/main.c:117
 #: ../raster/r.sim/r.sim.water/main.c:116 ../raster/r.slope.aspect/main.c:168
 #: ../raster/r.smooth.edgepreserve/main.c:47 ../raster/r.sun/main.c:220
@@ -16920,7 +16920,7 @@ msgid "Calculates univariate statistics from a raster map based on a vector map 
 msgstr ""
 
 #: ../locale/scriptstrings/v.rast.stats_to_translate.c:5
-#: ../raster/r.resamp.stats/main.c:395 ../raster/r.univar/r.univar_main.c:163
+#: ../raster/r.resamp.stats/main.c:397 ../raster/r.univar/r.univar_main.c:163
 #: ../raster/r.univar/r3.univar_main.c:117 ../vector/v.univar/main.c:93
 #: ../vector/v.vect.stats/main.c:135
 msgid "univariate statistics"
@@ -21234,7 +21234,7 @@ msgstr ""
 msgid "Error in %s"
 msgstr ""
 
-#: ../raster/r.horizon/main.c:1186
+#: ../raster/r.horizon/main.c:1175
 #, c-format
 msgid "Calculating map %01d of %01d (angle %.2f, raster map <%s>)"
 msgstr ""
@@ -23495,7 +23495,7 @@ msgstr ""
 #: ../raster/r.mapcalc/main.c:251 ../raster/r.mfilter/main.c:124
 #: ../raster/r.neighbors/main.c:307 ../raster/r.patch/main.c:105
 #: ../raster/r.resamp.filter/main.c:486 ../raster/r.resamp.interp/main.c:123
-#: ../raster/r.resamp.stats/main.c:438 ../raster/r.series/main.c:222
+#: ../raster/r.resamp.stats/main.c:440 ../raster/r.series/main.c:222
 #: ../raster/r.slope.aspect/main.c:300 ../raster/r.texture/main.c:316
 #: ../raster/r.univar/r.univar_main.c:243
 #, c-format
@@ -23690,7 +23690,7 @@ msgid "%s: Unable to read category labels"
 msgstr ""
 
 #: ../raster/r.mode/main.c:139 ../raster/r.resamp.filter/main.c:677
-#: ../raster/r.resamp.interp/main.c:461 ../raster/r.resamp.stats/main.c:541
+#: ../raster/r.resamp.interp/main.c:461 ../raster/r.resamp.stats/main.c:543
 #: ../raster/r.tile/main.c:206
 #, c-format
 msgid "Unable to read color table for %s"
@@ -23700,7 +23700,7 @@ msgstr ""
 msgid "reading r.stats output"
 msgstr ""
 
-#: ../raster/r.neighbors/main.c:109 ../raster/r.resamp.stats/main.c:448
+#: ../raster/r.neighbors/main.c:109 ../raster/r.resamp.stats/main.c:450
 #: ../raster/r.series/main.c:107 ../raster3d/r3.neighbors/main.c:89
 #, c-format
 msgid "Unknown method <%s>"
@@ -26488,7 +26488,7 @@ msgstr ""
 
 #: ../raster/r.resamp.bspline/main.c:76 ../raster/r.resamp.filter/main.c:421
 #: ../raster/r.resamp.interp/main.c:83 ../raster/r.resamp.rst/main.c:132
-#: ../raster/r.resamp.stats/main.c:394 ../raster/r.resample/main.c:51
+#: ../raster/r.resamp.stats/main.c:396 ../raster/r.resample/main.c:51
 msgid "resample"
 msgstr ""
 
@@ -26938,15 +26938,15 @@ msgstr ""
 msgid "Using %d thread(s), %d buffered output rows"
 msgstr ""
 
-#: ../raster/r.resamp.stats/main.c:399
+#: ../raster/r.resamp.stats/main.c:401
 msgid "Resamples raster map layers to a coarser grid using aggregation."
 msgstr ""
 
-#: ../raster/r.resamp.stats/main.c:409
+#: ../raster/r.resamp.stats/main.c:411
 msgid "Aggregation method"
 msgstr ""
 
-#: ../raster/r.resamp.stats/main.c:430
+#: ../raster/r.resamp.stats/main.c:432
 msgid "Weight according to area (slower)"
 msgstr ""
 
@@ -33954,7 +33954,7 @@ msgstr ""
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
 msgstr ""
 
-#: ../scripts/g.extension/testsuite/test_addons_download.py:238
+#: ../scripts/g.extension/testsuite/test_addons_download.py:234
 msgid "No metadata available for module '{}':"
 msgstr ""
 
@@ -45429,11 +45429,11 @@ msgstr ""
 msgid "normalsv: save of uninitialized block"
 msgstr ""
 
-#: ../vector/v.ppa/f_function.c:23
+#: ../vector/v.ppa/f_function.c:24
 msgid "Computing F function..."
 msgstr ""
 
-#: ../vector/v.ppa/g_function.c:21
+#: ../vector/v.ppa/g_function.c:22
 msgid "Computing G function..."
 msgstr ""
 
