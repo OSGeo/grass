@@ -59,11 +59,10 @@ void his2rgb(CELL *rowbuffer[3], int columns)
         hue = (double)360.0 * rowbuffer[0][sample] / 255.0;
 
         if (scales == 0.0) {
-            if (hue == -1.0) {
-                red = scalei;
-                green = scalei;
-                blue = scalei;
-            }
+            /* Achromatic case: gray at the given intensity, hue is not used. */
+            red = scalei;
+            green = scalei;
+            blue = scalei;
         }
         else {
             /* calculate the red band */
