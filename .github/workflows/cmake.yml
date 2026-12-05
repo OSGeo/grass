@@ -45,14 +45,31 @@ permissions:
 jobs:
   build-cmake:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cmake: ["3.22.0", "latest"]
     env:
-      CMAKE_VERSION: "3.22.0"
+      CMAKE_VERSION: ${{ matrix.cmake }}
       PYTHONWARNINGS: always
     steps:
       - name: Checkout GRASS
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Resolve the latest CMake release
+        if: matrix.cmake == 'latest'
+        run: |
+          version="$(curl -fsSIL -o /dev/null -w '%{url_effective}' \
+            https://github.com/Kitware/CMake/releases/latest | \
+            sed -E 's#.*/tag/v?##')"
+          case "$version" in
+            ""|*[!0-9.]*)
+              echo "Could not resolve a stable CMake release version: '$version'" >&2
+              exit 1
+              ;;
+          esac
+          echo "CMAKE_VERSION=$version" >> "${GITHUB_ENV}"
       - name: Install CMake
         run: |
           cd "${GITHUB_WORKSPACE}" || exit
@@ -91,35 +108,42 @@ jobs:
         run: |
           cmake -S "${GITHUB_WORKSPACE}" -B "${GITHUB_WORKSPACE}/build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX="${HOME}/install" -DWITH_READLINE=ON -DWITH_ODBC=ON \
-            -DWITH_NETCDF=ON -DWITH_BZLIB=ON
+            -DWITH_NETCDF=ON -DWITH_BZLIB=ON -Werror=dev
       - name: Print CMakeCache.txt
         shell: bash -el {0}
         run: |
           cat "${GITHUB_WORKSPACE}/build/CMakeCache.txt"
       - name: Build
+        if: matrix.cmake == '3.22.0'
         run: |
           cmake --build build --verbose -j"$(nproc)"
       - name: Install
+        if: matrix.cmake == '3.22.0'
         run: |
           cmake --install "${GITHUB_WORKSPACE}/build" --verbose
       - name: Add the bin directory to PATH
+        if: matrix.cmake == '3.22.0'
         run: |
           echo "${HOME}/install/bin" >> "${GITHUB_PATH}"
       - name: Print installed versions
-        if: always()
+        if: ${{ always() && matrix.cmake == '3.22.0' }}
         run: .github/workflows/print_versions.sh
       - name: Test executing of the grass command
+        if: matrix.cmake == '3.22.0'
         run: .github/workflows/test_simple.sh
       - name: Check that the documentation site is installed
+        if: matrix.cmake == '3.22.0'
         run: |
           test -f "$(grass --config path)/docs/mkdocs/site/index.html"
       - name: Install Python test dependencies
+        if: matrix.cmake == '3.22.0'
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
           pip install --break-system-packages -r .github/workflows/optional_requirements.txt
           pip install --break-system-packages pytest pytest-timeout \
               pytest-github-actions-annotate-failures pytest-xdist
       - name: Run pytest with multiple workers in parallel
+        if: matrix.cmake == '3.22.0'
         run: |
           PYTHONPATH="$(grass --config python_path):${PYTHONPATH}"
           LD_LIBRARY_PATH="$(grass --config path)/lib:${LD_LIBRARY_PATH}"
@@ -133,6 +157,7 @@ jobs:
         env:
           OMP_NUM_THREADS: 1
       - name: Run pytest with a single worker (for tests marked with needs_solo_run)
+        if: matrix.cmake == '3.22.0'
         run: |
           PYTHONPATH="$(grass --config python_path):${PYTHONPATH}"
           LD_LIBRARY_PATH="$(grass --config path)/lib:${LD_LIBRARY_PATH}"
@@ -144,6 +169,7 @@ jobs:
             --junitxml=pytest.needs_solo_run.junit.xml \
             -k 'not testsuite'
       - name: Run pytest with a single worker (for gunittest-based tests)
+        if: matrix.cmake == '3.22.0'
         run: |
           PYTHONPATH="$(grass --config python_path):${PYTHONPATH}"
           LD_LIBRARY_PATH="$(grass --config path)/lib:${LD_LIBRARY_PATH}"
@@ -153,7 +179,7 @@ jobs:
             @.github/workflows/pytest_args_gunittest.txt \
             --junitxml=pytest.gunittest.junit.xml
       - name: Upload test results to Codecov
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.cmake == '3.22.0' }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           exclude: gui
@@ -161,9 +187,10 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           report_type: test_results
       - name: Run tests
+        if: matrix.cmake == '3.22.0'
         run: .github/workflows/test_thorough.sh --config .gunittest.cfg --min-success 100
       - name: Make HTML test report available
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.cmake == '3.22.0' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: testreport-CMake
