@@ -29,9 +29,11 @@ static int rcalls = 0;
 static int rcallsmax = 0;
 
 /* comparison modes used while building a tree from an array of points */
-#define KD_CMP_KEY 0 /* all coordinates, then the uid if dc is set */
-#define KD_CMP_DIM 1 /* coordinate of one dimension, then the uid */
-#define KD_CMP_IDX 2 /* index of the point */
+enum kd_cmp_mode {
+    KD_CMP_KEY = 0, /* all coordinates, then the uid if dc is set */
+    KD_CMP_DIM = 1, /* coordinate of one dimension, then the uid */
+    KD_CMP_IDX = 2  /* index of the point */
+};
 
 /* context for building a tree from an array of points */
 struct kdbuild {
@@ -115,10 +117,7 @@ static int cmp_point_order(const struct kdbuild *b, int i, int j, int dim)
     return 0;
 }
 
-/* compare two points
- * KD_CMP_KEY: all coordinates, then the uid if dc is set
- * KD_CMP_DIM: coordinate of one dimension, then the uid
- * KD_CMP_IDX: index of the point
+/* compare two points with given mode
  * the index of the point is the last tie breaker, it makes the order a strict
  * total order */
 static int cmp_points(const struct kdbuild *b, int i, int j, int mode, int dim)
@@ -302,12 +301,14 @@ struct kdtree *kdtree_create_from_points(char ndims, const double *coords,
     t->nodes = G_malloc(sizeof(struct kdnode) * (size_t)m);
     t->nnodes = m;
 
-    /* copy the coordinates of the points,
-     * remove the uids of the duplicates from the uids array,
-     * initialize the nodes */
+    /* copy the coordinates of the points, remove the uids of the
+     * duplicates from the uids array, initialize the nodes and
+     * reset the index array for the build */
     for (i = 0; i < m; i++) {
         struct kdnode *node = &t->nodes[i];
         int p = idx[i];
+
+        idx[i] = i;
 
         memcpy(t->pool + (size_t)i * ndims, coords + (size_t)p * ndims,
                (size_t)ndims * sizeof(double));
@@ -326,8 +327,6 @@ struct kdtree *kdtree_create_from_points(char ndims, const double *coords,
      * kdtree_build() is recursive, its depth is the depth of the tree */
     b.coords = t->pool;
     b.uids = uids;
-    for (i = 0; i < m; i++)
-        idx[i] = i;
 
     t->root = kdtree_build(t, &b, idx, 0, m, 0);
     t->count = m;
