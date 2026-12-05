@@ -224,7 +224,8 @@ void kdtree_destroy(struct kdtree *t)
 }
 
 /* insert an item (coordinates c and uid) into the k-d tree
- * dc == 1: allow duplicate coordinates */
+ * dc == 1: allow duplicate coordinates
+ * the uid must be unique, the library cannot verify it */
 int kdtree_insert(struct kdtree *t, double *c, int uid, int dc)
 {
     struct kdnode *nnew;
@@ -250,6 +251,7 @@ int kdtree_insert(struct kdtree *t, double *c, int uid, int dc)
 /* create a new k-d tree from an array of points
  * the tree is built by splitting the points at their median, which is much
  * faster than inserting the points one by one and needs less memory
+ * the uids must be unique, the library cannot verify it
  * the uids array is modified in place, it contains the uids of the points
  * which are in the tree when the function returns */
 struct kdtree *kdtree_create_from_points(char ndims, const double *coords,
@@ -1092,7 +1094,7 @@ static void kdtree_update_node(struct kdtree *t, struct kdnode *n)
 }
 
 /* check if two points are identical, i.e. they have the same coordinates
- * and, if duplicate coordinates are not allowed, the same uid */
+ * and, if duplicate coordinates are allowed, the same uid */
 static int kdtree_same_point(const struct kdbuild *b, int i, int j)
 {
     if (cmp_point_coords(b, i, j))
@@ -1253,7 +1255,7 @@ static struct kdnode *kdtree_build(struct kdtree *t, struct kdbuild *b,
 {
     struct kdnode *node;
     int n = hi - lo;
-    int pivot, mid, lt, i, gt, ld, rd;
+    int pivot, mid, ld, rd;
 
     if (n <= 0)
         return NULL;
@@ -1272,41 +1274,6 @@ static struct kdnode *kdtree_build(struct kdtree *t, struct kdbuild *b,
     /* find the median of the points */
     mid = kdtree_select(b, idx, lo, hi, (n - 1) / 2, dim);
     pivot = idx[mid];
-
-    /* points which compare equal to the pivot must not be separated by the
-     * split because the tree search uses the same order to find a point
-     * kdtree_select() orders the range by (c[dim], uid, index), so the points
-     * which compare equal to the pivot differ only in the index and they form
-     * a block around the pivot, checking its two neighbours is enough to
-     * detect that block */
-    if ((mid > lo && !cmp_point_order(b, idx[mid - 1], pivot, dim)) ||
-        (mid + 1 < hi && !cmp_point_order(b, idx[mid + 1], pivot, dim))) {
-        /* partition the points into the points which are smaller than the
-         * pivot, the points which are equal to the pivot and the points which
-         * are larger than the pivot */
-        lt = lo;
-        i = lo;
-        gt = hi;
-        while (i < gt) {
-            int c = cmp_point_order(b, idx[i], pivot, dim);
-
-            if (c < 0)
-                kdtree_swap(&idx[lt++], &idx[i++]);
-            else if (c > 0)
-                kdtree_swap(&idx[i], &idx[--gt]);
-            else
-                i++;
-        }
-
-        /* the pivot is the last point of the group of equal points */
-        for (i = lt; i < gt; i++) {
-            if (idx[i] == pivot) {
-                kdtree_swap(&idx[i], &idx[gt - 1]);
-                break;
-            }
-        }
-        mid = gt - 1;
-    }
 
     node = &t->nodes[pivot];
     node->dim = (unsigned char)dim;

@@ -118,7 +118,31 @@ void kdtree_destroy(struct kdtree *t);
 /*! clear a tree, removing all entries */
 void kdtree_clear(struct kdtree *t);
 
-/*! insert an item (coordinates c and uid) into the k-d tree */
+/*! insert an item (coordinates c and uid) into the k-d tree
+ *
+ * The uid must be truly unique: no two points in the tree may share a uid,
+ * independently of their coordinates. The uid is the caller's handle. It is
+ * returned with query results by kdtree_knn(), kdtree_dnn(), kdtree_rnn() and
+ * kdtree_traverse(), and the caller resolves it through its own side table to
+ * fetch additional information about the point. The library cannot verify uid
+ * uniqueness, so this is the caller's responsibility. Inserting a point with
+ * a uid which is already in the tree is not detected and can make the
+ * caller's uid-to-data mapping ambiguous.
+ *
+ * The uid is the tie breaker in the ordering used by the searches and the
+ * build. Its value therefore affects the shape of the tree, but it does not
+ * affect the correctness of the distances returned by the searches. The order
+ * of results, and the selection of a candidate when more than the requested
+ * number of neighbors are at the same distance, can depend on the uid values.
+ *
+ * Do not use INT_MIN (0x80000000) as a uid. kdtree_knn(), kdtree_dnn() and
+ * kdtree_rnn() use it as the query point's own identity when no skip uid is
+ * given, so a point with this uid would be invisible to those searches. Uids
+ * are int values and the usable addressable space is 2^31 - 1 points.
+ *
+ * Points rejected as duplicates are not added to the tree and never appear in
+ * query results.
+ */
 int kdtree_insert(struct kdtree *t, /*!< k-d tree */
                   double *c,        /*!< coordinates */
                   int uid,          /*!< the point's unique id */
@@ -135,13 +159,34 @@ int kdtree_insert(struct kdtree *t, /*!< k-d tree */
  * Points with identical coordinates are handled like kdtree_insert() does:
  * with dc = 0 only the first point of a set of points with identical
  * coordinates is added to the tree, with dc = 1 only the first point of a set
- * of points with identical coordinates and identical uid is added. The uids
- * array is modified in place: on return it contains the uids of the points
- * which are in the tree, in the order of the input array. The remaining
- * entries of the uids array are undefined.
+ * of points with identical coordinates and identical uid is added. With unique
+ * uids, dc = 1 can therefore reject only repeated entries in the raw input
+ * array which have both identical coordinates and an identical uid. Identical
+ * coordinates with different uids remain distinct points.
  *
- * Using the same uid for different points is not supported, uids must be
- * unique.
+ * The uid must be truly unique: no two points in the tree may share a uid,
+ * independently of their coordinates. The uid is the caller's handle. It is
+ * returned with query results by kdtree_knn(), kdtree_dnn(), kdtree_rnn() and
+ * kdtree_traverse(), and the caller resolves it through its own side table to
+ * fetch additional information about the point. The library cannot verify uid
+ * uniqueness, so this is the caller's responsibility.
+ *
+ * The uid is the tie breaker in the ordering used by the searches and the
+ * build. Its value therefore affects the shape of the tree, but it does not
+ * affect the correctness of the distances returned by the searches. The order
+ * of results, and the selection of a candidate when more than the requested
+ * number of neighbors are at the same distance, can depend on the uid values.
+ *
+ * Do not use INT_MIN (0x80000000) as a uid. kdtree_knn(), kdtree_dnn() and
+ * kdtree_rnn() use it as the query point's own identity when no skip uid is
+ * given, so a point with this uid would be invisible to those searches. Uids
+ * are int values and the usable addressable space is 2^31 - 1 points.
+ *
+ * The uids of points rejected as duplicates are absent from query results. The
+ * uids array is modified in place: on return it contains the uids of the
+ * points which are in the tree, in the order of the input array. The remaining
+ * entries of the uids array are undefined. The compacted array therefore lets
+ * the caller identify the points which are in the tree.
  *
  * The nodes of the tree are stored in one contiguous array in the nodes
  * array, one node per point, in the order of the uids array. The coordinates

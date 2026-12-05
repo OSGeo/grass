@@ -108,8 +108,24 @@ improve search performance. It provides k nearest neighbor search
 search (find all neighbors within radius, i.e. not farther away than
 radius to a given coordinate).
 
-Using the same uid for different points is not supported, uids must be
-unique.
+The uid is the caller's handle for a point. It must be truly unique: no two
+points in the tree may share a uid, independently of their coordinates. The
+library cannot verify uid uniqueness, so this is the caller's responsibility.
+The uid is returned with query results by kdtree_knn(), kdtree_dnn(),
+kdtree_rnn() and kdtree_traverse(). The caller resolves it through its own
+side table to fetch additional information about the point, for example the
+line or boundary a vertex belongs to, or point attributes.
+
+The uid is the tie breaker in the ordering used by the searches and the build.
+Its value therefore affects the shape of the tree, but it does not affect the
+correctness of the distances returned by the searches. The order of results,
+and the selection of a candidate when more than the requested number of
+neighbors are at the same distance, can depend on the uid values.
+
+Do not use INT_MIN (0x80000000) as a uid. kdtree_knn(), kdtree_dnn() and
+kdtree_rnn() use it as the query point's own identity when no skip uid is
+given, so a point with this uid would be invisible to those searches. Uids are
+int values and the usable addressable space is 2^31 - 1 points.
 
 
 Include and linking
@@ -137,7 +153,7 @@ Insert items:
 Find nearest neighbor for each point:
 
     for (i = 0; i < npoints; i++)
-        int found = kdtree_knn(t, c, &uid, &dist, 1, i);
+        int found = kdtree_knn(t, c, &uid, &dist, 1, &i);
 
 Destroy the tree:
 
@@ -155,10 +171,19 @@ therefore perfectly balanced and does not need to be optimized afterwards:
     struct kdtree *t = kdtree_create_from_points(2, coords, uids, npoints, 0);
 
 The coordinates are an array of npoints * ndims values, the uids are the
-unique ids of the points. Points with identical coordinates are only added
-once, the first one wins, just like kdtree_insert() does. The uids array is
-modified in place, it contains the uids of the points which are in the tree
-when the function returns.
+unique ids of the points. With dc = 0, points with identical coordinates are
+only added once and the first one wins, just like kdtree_insert() does. With
+dc = 1, only the first point of a set of points with identical coordinates and
+identical uid is added. With unique uids, this can reject only repeated
+entries in the raw input array which have both identical coordinates and an
+identical uid. Identical coordinates with different uids remain distinct
+points.
+
+The uids of points rejected as duplicates are absent from query results. The
+uids array is modified in place, it contains the uids of the points which are
+in the tree when the function returns. The remaining entries of the uids array
+are undefined. The compacted array therefore lets the caller identify the
+points which are in the tree.
 
 
 Example usages
