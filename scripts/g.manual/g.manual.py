@@ -76,21 +76,21 @@ def start_browser(entry):
                 entry,
             )
     else:
-        directory = os.path.join(gisbase, "docs", "mkdocs", "site")
-        if Path(directory).exists():
+        # The site is preferred, but it may not be there at all or it may miss
+        # a page, e.g., when a tool was compiled after the site was built.
+        directories = [
+            os.path.join(gisbase, "docs", "mkdocs", "site"),
+            os.path.join(gisbase, "docs", "html"),
+        ]
+        if os.getenv("GRASS_ADDON_BASE"):
+            directories.append(
+                os.path.join(os.getenv("GRASS_ADDON_BASE"), "docs", "html")
+            )
+        for directory in directories:
             path = os.path.join(directory, entry + ".html")
-            if not Path(path).exists() and os.getenv("GRASS_ADDON_BASE"):
-                path = os.path.join(
-                    os.getenv("GRASS_ADDON_BASE"), "docs", "html", entry + ".html"
-                )
+            if Path(path).exists():
+                break
         else:
-            path = os.path.join(gisbase, "docs", "html", entry + ".html")
-            if not Path(path).exists() and os.getenv("GRASS_ADDON_BASE"):
-                path = os.path.join(
-                    os.getenv("GRASS_ADDON_BASE"), "docs", "html", entry + ".html"
-                )
-
-        if not Path(path).exists():
             grass.fatal(_("No HTML manual page entry for '%s'") % entry)
 
         url_path = "file://" + path
