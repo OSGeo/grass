@@ -48,9 +48,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cmake: ["3.22.0", "latest"]
+        include:
+          - cmake: "3.22.0"
+            cmake_werror: "-Werror=dev"
+          - cmake: "latest"
+            # CMake 4.4 renamed -Werror=dev to -Werror=author.
+            cmake_werror: "-Werror=author"
     env:
       CMAKE_VERSION: ${{ matrix.cmake }}
+      CMAKE_WERROR: ${{ matrix.cmake_werror }}
       PYTHONWARNINGS: always
     steps:
       - name: Checkout GRASS
@@ -108,7 +114,7 @@ jobs:
         run: |
           cmake -S "${GITHUB_WORKSPACE}" -B "${GITHUB_WORKSPACE}/build" -G Ninja \
             -DCMAKE_INSTALL_PREFIX="${HOME}/install" -DWITH_READLINE=ON -DWITH_ODBC=ON \
-            -DWITH_NETCDF=ON -DWITH_BZLIB=ON -Werror=dev
+            -DWITH_NETCDF=ON -DWITH_BZLIB=ON "${CMAKE_WERROR}"
       - name: Print CMakeCache.txt
         shell: bash -el {0}
         run: |
