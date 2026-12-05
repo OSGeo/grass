@@ -118,6 +118,17 @@ def test_output_text_file(tools):
     }
 
 
+def test_mapset_other_than_current_kept(tools):
+    """Mapset is kept in the value when it is not the current mapset"""
+    result = tools.call_cmd(
+        ["v.out.ascii", "input=hospitals@other_mapset", "output=myfile+TXT", "--json"]
+    )
+    assert result.json["inputs"][0] == {
+        "param": "input",
+        "value": "hospitals@other_mapset",
+    }
+
+
 def test_flag(tools):
     """Check a single flag.
 
