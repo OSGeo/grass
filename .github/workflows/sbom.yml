@@ -3,15 +3,6 @@ name: Generate SBOM
 
 on:
   workflow_dispatch:
-    inputs:
-      source-path:
-        description: Path to scan for SBOM generation
-        required: false
-        default: '.'
-      output-file:
-        description: Output SBOM file name
-        required: false
-        default: 'grass.cyclonedx.json'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

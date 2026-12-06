@@ -65,11 +65,11 @@ GRASS publishes a CycloneDX SBOM with every official release.
   requirements); components linked at build time (GDAL, PROJ, GEOS,
   etc.) are resolved only in built artifacts and appear in the Docker
   image SBOMs where they are installed from OS package repositories.
-- For Docker images, an SBOM is embedded at build time (`sbom: true` in
-  `docker/build-push-action`) and attestations are published via
-  `actions/attest-build-provenance`.
+- For Docker images, an SBOM is embedded in the image at build time and
+  build attestations are published.
 - To generate an SBOM locally, install Syft and run `make sbom` from the
-  repository root.
+  repository root, or build the `sbom` target with CMake
+  (`cmake --build <build dir> --target sbom`).
 - SBOM generation can also be triggered manually via the
   [Generate SBOM](https://github.com/OSGeo/grass/actions/workflows/sbom.yml)
   workflow on GitHub Actions.
