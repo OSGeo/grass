@@ -41,19 +41,19 @@ struct kdbuild {
         *coords;     /* coordinates of the points, ndims values per point */
     const int *uids; /* unique ids of the points */
     int ndims;       /* number of dimensions */
-    int dc;          /* allow duplicate coordinates */
+    bool dc;         /* dc set: allow duplicate coordinates */
 };
 
 /* forward declarations of the internal functions */
 static struct kdnode *kdtree_insert2(struct kdtree *, struct kdnode *,
-                                     struct kdnode *, int, int);
+                                     struct kdnode *, int, bool);
 static struct kdnode *kdtree_newnode(struct kdtree *t);
 static void kdtree_free_node(struct kdtree *t, struct kdnode *n);
 static void kdtree_update_node(struct kdtree *t, struct kdnode *n);
 static void kdtree_swap(int *a, int *b);
-static int kdtree_same_point(const struct kdbuild *b, int i, int j);
-static void kdtree_sort(struct kdbuild *b, int *idx, int lo, int hi, int mode,
-                        int dim);
+static bool kdtree_same_point(const struct kdbuild *b, int i, int j);
+static void kdtree_sort(struct kdbuild *b, int *idx, int lo, int hi,
+                        kd_cmp_mode mode, int dim);
 static int kdtree_select(struct kdbuild *b, int *idx, int lo, int hi, int k,
                          int dim);
 static struct kdnode *kdtree_build(struct kdtree *t, struct kdbuild *b,
@@ -89,14 +89,17 @@ static int cmpc(struct kdnode *a, struct kdnode *b, struct kdtree *t)
 /* compare the coordinates of two points */
 static int cmp_point_coords(const struct kdbuild *b, int i, int j)
 {
+    const double *pi = b->coords + (size_t)i * b->ndims;
+    const double *pj = b->coords + (size_t)j * b->ndims;
     int d;
 
     for (d = 0; d < b->ndims; d++) {
-        double ci = b->coords[(size_t)i * b->ndims + d];
-        double cj = b->coords[(size_t)j * b->ndims + d];
+        const double ci = pi[d], cj = pj[d];
 
-        if (ci != cj)
-            return (ci < cj ? -1 : 1);
+        if (ci < cj)
+            return -1;
+        if (ci > cj)
+            return 1;
     }
 
     return 0;
@@ -109,10 +112,14 @@ static int cmp_point_order(const struct kdbuild *b, int i, int j, int dim)
     double ci = b->coords[(size_t)i * b->ndims + dim];
     double cj = b->coords[(size_t)j * b->ndims + dim];
 
-    if (ci != cj)
-        return (ci < cj ? -1 : 1);
-    if (b->uids[i] != b->uids[j])
-        return (b->uids[i] < b->uids[j] ? -1 : 1);
+    if (ci < cj)
+        return -1;
+    if (ci > cj)
+        return 1;
+    if (b->uids[i] < b->uids[j])
+        return -1;
+    if (b->uids[i] > b->uids[j])
+        return 1;
 
     return 0;
 }
@@ -120,19 +127,22 @@ static int cmp_point_order(const struct kdbuild *b, int i, int j, int dim)
 /* compare two points with given mode
  * the index of the point is the last tie breaker, it makes the order a strict
  * total order */
-static int cmp_points(const struct kdbuild *b, int i, int j, int mode, int dim)
+static int cmp_points(const struct kdbuild *b, int i, int j, kd_cmp_mode mode,
+                      int dim)
 {
-    int c;
+    int c = 0;
 
-    if (mode == KD_CMP_IDX)
+    switch (mode) {
+    case KD_CMP_IDX:
         return (i < j ? -1 : i > j);
-
-    if (mode == KD_CMP_DIM)
+    case KD_CMP_DIM:
         c = cmp_point_order(b, i, j, dim);
-    else {
+        break;
+    case KD_CMP_KEY:
         c = cmp_point_coords(b, i, j);
         if (!c && b->dc && b->uids[i] != b->uids[j])
             c = (b->uids[i] < b->uids[j] ? -1 : 1);
+        break;
     }
 
     if (c)
@@ -224,9 +234,9 @@ void kdtree_destroy(struct kdtree *t)
 }
 
 /* insert an item (coordinates c and uid) into the k-d tree
- * dc == 1: allow duplicate coordinates
+ * dc set: allow duplicate coordinates
  * the uid must be unique, the library cannot verify it */
-int kdtree_insert(struct kdtree *t, double *c, int uid, int dc)
+int kdtree_insert(struct kdtree *t, double *c, int uid, bool dc)
 {
     struct kdnode *nnew;
     size_t count = t->count;
@@ -255,7 +265,7 @@ int kdtree_insert(struct kdtree *t, double *c, int uid, int dc)
  * the uids array is modified in place, it contains the uids of the points
  * which are in the tree when the function returns */
 struct kdtree *kdtree_create_from_points(char ndims, const double *coords,
-                                         int *uids, int n, int dc)
+                                         int *uids, int n, bool dc)
 {
     struct kdtree *t;
     struct kdbuild b;
@@ -1095,14 +1105,14 @@ static void kdtree_update_node(struct kdtree *t, struct kdnode *n)
 
 /* check if two points are identical, i.e. they have the same coordinates
  * and, if duplicate coordinates are allowed, the same uid */
-static int kdtree_same_point(const struct kdbuild *b, int i, int j)
+static bool kdtree_same_point(const struct kdbuild *b, int i, int j)
 {
     if (cmp_point_coords(b, i, j))
-        return 0;
+        return false;
     if (b->dc && b->uids[i] != b->uids[j])
-        return 0;
+        return false;
 
-    return 1;
+    return true;
 }
 
 static void kdtree_swap(int *a, int *b)
@@ -1118,8 +1128,8 @@ static void kdtree_swap(int *a, int *b)
  * recursively, so the recursion depth is limited by the logarithm of the
  * range size
  */
-static void kdtree_sort(struct kdbuild *b, int *idx, int lo, int hi, int mode,
-                        int dim)
+static void kdtree_sort(struct kdbuild *b, int *idx, int lo, int hi,
+                        kd_cmp_mode mode, int dim)
 {
     int i;
 
@@ -1619,7 +1629,7 @@ static int kdtree_balance(struct kdtree *t, struct kdnode *r, int bmode)
  * depth of the tree
  */
 static struct kdnode *kdtree_insert2(struct kdtree *t, struct kdnode *r,
-                                     struct kdnode *nnew, int balance, int dc)
+                                     struct kdnode *nnew, int balance, bool dc)
 {
     struct kdnode *n;
     struct kdstack {

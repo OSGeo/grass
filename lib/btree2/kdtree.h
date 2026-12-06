@@ -146,7 +146,7 @@ void kdtree_clear(struct kdtree *t);
 int kdtree_insert(struct kdtree *t, /*!< k-d tree */
                   double *c,        /*!< coordinates */
                   int uid,          /*!< the point's unique id */
-                  int dc            /*!< allow duplicate coordinates */
+                  bool dc           /*!< allow duplicate coordinates */
 );
 
 /*! create a new k-d tree from an array of points
@@ -157,12 +157,13 @@ int kdtree_insert(struct kdtree *t, /*!< k-d tree */
  * faster and needs less memory.
  *
  * Points with identical coordinates are handled like kdtree_insert() does:
- * with dc = 0 only the first point of a set of points with identical
- * coordinates is added to the tree, with dc = 1 only the first point of a set
- * of points with identical coordinates and identical uid is added. With unique
- * uids, dc = 1 can therefore reject only repeated entries in the raw input
- * array which have both identical coordinates and an identical uid. Identical
- * coordinates with different uids remain distinct points.
+ * with dc = false only the first point of a set of points with identical
+ * coordinates is added to the tree, with dc = true only the first point of
+ * a set of points with identical coordinates and identical uid is added.
+ * With unique uids, dc = true can therefore reject only repeated entries
+ * in the raw input array which have both identical coordinates and an
+ * identical uid. Identical coordinates with different uids remain distinct
+ * points.
  *
  * The uid must be truly unique: no two points in the tree may share a uid,
  * independently of their coordinates. The uid is the caller's handle. It is
@@ -198,7 +199,7 @@ kdtree_create_from_points(char ndims,           /*!< number of dimensions */
                           const double *coords, /*!< coordinates */
                           int *uids,            /*!< unique ids of the points */
                           int n,                /*!< number of points */
-                          int dc /*!< allow duplicate coordinates */
+                          bool dc /*!< allow duplicate coordinates */
 );
 
 /*! remove an item from the k-d tree
