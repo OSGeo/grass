@@ -30,7 +30,7 @@ ICONDIR = os.path.join(os.getenv("GRASS_GUIRESDIR"), "icons")
 IMGDIR = os.path.join(os.getenv("GRASS_GUIRESDIR"), "images")
 SYMBDIR = os.path.join(IMGDIR, "symbols")
 
-WXPY3_MIN_VERSION = [4, 0, 0, 0]
+WXPY3_MIN_VERSION = [4, 0, 0]
 
 
 def parse_version_string(version):
