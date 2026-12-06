@@ -29,11 +29,11 @@ static int rcalls = 0;
 static int rcallsmax = 0;
 
 /* comparison modes used while building a tree from an array of points */
-enum kd_cmp_mode {
+typedef enum {
     KD_CMP_KEY = 0, /* all coordinates, then the uid if dc is set */
     KD_CMP_DIM = 1, /* coordinate of one dimension, then the uid */
     KD_CMP_IDX = 2  /* index of the point */
-};
+} kd_cmp_mode;
 
 /* context for building a tree from an array of points */
 struct kdbuild {
