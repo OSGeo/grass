@@ -60,21 +60,25 @@ jobs:
           - name: alpine
             os: alpine
             dockerfile: docker/alpine/Dockerfile
+            deps_target: build_deps
             build_args: |-
               GUI=without
           - name: debian
             os: debian
             dockerfile: docker/debian/Dockerfile
+            deps_target: build_deps
             build_args: |-
               GUI=without
           - name: ubuntu
             os: ubuntu
             dockerfile: docker/ubuntu/Dockerfile
+            deps_target: build_grass_without_gui
             build_args: |-
               GUI=without
           - name: ubuntu_wxgui
             os: ubuntu
             dockerfile: docker/ubuntu/Dockerfile
+            deps_target: build_grass_with_gui
             build_args: |-
               GUI=with
 
@@ -173,6 +177,18 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN  }}
+      # Cache only the dependency stages: GRASS layers change with every commit.
+      - name: Build and cache dependencies
+        if: ${{ !contains(fromJSON('["tag", "release"]'), github.event_name) }}
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          push: false
+          context: .
+          build-args: ${{ matrix.build_args }}
+          file: ${{ matrix.dockerfile }}
+          target: ${{ matrix.deps_target }}
+          cache-from: type=gha,scope=${{ matrix.os }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.os }}
       - name: Build and push
         id: docker_build
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
@@ -192,7 +208,6 @@ jobs:
           cache-from: >-
             ${{ !contains(fromJSON('["tag", "release"]'), github.event_name)
                 && format('type=gha,scope={0}', matrix.os) || '' }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.os }}
       - name: Image digest
         run: echo "${STEPS_DOCKER_BUILD_OUTPUTS_DIGEST}"
         env:
