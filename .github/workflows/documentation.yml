@@ -131,7 +131,7 @@ jobs:
       - wait-all:
 
       - name: ccache (do not use for release artifacts)
-        uses: hendrikmuhs/ccache-action@d62db5f07c26379fc4b4e0916f098a92573c3b03 # v1.2.23
+        uses: hendrikmuhs/ccache-action@e91f31892a1d1b8c44424b1a94c0b7f52d337168 # v1.2.26
         if: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) }}
         with:
           create-symlink: true
@@ -218,7 +218,7 @@ jobs:
       - wait: [build_doxygen]
 
       - name: Make the doxygen results available (html)
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: doxygen-site
           if-no-files-found: error
@@ -229,7 +229,7 @@ jobs:
           retention-days: 15
 
       - name: Make the doxygen results available (latex)
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: doxygen-site-latex
           if-no-files-found: error
@@ -317,7 +317,7 @@ jobs:
           rm -f "${MKDOCS_DIR}/site/libpython/sitemap.xml"
 
       - name: Make logs available
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: grass-addon-build-logs
           if-no-files-found: error
@@ -325,7 +325,7 @@ jobs:
           retention-days: 15
 
       - name: Make the result available
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mkdocs-site
           if-no-files-found: error
