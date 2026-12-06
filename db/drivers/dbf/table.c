@@ -137,7 +137,14 @@ int load_table_head(int t)
             type = DBF_INT;
             break;
         case FTDouble:
-            type = DBF_DOUBLE;
+            /* Shapelib reports numeric fields of width 10 or more as double
+             * because their values may not fit into int, but this driver
+             * writes integer columns with width 11, the width of the
+             * smallest 32-bit int including the sign. */
+            if (decimals == 0 && width <= 11)
+                type = DBF_INT;
+            else
+                type = DBF_DOUBLE;
             break;
         case FTInvalid:
             G_warning("invalid/unsupported DBFFieldType");
