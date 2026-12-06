@@ -1,13 +1,15 @@
 """Tests for the clustering algorithm step ctypes bindings
 
-Most of these functions call G_debug() internally, which needs an
-answer for the session's DEBUG variable even though none of them read or
-write a project or mapset; see conftest.py's libgis_without_session
-fixture for how that is arranged.
+I_cluster_means(), I_cluster_assign() and I_cluster_sum2() call G_debug(),
+and so do I_cluster_distinct(), through I_cluster_sum2(), and
+I_cluster_exec_allocate(), which the tests use to set up their Cluster
+struct. G_debug() needs an answer for the session's DEBUG variable even
+though none of these functions read or write a project or mapset; see
+lib/conftest.py's libgis_without_session fixture for how that is arranged.
 
-The sample data is deliberately two-band rather than one-band: every one
-of these functions loops over bands, and with a single band a loop that
-only ever handled band 0 would still produce correct results.
+The sample data is deliberately two-band rather than one-band: most of
+these functions loop over bands, and with a single band a loop that only
+ever handled band 0 would still produce correct results.
 """
 
 from ctypes import byref, c_double, c_int

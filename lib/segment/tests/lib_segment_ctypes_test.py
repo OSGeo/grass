@@ -1,33 +1,14 @@
 """Tests for the segment library ctypes bindings
 
-lib/segment stores a large matrix of fixed-size values in a file, cut into
-segments of srows by scols values, and keeps only the most recently used
-segments in memory. Segment_open() sets this up in one call. Alternatively
-Segment_format() and Segment_init() do it on a file descriptor the caller
-opened. When nseg is large enough to hold every segment, Segment_open() skips
-the file and keeps the whole matrix in memory instead.
-
-The library never touches a project, mapset or raster, so no GRASS session is
-needed. Its G_debug() and G_warning() calls still need the help of the
-fixtures in conftest.py when there is no session.
-
-Each test except the layout check checks something the library's own
-documentation states, in the doc comments of lib/segment/*.c and in
-lib/segment/segmentlib.dox. The cells hold values derived from their
-(row, col) position, so a cell stored in the wrong place is caught as well as
-a lost one.
-
-Some behavior is intentionally not exercised, because it crashes, corrupts
-memory, or returns something other than the documentation says:
-
-- Segment_open() computes the number of segments before it validates its
-  parameters: a zero srows or scols divides by zero and other non-positive
-  values can return 1 instead of -3, so the illegal-parameter test uses the
-  length.
-- Segment_release() on a segment kept entirely in memory dereferences NULL.
-- Segment_get() and Segment_put() do not check the row and column against
-  the matrix.
-- A failed seek while paging ends in G_fatal_error().
+The tests put cells and rows into matrices set up by Segment_open(), paged to
+a file or kept in memory, or by Segment_format() and Segment_init(), read them
+back, and check the documented return codes. The expectations come from the
+doc comments in lib/segment/*.c and lib/segment/segmentlib.dox, except in the
+layout check and in checking what Segment_open() does with a file that already
+exists or that it failed to set up.
+Cell values are derived from their (row, col) position, so a cell stored in
+the wrong place is caught as well as a lost one. Paths that end the process or
+corrupt memory are deliberately not exercised.
 """
 
 from ctypes import byref, create_string_buffer
@@ -100,7 +81,7 @@ def cell(row, col, length):
     rest vary with both. No byte is zero, so a copy that stops one byte short
     or skips a byte reads back differently from what was stored, instead of
     matching the zeros of a buffer that was never written. Needs a length of
-    at least 2 and a matrix smaller than 255 rows and columns.
+    at least 2 and a matrix of at most 255 rows and columns.
     """
     filler = [1 + (row * 13 + col * 7 + i) % 255 for i in range(2, length)]
     return bytes([row + 1, col + 1, *filler])
@@ -153,8 +134,8 @@ def test_every_cell_put_is_read_back_unchanged(
     open_segment, tmp_path, layout, mode
 ) -> None:
     """Segment_put() and Segment_get() are documented as random write and read
-    access to the matrix, whether Segment_open() pages it to a file or keeps
-    it in memory"""
+    access to the matrix, with no exception for when Segment_open() keeps it
+    in memory instead of paging it to a file"""
     seg = open_segment(tmp_path / "segment", *layout.geometry, nseg_for(layout, mode))
 
     put_all(seg, layout)
@@ -185,8 +166,7 @@ def test_layouts_select_the_intended_addressing_path(
     setup.c really picks the path each one is named for. A failure here means
     they no longer cover the paths they are meant to, not that the documented
     contract broke: segmentlib.dox mentions the power-of-two fast paths, but
-    the fields read here are internals of the struct, and spill is not
-    documented at all"""
+    not the fields of the struct read here"""
     seg = open_segment(tmp_path / "segment", *layout.geometry, 1)
 
     assert bool(seg.fast_adrs) == layout.fast_address
@@ -202,8 +182,8 @@ def test_open_without_a_file_name_fails(open_segment) -> None:
 
 
 def test_open_refuses_a_file_that_already_exists(open_segment, tmp_path) -> None:
-    """Segment_open() creates the file anew, so a name that is taken is
-    refused and what is there is left alone"""
+    """Segment_open() is documented to create the file anew. It refuses a
+    name that is taken, with -1, and leaves what is there alone"""
     path = tmp_path / "segment"
     path.write_bytes(b"keep me")
 
@@ -218,7 +198,9 @@ def test_open_with_an_illegal_length_fails_and_leaves_no_file(
 ) -> None:
     """Segment_open() creates the file before it validates the length, so a
     failure has to remove it again. Of the parameters, the length is the one
-    that reaches -3 for this shape, see the module docstring"""
+    that reaches -3 for this shape: Segment_open() computes the number of
+    segments before it validates its parameters, so a zero srows or scols
+    divides by zero and other non-positive values return 1 or end the process"""
     path = tmp_path / "segment"
 
     open_segment(path, 8, 8, 4, 4, length, 1, expect=-3)
