@@ -4,5 +4,5 @@ macro(set_compiler_flags)
         list(APPEND GRASS_COMPILE_DEFINITIONS _CRT_SECURE_NO_WARNINGS NOMINMAX)
     endif()
 
-    add_compile_definitions(${GRASS_COMPILE_DEFINITIONS})
+    set_property(DIRECTORY APPEND PROPERTY COMPILE_DEFINITIONS ${GRASS_COMPILE_DEFINITIONS})
 endmacro()
