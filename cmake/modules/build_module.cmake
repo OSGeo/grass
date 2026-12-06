@@ -279,7 +279,7 @@ function(build_module)
 
     target_compile_definitions(
         ${G_NAME}
-        PRIVATE "-DPACKAGE=\"${package_define}\""
+        PRIVATE ${GRASS_COMPILE_DEFINITIONS} "PACKAGE=\"${package_define}\""
     )
 
     foreach(dep ${G_DEPENDS} ${G_OPTIONAL_DEPENDS})
