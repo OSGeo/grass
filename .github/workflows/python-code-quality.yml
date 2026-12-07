@@ -37,6 +37,9 @@ jobs:
       BANDIT_VERSION: "1.9.4"
       # renovate: datasource=pypi depName=ruff
       RUFF_VERSION: "0.17.3"
+      # pipx 1.19.3 refuses to create venvs in the runner image's shared PIPX_HOME.
+      # renovate: datasource=pypi depName=pipx
+      PIPX_VERSION: "1.19.2"
 
     runs-on: ${{ matrix.os }}
     permissions:
@@ -52,6 +55,7 @@ jobs:
           echo "Pylint: ${PYLINT_VERSION}"
           echo "Bandit: ${BANDIT_VERSION}"
           echo "Ruff: ${RUFF_VERSION}"
+          echo "pipx: ${PIPX_VERSION}"
         env:
           MATRIX_OS: ${{ matrix.os }}
 
@@ -106,7 +110,7 @@ jobs:
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
           pip install --break-system-packages -r .github/workflows/optional_requirements.txt
-          pip install --break-system-packages --user pipx
+          pip install --break-system-packages --user "pipx==${PIPX_VERSION}"
           pipx ensurepath
           pipx install "flake8==${FLAKE8_VERSION}"
           pipx install "pylint==${PYLINT_VERSION}"
