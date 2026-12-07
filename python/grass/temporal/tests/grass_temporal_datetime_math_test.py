@@ -12,6 +12,7 @@ from grass.temporal.datetime_math import (
     adjust_datetime_to_granularity,
     decrement_datetime_by_string,
     increment_datetime_by_string,
+    modify_datetime,
 )
 
 
@@ -118,3 +119,21 @@ def test_increment_datetime_by_string_single_unit(increment, expected) -> None:
 def test_decrement_datetime_by_string(decrement, expected) -> None:
     start = datetime(2002, 3, 1, 12, 30, 30)
     assert decrement_datetime_by_string(start, decrement) == expected
+
+
+@pytest.mark.parametrize(
+    ("start", "months", "expected"),
+    [
+        (datetime(2001, 1, 1), -1, datetime(2000, 12, 1)),
+        (datetime(2001, 1, 1), -13, datetime(1999, 12, 1)),
+        (datetime(2001, 12, 1), -24, datetime(1999, 12, 1)),
+        (datetime(2001, 5, 1), -29, datetime(1998, 12, 1)),
+        (datetime(2001, 1, 1), -24, datetime(1999, 1, 1)),
+        (datetime(2001, 5, 1), -2, datetime(2001, 3, 1)),
+    ],
+)
+def test_modify_datetime_subtract_months_landing_on_december(
+    start, months, expected
+) -> None:
+    assert modify_datetime(start, months=months) == expected
+    assert decrement_datetime_by_string(start, f"{-months} months") == expected
