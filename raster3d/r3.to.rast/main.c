@@ -87,11 +87,7 @@ void fatal_error(void *map, int *fd, int depths, char *errorMsg)
 /* ************************************************************************* */
 void set_params(void)
 {
-    param.input = G_define_option();
-    param.input->key = "input";
-    param.input->type = TYPE_STRING;
-    param.input->required = YES;
-    param.input->gisprompt = "old,grid3,3d-raster";
+    param.input = G_define_standard_option(G_OPT_R3_INPUT);
     param.input->description =
         _("3D raster map(s) to be converted to 2D raster slices");
 
