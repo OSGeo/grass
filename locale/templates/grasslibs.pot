@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1150,11 +1150,15 @@ msgstr ""
 msgid "System not initialized. Programmer forgot to call G_gisinit()."
 msgstr ""
 
-#: ../lib/gis/home.c:37
+#: ../lib/gis/home.c:36
 msgid "Unable to determine user's home directory"
 msgstr ""
 
-#: ../lib/gis/home.c:130
+#: ../lib/gis/home.c:113
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr ""
+
+#: ../lib/gis/home.c:134
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1381,22 +1385,27 @@ msgstr ""
 msgid "This location has no description."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:30
+#: ../lib/gis/omp_threads.c:40
 msgid "Option is NULL."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:32
+#: ../lib/gis/omp_threads.c:42
 msgid "Option key is NULL."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:47
+#: ../lib/gis/omp_threads.c:53
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
+msgstr ""
+
+#: ../lib/gis/omp_threads.c:84
 #, c-format
 msgid "One thread is set up for parallel computing."
 msgid_plural "%d threads are set up for parallel computing."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../lib/gis/omp_threads.c:53
+#: ../lib/gis/omp_threads.c:90
 msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled. Only one thread will be used."
 msgstr ""
 
@@ -4101,7 +4110,7 @@ msgstr ""
 
 #: ../lib/init/grass.py:1883
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #: ../lib/init/grass.py:1897 ../python/grass/app/cli.py:122
@@ -6884,7 +6893,7 @@ msgstr ""
 msgid "Building topology from PostGIS topology schema <%s>..."
 msgstr ""
 
-#: ../lib/vector/Vlib/build_pg.c:218 ../lib/vector/Vlib/open_pg.c:1525
+#: ../lib/vector/Vlib/build_pg.c:218 ../lib/vector/Vlib/open_pg.c:1530
 #, c-format
 msgid "Inconsistency in topology: number of nodes %d (should be %d)"
 msgstr ""
@@ -8037,62 +8046,62 @@ msgstr ""
 msgid "Empty bounding box"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:793
+#: ../lib/vector/Vlib/open_pg.c:797
 #, c-format
 msgid "Inconsistency in topology: unable to read node %d"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:860
+#: ../lib/vector/Vlib/open_pg.c:864
 #, c-format
 msgid "Inconsistency in topology: node %d - unexpected feature type %d"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1033
+#: ../lib/vector/Vlib/open_pg.c:1037
 #, c-format
 msgid "Area %d without boundary detected"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1092
+#: ../lib/vector/Vlib/open_pg.c:1096
 #, c-format
 msgid "Isle %d without boundary detected"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1159
+#: ../lib/vector/Vlib/open_pg.c:1163
 msgid "Unable to get map bounding box from topology"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1166
+#: ../lib/vector/Vlib/open_pg.c:1170
 #, c-format
 msgid ""
 "Unable to parse map bounding box:\n"
 "%s"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1190
+#: ../lib/vector/Vlib/open_pg.c:1195
 #, c-format
 msgid "Different number of nodes detected (%d, %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1217 ../lib/vector/Vlib/open_pg.c:1240
+#: ../lib/vector/Vlib/open_pg.c:1222 ../lib/vector/Vlib/open_pg.c:1245
 #, c-format
 msgid "Different number of areas detected (%d, %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1415
+#: ../lib/vector/Vlib/open_pg.c:1420
 msgid "To be implemented: isles not attached in Topo-Geo-only mode"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1617
+#: ../lib/vector/Vlib/open_pg.c:1622
 #, c-format
 msgid "Inconsistency in topology: number of points %d (should be %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1670
+#: ../lib/vector/Vlib/open_pg.c:1675
 #, c-format
 msgid "Inconsistency in topology: number of lines %d (should be %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1728
+#: ../lib/vector/Vlib/open_pg.c:1733
 #, c-format
 msgid "Inconsistency in topology: number of centroids %d (should be %d)"
 msgstr ""
@@ -9052,37 +9061,37 @@ msgstr ""
 msgid "Error creating mapset: {}"
 msgstr ""
 
-#: ../python/grass/app/data.py:236
+#: ../python/grass/app/data.py:239
 #, python-brace-format
 msgid "Mapset <{mapset}> locked (attempt {try_number}), but will retry in {sleep_time:.2f} seconds..."
 msgstr ""
 
-#: ../python/grass/app/data.py:293
+#: ../python/grass/app/data.py:296
 msgid "Path '{}' doesn't exist"
 msgstr ""
 
-#: ../python/grass/app/data.py:295
+#: ../python/grass/app/data.py:298
 msgid "Path '{}' not accessible."
 msgstr ""
 
-#: ../python/grass/app/data.py:301
+#: ../python/grass/app/data.py:304
 msgid "You are not the owner of '{}'."
 msgstr ""
 
-#: ../python/grass/app/data.py:316
+#: ../python/grass/app/data.py:319
 #, python-brace-format
 msgid "File {file} owned by {user} found."
 msgstr ""
 
-#: ../python/grass/app/data.py:321
+#: ../python/grass/app/data.py:324
 msgid "On the command line, you can force GRASS to start by using the -f flag."
 msgstr ""
 
-#: ../python/grass/app/data.py:324
+#: ../python/grass/app/data.py:327
 msgid "In Python, you can start a session with force_unlock=True."
 msgstr ""
 
-#: ../python/grass/app/data.py:327
+#: ../python/grass/app/data.py:330
 #, python-brace-format
 msgid ""
 "Selected mapset is currently being used by another GRASS session. {lock_info} Concurrent access to a mapset is not allowed. However, you can either use another mapset within the same project or remove the lock if you are sure that no other session is active.\n"
@@ -9091,12 +9100,12 @@ msgid ""
 "Make sure you have sufficient access permissions to remove the lock file. You may want to use a process manager to check that no other process is using the mapset."
 msgstr ""
 
-#: ../python/grass/app/data.py:344
+#: ../python/grass/app/data.py:347
 #, python-brace-format
 msgid "Removing lock in the selected mapset: {lock_info}"
 msgstr ""
 
-#: ../python/grass/app/data.py:351
+#: ../python/grass/app/data.py:354
 #, python-brace-format
 msgid ""
 "Unable to properly access lock file '{name}' or run the lock program.\n"
@@ -9427,15 +9436,15 @@ msgstr ""
 msgid "Map <{}> not found in current mapset"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:491
+#: ../python/grass/pygrass/modules/grid/grid.py:494
 msgid "Parameter patch_backend must be 'r.patch' or 'RasterRow'"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:495
+#: ../python/grass/pygrass/modules/grid/grid.py:498
 msgid "Patching backend 'r.patch' doesn't work for overlap > 0"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:691
+#: ../python/grass/pygrass/modules/grid/grid.py:690
 msgid "Execution of subprocesses was not successful"
 msgstr ""
 
@@ -9598,21 +9607,21 @@ msgstr ""
 msgid "Unable to list mapsets"
 msgstr ""
 
-#: ../python/grass/script/core.py:2325
+#: ../python/grass/script/core.py:2340
 #, python-brace-format
 msgid "Debug level {0}"
 msgstr ""
 
-#: ../python/grass/script/core.py:2332
+#: ../python/grass/script/core.py:2347
 msgid "WARNING: Ignoring unsupported debug level (must be >=0 and <=5): {}\n"
 msgstr ""
 
-#: ../python/grass/script/core.py:2355
+#: ../python/grass/script/core.py:2370
 #, python-format
 msgid "Illegal filename <%s>. Cannot be 'NULL' or start with '.'."
 msgstr ""
 
-#: ../python/grass/script/core.py:2362
+#: ../python/grass/script/core.py:2377
 #, python-format
 msgid "Illegal filename <%(s)s>. <%(il)s> not allowed.\n"
 msgstr ""
@@ -10230,49 +10239,50 @@ msgstr ""
 msgid "Unable to parse time string: %s"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:156
+#: ../python/grass/temporal/extract.py:155
 msgid "You need to specify the base name of new created maps"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:186
+#: ../python/grass/temporal/extract.py:185
 #: ../python/grass/temporal/list_stds.py:516
 #, python-brace-format
 msgid "Nothing found in the database for space time dataset <{name}> (type: {element_type}): {detail}"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:193
+#: ../python/grass/temporal/extract.py:192
 #: ../python/grass/temporal/list_stds.py:523
 msgid "Dataset is empty or where clause is too constrained or incorrect"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:197
+#: ../python/grass/temporal/extract.py:196
 #: ../python/grass/temporal/list_stds.py:527
 msgid "Dataset is empty"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:256
-#: ../python/grass/temporal/mapcalc.py:283
+#: ../python/grass/temporal/extract.py:255
+#: ../python/grass/temporal/mapcalc.py:280
 #: ../python/grass/temporal/open_stds.py:333
 #, python-format
 msgid "Map <%s> is already in temporal database, use overwrite flag to overwrite"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:265
+#: ../python/grass/temporal/extract.py:264
 #, python-format
 msgid "Applying r.mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:268
+#: ../python/grass/temporal/extract.py:275
 #, python-format
 msgid "Applying r3.mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:271
+#: ../python/grass/temporal/extract.py:287
 #, python-format
 msgid "Applying v.extract where statement: \"%s\""
 msgstr ""
 
 #: ../python/grass/temporal/extract.py:312
+#: ../python/grass/temporal/extract.py:325
 msgid "Error in computation process"
 msgstr ""
 
@@ -10303,44 +10313,45 @@ msgstr ""
 msgid "Empty entry in map list, this should not happen"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:137
+#: ../python/grass/temporal/mapcalc.py:134
 msgid "Starting spatio-temporal sampling..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:139
+#: ../python/grass/temporal/mapcalc.py:136
 msgid "Starting temporal sampling..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:157
+#: ../python/grass/temporal/mapcalc.py:154
 msgid "No samples found for map calculation"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:186
+#: ../python/grass/temporal/mapcalc.py:183
 msgid "Found more than a single map in a sample granule. Only the first map is used for computation. Use t.rast.aggregate.ds to create synchronous raster datasets."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:210
+#: ../python/grass/temporal/mapcalc.py:207
 msgid "No maps registered in input dataset <{}>"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:230
+#: ../python/grass/temporal/mapcalc.py:227
 msgid "Starting mapcalc computation..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:309
+#: ../python/grass/temporal/mapcalc.py:306
 #, python-format
 msgid "Apply mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:329
+#: ../python/grass/temporal/mapcalc.py:339
+#: ../python/grass/temporal/mapcalc.py:349
 msgid "Error while mapcalc computation"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:335
+#: ../python/grass/temporal/mapcalc.py:352
 msgid "Starting map registration in temporal database..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:389
+#: ../python/grass/temporal/mapcalc.py:406
 msgid "Removing {}/{} ({}%) maps because empty..."
 msgstr ""
 

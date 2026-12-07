@@ -96,9 +96,12 @@ TMPGISRC = demolocation/.grassrc$(GRASS_VERSION_MAJOR)$(GRASS_VERSION_MINOR)
 PLATMAKE = include/Make/Platform.make
 GRASSMAKE = include/Make/Grass.make
 RESOURCE_PATHS = etc/python/grass/app/resource_paths.py
+# Building the documentation site leaves a cache of the site generator there,
+# which is not part of the installation.
+MKDOCS_CACHE = docs/mkdocs/.cache
 
 real-install: | $(DESTDIR) $(DESTDIR)$(INST_DIR) $(DESTDIR)$(UNIX_BIN)
-	-tar cBCf $(GISBASE) - . | tar xBCf $(DESTDIR)$(INST_DIR) - 2>/dev/null
+	-tar cBCf $(GISBASE) - --exclude=./$(MKDOCS_CACHE) . | tar xBCf $(DESTDIR)$(INST_DIR) - 2>/dev/null
 	-rm $(DESTDIR)$(INST_DIR)/$(GRASS_NAME).tmp
 	-rm $(DESTDIR)$(INST_DIR)/$(RESOURCE_PATHS)
 	$(MAKE) $(STARTUP)
@@ -159,7 +162,7 @@ $(DESTDIR)$(INST_DIR)/$(RESOURCE_PATHS): $(ARCH_DISTDIR)/resource_paths.py
 	-e 's#'@GRASS_ETCBINDIR@'#etc#' \
 	-e 's#'@GRASS_ETCDIR@'#etc#' \
 	-e 's#'@GRASS_FONTSDIR@'#fonts#' \
-	-e 's#'@GRASS_GRAPHICSDIR@'#docs/html#' \
+	-e 's#'@GRASS_GRAPHICSDIR@'#gui/images#' \
 	-e 's#'@GRASS_GUIRESDIR@'#gui#' \
 	-e 's#'@GRASS_GUISCRIPTDIR@'#gui/scripts#' \
 	-e 's#'@GRASS_GUIWXDIR@'#gui/wxpython#' \
@@ -212,7 +215,7 @@ endif
 BINDISTNAME = grass-$(GRASS_VERSION_NUMBER)-$(ARCH)-$(DATE)
 
 real-bindist:
-	-tar cCBf $(ARCH_DISTDIR) - $(BIN_DIST_FILES) | gzip -fc > $(BINDISTNAME).tar.gz
+	-tar cCBf $(ARCH_DISTDIR) - --exclude=$(MKDOCS_CACHE) $(BIN_DIST_FILES) | gzip -fc > $(BINDISTNAME).tar.gz
 	-size=`ls -l $(BINDISTNAME).tar.gz | awk '{print $$5}'`; \
 	    sed -e "s/BIN_DIST_VERSION/$(GRASS_VERSION_NUMBER)-$(ARCH)-$(DATE)/" \
 	    -e "s/GRASSPRG_NAME/$(GRASS_NAME)/" \
