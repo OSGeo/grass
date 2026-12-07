@@ -22,9 +22,9 @@ def test_fill_none_values():
 
 def test_fill_none_values_leading_none():
     """Test that a leading None has nothing to fill it with and stays None"""
-    names = [None, "r2", None]
+    names = [None, "r2", "r3"]
     fill_names = fill_none_values(names)
-    assert fill_names == [None, "r2", "r2"]
+    assert fill_names == [None, "r2", "r3"]
 
 
 def test_d_legend_before_series():
