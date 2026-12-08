@@ -79,9 +79,8 @@ int G_recursive_copy(const char *src, const char *dst)
         ssize_t len, len2;
         struct stat dst_sb;
 
-        /* dst needs its own buffer: the mode of src is used below, and a
-         * failed stat leaves the buffer unspecified (the UCRT used by MSVC
-         * zeroes it). */
+        /* dst needs its own buffer so that sb keeps the mode of src, which is
+         * used below to create dst */
         if (G_lstat(dst, &dst_sb) == 0 && S_ISDIR(dst_sb.st_mode)) {
             char path[GPATH_MAX];
             const char *p = strrchr(src, '/');
