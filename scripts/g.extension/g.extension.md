@@ -121,13 +121,22 @@ by setting `ADDONS_BASE_URL`. The setting affects both the addon listing and the
 install download URL, so listing and install then always come from the same
 place.
 
-The alternative server must host the precompiled addon ZIPs in the directory
-layout `{base}/grass{MM}/addons/grass-{M.M.P}/` (for example
-`.../grass85/addons/grass-8.5.0/`), one ZIP per extension, together with a
-`modules.xml` file listing them in that same directory (and a `toolboxes.xml`
-file if toolbox operations with `-t` are to be used). Note that this layout
-differs from the one of the GRASS project server, so a copy of that server
-cannot be used as an alternative server as it is.
+The base URL may point at any of these directories, which *g.extension* tries
+in this order, using the first one where the file it needs exists:
+
+- a directory with one subdirectory per platform (`osgeo4w-x86_64`), each
+  with one subdirectory per GRASS version; this is the layout of the GRASS
+  project server under `https://grass.osgeo.org/addons/grass8/binaries`, so a
+  copy of that directory can be used as an alternative server,
+- a directory with one subdirectory per GRASS version, named by the version
+  (`8.5.0`, or `8.6.0dev` for a development version),
+- the directory with the files itself.
+
+The directory with the files holds the precompiled addon ZIPs, one per
+extension, and a `modules.xml` file listing them (and a `toolboxes.xml` file
+if toolbox operations with **-t** are to be used), for example
+`{base}/8.5.0/r.tpi.zip` and `{base}/8.5.0/modules.xml` on a server with one
+directory per version.
 
 The setting can be applied in two ways:
 
@@ -151,7 +160,8 @@ g.gisenv unset=ADDONS_BASE_URL
 
 Alternative servers are:
 
-- <https://ecodiv.earth/share/AddonServer> (Python extensions only)
+- <https://ecodiv.earth/share/AddonServer> (Python extensions only; point the
+  base URL at the directory for the GRASS version in use)
 
 Note that the settings explained in this section are honoured on
 MS-Windows only; on Linux/macOS they have no effect.
@@ -181,7 +191,7 @@ server.
 
 ```sh
 # Point at the alternative server (persists across GRASS sessions)
-g.gisenv set="ADDONS_BASE_URL=https://ecodiv.earth/share/AddonServer"
+g.gisenv set="ADDONS_BASE_URL=https://addons.example.org/grass"
 
 # List what the alternative server provides
 g.extension -l
@@ -197,7 +207,7 @@ For a one-off shell session, set the environment variable instead:
 
 ```sh
 # cmd.exe
-set GRASS_ADDONS_BASE_URL=https://ecodiv.earth/share/AddonServer
+set GRASS_ADDONS_BASE_URL=https://addons.example.org/grass
 g.extension extension=r.tpi
 ```
 
@@ -314,9 +324,8 @@ for Python scripts should be implemented), so *g.extension* installs
 precompiled binaries. These come from the GRASS project server by
 default, but the server can be redirected to an alternative host that
 provides precompiled addon ZIPs together with a `modules.xml` listing
-(and a `toolboxes.xml` for `-t`) in the layout
-`{base}/grass{MM}/addons/grass-{M.M.P}/`. See *Using an alternative
-addon server* for details.
+(and a `toolboxes.xml` for **-t**). See *Using an alternative addon
+server* for the supported layouts.
 
 ## TROUBLESHOOTING
 

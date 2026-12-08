@@ -180,6 +180,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0",
 }
 GIT_URL = "https://github.com/OSGeo/grass-addons/"
+ADDONS_SERVER_URL = "https://grass.osgeo.org/addons"
 
 # MAKE command
 # GRASS Makefile are type of GNU Make and not BSD Make
@@ -493,6 +494,23 @@ def urlopen(url, *args, **kwargs):
     """
     request = urlrequest.Request(url, headers=HEADERS)
     return urlrequest.urlopen(request, *args, **kwargs)
+
+
+def url_error(url):
+    """Return None when a HEAD request for the URL succeeds, else the error
+
+    The error (e.g. 404) is returned rather than interpreted, because what it
+    means depends on the server, e.g. some answer 403 for a missing file.
+    A server which cannot be reached at all ends the program.
+    """
+    request = urlrequest.Request(url, headers=HEADERS, method="HEAD")
+    try:
+        urlrequest.urlopen(request).close()
+    except HTTPError as error:
+        return error
+    except URLError as error:
+        gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
+    return None
 
 
 def get_version_branch(major_version):
@@ -1609,38 +1627,55 @@ def get_addons_base_url_override():
     value = os.environ.get("GRASS_ADDONS_BASE_URL") or gs.gisenv().get(
         "ADDONS_BASE_URL"
     )
-    return value.rstrip("/") if value else None
+    if not value:
+        return None
+    if urlparse(value).scheme not in {"http", "https"}:
+        gs.fatal(
+            _("Addon server URL <{}> must start with http:// or https://").format(value)
+        )
+    return value.rstrip("/")
 
 
-def addons_server_url(base):
-    """Build the versioned addon directory URL under server root *base*.
+def windows_addons_directory(file_name):
+    """Return URL of the directory with precompiled addons for MS-Windows.
 
-    This is the layout of an alternative addon server. For the official
-    server, see :func:`official_windows_addons_url`.
+    The directory is named by the GRASS version, e.g. ``8.6.0dev``, and holds
+    one ZIP file per addon. On the GRASS project server, it is under the
+    directory for the platform the addons are compiled for, which is the
+    distribution and the CPU architecture, e.g.
+    ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0dev``.
 
-    *base* must have no trailing slash; the result has none either, so a file
-    name is appended with a single separator (e.g. ``f"{url}/{name}.zip"``).
+    The base URL of an alternative server (see
+    :func:`get_addons_base_url_override`) may point at the directory with the
+    platform directories (a copy of the project server), at the directory
+    with the version directories, or at the directory with the files itself.
+    The first of these which has *file_name* (the file about to be used, e.g.
+    ``modules.xml`` or the ZIP file of an addon) is returned, or the program
+    ends when none has it.
+
+    The result has no trailing slash, so a file name is appended with a single
+    separator (e.g. ``f"{url}/{name}.zip"``).
     """
-    return (
-        f"{base}/grass{VERSION[0]}{VERSION[1]}/addons/"
-        f"grass-{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
-    )
-
-
-def official_windows_addons_url():
-    """Return URL of the directory with the official addons for MS-Windows.
-
-    The addons are compiled for each GRASS version and platform, which is
-    the distribution and the CPU architecture GRASS is compiled for, e.g.
-    ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0``.
-    The result has no trailing slash.
-    """
-    # The directory is named by the first part of the build platform
+    # The platform directory is named by the first part of the build platform
     # (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
-    arch = BUILD_PLATFORM.split("-")[0]
-    return (
-        f"https://grass.osgeo.org/addons/grass{VERSION[0]}/binaries/"
-        f"osgeo4w-{arch}/{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
+    platform = f"osgeo4w-{BUILD_PLATFORM.split('-')[0]}"
+    version = f"{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
+    base = get_addons_base_url_override()
+    if not base:
+        return f"{ADDONS_SERVER_URL}/grass{VERSION[0]}/binaries/{platform}/{version}"
+
+    tried = []
+    for directory in (f"{base}/{platform}/{version}", f"{base}/{version}", base):
+        url = f"{directory}/{file_name}"
+        error = url_error(url)
+        if error is None:
+            gs.verbose(_("Using addon server directory <{}>").format(directory))
+            return directory
+        tried.append(f"{url} ({error})")
+    gs.fatal(
+        _(
+            "File <{file}> not found on the addon server <{base}>, tried:\n{urls}"
+        ).format(file=file_name, base=base, urls="\n".join(tried))
     )
 
 
@@ -1663,9 +1698,7 @@ def install_extension_win(name, url=None):
             )
         zip_url = url
     else:
-        base = get_addons_base_url_override()
-        directory = addons_server_url(base) if base else official_windows_addons_url()
-        zip_url = f"{directory}/{name}.zip"
+        zip_url = f"{windows_addons_directory(f'{name}.zip')}/{name}.zip"
 
     # resolve ZIP URL
     source, url = resolve_source_code(url=zip_url)
@@ -2658,19 +2691,17 @@ def resolve_xmlurl_prefix(url, source=None):
     """
     gs.debug("resolve_xmlurl_prefix(url={0}, source={1})".format(url, source))
     if source in {"official", "official_fork"}:
-        # On MS-Windows, the user can redirect both listing and install
-        # to a custom addon server via the ADDONS_BASE_URL gisenv setting or
-        # the GRASS_ADDONS_BASE_URL env var.
-        # This is only implemented for MS-Windows, so setting this env var
-        # or setting does do anything on other systems.
-        override = get_addons_base_url_override() if sys.platform == "win32" else None
-        if override:
-            url = addons_server_url(override) + "/"
+        # Use the pregenerated modules XML file from the server.
+        if sys.platform == "win32" and get_addons_base_url_override():
+            # On MS-Windows, the user can redirect both listing and install
+            # to an alternative addon server, which lists its addons next to
+            # the ZIP files. The redirection is not implemented for other
+            # systems, where the setting does nothing.
+            url = windows_addons_directory("modules.xml") + "/"
         else:
-            # use pregenerated modules XML file
             # Define branch to fetch from (latest or current version)
             version_branch = get_version_branch(VERSION[0])
-            url = "https://grass.osgeo.org/addons/{}/".format(version_branch)
+            url = f"{ADDONS_SERVER_URL}/{version_branch}/"
     # else try to get extensions XMl from SVN repository (provided URL)
     # the exact action depends on subsequent code (somewhere)
 
