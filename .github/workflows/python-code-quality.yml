@@ -73,7 +73,7 @@ jobs:
         run: python -m pip install --break-system-packages --upgrade pip
 
       - name: Install Ruff
-        timeout-minutes: 2
+        timeout-minutes: 5
         run: pip install --break-system-packages "ruff==${RUFF_VERSION}"
       - name: Run Ruff (output annotations on fixable errors)
         run: ruff check --output-format=github . --unsafe-fixes
