@@ -45,6 +45,7 @@ def session(tmp_path_factory):
             output="points",
             format="point",
             separator="pipe",
+            flags="t",
         )
 
         # Single straight line from (0,0) to (100,100) without an attribute table.
