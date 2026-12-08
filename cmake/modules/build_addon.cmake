@@ -270,10 +270,9 @@ function(_build_addon)
             set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${G_RUNTIME_OUTPUT_DIR})
         endif()
 
-        add_compile_definitions(PACKAGE="grassmods")
-
         add_executable(${G_NAME} ${G_SOURCES})
         add_dependencies(${G_NAME} ${G_GRASSLIBS} ${G_DEPENDS})
+        target_compile_definitions(${G_NAME} PRIVATE PACKAGE="grassmods")
 
         foreach(G_DEPEND ${G_DEPENDS})
             if(NOT TARGET ${G_DEPEND})

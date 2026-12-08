@@ -1091,6 +1091,22 @@ the stdout stream as follows:
       fflush(stdout) /* always required when using fprintf(stdout, ...). */
 ```
 
+#### OpenMP loops
+
+Declare the loop variable of an OpenMP `for` loop before the loop, not in the
+`for` statement. MSVC compiles OpenMP in C only with the variable assigned
+there, so `for (int i = 0; ...)` after `#pragma omp parallel for` breaks the
+Windows build:
+
+```c
+    int i;
+
+#pragma omp parallel for
+    for (i = 0; i < n; i++) {
+        ...
+    }
+```
+
 #### Header section
 
 Add a header section to file main.c of your tool and make sure you include the
