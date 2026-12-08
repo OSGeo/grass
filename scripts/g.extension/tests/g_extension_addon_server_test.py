@@ -1,7 +1,7 @@
 """Test finding the precompiled addons for MS-Windows on an alternative server
 
-The function under test only builds and checks URLs, so the test runs on
-every platform against a local HTTP server.
+The functions under test only build and check URLs, so the test runs on
+every platform against a local HTTP server and against a file:// URL.
 """
 
 import functools
@@ -59,14 +59,17 @@ def g_extension(session):
     return module
 
 
-@pytest.fixture(scope="module")
-def server(tmp_path_factory):
-    """URL of a local server with the three supported layouts"""
+@pytest.fixture(scope="module", params=["http", "file"])
+def server(request, tmp_path_factory):
+    """URL of a server with the three supported layouts, over HTTP or file://"""
     root = tmp_path_factory.mktemp("addon_server")
     for directory in LAYOUTS.values():
         (root / directory).mkdir(parents=True)
         (root / directory / "modules.xml").write_text("<addons/>")
         (root / directory / "r.tpi.zip").write_bytes(b"")
+    if request.param == "file":
+        yield root.as_uri()
+        return
     handler = functools.partial(
         http.server.SimpleHTTPRequestHandler, directory=str(root)
     )
@@ -78,36 +81,50 @@ def server(tmp_path_factory):
 
 
 @pytest.mark.parametrize(("base", "directory"), LAYOUTS.items())
-@pytest.mark.parametrize("file_name", ["r.tpi.zip", "modules.xml"])
-def test_layouts(g_extension, server, monkeypatch, base, directory, file_name):
+def test_layouts(g_extension, server, monkeypatch, base, directory):
     """Each layout is found with and without a trailing slash in the base"""
     for suffix in ["", "/"]:
         monkeypatch.setenv("GRASS_ADDONS_BASE_URL", f"{server}/{base}{suffix}")
-        found = g_extension.windows_addons_directory(file_name)
-        assert found == f"{server}/{directory}"
+        assert g_extension.windows_addons_directory() == f"{server}/{directory}"
 
 
-def test_missing_file(g_extension, server, monkeypatch):
-    """A file in none of the layouts ends with an error naming the URLs tried"""
+def test_zip_url(g_extension, server, monkeypatch):
+    """The ZIP comes from the directory with the list, a missing one is an error"""
     monkeypatch.setenv("GRASS_ADDONS_BASE_URL", f"{server}/version")
+    directory = f"{server}/{LAYOUTS['version']}"
+    assert g_extension.windows_addon_zip_url("r.tpi") == f"{directory}/r.tpi.zip"
     previous = gs.set_raise_on_error(True)
     try:
-        with pytest.raises(ScriptError) as error:
-            g_extension.windows_addons_directory("r.missing.zip")
+        with pytest.raises(ScriptError, match="not on the addon server") as error:
+            g_extension.windows_addon_zip_url("r.missing")
+    finally:
+        gs.set_raise_on_error(previous)
+    assert f"{directory}/r.missing.zip" in str(error.value)
+
+
+def test_no_listing(g_extension, server, monkeypatch):
+    """A base without the list in any layout ends with an error naming the URLs"""
+    monkeypatch.setenv("GRASS_ADDONS_BASE_URL", f"{server}/missing")
+    previous = gs.set_raise_on_error(True)
+    try:
+        with pytest.raises(ScriptError, match=r"modules\.xml") as error:
+            g_extension.windows_addons_directory()
     finally:
         gs.set_raise_on_error(previous)
     for directory in [f"{PLATFORM}/{VERSION}", VERSION, ""]:
-        url = f"{server}/version/{directory}".rstrip("/") + "/r.missing.zip"
-        assert f"{url} (HTTP Error 404" in str(error.value)
+        url = f"{server}/missing/{directory}".rstrip("/") + "/modules.xml"
+        assert url in str(error.value)
+        if server.startswith("http"):
+            assert f"{url} (HTTP Error 404" in str(error.value)
 
 
 def test_base_url_without_scheme(g_extension, monkeypatch):
-    """A base URL without http:// or https:// is reported, not probed"""
+    """A base URL without a scheme is reported, not probed"""
     monkeypatch.setenv("GRASS_ADDONS_BASE_URL", "addons.example.org/addons")
     previous = gs.set_raise_on_error(True)
     try:
         with pytest.raises(ScriptError, match="https://"):
-            g_extension.windows_addons_directory("r.tpi.zip")
+            g_extension.windows_addons_directory()
     finally:
         gs.set_raise_on_error(previous)
 
@@ -117,6 +134,6 @@ def test_default_server(g_extension, monkeypatch):
     monkeypatch.delenv("GRASS_ADDONS_BASE_URL", raising=False)
     monkeypatch.setattr(gs, "gisenv", lambda *args, **kwargs: {})
     assert (
-        g_extension.windows_addons_directory("r.tpi.zip")
+        g_extension.windows_addons_directory()
         == f"https://grass.osgeo.org/addons/grass8/binaries/{PLATFORM}/{VERSION}"
     )

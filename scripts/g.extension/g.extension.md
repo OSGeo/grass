@@ -122,7 +122,8 @@ install download URL, so listing and install then always come from the same
 place.
 
 The base URL may point at any of these directories, which *g.extension* tries
-in this order, using the first one where the file it needs exists:
+in this order, using the first one which has the `modules.xml` file (the addon
+ZIPs are then taken from the same directory):
 
 - a directory with one subdirectory per platform (`osgeo4w-x86_64`), each
   with one subdirectory per GRASS version; this is the layout of the GRASS
@@ -136,7 +137,8 @@ The directory with the files holds the precompiled addon ZIPs, one per
 extension, and a `modules.xml` file listing them (and a `toolboxes.xml` file
 if toolbox operations with **-t** are to be used), for example
 `{base}/8.5.0/r.tpi.zip` and `{base}/8.5.0/modules.xml` on a server with one
-directory per version.
+directory per version. The server can also be a local directory or a mapped
+network drive given as a `file://` URL, for example `file:///D:/grass-addons`.
 
 The setting can be applied in two ways:
 

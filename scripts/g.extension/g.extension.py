@@ -153,6 +153,7 @@ import tempfile
 import json
 import xml.etree.ElementTree as ET
 from functools import partial
+from http.client import HTTPException
 from pathlib import Path
 from subprocess import PIPE
 from urllib import request as urlrequest
@@ -497,18 +498,22 @@ def urlopen(url, *args, **kwargs):
 
 
 def url_error(url):
-    """Return None when a HEAD request for the URL succeeds, else the error
+    """Return None when the file at the URL can be opened, else the error
 
-    The error (e.g. 404) is returned rather than interpreted, because what it
-    means depends on the server, e.g. some answer 403 for a missing file.
-    A server which cannot be reached at all ends the program.
+    The file is requested with GET, because some servers reject HEAD, and the
+    response is closed without reading it. An HTTP error (e.g. 404) is
+    returned rather than interpreted, because what it means depends on the
+    server, e.g. some answer 403 for a missing file. A missing file under a
+    file:// URL is returned as well. A server which cannot be reached, does
+    not answer in time, or a malformed URL ends the program.
     """
-    request = urlrequest.Request(url, headers=HEADERS, method="HEAD")
     try:
-        urlrequest.urlopen(request).close()
+        urlopen(url, timeout=30).close()
     except HTTPError as error:
         return error
-    except URLError as error:
+    except (OSError, HTTPException, ValueError) as error:
+        if isinstance(error, URLError) and isinstance(error.reason, FileNotFoundError):
+            return error
         gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
     return None
 
@@ -1622,36 +1627,40 @@ def get_addons_base_url_override():
          Persists across GRASS sessions and is settable from inside GRASS
          (including the GUI variables panel).
 
-    Any trailing slash is removed. Returns None when neither is set.
+    The URL may use http, https, or file (a local directory or a network
+    drive). Any trailing slash is removed. Returns None when neither is set.
     """
     value = os.environ.get("GRASS_ADDONS_BASE_URL") or gs.gisenv().get(
         "ADDONS_BASE_URL"
     )
     if not value:
         return None
-    if urlparse(value).scheme not in {"http", "https"}:
+    if urlparse(value).scheme not in {"http", "https", "file"}:
         gs.fatal(
-            _("Addon server URL <{}> must start with http:// or https://").format(value)
+            _(
+                "Addon server URL <{}> must start with http://, https:// or file://"
+            ).format(value)
         )
     return value.rstrip("/")
 
 
-def windows_addons_directory(file_name):
+def windows_addons_directory():
     """Return URL of the directory with precompiled addons for MS-Windows.
 
     The directory is named by the GRASS version, e.g. ``8.6.0dev``, and holds
-    one ZIP file per addon. On the GRASS project server, it is under the
-    directory for the platform the addons are compiled for, which is the
-    distribution and the CPU architecture, e.g.
+    one ZIP file per addon and the list of addons, ``modules.xml``. On the
+    GRASS project server, it is under the directory for the platform the
+    addons are compiled for, which is the distribution and the CPU
+    architecture, e.g.
     ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0dev``.
 
     The base URL of an alternative server (see
     :func:`get_addons_base_url_override`) may point at the directory with the
     platform directories (a copy of the project server), at the directory
     with the version directories, or at the directory with the files itself.
-    The first of these which has *file_name* (the file about to be used, e.g.
-    ``modules.xml`` or the ZIP file of an addon) is returned, or the program
-    ends when none has it.
+    The first of these which has ``modules.xml`` is returned, or the program
+    ends when none has it. The directory is chosen by the list, not by the
+    file about to be used, so that listing and install use the same one.
 
     The result has no trailing slash, so a file name is appended with a single
     separator (e.g. ``f"{url}/{name}.zip"``).
@@ -1666,7 +1675,7 @@ def windows_addons_directory(file_name):
 
     tried = []
     for directory in (f"{base}/{platform}/{version}", f"{base}/{version}", base):
-        url = f"{directory}/{file_name}"
+        url = f"{directory}/modules.xml"
         error = url_error(url)
         if error is None:
             gs.verbose(_("Using addon server directory <{}>").format(directory))
@@ -1674,9 +1683,27 @@ def windows_addons_directory(file_name):
         tried.append(f"{url} ({error})")
     gs.fatal(
         _(
-            "File <{file}> not found on the addon server <{base}>, tried:\n{urls}"
-        ).format(file=file_name, base=base, urls="\n".join(tried))
+            "The addon server <{base}> has no list of addons (modules.xml)"
+            " in any of the supported layouts, tried:\n{urls}"
+        ).format(base=base, urls="\n".join(tried))
     )
+
+
+def windows_addon_zip_url(name):
+    """Return URL of the ZIP file of the addon on the server for MS-Windows
+
+    The program ends when the server does not have the file, so that the
+    error names the addon, the URL tried and the answer of the server.
+    """
+    url = f"{windows_addons_directory()}/{name}.zip"
+    error = url_error(url)
+    if error is not None:
+        gs.fatal(
+            _(
+                "Addon <{name}> is not on the addon server, <{url}> gives: {error}"
+            ).format(name=name, url=url, error=error)
+        )
+    return url
 
 
 def install_extension_win(name, url=None):
@@ -1698,7 +1725,7 @@ def install_extension_win(name, url=None):
             )
         zip_url = url
     else:
-        zip_url = f"{windows_addons_directory(f'{name}.zip')}/{name}.zip"
+        zip_url = windows_addon_zip_url(name)
 
     # resolve ZIP URL
     source, url = resolve_source_code(url=zip_url)
@@ -2697,7 +2724,7 @@ def resolve_xmlurl_prefix(url, source=None):
             # to an alternative addon server, which lists its addons next to
             # the ZIP files. The redirection is not implemented for other
             # systems, where the setting does nothing.
-            url = windows_addons_directory("modules.xml") + "/"
+            url = windows_addons_directory() + "/"
         else:
             # Define branch to fetch from (latest or current version)
             version_branch = get_version_branch(VERSION[0])
@@ -2896,9 +2923,11 @@ def resolve_source_code(url=None, name=None, branch=None, fork=False):
     if not url or url == GIT_URL:
         return "official", GIT_URL
 
+    # A file:// URL is handled as the local path it names (which may start
+    # with a drive letter on MS-Windows).
+    if url.startswith("file://"):
+        url = urlrequest.url2pathname(urlparse(url).path)
     # Check if URL can be found
-    # Catch corner case if local URL is given starting with file://
-    url = url[6:] if url.startswith("file://") else url
     validate_url(url)
 
     # Return validated URL for official fork
