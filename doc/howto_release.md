@@ -168,15 +168,27 @@ Generate a draft of release notes using a script. The script needs to be
 run from the top directory and will expect its configuration files
 to be in the _utils_ directory.
 
+The script needs the branch, the previous version (a tag) to compare against,
+and the new version. The examples below take the branch from the current
+checkout and the new version from the `$VERSION` variable created above.
+The previous version is determined from the existing tags and differs for
+each case, so check it before generating the notes:
+
+```bash
+echo "$PREVIOUS"
+```
+
 #### First RC of a major and minor releases
 
 For a first RC of a major (X.y.z) and minor (x.Y.z) release, the GitHub API gives
 good results for the first release candidate because it contains contributor handles
-and can identify new contributors, so use with the _api_ backend, e.g.:
+and can identify new contributors, so use the _api_ backend. The notes are
+relative to the first release of the previous series (e.g., 8.3.0 for 8.4.0RC1),
+which is the latest x.y.0 tag at this point:
 
 ```bash
-python ./utils/generate_release_notes.py api $(git rev-parse --abbrev-ref HEAD) 8.3.0 $VERSION
-
+PREVIOUS=$(git tag --list --sort=-v:refname "[0-9]*.[0-9]*.0" | head -n 1)
+python ./utils/generate_release_notes.py api $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
 ```
 
 Note that new contributors are the unknown authors, so update the authors,
@@ -187,19 +199,23 @@ output of the script.
 
 For micro releases (x.y.Z), GitHub API does not give good results because it uses
 PRs while the backports are usually direct commits without PRs (cherry-picks).
-The _git log_ command operates on commits, so use the _log_ backend:
+The _git log_ command operates on commits, so use the _log_ backend. The notes
+are relative to the previous final release on the branch (e.g., 8.4.1 for 8.4.2):
 
 ```bash
-python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) 8.4.1 $VERSION
+PREVIOUS=$(git describe --tags --abbrev=0 --exclude "*RC*" "$TAG^")
+python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
 ```
 
 #### Between RCs and from last RC to final release
 
 In between RCs and between last RC and final release, the _log_ backend is useful
-for showing updates since the last RC:
+for showing updates since the last RC, which is the previous tag on the branch
+(e.g., 8.4.0RC1 for 8.4.0RC2):
 
 ```bash
-python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) 8.4.0RC1 $VERSION
+PREVIOUS=$(git describe --tags --abbrev=0 "$TAG^")
+python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
 ```
 
 #### Edit the release notes
@@ -213,7 +229,7 @@ one. Additionally, a _Highlights_ section needs to be added on top with manually
 identified new major features for major and minor releases. For all releases, a
 _Major_ section may need to be added showing critical fixes or breaking changes
 if there are any. Similarly, an _Errata_ section should be added when
-numerical results changed due to a fix of an computational issue.
+numerical results changed due to a fix of a computational issue.
 
 ### Modify the release draft
 
@@ -270,7 +286,7 @@ git push upstream
 ```
 
 A precise message was suggested by the script when switching the version,
-but if you lost that output, the _suggest_ subcommand can get the same or,
+but if you lost that output, the _suggest_ subcommand can get the same or
 similar message again, although the message provided this way is not
 precise after RCs (the script lacks the context about the change unless
 it is doing it).
