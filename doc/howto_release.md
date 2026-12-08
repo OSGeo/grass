@@ -16,18 +16,24 @@ _Note: Some later steps in this text are to be done by the development coordinat
 
 ## Prepare the local repo
 
-Set the name of the release branch as a Bash variable. The commands below
-use the variable, so this is the only place where you write the name
-(set it again if you continue in a new terminal):
+Update your remotes and store the name of the release branch as a Bash
+variable. The following picks the newest release branch:
 
 ```bash
-BRANCH=releasebranch_8_4
+git fetch --prune upstream
+BRANCH=$(git branch -r --list "upstream/releasebranch_*" \
+    --sort=-v:refname --format="%(refname:lstrip=3)" | head -n 1)
+echo "$BRANCH"
 ```
 
-Update your remotes and switch to the branch:
+The commands below use the variable, so set it again if you continue
+in a new terminal. To release from an older branch, set it by hand instead
+(e.g., `BRANCH=releasebranch_8_4`).
+
+Switch to the branch:
 
 ```bash
-git fetch --prune upstream && git switch $BRANCH
+git switch $BRANCH
 ```
 
 Confirm that you are on the right branch and have no local changes
@@ -74,11 +80,15 @@ git show
 
 ## Update VERSION file to release version number
 
-For RCs, modify the VERSION file use the dedicated script. E.g., for RC1:
+For RCs, modify the VERSION file using the dedicated script. The script needs
+the number of the RC (e.g., `rc 1` for RC1). The following takes the number
+from the existing RC tags of the version, so it gives 1 when there are none:
 
 ```bash
-./utils/update_version.py status
-./utils/update_version.py rc 1
+eval $(./utils/update_version.py status --bash)
+RC=$(( $(git tag --list "$MAJOR.$MINOR.${MICRO%dev}RC*" | wc -l) + 1 ))
+echo "$RC"
+./utils/update_version.py rc $RC
 ```
 
 For a release, change the version after the RC cycle to an official release:
@@ -329,10 +339,11 @@ First, update the repo to get the tag locally:
 git fetch upstream
 ```
 
-Get the tagged source code, e.g. (modify the tag as needed):
+Get the tagged source code. With the `$BRANCH` variable set as at the
+beginning of the procedure, the following gives the latest tag on the branch:
 
 ```bash
-git checkout 8.4.0RC1
+git checkout $(git describe --tags --abbrev=0 upstream/$BRANCH)
 ```
 
 Create the Bash variables for version numbers:
