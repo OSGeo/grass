@@ -28,7 +28,6 @@ def test_area_percent_and_no_header(session):
             map="grid",
             option="area",
             units="percent",
-            sort="desc",
             flags="c",
         )
         .text.strip()
@@ -75,3 +74,29 @@ def test_missing_vector_map_fails(session):
     tools = Tools(session=session)
     with pytest.raises(ToolError):
         tools.v_report(map="nonexistent_map", option="area")
+
+
+def test_missing_key_column_fails(session):
+    """Reporting fails cleanly when the connected table lacks the key column."""
+    tools = Tools(session=session)
+    tools.g_copy(vector=("grid", "grid_bad_key"))
+    tools.v_db_connect(
+        map="grid_bad_key",
+        table="grid",
+        key="nonexistent",
+        flags="o",
+    )
+    with pytest.raises(ToolError, match="no key column"):
+        tools.v_report(map="grid_bad_key", option="area")
+
+
+@pytest.mark.parametrize(
+    ("vector_map", "option"),
+    [("grid", "area"), ("points", "coor")],
+)
+def test_no_resource_warnings_in_subprocess(session, vector_map, option):
+    """Subprocess execution emits no ResourceWarning for table or tableless maps."""
+    env = {**session.env, "PYTHONWARNINGS": "always::ResourceWarning"}
+    tools = Tools(env=env, capture_stderr=True)
+    result = tools.v_report(map=vector_map, option=option)
+    assert "ResourceWarning" not in (result.stderr or "")
