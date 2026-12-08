@@ -16,10 +16,18 @@ _Note: Some later steps in this text are to be done by the development coordinat
 
 ## Prepare the local repo
 
-Update your remotes and switch to branch:
+Set the name of the release branch as a Bash variable. The commands below
+use the variable, so this is the only place where you write the name
+(set it again if you continue in a new terminal):
 
 ```bash
-git fetch --prune upstream && git switch releasebranch_8_4
+BRANCH=releasebranch_8_4
+```
+
+Update your remotes and switch to the branch:
+
+```bash
+git fetch --prune upstream && git switch $BRANCH
 ```
 
 Confirm that you are on the right branch and have no local changes
@@ -32,7 +40,7 @@ git status
 git diff
 git diff --staged
 # Should give no output:
-git log upstream/releasebranch_8_4..HEAD
+git log upstream/$BRANCH..HEAD
 # There should be no commits which are not visible on GitHub:
 git log --max-count=5
 ```
@@ -42,15 +50,15 @@ Above, you confirmed you have no local commits, so this should happen
 without rebasing any local commits, i.e., it should just add the new commits:
 
 ```bash
-git rebase upstream/releasebranch_8_4
+git rebase upstream/$BRANCH
 ```
 
 Verify the result:
 
 ```bash
 # Should give no output:
-git log upstream/releasebranch_8_4..HEAD
-git log HEAD..upstream/releasebranch_8_4
+git log upstream/$BRANCH..HEAD
+git log HEAD..upstream/$BRANCH
 # Should give exactly the same as last commits visible on GitHub:
 git log --max-count=5
 ```
@@ -169,8 +177,8 @@ run from the top directory and will expect its configuration files
 to be in the _utils_ directory.
 
 The script needs the branch, the previous version (a tag) to compare against,
-and the new version. The examples below take the branch from the current
-checkout and the new version from the `$VERSION` variable created above.
+and the new version. The examples below take the branch from the `$BRANCH`
+variable and the new version from the `$VERSION` variable created above.
 The previous version is determined from the existing tags and differs for
 each case, so check it before generating the notes:
 
@@ -188,7 +196,7 @@ which is the latest x.y.0 tag at this point:
 
 ```bash
 PREVIOUS=$(git tag --list --sort=-v:refname "[0-9]*.[0-9]*.0" | head -n 1)
-python ./utils/generate_release_notes.py api $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
+python ./utils/generate_release_notes.py api $BRANCH $PREVIOUS $VERSION
 ```
 
 Note that new contributors are the unknown authors, so update the authors,
@@ -204,7 +212,7 @@ are relative to the previous final release on the branch (e.g., 8.4.1 for 8.4.2)
 
 ```bash
 PREVIOUS=$(git describe --tags --abbrev=0 --exclude "*RC*" "$TAG^")
-python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
+python ./utils/generate_release_notes.py log $BRANCH $PREVIOUS $VERSION
 ```
 
 #### Between RCs and from last RC to final release
@@ -215,7 +223,7 @@ for showing updates since the last RC, which is the previous tag on the branch
 
 ```bash
 PREVIOUS=$(git describe --tags --abbrev=0 "$TAG^")
-python ./utils/generate_release_notes.py log $(git rev-parse --abbrev-ref HEAD) $PREVIOUS $VERSION
+python ./utils/generate_release_notes.py log $BRANCH $PREVIOUS $VERSION
 ```
 
 #### Edit the release notes
