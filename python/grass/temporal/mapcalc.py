@@ -330,11 +330,9 @@ def dataset_mapcalculator(
                 if proc_count != nprocs:
                     continue
                 proc_count = 0
-                exitcodes = 0
-                for proc in proc_list:
-                    exitcodes += proc.wait()
+                exitcodes = [proc.wait() for proc in proc_list]
 
-                if exitcodes != 0:
+                if any(exitcodes):
                     dbif.close()
                     msgr.fatal(_("Error while mapcalc computation"))
 
@@ -343,8 +341,8 @@ def dataset_mapcalculator(
         finally:
             # Wait for the last batch, which may be incomplete or follow skipped
             # samples, and for the started tools if an exception is raised
-            exitcodes = sum(proc.wait() for proc in proc_list)
-        if exitcodes != 0:
+            exitcodes = [proc.wait() for proc in proc_list]
+        if any(exitcodes):
             dbif.close()
             msgr.fatal(_("Error while mapcalc computation"))
 
