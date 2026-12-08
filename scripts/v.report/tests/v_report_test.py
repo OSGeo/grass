@@ -82,10 +82,11 @@ def test_missing_key_column_fails(session):
     tools.g_copy(vector=("grid", "grid_bad_key"))
     tools.v_db_connect(
         map="grid_bad_key",
-        table="grid",
-        key="nonexistent",
+        table="grid_bad_key",
+        key="row",
         flags="o",
     )
+    tools.db_execute(sql='ALTER TABLE grid_bad_key DROP COLUMN "row"')
     with pytest.raises(ToolError, match="no key column"):
         tools.v_report(map="grid_bad_key", option="area")
 
