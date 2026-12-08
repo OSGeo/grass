@@ -6,11 +6,8 @@
 # AUTHOR(S):    Markus Neteler
 #               Converted to Python by Glynn Clements
 # PURPOSE:      Display the HTML/MAN pages
-# COPYRIGHT:    (C) 2003-2015 by the GRASS Development Team
-#
-#               This program is free software under the GNU General Public
-#               License (>=v2). Read the file COPYING that comes with GRASS
-#               for details.
+# SPDX-FileCopyrightText: 2003-2015 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 #############################################################################
 
@@ -79,21 +76,21 @@ def start_browser(entry):
                 entry,
             )
     else:
-        directory = os.path.join(gisbase, "docs", "mkdocs", "site")
-        if Path(directory).exists():
+        # The site is preferred, but it may not be there at all or it may miss
+        # a page, e.g., when a tool was compiled after the site was built.
+        directories = [
+            os.path.join(gisbase, "docs", "mkdocs", "site"),
+            os.path.join(gisbase, "docs", "html"),
+        ]
+        if os.getenv("GRASS_ADDON_BASE"):
+            directories.append(
+                os.path.join(os.getenv("GRASS_ADDON_BASE"), "docs", "html")
+            )
+        for directory in directories:
             path = os.path.join(directory, entry + ".html")
-            if not Path(path).exists() and os.getenv("GRASS_ADDON_BASE"):
-                path = os.path.join(
-                    os.getenv("GRASS_ADDON_BASE"), "docs", "html", entry + ".html"
-                )
+            if Path(path).exists():
+                break
         else:
-            path = os.path.join(gisbase, "docs", "html", entry + ".html")
-            if not Path(path).exists() and os.getenv("GRASS_ADDON_BASE"):
-                path = os.path.join(
-                    os.getenv("GRASS_ADDON_BASE"), "docs", "html", entry + ".html"
-                )
-
-        if not Path(path).exists():
             grass.fatal(_("No HTML manual page entry for '%s'") % entry)
 
         url_path = "file://" + path
@@ -124,7 +121,7 @@ def start_man(entry):
 
     for ext in ["", ".gz", ".bz2"]:
         if Path(path + ext).exists():
-            os.execlp("man", "man", path + ext)
+            os.execlp("man", "man", path + ext)  # nosec B607: runs the user's system "man" (PATH lookup intended)
             grass.fatal(_("Error starting 'man' for '%s'") % path)
     grass.fatal(_("No manual page entry for '%s'") % entry)
 

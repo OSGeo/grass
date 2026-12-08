@@ -1,6 +1,5 @@
 import contextlib
 import os
-import sys
 import multiprocessing as mltp
 import subprocess as sub
 import shutil as sht
@@ -8,7 +7,7 @@ from math import ceil
 from pathlib import Path
 
 from grass.script.setup import write_gisrc
-from grass.script import append_node_pid, available_cpus, legalize_vector_name
+from grass.script import Popen, append_node_pid, legalize_vector_name, resolve_nprocs
 
 from grass.pygrass.gis import Mapset, Location
 from grass.pygrass.gis.region import Region
@@ -215,16 +214,20 @@ def set_region(region, gisrc_src, gisrc_dst, env):
     :type env:
     :returns: None
     """
-    reg_str = (
-        "g.region n=%(north)r s=%(south)r "
-        "e=%(east)r w=%(west)r "
-        "nsres=%(nsres)r ewres=%(ewres)r"
-    )
-    reg_cmd = reg_str % dict(region.items())
+    region_dict = dict(region.items())
+    reg_cmd = [
+        "g.region",
+        "n=%r" % region_dict["north"],
+        "s=%r" % region_dict["south"],
+        "e=%r" % region_dict["east"],
+        "w=%r" % region_dict["west"],
+        "nsres=%r" % region_dict["nsres"],
+        "ewres=%r" % region_dict["ewres"],
+    ]
     env["GISRC"] = gisrc_src
-    sub.Popen(reg_cmd, shell=True, env=env)
+    Popen(reg_cmd, env=env)
     env["GISRC"] = gisrc_dst
-    sub.Popen(reg_cmd, shell=True, env=env)
+    Popen(reg_cmd, env=env)
 
 
 def copy_rasters(rasters, gisrc_src, gisrc_dst, processes, region=None):
@@ -248,7 +251,7 @@ def copy_rasters(rasters, gisrc_src, gisrc_dst, processes, region=None):
         set_region(region, gisrc_src, gisrc_dst, env)
 
     path_dst = os.path.join(*read_gisrc(gisrc_dst)[::-1])
-    nam = "copy%d__%s" % (id(gisrc_dst), "%s")
+    name_template = "copy%d__%s" % (id(gisrc_dst), "%s")
 
     # instantiate modules
     mpclc = Module("r.mapcalc")
@@ -260,7 +263,7 @@ def copy_rasters(rasters, gisrc_src, gisrc_dst, processes, region=None):
         rast_clean = rast.split("@")[0] if "@" in rast else rast
         # change gisdbase to src
         env["GISRC"] = gisrc_src
-        name = nam % rast_clean
+        name = name_template % rast_clean
         mpclc(
             expression="%s=%s" % (name, rast),
             nprocs=processes,
@@ -290,7 +293,7 @@ def copy_vectors(vectors, gisrc_src, gisrc_dst):
     """
     env = os.environ.copy()
     path_dst = os.path.join(*read_gisrc(gisrc_dst))
-    nam = "copy%d__%s" % (id(gisrc_dst), "%s")
+    name_template = "copy%d__%s" % (id(gisrc_dst), "%s")
 
     # instantiate modules
     vpck = Module("v.pack")
@@ -300,7 +303,7 @@ def copy_vectors(vectors, gisrc_src, gisrc_dst):
     for vect in vectors:
         # change gisdbase to src
         env["GISRC"] = gisrc_src
-        name = nam % vect
+        name = name_template % vect
         file_dst = "%s.pack" % os.path.join(path_dst, name)
         vpck(input=name, output=file_dst, overwrite=True, env_=env)
         remove(flags="f", type="vector", name=name, env_=env)
@@ -377,7 +380,6 @@ def cmd_exe(args):
     src, dst = get_mapset(gisrc_src, gisrc_dst)
     env = os.environ.copy()
     env["GISRC"] = gisrc_dst
-    shell = sys.platform == "win32"
     if mapnames:
         inputs = dict(cmd["inputs"])
         # reset the inputs to
@@ -385,15 +387,15 @@ def cmd_exe(args):
             inputs[key] = mapnames[key]
         cmd["inputs"] = inputs.items()
         # set the region to the tile
-        sub.Popen(["g.region", "raster=%s" % key], shell=shell, env=env).wait()
+        Popen(["g.region", "raster=%s" % key], env=env).wait()
     else:
         # set the computational region
         lcmd = ["g.region", *["%s=%s" % (k, v) for k, v in bbox.items()]]
-        sub.Popen(lcmd, shell=shell, env=env).wait()
+        Popen(lcmd, env=env).wait()
     if groups:
         copy_groups(groups, gisrc_src, gisrc_dst, processes=1)
     # run the grass command
-    sub.Popen(get_cmd(cmd), shell=shell, env=env).wait()
+    Popen(get_cmd(cmd), env=env).wait()
     # remove temp GISRC
     Path(gisrc_dst).unlink()
 
@@ -410,8 +412,11 @@ class GridModule:
     :type height: int
     :param overlap: overlap between tiles, in pixel.
     :type overlap: int
-    :param processes: number of threads, default value is equal to the number
-                      of processors available.
+    :param processes: number of tiles processed at the same time, resolved
+                      like nprocs of tools. None means NPROCS set with
+                      g.gisenv (all available CPUs when not set). To set the
+                      number of threads used for one tile, pass nprocs to
+                      the module.
     :param split: if True use r.tile to split all the inputs.
     :type split: bool
     :param mapset_prefix: if specified created mapsets start with this prefix
@@ -473,7 +478,7 @@ class GridModule:
         self.width = width
         self.height = height
         self.overlap = overlap
-        self.processes = processes
+        self.processes = resolve_nprocs(processes)
         self.region = region or Region()
         self.start_row = start_row
         self.start_col = start_col
@@ -586,11 +591,7 @@ class GridModule:
         region = Region()
         if self.width and self.height:
             return
-        # Estimation requires number of processes, but it can be None
-        # so we try to estimate the number here as number of CPUs available
         processes = self.processes
-        if processes is None:
-            processes = available_cpus()
         if self.width:
             n_tiles_x = ceil(region.cols / self.width)
             n_tiles_y = ceil(processes / n_tiles_x)
