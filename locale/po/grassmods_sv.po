@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-11-28 22:16+0000\n"
 "PO-Revision-Date: 2026-10-05 10:33+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grassmods/sv/>\n"
@@ -18464,26 +18464,12 @@ msgstr "Tidsintervall för att skapa output maps [minuter]"
 msgid "Water diffusion constant"
 msgstr "Vattendiffusionskonstant"
 
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Antal trådar som ska användas för parallellberäkning."
-
 msgid "Print run summary to standard output"
 msgstr "Skriv ut körningssammanfattning till standardutdata"
 
 #, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "Projekt med lat/long stöds inte av %s. Omprojicera data till ett projicerat koordinatsystem."
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr "<%d> är inte ett giltigt antal trådar. Antal trådar kommer att ställas in på <%d>"
-
-msgid "Parallel processing disabled due to active mask."
-msgstr "Parallellbearbetning inaktiverad på grund av aktiv mask."
-
-#, c-format
-msgid "Number of threads: %d"
-msgstr "Antal trådar: %d"
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr "Mer än 100 filer kommer att skapas !!!!!"
@@ -19613,9 +19599,6 @@ msgstr "Solens konstant [W/m^2]"
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr "Lokal tid (soltid) (kan endast ställas in för läge 1) [decimaltimmar]"
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr "Antal trådar som ska användas för parallella beräkningar"
-
 msgid "Read the input files in this number of chunks"
 msgstr "Läs inmatningsfilerna i detta antal bitar"
 
@@ -19627,14 +19610,6 @@ msgstr "Ta inte hänsyn till terrängens skuggeffekt"
 
 msgid "Use the low-memory version of the program"
 msgstr "Använd en version av programmet med lågt minne"
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr "<%d> är inte ett giltigt antal trådar. Antal trådar kommer att ställas in på <%d>"
-
-#, c-format
-msgid "Number of threads <%d>"
-msgstr "Antal trådar <%d>"
 
 msgid "You must give the longitude raster if you use civil time"
 msgstr "Du måste ange longitudrastret om du använder civil tid"
@@ -25596,28 +25571,34 @@ msgstr ""
 msgid "Unable to temporally shift the space time %s dataset <%s>"
 msgstr "Snaps temporalt kartorna i en rumtid dataset."
 
-#, c-format, python-format
-msgid "%s= or %s= must be specified"
-msgstr "%s= eller %s= måste anges"
+msgid "Unable to connect to a temporal database in the current mapset. Nothing to unregister"
+msgstr ""
 
-#, fuzzy
-#| msgid "Register Null maps"
-msgid "Unregister maps"
-msgstr "Registrera nollkartor"
+#, python-brace-format
+msgid "Maps can only be unregistered from a space time dataset in the current mapset, but <{mapid}> is in mapset <{mapset}>"
+msgstr ""
 
-#, fuzzy, python-format
+#, fuzzy, python-brace-format
+#| msgid "Unable to remove file {file}: {message}"
+msgid "Unable to read map list from file <{filename}>: {error}"
+msgstr "Det går inte att ta bort filen {file}: {message}"
+
+msgid "Collecting SQL statements to unregister {} maps"
+msgstr ""
+
+#, fuzzy, python-brace-format
 #| msgid "Unable to open default database"
-msgid "Unable to find %s map <%s> in temporal database"
+msgid "Unable to find {map_type} map <{map_id}> in temporal database"
 msgstr "Det går inte att öppna standarddatabasen"
 
-#, fuzzy, python-format
+#, fuzzy
 #| msgid "Lists registered maps of a space time raster dataset."
-msgid "Unregister maps from space time dataset <%s>"
+msgid "Unregistering maps from space time dataset <{}>"
 msgstr "Visar en lista över registrerade kartor för en rasterdatauppsättning för rymdtid."
 
 #, fuzzy
 #| msgid "Remove stds and unregister maps from temporal database"
-msgid "Unregister maps from the temporal database"
+msgid "Unregistering maps from the temporal database"
 msgstr "Ta bort stds och avregistrera kartor från temporal databas"
 
 #, fuzzy
@@ -27483,6 +27464,10 @@ msgstr "Inbyggd"
 
 msgid "Print current status in shell script style"
 msgstr "Skriv ut aktuell status i skal-skriptformat"
+
+#, c-format
+msgid "%s= or %s= must be specified"
+msgstr "%s= eller %s= måste anges"
 
 #, c-format
 msgid "%s= must be specified"
@@ -33207,9 +33192,6 @@ msgstr "Namn för utdatavektorkarta som visar quadtree-segmentering"
 msgid "Name for output vector map showing overlapping windows"
 msgstr "Namn för utdatavektorkarta som visar överlappande fönster"
 
-msgid "Number of threads for parallel computing"
-msgstr "Antal trådar för parallella beräkningar"
-
 msgid "Name of raster map used as mask"
 msgstr "Namn på rasterkarta som används som mask"
 
@@ -33233,9 +33215,6 @@ msgstr "Maximalt avstånd mellan punkter på isolinjen (för att infoga ytterlig
 
 msgid "Conversion factor for values used for approximation"
 msgstr "Omvandlingsfaktor för värden som används för approximation"
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
-msgstr "GRASS är inte kompilerat med OpenMP-stöd, parallellberäkning är inaktiverad."
 
 #, c-format
 msgid "Output vector map name <%s> is not valid map name"
@@ -34739,6 +34718,42 @@ msgstr "Visa BMP-bilder från PNG-drivrutinen."
 
 msgid "Image file"
 msgstr "Bildfil"
+
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Antal trådar som ska användas för parallellberäkning."
+
+#, c-format
+#~ msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
+#~ msgstr "<%d> är inte ett giltigt antal trådar. Antal trådar kommer att ställas in på <%d>"
+
+#~ msgid "Parallel processing disabled due to active mask."
+#~ msgstr "Parallellbearbetning inaktiverad på grund av aktiv mask."
+
+#, c-format
+#~ msgid "Number of threads: %d"
+#~ msgstr "Antal trådar: %d"
+
+#~ msgid "Number of threads which will be used for parallel computing"
+#~ msgstr "Antal trådar som ska användas för parallella beräkningar"
+
+#, c-format
+#~ msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
+#~ msgstr "<%d> är inte ett giltigt antal trådar. Antal trådar kommer att ställas in på <%d>"
+
+#, c-format
+#~ msgid "Number of threads <%d>"
+#~ msgstr "Antal trådar <%d>"
+
+#~ msgid "Number of threads for parallel computing"
+#~ msgstr "Antal trådar för parallella beräkningar"
+
+#~ msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
+#~ msgstr "GRASS är inte kompilerat med OpenMP-stöd, parallellberäkning är inaktiverad."
+
+#, fuzzy
+#~| msgid "Register Null maps"
+#~ msgid "Unregister maps"
+#~ msgstr "Registrera nollkartor"
 
 #~ msgid "Either use profile option or coordinate_file  option, but not both"
 #~ msgstr "Använd antingen profile-alternativet eller coordinate_file-alternativet, men inte båda"
