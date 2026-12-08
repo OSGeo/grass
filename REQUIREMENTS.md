@@ -91,7 +91,6 @@ Note: also the respective development packages (commonly named `xxx-dev` or
   [https://freetype.org/](https://freetype.org/)
 - **wxPython >= 4.2.0** (for wxGUI)
   [https://www.wxpython.org](https://www.wxpython.org)
-  Older wxPython 4 releases may work, but the main window can fail to open.
 - **NumPy >= 1.0.4** (for various wxGUI components and pyGRASS)
   [https://numpy.org](https://numpy.org)
 <!-- markdownlint-disable-next-line line-length -->
