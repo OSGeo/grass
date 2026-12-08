@@ -280,8 +280,8 @@ The structure consists of several required and optional sections:
 Sections _Notes_, _Examples_, _References_, and _Authors_ can be also in
 singular form (e.g., _Note_).
 
-Note that Markdown is converted to html using [MkDocs](https://www.mkdocs.org/).
-See also [supported Markdown elements by MkDocs](https://www.markdownguide.org/tools/mkdocs/)
+Note that Markdown is converted to HTML using [Zensical](https://zensical.org/).
+See also [Markdown in Zensical](https://zensical.org/docs/authoring/markdown/)
 and CI-enforced [linter rules](https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md).
 
 More notes on markup:
@@ -1089,6 +1089,22 @@ the stdout stream as follows:
       fflush(stdout);
 
       fflush(stdout) /* always required when using fprintf(stdout, ...). */
+```
+
+#### OpenMP loops
+
+Declare the loop variable of an OpenMP `for` loop before the loop, not in the
+`for` statement. MSVC compiles OpenMP in C only with the variable assigned
+there, so `for (int i = 0; ...)` after `#pragma omp parallel for` breaks the
+Windows build:
+
+```c
+    int i;
+
+#pragma omp parallel for
+    for (i = 0; i < n; i++) {
+        ...
+    }
 ```
 
 #### Header section

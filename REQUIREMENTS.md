@@ -36,8 +36,11 @@ for other platforms you may have to install some of them.
   GDAL: [https://gdal.org](https://gdal.org)
 - **Python >= 3.11** (for temporal framework, scripts, wxGUI, and ctypes interface)
   [https://www.python.org](https://www.python.org)
-- **MkDocs** with "Material" theme Python packages for the manual pages:
-  See `man/mkdocs/requirements.txt`.
+- **Zensical** Python package for the documentation site built and
+  installed with GRASS: See `man/mkdocs/requirements.txt`. When Zensical is
+  not available, GRASS is built and installed without the site. To build
+  without the site when Zensical is available, use `--without-docs-site`
+  with Autotools or `-DWITH_DOCS_SITE=OFF` with CMake.
 
 ## Optional packages
 

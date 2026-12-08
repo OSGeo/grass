@@ -1615,12 +1615,32 @@ def get_addons_base_url_override():
 def addons_server_url(base):
     """Build the versioned addon directory URL under server root *base*.
 
+    This is the layout of an alternative addon server. For the official
+    server, see :func:`official_windows_addons_url`.
+
     *base* must have no trailing slash; the result has none either, so a file
     name is appended with a single separator (e.g. ``f"{url}/{name}.zip"``).
     """
     return (
         f"{base}/grass{VERSION[0]}{VERSION[1]}/addons/"
         f"grass-{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
+    )
+
+
+def official_windows_addons_url():
+    """Return URL of the directory with the official addons for MS-Windows.
+
+    The addons are compiled for each GRASS version and platform, which is
+    the distribution and the CPU architecture GRASS is compiled for, e.g.
+    ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0``.
+    The result has no trailing slash.
+    """
+    # The directory is named by the first part of the build platform
+    # (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
+    arch = BUILD_PLATFORM.split("-")[0]
+    return (
+        f"https://grass.osgeo.org/addons/grass{VERSION[0]}/binaries/"
+        f"osgeo4w-{arch}/{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
     )
 
 
@@ -1643,8 +1663,9 @@ def install_extension_win(name, url=None):
             )
         zip_url = url
     else:
-        base = get_addons_base_url_override() or "http://wingrass.fsv.cvut.cz"
-        zip_url = f"{addons_server_url(base)}/{name}.zip"
+        base = get_addons_base_url_override()
+        directory = addons_server_url(base) if base else official_windows_addons_url()
+        zip_url = f"{directory}/{name}.zip"
 
     # resolve ZIP URL
     source, url = resolve_source_code(url=zip_url)
@@ -2126,7 +2147,7 @@ def install_extension_std_platforms(name, source, url, branch):
             f"-DCMAKE_PREFIX_PATH={c_prefix_path}",
             f"-DCMAKE_MODULE_PATH={c_mod_path}",
             f"-DCMAKE_INSTALL_PREFIX={grass_addon_base}",
-            f"-DPYTHON_EXECUTABLE={sys.executable}",
+            f"-DPython3_EXECUTABLE={sys.executable}",
             f"-DSOURCE_URL={url}",
             c_compiler,
             cxx_compiler,
@@ -2532,7 +2553,7 @@ def update_manual_page(module, source=None):
     # read original html file
     htmlfile = os.path.join(options["prefix"], "docs", "html", module + ".html")
     try:
-        oldfile = open(htmlfile)
+        oldfile = open(htmlfile, encoding="utf-8")
         shtml = oldfile.read()
     except OSError as error:
         gs.fatal(_("Unable to read manual page: %s") % error)
@@ -2579,7 +2600,7 @@ def update_manual_page(module, source=None):
 
     # write updated html file
     try:
-        newfile = open(htmlfile, "w")
+        newfile = open(htmlfile, "w", encoding="utf-8")
         newfile.write(ohtml)
     except OSError as error:
         gs.fatal(_("Unable for write manual page: %s") % error)
@@ -2937,6 +2958,9 @@ def main():
         PROXIES = {}
         for ptype, purl in (p.split("=") for p in options["proxy"].split(",")):
             PROXIES[ptype] = purl
+        # Downloads use HTTPS, but the documented syntax names only HTTP.
+        if "http" in PROXIES and "https" not in PROXIES:
+            PROXIES["https"] = PROXIES["http"]
         proxy = urlrequest.ProxyHandler(PROXIES)
         opener = urlrequest.build_opener(proxy)
         urlrequest.install_opener(opener)
@@ -3010,5 +3034,6 @@ if __name__ == "__main__":
 
     grass_version = gs.version()
     VERSION = grass_version["version"].split(".")
+    BUILD_PLATFORM = grass_version["build_platform"]
 
     sys.exit(main())
