@@ -224,7 +224,7 @@ def getLocationTree(gisdbase, location, queue, mapsets=None, lazy=False):
 class NameEntryDialog(TextEntryDialog):
     def __init__(self, element, mapset, env, pending=(), **kwargs):
         """
-        :param pending: lowercase names of maps reprojected to the mapset by
+        :param pending: names of maps reprojected to the mapset by
                         the same paste, which cannot be chosen
         """
         TextEntryDialog.__init__(self, **kwargs)
@@ -239,7 +239,7 @@ class NameEntryDialog(TextEntryDialog):
         new = self.GetValue()
         if not new:
             return
-        if new.lower() in self._pending:
+        if new in self._pending:
             dlg = wx.MessageDialog(
                 self,
                 message=_(
@@ -1708,7 +1708,7 @@ class DataCatalogTree(TreeView):
     def _pasteMap(self, i, reprojected):
         """Copy or move the i-th marked map to the selected mapset
 
-        :param reprojected: set of (map type, lowercase name) of the maps of
+        :param reprojected: set of (map type, name) of the maps of
                             this paste which are reprojected to the mapset
         :return: False if the map was skipped, True otherwise
         """
@@ -1760,7 +1760,7 @@ class DataCatalogTree(TreeView):
                     if not new_name:
                         return False
                 # within one location, different mapsets
-                elif new_name.lower() in pending or map_exists(
+                elif new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1828,7 +1828,7 @@ class DataCatalogTree(TreeView):
                         _("Reprojection is not implemented for 3D rasters"), parent=self
                     )
                     return False
-                if new_name.lower() in pending or map_exists(
+                if new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1891,7 +1891,7 @@ class DataCatalogTree(TreeView):
                 dlg.Destroy()
                 if not reprojecting:
                     return False
-                reprojected.add((self.copy_layer[i].data["type"], new_name.lower()))
+                reprojected.add((self.copy_layer[i].data["type"], new_name))
             return True
         finally:
             if not reprojecting:
