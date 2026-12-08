@@ -16,6 +16,7 @@ import getpass
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from shutil import copytree, ignore_patterns
 from pathlib import Path
 
@@ -33,18 +34,20 @@ def get_possible_database_path():
     """
     home = os.path.expanduser("~")
 
-    # try some common directories for grassdata
     candidates = [
         home,
         os.path.join(home, "Documents"),
     ]
 
-    # find possible database path
     for candidate in candidates:
-        if Path(candidate).exists():
-            for subdir in next(os.walk(candidate))[1]:
-                if "grassdata" in subdir.lower():
-                    return os.path.join(candidate, subdir)
+        try:
+            with os.scandir(candidate) as entries:
+                for entry in entries:
+                    with suppress(OSError):
+                        if "grassdata" in entry.name.lower() and entry.is_dir():
+                            return entry.path
+        except OSError:
+            continue
     return None
 
 
@@ -97,8 +100,7 @@ def _get_startup_location_in_distribution():
 
     Returns startup location if found or None if nothing was found.
     """
-    gisbase = os.getenv("GISBASE")
-    startup_location = os.path.join(gisbase, "demolocation")
+    startup_location = os.path.join(os.getenv("GRASS_MISCDIR"), "demolocation")
 
     # Find out if startup location exists
     if Path(startup_location).exists():
@@ -204,16 +206,16 @@ def acquire_mapset_lock(
     :param message_callback: callback to show messages when locked
     :param env: system environment variables
 
-    The function assumes the `GISBASE` variable is in the environment. The variable is
-    used to find the lock program. If *env* is not provided,
-    :external:py:data:`os.environ` is used.
+    The function assumes the `GRASS_ETCBINDIR` variable is in the environment.
+    The variable is used to find the lock program. If *env* is not provided,
+    `os.environ` is used.
     """
     if process_id is None:
         process_id = os.getpid()
     if not env:
         env = os.environ
     lock_file = os.path.join(mapset_path, ".gislock")
-    locker_path = os.path.join(env["GISBASE"], "etc", "lock")
+    locker_path = os.path.join(env["GRASS_ETCBINDIR"], "lock")
     total_sleep = 0
     try_number = 0
     initial_sleep = min(initial_sleep, timeout)

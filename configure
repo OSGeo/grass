@@ -644,6 +644,7 @@ GRASS_HOME
 STRIPFLAG
 USE_TERMIO
 LFS_CFLAGS
+ZENSICAL
 USE_OPENCL
 OCLLIB
 OCLLIBPATH
@@ -903,6 +904,7 @@ with_opencl
 with_bzlib
 with_zstd
 with_pdal
+with_docs_site
 with_blas
 with_lapack
 with_libpng
@@ -1634,6 +1636,8 @@ Optional Packages:
   --with-bzlib            support BZIP2 functionality (default: no)
   --with-zstd             support Zstandard functionality (default: yes)
   --with-pdal             support PDAL functionality (default: yes)
+  --with-docs-site        build the documentation site if zensical is
+                          available (default: yes)
   --with-blas=pkg-config-package
                           enable BLAS support with by adding name of
                           pkg-config package name for CBLAS library, e.g.
@@ -6623,6 +6627,16 @@ else case e in #(
 esac
 fi
 
+
+
+# Check whether --with-docs-site was given.
+if test ${with_docs_site+y}
+then :
+  withval=$with_docs_site;
+else case e in #(
+  e) with_docs_site="yes" ;;
+esac
+fi
 
 
 
@@ -16738,6 +16752,60 @@ fi # $USE_OPENCL
 
 # Done checking OpenCL
 
+# Enable documentation site option
+
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether to build the documentation site" >&5
+printf %s "checking whether to build the documentation site... " >&6; }
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: \"$with_docs_site\"" >&5
+printf "%s\n" "\"$with_docs_site\"" >&6; }
+case "$with_docs_site" in
+	"no")	ZENSICAL=	;;
+	"yes")	# Extract the first word of "zensical", so it can be a program name with args.
+set dummy zensical; ac_word=$2
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
+printf %s "checking for $ac_word... " >&6; }
+
+case $ZENSICAL in
+  [\\/]* | ?:[\\/]*)
+  ac_cv_path_ZENSICAL="$ZENSICAL" # Let the user override the test with a path.
+  ;;
+  *)
+  as_save_IFS=$IFS; IFS=$PATH_SEPARATOR
+for as_dir in $PATH
+do
+  IFS=$as_save_IFS
+  case $as_dir in #(((
+    '') as_dir=./ ;;
+    */) ;;
+    *) as_dir=$as_dir/ ;;
+  esac
+    for ac_exec_ext in '' $ac_executable_extensions; do
+  if as_fn_executable_p "$as_dir$ac_word$ac_exec_ext"; then
+    ac_cv_path_ZENSICAL="$as_dir$ac_word$ac_exec_ext"
+    printf "%s\n" "$as_me:${as_lineno-$LINENO}: found $as_dir$ac_word$ac_exec_ext" >&5
+    break 2
+  fi
+done
+  done
+IFS=$as_save_IFS
+
+  ;;
+esac
+ZENSICAL=$ac_cv_path_ZENSICAL
+if test -n "$ZENSICAL"; then
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ZENSICAL" >&5
+printf "%s\n" "$ZENSICAL" >&6; }
+else
+  { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+printf "%s\n" "no" >&6; }
+fi
+
+	;;
+	*)	as_fn_error $? "*** You must answer yes or no." "$LINENO" 5	;;
+esac
+
+# Done checking documentation site
+
 # Check for large file support. AC_SYS_LARGEFILE is the modern, portable
 # way to handle this. It sets the appropriate CFLAGS and defines necessary
 # preprocessor macros (e.g., _FILE_OFFSET_BITS=64) for the compiler.
@@ -18320,6 +18388,8 @@ echo "  BZIP2 support:              `if test -n "${USE_BZIP2}" ; then echo yes ;
 echo "  C++ support:                `if test -n "${USE_CXX}" ; then echo yes ; else echo no ; fi`"
 
 echo "  Cairo support:              `if test -n "${USE_CAIRO}" ; then echo yes ; else echo no ; fi`"
+
+echo "  Documentation site:         `if test -n "${ZENSICAL}" ; then echo yes ; else echo no ; fi`"
 
 echo "  FFTW support:               `if test -n "${USE_FFTW}" ; then echo yes ; else echo no ; fi`"
 
