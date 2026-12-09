@@ -128,7 +128,8 @@ ZIPs are then taken from the same directory):
 - a directory with one subdirectory per platform (`osgeo4w-x86_64`), each
   with one subdirectory per GRASS version; this is the layout of the GRASS
   project server under `https://grass.osgeo.org/addons/grass8/binaries`, so a
-  copy of that directory can be used as an alternative server,
+  copy of that directory can be used as an alternative server (with the
+  `modules.xml` file in each version directory),
 - a directory with one subdirectory per GRASS version, named by the version
   (`8.5.0`, or `8.6.0dev` for a development version),
 - the directory with the files itself.

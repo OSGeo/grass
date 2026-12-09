@@ -152,7 +152,7 @@ import zipfile
 import tempfile
 import json
 import xml.etree.ElementTree as ET
-from functools import partial
+from functools import cache, partial
 from http.client import HTTPException
 from pathlib import Path
 from subprocess import PIPE
@@ -494,23 +494,28 @@ def urlopen(url, *args, **kwargs):
     ability to define headers.
     """
     request = urlrequest.Request(url, headers=HEADERS)
-    return urlrequest.urlopen(request, *args, **kwargs)
+    # The URL comes from the user's own options and settings, and file:// is
+    # intended for an addon server on a local or network drive.
+    return urlrequest.urlopen(request, *args, **kwargs)  # nosec B310
 
 
 def url_error(url):
     """Return None when the file at the URL can be opened, else the error
 
     The file is requested with GET, because some servers reject HEAD, and the
-    response is closed without reading it. An HTTP error (e.g. 404) is
-    returned rather than interpreted, because what it means depends on the
-    server, e.g. some answer 403 for a missing file. A missing file under a
-    file:// URL is returned as well. A server which cannot be reached, does
-    not answer in time, or a malformed URL ends the program.
+    response is closed without reading it. A missing file, which is returned,
+    is HTTP 404 or 410, HTTP 403 since some servers answer it for a file they
+    do not have, or a file not found under a file:// URL. Anything else ends
+    the program, including other HTTP errors such as 503, because a caller
+    which tries several URLs must not take a temporary failure for a missing
+    file.
     """
     try:
         urlopen(url, timeout=30).close()
     except HTTPError as error:
-        return error
+        if error.code in {403, 404, 410}:
+            return error
+        gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
     except (OSError, HTTPException, ValueError) as error:
         if isinstance(error, URLError) and isinstance(error.reason, FileNotFoundError):
             return error
@@ -1627,18 +1632,29 @@ def get_addons_base_url_override():
          Persists across GRASS sessions and is settable from inside GRASS
          (including the GUI variables panel).
 
-    The URL may use http, https, or file (a local directory or a network
-    drive). Any trailing slash is removed. Returns None when neither is set.
+    The URL may use http, https, or file (a local directory or a mapped
+    network drive, with three slashes as in file:///D:/addons). Any trailing
+    slash is removed. Returns None when neither is set.
     """
     value = os.environ.get("GRASS_ADDONS_BASE_URL") or gs.gisenv().get(
         "ADDONS_BASE_URL"
     )
     if not value:
         return None
-    if urlparse(value).scheme not in {"http", "https", "file"}:
+    parts = urlparse(value)
+    if parts.scheme not in {"http", "https", "file"}:
         gs.fatal(
             _(
                 "Addon server URL <{}> must start with http://, https:// or file://"
+            ).format(value)
+        )
+    # urllib would silently drop the host and look for the path on this computer.
+    if parts.scheme == "file" and parts.netloc:
+        gs.fatal(
+            _(
+                "Addon server URL <{}> must not have a host name after file://,"
+                " use three slashes for a local or mapped drive,"
+                " e.g. file:///D:/grass-addons"
             ).format(value)
         )
     return value.rstrip("/")
@@ -1654,13 +1670,8 @@ def windows_addons_directory():
     architecture, e.g.
     ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0dev``.
 
-    The base URL of an alternative server (see
-    :func:`get_addons_base_url_override`) may point at the directory with the
-    platform directories (a copy of the project server), at the directory
-    with the version directories, or at the directory with the files itself.
-    The first of these which has ``modules.xml`` is returned, or the program
-    ends when none has it. The directory is chosen by the list, not by the
-    file about to be used, so that listing and install use the same one.
+    On an alternative server (see :func:`get_addons_base_url_override`), the
+    directory is found by :func:`alternative_addons_directory`.
 
     The result has no trailing slash, so a file name is appended with a single
     separator (e.g. ``f"{url}/{name}.zip"``).
@@ -1672,7 +1683,21 @@ def windows_addons_directory():
     base = get_addons_base_url_override()
     if not base:
         return f"{ADDONS_SERVER_URL}/grass{VERSION[0]}/binaries/{platform}/{version}"
+    return alternative_addons_directory(base, platform, version)
 
+
+@cache
+def alternative_addons_directory(base, platform, version):
+    """Return URL of the directory with the addons on an alternative server
+
+    The base URL may point at the directory with the platform directories (a
+    copy of the project server), at the directory with the version
+    directories, or at the directory with the files itself. The first of these
+    which has ``modules.xml`` is returned, or the program ends when none has
+    it. The directory is chosen by the list, not by the file about to be used,
+    and the choice is kept for the rest of the run, so that listing and
+    install use the same directory and the server is asked only once.
+    """
     tried = []
     for directory in (f"{base}/{platform}/{version}", f"{base}/{version}", base):
         url = f"{directory}/modules.xml"
@@ -1687,23 +1712,6 @@ def windows_addons_directory():
             " in any of the supported layouts, tried:\n{urls}"
         ).format(base=base, urls="\n".join(tried))
     )
-
-
-def windows_addon_zip_url(name):
-    """Return URL of the ZIP file of the addon on the server for MS-Windows
-
-    The program ends when the server does not have the file, so that the
-    error names the addon, the URL tried and the answer of the server.
-    """
-    url = f"{windows_addons_directory()}/{name}.zip"
-    error = url_error(url)
-    if error is not None:
-        gs.fatal(
-            _(
-                "Addon <{name}> is not on the addon server, <{url}> gives: {error}"
-            ).format(name=name, url=url, error=error)
-        )
-    return url
 
 
 def install_extension_win(name, url=None):
@@ -1725,7 +1733,7 @@ def install_extension_win(name, url=None):
             )
         zip_url = url
     else:
-        zip_url = windows_addon_zip_url(name)
+        zip_url = f"{windows_addons_directory()}/{name}.zip"
 
     # resolve ZIP URL
     source, url = resolve_source_code(url=zip_url)
@@ -2924,9 +2932,17 @@ def resolve_source_code(url=None, name=None, branch=None, fork=False):
         return "official", GIT_URL
 
     # A file:// URL is handled as the local path it names (which may start
-    # with a drive letter on MS-Windows).
+    # with a drive letter on MS-Windows). The check below would try the path
+    # as a web address, so a missing file is reported here.
     if url.startswith("file://"):
-        url = urlrequest.url2pathname(urlparse(url).path)
+        path = urlrequest.url2pathname(urlparse(url).path)
+        if not Path(path).exists():
+            gs.fatal(
+                _("Cannot open URL <{url}>: <{path}> does not exist").format(
+                    url=url, path=path
+                )
+            )
+        url = path
     # Check if URL can be found
     validate_url(url)
 

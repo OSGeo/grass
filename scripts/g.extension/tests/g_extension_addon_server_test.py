@@ -59,6 +59,19 @@ def g_extension(session):
     return module
 
 
+class Handler(http.server.SimpleHTTPRequestHandler):
+    """Serve the files, but answer 503 under /down/ as an overloaded server"""
+
+    def do_GET(self):
+        if self.path.startswith("/down/"):
+            self.send_error(503)
+            return
+        super().do_GET()
+
+    def log_message(self, *args):
+        pass
+
+
 @pytest.fixture(scope="module", params=["http", "file"])
 def server(request, tmp_path_factory):
     """URL of a server with the three supported layouts, over HTTP or file://"""
@@ -70,12 +83,13 @@ def server(request, tmp_path_factory):
     if request.param == "file":
         yield root.as_uri()
         return
-    handler = functools.partial(
-        http.server.SimpleHTTPRequestHandler, directory=str(root)
-    )
+    handler = functools.partial(Handler, directory=str(root))
     httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    # The requests must not go to a proxy from the environment of the machine.
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setenv("no_proxy", "127.0.0.1")
+        yield f"http://127.0.0.1:{httpd.server_address[1]}"
     httpd.shutdown()
     httpd.server_close()
 
@@ -88,15 +102,19 @@ def test_layouts(g_extension, server, monkeypatch, base, directory):
         assert g_extension.windows_addons_directory() == f"{server}/{directory}"
 
 
-def test_zip_url(g_extension, server, monkeypatch):
-    """The ZIP comes from the directory with the list, a missing one is an error"""
-    monkeypatch.setenv("GRASS_ADDONS_BASE_URL", f"{server}/version")
+def test_zip_source(g_extension, server):
+    """The ZIP in the chosen directory is a source, a missing one is an error"""
     directory = f"{server}/{LAYOUTS['version']}"
-    assert g_extension.windows_addon_zip_url("r.tpi") == f"{directory}/r.tpi.zip"
+    source, url = g_extension.resolve_source_code(url=f"{directory}/r.tpi.zip")
+    if server.startswith("http"):
+        assert (source, url) == ("remote_zip", f"{directory}/r.tpi.zip")
+    else:
+        assert source == "zip"
+        assert Path(url).is_file()
     previous = gs.set_raise_on_error(True)
     try:
-        with pytest.raises(ScriptError, match="not on the addon server") as error:
-            g_extension.windows_addon_zip_url("r.missing")
+        with pytest.raises(ScriptError, match="Cannot open URL") as error:
+            g_extension.resolve_source_code(url=f"{directory}/r.missing.zip")
     finally:
         gs.set_raise_on_error(previous)
     assert f"{directory}/r.missing.zip" in str(error.value)
@@ -116,6 +134,33 @@ def test_no_listing(g_extension, server, monkeypatch):
         assert url in str(error.value)
         if server.startswith("http"):
             assert f"{url} (HTTP Error 404" in str(error.value)
+
+
+def test_server_failure(g_extension, server, monkeypatch):
+    """An HTTP error other than a missing file is not taken for a missing file"""
+    if not server.startswith("http"):
+        pytest.skip("only an HTTP server has status codes")
+    monkeypatch.setenv("GRASS_ADDONS_BASE_URL", f"{server}/down")
+    previous = gs.set_raise_on_error(True)
+    try:
+        with pytest.raises(ScriptError, match="Cannot open URL") as error:
+            g_extension.windows_addons_directory()
+    finally:
+        gs.set_raise_on_error(previous)
+    assert f"{server}/down/{PLATFORM}/{VERSION}/modules.xml" in str(error.value)
+    assert "HTTP Error 503" in str(error.value)
+
+
+def test_file_url_with_host(g_extension, monkeypatch):
+    """A file:// URL with a host (two slashes) is reported, not probed"""
+    for url in ["file://D:/grass-addons", "file://server/share"]:
+        monkeypatch.setenv("GRASS_ADDONS_BASE_URL", url)
+        previous = gs.set_raise_on_error(True)
+        try:
+            with pytest.raises(ScriptError, match="file:///D:/"):
+                g_extension.windows_addons_directory()
+        finally:
+            gs.set_raise_on_error(previous)
 
 
 def test_base_url_without_scheme(g_extension, monkeypatch):
