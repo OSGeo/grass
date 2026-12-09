@@ -2,10 +2,8 @@
 The abstract_space_time_dataset module provides the AbstractSpaceTimeDataset
 class that is the base class for all space time datasets.
 
-(C) 2011-2024 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2011-2024 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 :authors: Soeren Gebbert
 """
@@ -675,7 +673,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                In case of mixed of interval data the user can chose
                between:
 
-               - Example ["start", "during", "equals"]
+               - Example ["start", "during", "equal"]
 
                - start: Select maps of which the start time is
                  located in the selection granule:
@@ -691,8 +689,8 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                      map    :        s--------e
                      granule:  s-----------------e
 
-               - contains: Select maps which are temporal
-                 during the selection granule:
+               - contains: Select maps which the selection granule
+                 temporally contains:
 
                  .. code-block:: output
 
@@ -711,15 +709,15 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                      map    :     s-----------e
                      granule:  s----------e
 
-               - during: Select maps which temporally contains
-                 the selection granule:
+               - during: Select maps during which the selection granule
+                 temporally lies:
 
                  .. code-block:: output
 
                      map    :  s-----------------e
                      granule:     s-----------e
 
-               - equals: Select maps which temporally equal
+               - equal: Select maps which temporally equal
                  to the selection granule:
 
                  .. code-block:: output
@@ -727,24 +725,27 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                      map    :  s-----------e
                      granule:  s-----------e
 
-               - follows: Select maps which temporally follow
-                 the selection granule:
+               - precedes: Select maps which the selection granule
+                 temporally precedes:
 
                  .. code-block:: output
 
                      map    :              s-----------e
                      granule:  s-----------e
 
-               - precedes: Select maps which temporally precedes
-                 the selection granule:
+               - follows: Select maps which the selection granule
+                 temporally follows:
 
                  .. code-block:: output
 
                      map    :  s-----------e
                      granule:              s-----------e
 
+               A map with the start and end time of the selection granule
+               is selected only by start and equal.
+
                All these methods can be combined. Method must be of
-               type tuple including the identification strings.
+               type list including the identification strings.
 
         :param spatial: If set True additional the 2d spatial overlapping
                        is used for selection -> spatio-temporal relation.
@@ -774,18 +775,16 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         # Tune the temporal relations
         if "start" in relations:
-            if "overlapped" not in relations:
-                relations.append("overlapped")
             if "starts" not in relations:
                 relations.append("starts")
             if "started" not in relations:
                 relations.append("started")
-            if "finishes" not in relations:
-                relations.append("finishes")
             if "contains" not in relations:
                 relations.append("contains")
-            if "equals" not in relations:
-                relations.append("equals")
+            if "equal" not in relations:
+                relations.append("equal")
+            if "overlaps" not in relations:
+                relations.append("overlaps")
 
         if "overlap" in relations or "over" in relations:
             if "overlapped" not in relations:
@@ -797,7 +796,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
             if "contains" not in relations:
                 relations.append("contains")
 
-        # Remove start, equal, contain and overlap
+        # Remove start, contain and overlap
         relations = [
             relation.upper().strip()
             for relation in relations
@@ -875,7 +874,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         .. code-block:: python
 
-            list = self.sample_by_dataset(
+            list = self.sample_by_dataset_sql(
                 stds=sampler, method=["during", "overlap", "contain", "equal"]
             )
             for entry in list:
@@ -921,7 +920,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                      map    :        s--------e
                      granule:  s-----------------e
 
-               - contains: Select maps which are temporal
+               - during: Select maps which are temporal
                  during the selection granule:
 
                  .. code-block:: output
@@ -941,7 +940,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                      map    :     s-----------e
                      granule:  s----------e
 
-               - during: Select maps which temporally contains
+               - contains: Select maps which temporally contains
                  the selection granule:
 
                  .. code-block:: output
@@ -972,6 +971,10 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
                      map    :  s-----------e
                      granule:              s-----------e
+
+               A map with the start and end time of the selection granule
+               is selected only by start and equals (also accepted as
+               equal).
 
                All these methods can be combined. Method must be of
                type tuple including the identification strings.
@@ -1104,7 +1107,9 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         return obj_list
 
-    def get_registered_maps_as_objects_by_granularity(self, gran=None, dbif=None):
+    def get_registered_maps_as_objects_by_granularity(
+        self, gran: str | None = None, where: str | None = None, dbif=None
+    ):
         """Return all registered maps as ordered (by start_time) object list
         with "gap" map objects (id==None) for spatio-temporal topological
         operations that require the temporal extent only.
@@ -1143,6 +1148,8 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                     weeks, month, months, year, years". The unit of the
                     relative time granule is always the space time dataset
                     unit and can not be changed.
+        :param where: The SQL where statement to select a subset of
+                      the registered maps without "WHERE"
         :param dbif: The database interface to be used
 
         :return: ordered list of map lists. Each list represents a single
@@ -1158,16 +1165,19 @@ class AbstractSpaceTimeDataset(AbstractDataset):
         if not check:
             self.msgr.fatal(_('Wrong granularity: "%s"') % str(gran))
 
-        start, end = self.get_temporal_extent_as_tuple()
-
-        if start is None or end is None:
-            return None
-
-        maps = self.get_registered_maps_as_objects(dbif=dbif, order="start_time")
+        maps = self.get_registered_maps_as_objects(
+            dbif=dbif, order="start_time", where=where
+        )
 
         if not maps:
             return None
 
+        start = maps[0].get_temporal_extent_as_tuple()[0]
+        end_extend = maps[-1].get_temporal_extent_as_tuple()
+        end = end_extend[1] if end_extend[1] is not None else end_extend[0]
+
+        if start is None or end is None:
+            return None
         # We need to adjust the end time in case the dataset has no
         # interval time, so we can catch time instances at the end
         if self.get_map_time() != "interval":
@@ -1698,9 +1708,9 @@ class AbstractSpaceTimeDataset(AbstractDataset):
             shortcut_identifier = leading_zero(self.semantic_label)
             if shortcut_identifier:
                 where += (
-                    "{br} LIKE '{si}\\_%' {esc} OR {br} LIKE '%\\_{si}' {esc} OR "
+                    "({br} LIKE '{si}\\_%' {esc} OR {br} LIKE '%\\_{si}' {esc} OR "
                     "{br} LIKE '{orig}\\_%' {esc} OR "
-                    "{br} LIKE '%\\_{orig}' {esc}".format(
+                    "{br} LIKE '%\\_{orig}' {esc})".format(
                         br="semantic_label",
                         si=shortcut_identifier,
                         orig=self.semantic_label.upper(),
@@ -1760,14 +1770,12 @@ class AbstractSpaceTimeDataset(AbstractDataset):
         if not spatial_relation:
             spatial_relation = "overlaps"
         elif spatial_relation not in {"overlaps", "is_contained", "contains"}:
-            self.msgr.error(
-                _(
-                    "Invalid spatial relation <{}> requested."
-                    "Only values 'overlaps', 'is_contained', and 'contains' are \
-                        allowed."
-                ).format(spatial_relation)
-            )
-            raise
+            msg = _(
+                "Invalid spatial relation <{}> requested. "
+                "Only values 'overlaps', 'is_contained', and 'contains' are allowed."
+            ).format(spatial_relation)
+            self.msgr.error(msg)
+            raise ValueError(msg)
         # SQL implementation of overlap, is_contained, and contains
         where += ""
 
@@ -2049,7 +2057,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                     "of the database does not match the current "
                     "mapset"
                 )
-                % ({"ds": self.get_id()}, {"type": self.get_type()})
+                % {"ds": self.get_id(), "type": self.get_type()}
             )
 
         if not check_granularity_string(gran, self.get_temporal_type()):
@@ -2086,6 +2094,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         if connection_state_changed:
             dbif.close()
+        return True
 
     @staticmethod
     def snap_map_list(maps):
@@ -2224,7 +2233,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                     "of the database does not match the current "
                     "mapset"
                 )
-                % ({"ds": self.get_id()}, {"type": self.get_type()})
+                % {"ds": self.get_id(), "type": self.get_type()}
             )
 
         dbif, connection_state_changed = init_dbif(dbif)
@@ -2331,7 +2340,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                     "of the database does not match the current "
                     "mapset"
                 )
-                % ({"ds": self.get_id()}, {"type": self.get_type()})
+                % {"ds": self.get_id(), "type": self.get_type()}
             )
 
         dbif, connection_state_changed = init_dbif(dbif)
@@ -2827,6 +2836,19 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         dbif, connection_state_changed = init_dbif(dbif)
 
+        # The templates read below use the UPDATE-FROM syntax, which SQLite
+        # supports only since 3.33.
+        dbmi = dbif.get_dbmi()
+        if dbmi.__name__ == "sqlite3" and dbmi.sqlite_version_info < (3, 33):
+            self.msgr.fatal(
+                _(
+                    "The temporal framework requires SQLite 3.33 or later to "
+                    "update a space time dataset, but the Python sqlite3 module "
+                    "uses SQLite {version}. Please update SQLite or switch the "
+                    "temporal database to the PostgreSQL backend with t.connect."
+                ).format(version=dbmi.sqlite_version)
+            )
+
         map_time = None
 
         use_start_time = False
@@ -2840,16 +2862,8 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         # Update the spatial and temporal extent from registered maps
         # Read the SQL template
-        template_suffix = ""
-        db_backend = dbif.get_dbmi().__name__
-        old_sqlite_version = (
-            db_backend == "sqlite3" and dbif.get_dbmi().sqlite_version_info < (3, 33)
-        )
-        if old_sqlite_version:
-            template_suffix = "_old"
         sql = Path(
-            sql_path,
-            f"update_stds_spatial_temporal_extent_template{template_suffix}.sql",
+            sql_path, "update_stds_spatial_temporal_extent_template.sql"
         ).read_text()
         sql = sql.replace("GRASS_MAP", self.get_new_map_instance(None).get_type())
         sql = sql.replace("SPACETIME_REGISTER_TABLE", stds_register_table)
@@ -2861,25 +2875,19 @@ class AbstractSpaceTimeDataset(AbstractDataset):
 
         # Update type specific metadata
         sql = Path(
-            sql_path,
-            f"update_{self.get_type()}_metadata_template{template_suffix}.sql",
+            sql_path, f"update_{self.get_type()}_metadata_template.sql"
         ).read_text()
 
         # Comment out update of semantic labels for DB version < 3
         if get_tgis_db_version_from_metadata() < 3:
             sql = sql.replace(
-                "strds_metadata.number_of_semantic_labels =",
-                "-- number_of_semantic_labels =",
+                "number_of_semantic_labels = number_of_semantic_labels_new,",
+                "-- number_of_semantic_labels = number_of_semantic_labels_new,",
             )
             sql = sql.replace(
                 "count(distinct semantic_label)",
                 "-- count(distinct semantic_label)",
             )
-        elif old_sqlite_version and self.get_type() == "strds":
-            semantic_label_sql = Path(
-                sql_path, "update_strds_metadata_template_v3.sql"
-            ).read_text()
-            sql = sql + "\n" + semantic_label_sql
 
         sql = sql.replace("SPACETIME_REGISTER_TABLE", stds_register_table)
         sql = sql.replace("SPACETIME_ID", self.base.get_id())
@@ -2927,7 +2935,7 @@ class AbstractSpaceTimeDataset(AbstractDataset):
                 # This seems to be a bug in sqlite3 Python driver
                 # datetime format can be parsed if the connection is
                 # established with: detect_types=sqlite3.PARSE_DECLTYPES
-                if db_backend == "sqlite3":
+                if dbif.get_dbmi().__name__ == "sqlite3":
                     tstring = row[0]
                     # Convert the unicode string into the datetime format
                     if self.is_time_absolute():

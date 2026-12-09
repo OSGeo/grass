@@ -193,7 +193,7 @@ python ./utils/generate_release_notes.py api releasebranch_8_4 8.3.0 $VERSION
 
 For micro releases (x.y.Z), GitHub API does not give good results because it uses
 PRs while the backports are usually direct commits without PRs.
-The _git log_ command operates on commits, so use use the _log_ backend:
+The _git log_ command operates on commits, so use the _log_ backend:
 
 ```bash
 python ./utils/generate_release_notes.py log releasebranch_8_4 8.4.0 $VERSION
@@ -228,6 +228,12 @@ GitHub and further modify as needed.
 
 Older release description may or may not be a good inspiration:
 <https://github.com/OSGeo/grass/releases>.
+
+To see a list of new add-ons since the last release, filter the merged pull
+requests in the
+[GRASS addons repository](https://github.com/OSGeo/grass-addons/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen+sort%3Aupdated-desc+is%3Apr+is%3Aclosed+label%3A%22new+addon%22+).
+To filter the list by date, enter the release date of the previous release in
+the search field (e.g., `closed:>2025-11-21`).
 
 If RC, mark it as a pre-release, check:
 
@@ -276,13 +282,13 @@ you can get the same or similar message again using the script
 
 ## Publishing a final release
 
-The published RC releases has the initial release notes (based on locally
+The published RC releases have the initial release notes (based on locally
 auto-generated notes) which need to be refined further:
 
 - add highlights
 - verify that the subsections are well sorted
 
-For the final release, edit these draft release again in order to publish it
+For the final release, edit this draft release again in order to publish it
 using the "Publish release" button.
 
 ## Upload to OSGeo servers
@@ -343,13 +349,13 @@ md5sum grass-${VERSION}.tar.gz > grass-${VERSION}.md5sum
 
 ### Upload source code tarball to OSGeo servers
 
-Note: servers 'osgeo8-grass' and 'osgeo7-download' only reachable via
+Note: servers 'osgeo10-grass' and 'osgeo7-download' only reachable via
 jumphost (managed by OSGeo-SAC) - see <https://wiki.osgeo.org/wiki/SAC_Service_Status#grass>
 
 ```bash
 # Store the source tarball (twice) in (use scp -p FILES grass:):
 USER=neteler
-SERVER1=osgeo8-grass
+SERVER1=osgeo10-grass
 SERVER1DIR=/var/www/code_and_data/grass$MAJOR$MINOR/source/
 SERVER2=osgeo7-download
 SERVER2DIR=/osgeo/download/grass/grass$MAJOR$MINOR/source/
@@ -371,7 +377,7 @@ scp -p grass-$VERSION.* AUTHORS COPYING ChangeLog_$VERSION.gz \
 ssh $USER@$SERVER1 "cd $SERVER1DIR ; rm -f grass-$MAJOR.$MINOR-latest.tar.gz"
 ssh $USER@$SERVER1 "cd $SERVER1DIR ; ln -s grass-$VERSION.tar.gz grass-$MAJOR.$MINOR-latest.tar.gz"
 ssh $USER@$SERVER1 "cd $SERVER1DIR ; rm -f grass-$MAJOR.$MINOR-latest.md5sum"
-ssh $USER@$SERVER1 "cd $SERVER1DIR ; ln -s grass-$VERSION.tar.md5sum grass-$MAJOR.$MINOR-latest.md5sum"
+ssh $USER@$SERVER1 "cd $SERVER1DIR ; ln -s grass-$VERSION.md5sum grass-$MAJOR.$MINOR-latest.md5sum"
 
 # verify
 echo "https://grass.osgeo.org/grass$MAJOR$MINOR/source/"
@@ -380,7 +386,7 @@ echo "https://grass.osgeo.org/grass$MAJOR$MINOR/source/"
 ### Update redirects
 
 For final minor and major releases (not release candidates and micro releases),
-update `grass-stable` redirect at `osgeo7-grass`:
+update `grass-stable` redirect at `osgeo10-grass`:
 
 ```bash
 sudo vim /etc/apache2/sites-enabled/000-default.conf
@@ -403,7 +409,7 @@ Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scri
 - On release (including RC) update
   [releases.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/releases.csv)
   and
-  [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/master/grass_packager_release.bat#L12)
+  [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/fffcd91fb3d1c99854e6e64d1c0361622c7eb83b/grass_packager_release.bat#L12)
 
 Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-scripts/commit/c47b0f30051108bd2e8b52d183e97930c24dfafd)
 
@@ -413,8 +419,39 @@ Add the new version to repos which build or test addons:
 
 - <https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci.yml>
   (currently, for new branches only)
-- <https://github.com/landam/wingrass-maintenance-scripts/blob/master/grass_addons.sh>
-  (add new release related line for new branches and final releases)
+
+### Addons for Windows
+
+On Windows, _g.extension_ downloads addons compiled for exactly the GRASS
+version in use, so a release has no addons on Windows until the CI of the
+addons repo builds them for its tag. Do the following for each release which
+has binaries for Windows (for a release candidate only if its binaries are
+distributed):
+
+1. After the tag is created, add it to the `grass-ref` list in
+   [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
+   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`.
+2. After that change is merged, start the _Build and test on Windows_ workflow
+   manually on the `grass8` branch, or wait for the nightly build. Only these
+   two publish the addons, builds for pushes and pull requests do not.
+3. Check that the addons are on the server. The cronjob there takes a new
+   build within a few hours:
+
+   ```bash
+   curl -I "https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/$VERSION/build-info.txt"
+   ```
+
+Keep the latest final release and its predecessor in the list, plus the current
+release candidate if there is one. Remove everything else, e.g., when adding
+8.5.2, remove 8.5.0, and when adding 8.6.0, remove 8.6.0RC2 and keep 8.5.2.
+Each version in the list adds a Windows build to every pull request in the
+addons repo. Addons of a removed version stay on the server, but are no longer
+updated.
+
+Nothing needs to be done for a new release branch: `main` is always built and
+its addons are published under the new development version (e.g., 8.7.0dev).
+On a major version change, review the workflow, which publishes only from the
+`grass8` branch.
 
 ## Close milestone
 
@@ -501,17 +538,7 @@ For new branches and final releases (see additional instructions in the repo):
      set PATCH=0RC1
 ```
 
-- Update addons (grass_addons.sh) rules, eg.
-
-```bash
-     compile $GIT_PATH/grass8 $GISBASE_PATH/grass840RC1  $ADDON_PATH/grass840RC1/addons
-```
-
-- Modify grass_copy_wwwroot.sh accordingly, eg.
-
-```bash
-     copy_addon 840RC1 8.4.0RC1
-```
+Addons for Windows are no longer built there, see _Addons for Windows_ above.
 
 ### Update grass.osgeo.org
 

@@ -9,11 +9,8 @@
 # PURPOSE:	This configure runs all the tests to determine what components
 #		are installed on the current system. It also defines certain
 #		configuration variables for compilation and installation.
-# COPYRIGHT:    (C) 2000-2025 by the GRASS Development Team
-#
-#		This program is free software under the GNU General
-#		Public License (>=v2). Read the file COPYING that
-#		comes with GRASS for details.
+# SPDX-FileCopyrightText: 2000-2026 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 # MANUAL:       https://www.gnu.org/software/autoconf/manual/autoconf.html
 #               http://savannah.gnu.org/projects/autoconf/
@@ -48,6 +45,8 @@ LOC_CHECK_USE(cxx,C++,USE_CXX)
 
 if test -n "$USE_CXX"; then
 	AC_PROG_CXX
+	m4_include([m4/ax_cxx_compile_stdcxx.m4])
+	AX_CXX_COMPILE_STDCXX([17], [ext], [mandatory])
 else
 	CXX=
 	CXXFLAGS=
@@ -324,6 +323,9 @@ LOC_ARG_WITH(opencl, OpenCL, no)
 LOC_ARG_WITH(bzlib, BZIP2, no)
 LOC_ARG_WITH(zstd, Zstandard)
 LOC_ARG_WITH(pdal, PDAL)
+AC_ARG_WITH(docs-site,
+[  --with-docs-site        build the documentation site if zensical is
+                          available (default: yes)],, with_docs_site="yes")
 
 
 AC_ARG_WITH([blas],
@@ -765,7 +767,7 @@ proj_version="$proj_ver_major.$proj_ver_minor.$proj_ver_patch"
 
 if test "$(expr "$proj_ver_major" \>= 9)" = 1; then
   AC_MSG_RESULT([using PROJ version "${proj_version}"])
-else
+elif test "$cross_compiling" != "yes" ; then
   AC_MSG_ERROR([*** PROJ version 9.0.0 or newer is required (found version "${proj_version}")])
 fi
 
@@ -963,7 +965,7 @@ else
   if test "$(expr "$gdal_version_major" \>= 3)" = 1 && \
       test "$(expr "$gdal_version_minor" \>= 7)" = 1; then
       AC_MSG_RESULT([using GDAL version "${gdal_version}"])
-  else
+  elif test "$cross_compiling" != "yes" ; then
       AC_MSG_ERROR([*** GDAL version 3.7 or newer is required (found version "${gdal_version}")])
   fi
 
@@ -1964,6 +1966,18 @@ AC_SUBST(USE_OPENCL)
 
 # Done checking OpenCL
 
+# Enable documentation site option
+
+AC_MSG_CHECKING(whether to build the documentation site)
+AC_MSG_RESULT("$with_docs_site")
+case "$with_docs_site" in
+	"no")	ZENSICAL=	;;
+	"yes")	AC_PATH_PROG(ZENSICAL, zensical)	;;
+	*)	AC_MSG_ERROR([*** You must answer yes or no.])	;;
+esac
+
+# Done checking documentation site
+
 # Check for large file support. AC_SYS_LARGEFILE is the modern, portable
 # way to handle this. It sets the appropriate CFLAGS and defines necessary
 # preprocessor macros (e.g., _FILE_OFFSET_BITS=64) for the compiler.
@@ -2022,6 +2036,7 @@ LOC_MSG_USE(BLAS support,USE_BLAS)
 LOC_MSG_USE(BZIP2 support,USE_BZIP2)
 LOC_MSG_USE(C++ support,USE_CXX)
 LOC_MSG_USE(Cairo support,USE_CAIRO)
+LOC_MSG_USE(Documentation site,ZENSICAL)
 LOC_MSG_USE(FFTW support,USE_FFTW)
 LOC_MSG_USE(FreeType support,USE_FREETYPE)
 LOC_MSG_USE(GEOS support,USE_GEOS)

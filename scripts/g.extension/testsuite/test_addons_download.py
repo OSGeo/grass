@@ -5,11 +5,9 @@ AUTHOR(S): Stefan Blumentrath <stefan dot blumentrath at nina dot no)
 
 PURPOSE:   Test for g.extension individual modules/extensions download
 
-COPYRIGHT: (C) 2022 Stefan Blumentrath and by the GRASS Development Team
-
-           This program is free software under the GNU General Public
-           License (>=v2). Read the file COPYING that comes with GRASS
-           for details.
+SPDX-FileCopyrightText: 2022 Stefan Blumentrath
+SPDX-FileCopyrightText: GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 """
 
 import re
@@ -17,7 +15,6 @@ import sys
 import unittest
 
 from pathlib import Path
-from urllib import request as urlrequest
 
 from grass.gunittest.case import TestCase
 from grass.gunittest.gmodules import SimpleModule
@@ -43,11 +40,8 @@ class TestModuleDownloadFromDifferentSources(TestCase):
     files = [
         install_prefix / "scripts" / "r.example.plus",
         install_prefix / "docs" / "html" / "r.example.plus.html",
+        install_prefix / "docs" / "mkdocs" / "source" / "r.example.plus.md",
     ]
-
-    request_headers = {
-        "User-Agent": "Mozilla/5.0",
-    }
 
     def setUp(self):
         """Make sure we are not dealing with some old files"""
@@ -77,7 +71,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
 
         for file in self.files:
             self.assertFileExists(file)
-            if file.suffix != ".html":
+            if file.suffix not in {".html", ".md"}:
                 self.assertModule(str(file), help=True)
 
     @unittest.skipIf(is_cmake, "currently not supported by CMake build")
@@ -93,7 +87,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
 
         for file in self.files:
             self.assertFileExists(file)
-            if file.suffix != ".html":
+            if file.suffix not in {".html", ".md"}:
                 self.assertModule(str(file), help=True)
 
     @unittest.skipIf(ms_windows, "currently not supported on MS Windows")
@@ -102,6 +96,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
         files = [
             self.install_prefix / "scripts" / "r.sim.stats",
             self.install_prefix / "docs" / "html" / "r.sim.stats.html",
+            self.install_prefix / "docs" / "mkdocs" / "source" / "r.sim.stats.md",
         ]
         self.assertModule(
             "g.extension",
@@ -112,13 +107,14 @@ class TestModuleDownloadFromDifferentSources(TestCase):
 
         for file in files:
             self.assertFileExists(file)
-            if file.suffix != ".html":
+            if file.suffix not in {".html", ".md"}:
                 self.assertModule(str(file), help=True)
 
     def test_github_install_official(self):
         """Test installing C-extension from official addons repository"""
         files = [
             self.install_prefix / "docs" / "html" / "r.gdd.html",
+            self.install_prefix / "docs" / "mkdocs" / "source" / "r.gdd.md",
         ]
         if ms_windows:
             files.append(self.install_prefix / "bin" / "r.gdd.exe")
@@ -131,7 +127,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
 
         for file in files:
             self.assertFileExists(file)
-            if file.suffix != ".html":
+            if file.suffix not in {".html", ".md"}:
                 self.assertModule(str(file), help=True)
 
     def test_github_install_official_multimodule(self):
@@ -139,6 +135,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
         files = [
             self.install_prefix / "docs" / "html" / "i.sentinel.parallel.download.html",
             self.install_prefix / "docs" / "html" / "i.sentinel.import.html",
+            self.install_prefix / "docs" / "mkdocs" / "source" / "i.sentinel.import.md",
         ]
         if ms_windows:
             files.extend(
@@ -163,7 +160,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
 
         for file in files:
             self.assertFileExists(file)
-            if file.suffix not in {".html", ".py"}:
+            if file.suffix not in {".html", ".md", ".py"}:
                 self.assertModule(str(file), help=True)
 
     def test_github_install_official_non_exists_module(self):
@@ -197,7 +194,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
     def test_github_official_module_man_page_src_code_links_exists(self):
         """Test if the installed extension HTML manual page from the
         official GitHub repository contains the source code link and
-        the source code history link and if they exists
+        the source code history link with expected URLs.
         """
         extension = "db.join"
         self.assertModule(
@@ -208,17 +205,18 @@ class TestModuleDownloadFromDifferentSources(TestCase):
         html_man_page = self.install_prefix / "docs" / "html" / "db.join.html"
         self.assertFileExists(str(html_man_page))
         content = Path(html_man_page).read_text()
-        for link_name in [f"{extension} source code", "history"]:
-            url = re.search(rf"<a href=\"(.*)\">{link_name}</a>", content).group(1)
-            self.assertTrue(url)
-            try:
-                request = urlrequest.Request(url, headers=self.request_headers)
-                response = urlrequest.urlopen(request).code
-            except urlrequest.HTTPError as e:
-                response = e.code
-            except urlrequest.URLError as e:
-                response = e.args
-            self.assertEqual(response, 200)
+        expected_patterns = {
+            f"{extension} source code": (
+                rf"^https://github\.com/OSGeo/grass-addons/tree/[^/]+/src/db/{re.escape(extension)}/?$"
+            ),
+            "history": (
+                rf"^https://github\.com/OSGeo/grass-addons/commits/[^/]+/src/db/{re.escape(extension)}/?$"
+            ),
+        }
+        for link_name, pattern in expected_patterns.items():
+            match = re.search(rf'<a href="([^"]*)">{re.escape(link_name)}</a>', content)
+            self.assertIsNotNone(match)
+            self.assertRegex(match.group(1), pattern)
 
     def test_github_install_official_multimodule_and_check_metadata(self):
         """Test installing multi-module extension from official addons

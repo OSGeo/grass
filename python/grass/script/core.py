@@ -8,10 +8,8 @@ Core functions to be used in Python scripts.
 
     grass.parser()
 
-(C) 2008-2025 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2008-2026 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 .. sectionauthor:: Glynn Clements
 .. sectionauthor:: Martin Landa <landa.martin gmail.com>
@@ -1035,9 +1033,9 @@ def _parse_opts(lines: list) -> tuple[dict[str, str], dict[str, bool]]:
             break
         try:
             var, val = line.split(b"=", 1)
-        except ValueError:
+        except ValueError as err:
             msg = "invalid output from g.parser: {}".format(line)
-            raise SyntaxError(msg)
+            raise SyntaxError(msg) from err
         try:
             var = decode(var)
             val = decode(val)
@@ -1045,7 +1043,7 @@ def _parse_opts(lines: list) -> tuple[dict[str, str], dict[str, bool]]:
             msg = "invalid output from g.parser ({error}): {line}".format(
                 error=error, line=line
             )
-            raise SyntaxError(msg)
+            raise SyntaxError(msg) from error
         if var.startswith("flag_"):
             flags[var[5:]] = bool(int(val))
         elif var.startswith("opt_"):
@@ -1569,7 +1567,7 @@ def del_temp_region():
 # interface to g.findfile
 
 
-def find_file(name, element="cell", mapset=None, env=None):
+def find_file(name: str, element: str = "cell", mapset: str | None = None, env=None):
     """Returns the output from running g.findfile as a
     dictionary.
 
@@ -1839,7 +1837,7 @@ def parse_color(
 # check GRASS_OVERWRITE
 
 
-def overwrite():
+def overwrite() -> bool:
     """Return True if existing files may be overwritten"""
     owstr = "GRASS_OVERWRITE"
     return owstr in os.environ and os.environ[owstr] != "0"
@@ -1848,7 +1846,7 @@ def overwrite():
 # check GRASS_VERBOSE
 
 
-def verbosity():
+def verbosity() -> int:
     """Return the verbosity level selected by GRASS_VERBOSE
 
     Currently, there are 5 levels of verbosity:
@@ -1962,7 +1960,8 @@ def create_project(
     :param str path: path to GRASS database or project; if path to database, project
                      name must be specified with name parameter
     :param str name: project name to create
-    :param crs: CRS of the new project EPSG or filename (defaults to 'XY')
+    :param crs: CRS of the new project as an EPSG code, an authority name and code
+                (e.g., ``ESRI:102022``), or a filename (defaults to 'XY')
     :param epsg: if given create new project based on EPSG code
     :param proj4: if given create new project based on Proj4 definition
     :param str filename: if given create new project based on georeferenced file
@@ -2018,6 +2017,7 @@ def create_project(
         shutil.rmtree(os.path.join(mapset_path.directory, mapset_path.location))
 
     # translate crs to specific case
+    srid = None
     if crs:
         if str(crs).upper() == "XY":
             epsg = proj4 = filename = wkt = pack = None
@@ -2029,6 +2029,8 @@ def create_project(
                 datum_trans = None
         elif any(str(crs).endswith(ext) for ext in [".grass_raster", ".grr", ".rpack"]):
             pack = crs
+        elif not Path(crs).exists():
+            srid = str(crs)
         else:
             filename = crs
 
@@ -2046,6 +2048,17 @@ def create_project(
             quiet=True,
             flags="t",
             epsg=epsg,
+            project=mapset_path.location,
+            stderr=PIPE,
+            env=local_env(),
+            **kwargs,
+        )
+    elif srid:
+        ps = pipe_command(
+            "g.proj",
+            quiet=True,
+            flags="t",
+            srid=srid,
             project=mapset_path.location,
             stderr=PIPE,
             env=local_env(),
@@ -2101,13 +2114,20 @@ def create_project(
     else:
         _create_location_xy(mapset_path.directory, mapset_path.location)
 
-    if ps is not None and (epsg or proj4 or filename or wkt):
+    if ps is not None and (epsg or srid or proj4 or filename or wkt):
         error = ps.communicate(stdin)[1]
         try_remove(tmp_gisrc)
         tmp_gisrc = None
 
-        if ps.returncode != 0 and error:
-            raise ScriptError(repr(error))
+        if ps.returncode != 0:
+            raise ScriptError(
+                repr(error)
+                if error
+                else (
+                    f"g.proj failed with return code {ps.returncode}, "
+                    "but no error message was produced"
+                )
+            )
 
     # If a session was created for messages, but not used for subprocesses,
     # we still need to clean it up.
@@ -2121,6 +2141,130 @@ def create_project(
         )
 
 
+def create_mapset(
+    path: str | os.PathLike | None = None,
+    /,
+    *,
+    name: str | None = None,
+    overwrite: bool = False,
+    initialize_db: bool = True,
+    env: _Env = None,
+) -> None:
+    """Create a new mapset in an existing project
+
+    The project must already exist. The new mapset uses the project's CRS
+    and its initial computational region is set from the project's default
+    region (defined in the PERMANENT mapset).
+
+    By default, the database connection is initialized (equivalent to
+    ``db.connect -c``), so the mapset is ready for use with vector attribute
+    data. Set *initialize_db* to False to skip this step.
+
+    The path can be provided in several ways:
+
+    * Full path to the new mapset in an existing project::
+
+          create_mapset("/home/user/grassdata/project/new_mapset")
+
+    * Path to an existing project with the mapset name as *name*::
+
+          create_mapset("/home/user/grassdata/project", name="new_mapset")
+
+    * Mapset name only, using the current session's project::
+
+          create_mapset(name="new_mapset")
+          create_mapset(name="new_mapset", env=session.env)
+
+    :param path: path to the new mapset or to the project if *name* is given;
+                 can be omitted when *name* is given and a session is active
+    :param name: mapset name to create (if not part of *path*)
+    :param overwrite: True to overwrite an existing mapset; the existing
+                      mapset and all its data will be deleted
+    :param initialize_db: True to initialize the default database
+                          connection in the new mapset (default True)
+    :param env: environment for the session; if not provided, ``os.environ``
+                is used
+
+    :raises ValueError: when neither *path* nor *name* is provided; when
+        *name* is given without *path* and no session is active; when the
+        mapset name is illegal, ``PERMANENT``, or the reserved name ``ogr``;
+        when the project does not exist; or when the mapset already exists
+        and *overwrite* is False
+    :raises OSError: when the underlying directory creation fails
+    """
+    from grass.grassdb.create import create_mapset as grassdb_create_mapset
+
+    if env is None:
+        env = os.environ
+
+    if path is not None and name:
+        path = Path(path) / name
+    elif path is None and name:
+        if not env.get("GISRC"):
+            msg = "No active session. Provide path or start a session first"
+            raise ValueError(msg)
+        gisenv_data = gisenv(env=env)
+        path = Path(gisenv_data["GISDBASE"]) / gisenv_data["LOCATION_NAME"] / name
+    elif path is None and not name:
+        msg = "Either path or name must be provided"
+        raise ValueError(msg)
+
+    mapset_path = resolve_mapset_path(path=path)
+
+    if not legal_name(mapset_path.mapset):
+        msg = f"Illegal mapset name <{mapset_path.mapset}>"
+        raise ValueError(msg)
+
+    if mapset_path.mapset == "PERMANENT":
+        msg = "Cannot create PERMANENT mapset (it is managed by the project)"
+        raise ValueError(msg)
+
+    if mapset_path.mapset.lower() == "ogr":
+        msg = (
+            f"Name <{mapset_path.mapset}> is reserved for direct "
+            "read access to OGR layers"
+        )
+        raise ValueError(msg)
+
+    project_dir = mapset_path.path.parent
+    if not project_dir.exists():
+        msg = (
+            f"Project <{mapset_path.location}> does not exist in "
+            f"<{mapset_path.directory}>. "
+            "Create the project first, e.g., with create_project()"
+        )
+        raise ValueError(msg)
+
+    permanent_dir = project_dir / "PERMANENT"
+    if not permanent_dir.exists():
+        msg = (
+            f"Project <{mapset_path.location}> is not a valid project "
+            "(missing PERMANENT mapset)"
+        )
+        raise ValueError(msg)
+
+    if mapset_path.path.exists():
+        if not overwrite:
+            msg = (
+                f"Mapset <{mapset_path.mapset}> already exists in project "
+                f"<{mapset_path.location}>"
+            )
+            raise ValueError(msg)
+        shutil.rmtree(mapset_path.path)
+
+    grassdb_create_mapset(
+        mapset_path.directory, mapset_path.location, mapset_path.mapset
+    )
+
+    if initialize_db:
+        # Lazy import to avoid circular dependency between grass.script
+        # and grass.script.setup at module load time.
+        from grass.script import setup  # pylint: disable=import-outside-toplevel
+
+        with setup.init(mapset_path.path, env=env.copy()) as session:
+            run_command("db.connect", flags="c", env=session.env)
+
+
 def _set_location_description(path, location, text):
     """Set description (aka title aka MYNAME) for a location
 
@@ -2132,7 +2276,7 @@ def _set_location_description(path, location, text):
     try:
         _set_project_description(Path(path) / location, text)
     except OSError as e:
-        raise ScriptError(repr(e))
+        raise ScriptError(repr(e)) from e
 
 
 def _create_location_xy(database, location):
@@ -2149,7 +2293,7 @@ def _create_location_xy(database, location):
     try:
         create_xy_project(Path(database) / location)
     except OSError as e:
-        raise ScriptError(repr(e))
+        raise ScriptError(repr(e)) from e
 
 
 # interface to g.version
@@ -2212,7 +2356,7 @@ def debug_level(force: bool = False, *, env: _Env = None):
 # TODO: Remove the pygrass backwards compatibility version of it?
 
 
-def legal_name(s):
+def legal_name(s: str) -> bool:
     """Checks if the string contains only allowed characters.
 
     This is the Python implementation of :func:`G_legal_filename()` function.
@@ -2246,6 +2390,8 @@ def sanitize_mapset_environment(env):
         del env["WIND_OVERRIDE"]
     if "GRASS_REGION" in env:
         del env["GRASS_REGION"]
+    if "GRASS_MASK" in env:
+        del env["GRASS_MASK"]
     return env
 
 
