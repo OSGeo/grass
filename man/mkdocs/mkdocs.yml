@@ -45,7 +45,6 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-    logo: material/library
 
 # Customization
 extra:
