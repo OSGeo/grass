@@ -135,6 +135,12 @@ This would raise the hard limit to 1500 file. Be warned that more files
 open need more RAM. See also the Wiki page [Hints for large raster data
 processing](https://grasswiki.osgeo.org/wiki/Large_raster_data_processing).
 
+Each input map is opened once per thread and uses two file descriptors
+(cell data and null file), so with **nprocs** greater than 1 the limit is
+reached sooner. On UNIX-based operating systems, *r.patch* lowers the
+number of threads with a warning when the input maps would not fit under
+the soft limit.
+
 Operating systems usually limit the length of the command line which
 limits the number of input raster maps user can pass to the module using
 the option **input**. In that case, *[r.series](r.series.md)* can be
