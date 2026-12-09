@@ -32,18 +32,22 @@ Now you can import raster or vector data with [r.import](r.import.md)
 and [v.import](v.import.md).
 The following examples will use the [North Carolina dataset](https://grass.osgeo.org/download/data/#NorthCarolinaDataset).
 
+<!-- markdownlint-disable MD046 -->
 !!! grass-tip "Importing packages"
-    <!-- markdownlint-disable-next-line MD046 -->
+
     To import the grass.script and grass.jupyter packages, you need to tell
     Python where the GRASS Python package is unless you are running a notebook
     in a GRASS session.
-    <!-- markdownlint-disable-next-line MD046 -->
+
     ```python
     import sys
+    import subprocess
+
     sys.path.append(
         subprocess.check_output(["grass", "--config", "python_path"], text=True).strip()
     )
     ```
+<!-- markdown-restore -->
 
 !!! grass-tip "Mapsets"
     If not specified otherwise in the `gj.init` function, the session will
@@ -54,7 +58,7 @@ The following examples will use the [North Carolina dataset](https://grass.osgeo
 ## Map
 
 The `gj.Map` class in `grass.jupyter` provides a way to create static maps in Jupyter.
-Here we create a map of elevation overlayed with streets:
+Here we create a map of elevation overlaid with streets:
 
 ```python
 # Create a new map
@@ -70,7 +74,7 @@ m.d_vect(map="streets", color="black")
 m.show()
 ```
 
-![Elevation map overlayed with streets with gj.Map](jupyter_map.png)
+![Elevation map overlaid with streets with gj.Map](jupyter_map.png)
 
 !!! grass-tip "Order Matters"
     <!-- markdownlint-disable-next-line MD046 -->
@@ -85,9 +89,13 @@ features you can refer to the [Cartography](topic_cartography.md) topic page.
 For example, let's add a legend, barscale, and shaded relief to the map:
 
 ```python
+from grass.tools import Tools
+
+# Create an object to access tools
+tools = Tools()
 
 # Compute shaded relief
-gs.run_command("r.relief", input="elevation", output="relief")
+tools.r_relief(input="elevation", output="relief")
 
 # Create a new map
 m = gj.Map()
@@ -101,7 +109,7 @@ m.d_legend(
     at=(1, 50, 1, 8),
     title="Elevation (m)",
     border_color="none",
-    flags="bt"
+    flags="bt",
 )
 
 # Add a scale bar to the map
@@ -138,7 +146,19 @@ m.show()
 
 The map gives you the ability to query the map, zoom in and out, and pan around,
 set the computational region, and create simple vector data by digitizing.
-To change the default basemap, see [documentation](https://grass.osgeo.org/grass-stable/manuals/libpython/grass.jupyter.html#module-grass.jupyter.interactivemap).
+The basemap can be changed with the `tiles` parameter which takes a name of
+a tile provider from the [xyzservices](https://xyzservices.readthedocs.io/)
+package, see its [gallery](https://xyzservices.readthedocs.io/en/stable/gallery.html)
+for the available basemaps. Some providers require an API key which can be
+passed with the `API_key` parameter. For example, to use satellite imagery
+as the basemap:
+
+```python
+m = gj.InteractiveMap(tiles="Esri.WorldImagery")
+```
+
+For more details, see the
+[documentation](https://grass.osgeo.org/grass-stable/manuals/libpython/grass.jupyter.html#module-grass.jupyter.interactivemap).
 
 ## 3D map
 
@@ -153,12 +173,11 @@ elevation_3dmap.render(
     perspective=10,
     height=5000,
     resolution_fine=1,
-    zexag=5
+    zexag=5,
 )
-elevation_3dmap.overlay.d_legend(raster="landuse",
-                                 at=(0, 30, 87, 100),
-                                 flags="b",
-                                 border_color="none")
+elevation_3dmap.overlay.d_legend(
+    raster="landuse", at=(0, 30, 87, 100), flags="b", border_color="none"
+)
 elevation_3dmap.show()
 ```
 
@@ -176,10 +195,7 @@ maps and play a continuous loop.
 # Create a series of relief maps with different angles
 directions = [0, 90, 180, 270]
 for azimuth in directions:
-    gs.run_command("r.relief",
-                   input="elevation",
-                   output=f"relief_{azimuth}",
-                   azimuth=azimuth)
+    tools.r_relief(input="elevation", output=f"relief_{azimuth}", azimuth=azimuth)
 m = gj.SeriesMap()
 m.add_rasters(f"relief_{azimuth}" for azimuth in directions)
 m.d_vect(map="roads")
@@ -199,30 +215,27 @@ series map of overland water flow:
 
 ```python
 # Zoom in to the study area
-gs.run_command("g.region", n=226040, s=223780, e=639170, w=636190)
+tools.g_region(n=226040, s=223780, e=639170, w=636190)
 # Compute topography dx and dy derivatives
-gs.run_command("r.slope.aspect",
-               elevation="elevation",
-               dx="dx",
-               dy="dy")
+tools.r_slope_aspect(elevation="elevation", dx="dx", dy="dy")
 # Compute overland flow
-gs.run_command("r.sim.water",
-               flags="t",
-               elevation="elevation",
-               dx="dx",
-               dy="dy",
-               depth="depth",
-               niterations=30)
+tools.r_sim_water(
+    flags="t", elevation="elevation", dx="dx", dy="dy", depth="depth", duration=30
+)
 
 # Create a time series
-gs.run_command("t.create",
-               output="depth",
-               temporaltype="relative",
-               title="Overland flow depth",
-               description="Overland flow depth")
+tools.t_create(
+    output="depth",
+    temporaltype="relative",
+    title="Overland flow depth",
+    description="Overland flow depth",
+)
 # Register the time series
-maps = gs.list_strings(type="raster", pattern="depth*")
-gs.run_command("t.register", input="depth", maps=maps)
+maps = [
+    item["fullname"]
+    for item in tools.g_list(type="raster", pattern="depth*", format="json")
+]
+tools.t_register(input="depth", maps=maps)
 
 # Create a time series map
 flow_map = gj.TimeSeriesMap()
@@ -235,11 +248,13 @@ flow_map.add_raster_series("depth", values="0.025-1.25")
 flow_map.d_vect(map="streets")
 
 # Add map features
-flow_map.d_legend(raster="depth.30",
-                  title="Depth [m]",
-                  flags="bt",
-                  border_color="none",
-                  at=(1, 50, 0, 5))
+flow_map.d_legend(
+    raster="depth.30",
+    title="Depth [m]",
+    flags="bt",
+    border_color="none",
+    at=(1, 50, 0, 5),
+)
 
 # Display the map
 flow_map.show()
@@ -253,13 +268,23 @@ For complete documentation on the `grass.jupyter` package, see the
 [grass.jupyter](https://grass.osgeo.org/grass-stable/manuals/libpython/grass.jupyter.html)
 library documentation page.
 
+For complete documentation on the `grass.tools` package, see the
+[grass.tools](https://grass.osgeo.org/grass-stable/manuals/libpython/grass.tools.html)
+library documentation page.
+
 For complete documentation on the `grass.script` package, see the
-[grass.script](https://grass.osgeo.org/grass-stable/manuals/libpython/script_intro.html)
+[grass.script](https://grass.osgeo.org/grass-stable/manuals/libpython/grass.script.html)
 library documentation page.
 
 ## Tutorials
 
-- [Get started with GRASS in Jupyter Notebooks on Windows](https://grass-tutorials.osgeo.org/content/tutorials/get_started/JupyterOnWindows_OSGeo4W_Tutorial.html)
-- [Get started with GRASS & Python in Jupyter Notebooks (Unix/Linux)](https://grass-tutorials.osgeo.org/content/tutorials/get_started/fast_track_grass_and_python.html)
-- [Get started with GRASS in Google Colab](https://grass-tutorials.osgeo.org/content/tutorials/get_started/grass_gis_in_google_colab.html)
-- Run `grass.jupyter` tutorial on Binder: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/OSGeo/grass/main?labpath=doc%2Fexamples%2Fnotebooks%2Fjupyter_tutorial.ipynb)
+To try GRASS in a notebook without any setup,
+run the `grass.jupyter` tutorial on Binder:
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/OSGeo/grass/main?labpath=doc%2Fexamples%2Fnotebooks%2Fjupyter_tutorial.ipynb)
+
+To get started locally, see the [Get started](https://grass-tutorials.osgeo.org/content/tutorials/get_started/fast_track_grass_and_python.html)
+tutorial, or the [Windows-specific tutorial](https://grass-tutorials.osgeo.org/content/tutorials/get_started/JupyterOnWindows_OSGeo4W_Tutorial.html).
+For cloud setup, see the [Google Colab tutorial](https://grass-tutorials.osgeo.org/content/tutorials/get_started/grass_gis_in_google_colab.html).
+
+If you want to combine the notebook workflow with the desktop GUI experience,
+the GUI includes a built-in [Jupyter integration](wxGUI.jupyter.md) (since v8.6).

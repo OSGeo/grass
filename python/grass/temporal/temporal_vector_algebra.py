@@ -2,10 +2,8 @@
 
 Temporal vector algebra
 
-(C) 2014 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2014 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 :authors: Thomas Leppelt and Soeren Gebbert
 
@@ -44,11 +42,6 @@ for details.
 
 from __future__ import annotations
 
-try:
-    from ply import yacc
-except ImportError:
-    pass
-
 import copy
 
 import grass.pygrass.modules as pygrass
@@ -56,6 +49,7 @@ import grass.pygrass.modules as pygrass
 from .abstract_dataset import AbstractDatasetComparisonKeyStartTime
 from .core import get_current_mapset, init_dbif
 from .open_stds import open_new_stds
+from .ply import yacc
 from .space_time_datasets import VectorDataset
 from .spatio_temporal_relationships import SpatioTemporalTopologyBuilder
 from .temporal_algebra import (
@@ -66,7 +60,7 @@ from .temporal_algebra import (
 
 
 class TemporalVectorAlgebraLexer(TemporalAlgebraLexer):
-    """Lexical analyzer for the GRASS GIS temporal vector algebra"""
+    """Lexical analyzer for the GRASS temporal vector algebra"""
 
     def __init__(self) -> None:
         TemporalAlgebraLexer.__init__(self)
@@ -175,7 +169,7 @@ class TemporalVectorAlgebraParser(TemporalAlgebraParser):
 
         self.lexer = TemporalVectorAlgebraLexer()
         self.lexer.build()
-        self.parser = yacc.yacc(module=self, debug=self.debug, write_tables=False)
+        self.parser = yacc.yacc(module=self, debug=self.debug)
 
         self.overwrite = overwrite
         self.count = 0

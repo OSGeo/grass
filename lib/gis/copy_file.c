@@ -1,13 +1,10 @@
 /****************************************************************************
  *
- * MODULE:       GRASS GIS library - copy_file.c
+ * MODULE:       GRASS library - copy_file.c
  * AUTHOR(S):    Paul Kelly
  * PURPOSE:      Function to copy one file to another.
- * COPYRIGHT:    (C) 2007 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2007 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 
@@ -35,13 +32,13 @@ int G_copy_file(const char *infile, const char *outfile)
     FILE *infp, *outfp;
     int inchar, outchar;
 
-    infp = fopen(infile, "r");
+    infp = fopen(infile, "rb");
     if (infp == NULL) {
         G_warning("Cannot open %s for reading: %s", infile, strerror(errno));
         return 0;
     }
 
-    outfp = fopen(outfile, "w");
+    outfp = fopen(outfile, "wb");
     if (outfp == NULL) {
         G_warning("Cannot open %s for writing: %s", outfile, strerror(errno));
         fclose(infp);

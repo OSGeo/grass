@@ -36,94 +36,94 @@ for example the database interface, the temporal database creation and initializ
 the SQL object serialization, all classes that represent table entries, datetime mathematics and many more.
 
 
-:mod:`~temporal.core`
-"""""""""""""""""""""
+:mod:`~grass.temporal.core`
+"""""""""""""""""""""""""""
 
     The core functionality of the temporal framework:
 
-    - Initialization function :func:`~temporal.core.init()`
+    - Initialization function :func:`~grass.temporal.core.init()`
     - Definition of global variables
     - Several global functions to access TGIS specific variables
     - Interfaces to the TGIS C-library and PyGRASS messenger objects
-    - Database interface connection class :class:`~temporal.core.SQLDatabaseInterfaceConnection`
+    - Database interface connection class :class:`~grass.temporal.core.SQLDatabaseInterfaceConnection`
       to sqlite3 and postgresql database backends
     - Functions to create the temporal database
 
-:mod:`~temporal.base`
-"""""""""""""""""""""
+:mod:`~grass.temporal.base`
+"""""""""""""""""""""""""""
 
     Implements of basic dataset information and SQL conversion of such information:
 
-    - Definition of the SQL serialize class :class:`~temporal.base.DictSQLSerializer`
+    - Definition of the SQL serialize class :class:`~grass.temporal.base.DictSQLSerializer`
       that converts the content of temporal
       classes into SQL SELECT, INSERT or UPDATE statements
-    - Definition of :class:`~temporal.base.SQLDatabaseInterface`
+    - Definition of :class:`~grass.temporal.base.SQLDatabaseInterface`
       that is the base class for all temporal datatype subclasses
     - Contains classes for all datasets [#allds]_ that contain
       basic information (id, name, mapset, creator, ...)
 
-:mod:`~temporal.spatial_extent`
-"""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.spatial_extent`
+"""""""""""""""""""""""""""""""""""""
 
     Implements of 2d and 3d spatial extents of all datasets:
 
-    - Implements class :class:`~temporal.spatial_extent.SpatialExtent`
+    - Implements class :class:`~grass.temporal.spatial_extent.SpatialExtent`
       that is the base class for all dataset specific spatial extent classes
       It provides spatial topological logic and operations for 2D and 3D extents
     - Implements spatial extent classes for all datasets [#allds]_
 
-:mod:`~temporal.temporal_extent`
-""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.temporal_extent`
+""""""""""""""""""""""""""""""""""""""
 
     Implements of the temporal extent of all datasets for relative and absolute time:
 
-    - Implements class :class:`~temporal.temporal_extent.TemporalExtent`
+    - Implements class :class:`~grass.temporal.temporal_extent.TemporalExtent`
       that is the base class for all dataset specific temporal extent classes
       It provides temporal topological logic and operations
     - Implements temporal extent classes for relative time and absolute time for
       all datasets [#allds]_
 
-:mod:`~temporal.metadata`
-"""""""""""""""""""""""""
+:mod:`~grass.temporal.metadata`
+"""""""""""""""""""""""""""""""
 
     Implements the metadata base classes and datatype specific derivatives for all datasets [#allds]_.
 
-:mod:`~temporal.spatial_topology_dataset_connector`
-"""""""""""""""""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.spatial_topology_dataset_connector`
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
     Implements the interface to link datasets by spatial topological relations
 
-:mod:`~temporal.temporal_topology_dataset_connector`
-""""""""""""""""""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.temporal_topology_dataset_connector`
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
     Implements the interface to link datasets by temporal topological relations
 
-:mod:`~temporal.c_libraries_interface`
-""""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.c_libraries_interface`
+""""""""""""""""""""""""""""""""""""""""""""
 
     The RPC C-library interface for exit safe and fast access to raster, vector and 3D raster information.
 
-:mod:`~temporal.temporal_granularity`
-"""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.temporal_granularity`
+"""""""""""""""""""""""""""""""""""""""""""
 
     The computation of the temporal granularity for a list
-    of :class:`~temporal.abstract_dataset.AbstractDataset`
+    of :class:`~grass.temporal.abstract_dataset.AbstractDataset`
     objects for absolute and relative is implemented here.
 
-:mod:`~temporal.datetime_math`
-""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.datetime_math`
+""""""""""""""""""""""""""""""""""""
 
     This module contains function to parse, convert and process datetime objects
     in the temporal framework.
 
 Spatio-temporal algebra classes for space time raster and vector datasets are defined in:
 
-- :mod:`~temporal.temporal_algebra`
-- :mod:`~temporal.temporal_operator`
-- :mod:`~temporal.temporal_raster_base_algebra`
-- :mod:`~temporal.temporal_raster_algebra`
-- :mod:`~temporal.temporal_raster3d_algebra`
-- :mod:`~temporal.temporal_vector_algebra`
+- :mod:`~grass.temporal.temporal_algebra`
+- :mod:`~grass.temporal.temporal_operator`
+- :mod:`~grass.temporal.temporal_raster_base_algebra`
+- :mod:`~grass.temporal.temporal_raster_algebra`
+- :mod:`~grass.temporal.temporal_raster3d_algebra`
+- :mod:`~grass.temporal.temporal_vector_algebra`
 
 High level API
 ^^^^^^^^^^^^^^
@@ -131,46 +131,46 @@ High level API
 The high level API utilizes the low level API. Its classes and functions are usually used to implement
 temporal processing algorithms and temporal GRASS modules.
 
-:mod:`~temporal.abstract_dataset`
-"""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.abstract_dataset`
+"""""""""""""""""""""""""""""""""""""""
 
-    - Implements the base class for all datasets [#allds]_ :class:`~temporal.abstract_dataset.AbstractDataset`.
+    - Implements the base class for all datasets [#allds]_ :class:`~grass.temporal.abstract_dataset.AbstractDataset`.
     - Implements the select, insert and update functionality as well as
       convenient functions to access the base, extent and metadata information
 
-:mod:`~temporal.abstract_map_dataset`
-"""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.abstract_map_dataset`
+"""""""""""""""""""""""""""""""""""""""""""
 
-    - Implements the base class :class:`~temporal.abstract_map_dataset.AbstractMapDataset`
+    - Implements the base class :class:`~grass.temporal.abstract_map_dataset.AbstractMapDataset`
       for all map layer specific classes
     - Provides the interface to all map layer specific information in the temporal database
 
-:mod:`~temporal.abstract_space_time_dataset`
-""""""""""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.abstract_space_time_dataset`
+""""""""""""""""""""""""""""""""""""""""""""""""""
 
-    - Implements the base class :class:`~temporal.abstract_space_time_dataset.AbstractSpaceTimeDataset`
+    - Implements the base class :class:`~grass.temporal.abstract_space_time_dataset.AbstractSpaceTimeDataset`
       for all Space Time Datasets classes
     - Contains the creation and deletion functionality, the map registration and un-registration,
       access methods to map layer objects and so on
     - Provides the interface to all Space Time Dataset specific information in the temporal database
 
-:mod:`~temporal.space_time_datasets`
-""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.space_time_datasets`
+""""""""""""""""""""""""""""""""""""""""""
 
     This module contains all classes that represent specific datasets [#allds]_.
     A module developer uses these map layer and Space Time Dataset object
     representations to perform spatio-temporal tasks.
 
-:mod:`~temporal.spatio_temporal_relationships`
-""""""""""""""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.spatio_temporal_relationships`
+""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-    The logic to compute spatio-temporal topology for a single list or two lists of :class:`~temporal.abstract_dataset.AbstractDataset` objects
+    The logic to compute spatio-temporal topology for a single list or two lists of :class:`~grass.temporal.abstract_dataset.AbstractDataset` objects
     is implemented in this module.
-    The class :class:`~temporal.spatio_temporal_relationships.SpatioTemporalTopologyBuilder`
+    The class :class:`~grass.temporal.spatio_temporal_relationships.SpatioTemporalTopologyBuilder`
     provides a convenient interface for topology computation.
 
-:mod:`~temporal.gui_support`
-""""""""""""""""""""""""""""
+:mod:`~grass.temporal.gui_support`
+""""""""""""""""""""""""""""""""""
 
     Helper functions to support the listing of space time datasets in the automatically generated GUI.
 
@@ -183,65 +183,65 @@ map listing, space time dataset creation, map registration and un-registration,
 aggregation, extraction, map calculation, statistics as well as import and export of
 space time datasets.
 
-:mod:`~temporal.aggregation`
-""""""""""""""""""""""""""""
+:mod:`~grass.temporal.aggregation`
+""""""""""""""""""""""""""""""""""
 
     Aggregation of Space Time Raster Datasets based on topological relations.
     Used in *t.rast.aggregate* and *t.rast.aggregate.ds*
 
-:mod:`~temporal.extract`
-""""""""""""""""""""""""
+:mod:`~grass.temporal.extract`
+""""""""""""""""""""""""""""""
 
     Extraction of subsets from Space Time Datasets including
     map algebra and vector selection statements.
     Used in *t.rast.extract*, *t.rast3d.extract* and *t.vect.extract*.
 
-:mod:`~temporal.factory`
-""""""""""""""""""""""""
+:mod:`~grass.temporal.factory`
+""""""""""""""""""""""""""""""
 
     Factory functions to create datasets of all types [#allds]_.
 
-:mod:`~temporal.open_stds`
-""""""""""""""""""""""""""
+:mod:`~grass.temporal.open_stds`
+""""""""""""""""""""""""""""""""
 
     Convenient functions to open existing Space Time Datasets or
     to create new ones. Used in almost all temporal modules.
 
-:mod:`~temporal.list_stds`
-""""""""""""""""""""""""""
+:mod:`~grass.temporal.list_stds`
+""""""""""""""""""""""""""""""""
 
     Convenient functions to list datasets of all types [#allds]_
     registered in the temporal database.
 
-:mod:`~temporal.mapcalc`
-""""""""""""""""""""""""
+:mod:`~grass.temporal.mapcalc`
+""""""""""""""""""""""""""""""
 
     Simple temporal algebra for Space Time Raster and 3d Raster
     datasets. Used in *t.rast.mapcalc* and *t.rast3d.mapcalc*
 
-:mod:`~temporal.register`
-"""""""""""""""""""""""""
+:mod:`~grass.temporal.register`
+"""""""""""""""""""""""""""""""
 
     Convenient functions to register a single or multiple map layer in the temporal database and
     SpaceTime Datasets. Used in several modules, most important *t.register*.
 
-:mod:`~temporal.sampling`
-"""""""""""""""""""""""""
+:mod:`~grass.temporal.sampling`
+"""""""""""""""""""""""""""""""
 
     Sampling functions used in several modules.
 
-:mod:`~temporal.stds_export`
-""""""""""""""""""""""""""""
+:mod:`~grass.temporal.stds_export`
+""""""""""""""""""""""""""""""""""
 
     Functions to export of Space Time Datasets, used in *t.rast.export*, *t.rast3d.export* and *t.vect.export*.
 
-:mod:`~temporal.stds_import`
-""""""""""""""""""""""""""""
+:mod:`~grass.temporal.stds_import`
+""""""""""""""""""""""""""""""""""
 
     Functions to import Space Time Datasets, used in *t.rast.import*, *t.rast3d.import* and *t.vect.import*.
 
-:mod:`~temporal.univar_statistics`
-""""""""""""""""""""""""""""""""""
+:mod:`~grass.temporal.univar_statistics`
+""""""""""""""""""""""""""""""""""""""""
 
     Simple statistical analysis functions for Space Time Datasets, used in *t.rast.univar*, *t.rast3d.univar*
     and *t.vect.univar*.
@@ -256,11 +256,24 @@ Here the full list of all temporal modules:
 .. toctree::
    :maxdepth: 2
 
-   temporal
+   grass.temporal
 
 
 Examples
 --------
+
+Scripts using the temporal framework or the *pygrass* servers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The temporal framework starts server processes (see ``tgis.init()``). They are
+started with the default start method of the Python *multiprocessing* module:
+*spawn* on Windows and macOS and, since Python 3.14, *forkserver* on Linux.
+These methods import the main script again in the server process, so the code
+which uses the temporal framework (or *pygrass* classes such as ``Messenger``
+and ``DataProvider``) needs to be in a function called under
+``if __name__ == "__main__":``, as in the examples below. Without it, the
+server processes fail, so a script fails with an error such as
+``Connection reset by peer`` or its messages are not printed.
 
 Howto start example
 ^^^^^^^^^^^^^^^^^^^
@@ -275,48 +288,54 @@ to access its registered maps.
     import grass.temporal as tgis
     import grass.script as gs
 
-    # Make sure the temporal database exists
-    # and set the temporal GIS environment
-    tgis.init()
 
-    # We create the temporal database interface for fast processing
-    dbif = tgis.SQLDatabaseInterfaceConnection()
-    dbif.connect()
+    def main():
+        # Make sure the temporal database exists
+        # and set the temporal GIS environment
+        tgis.init()
 
-    # The id of a space time raster dataset is build from its name and its mapset
-    id = "test@PERMANENT"
+        # We create the temporal database interface for fast processing
+        dbif = tgis.SQLDatabaseInterfaceConnection()
+        dbif.connect()
 
-    # We create a space time raster dataset object
-    strds = tgis.SpaceTimeRasterDataset(id)
+        # The id of a space time raster dataset is build from its name and its mapset
+        id = "test@PERMANENT"
 
-    # Check if the space time raster dataset is in the temporal database
-    if strds.is_in_db(dbif=dbif) is False:
+        # We create a space time raster dataset object
+        strds = tgis.SpaceTimeRasterDataset(id)
+
+        # Check if the space time raster dataset is in the temporal database
+        if strds.is_in_db(dbif=dbif) is False:
+            dbif.close()
+            gs.fatal(_("Space time %s dataset <%s> not found") % (
+                strds.get_new_map_instance(None).get_type(), id))
+
+        # Fill the object with the content from the temporal database
+        strds.select(dbif=dbif)
+
+        # Print information about the space time raster dataset to stdout
+        strds.print_info()
+
+        # Get all maps that are registered in the strds and print
+        # information about the maps to stdout
+        maps = strds.get_registered_maps_as_objects(dbif=dbif)
+
+        # We iterate over the temporal sorted map list
+        for map in maps:
+            # We fill the map object with the content
+            # from the temporal database. We use the existing
+            # database connection, otherwise a new connection
+            # will be established for each map object
+            # which slows the processing down
+            map.select(dbif=dbif)
+            map.print_info()
+
+        # Close the database connection
         dbif.close()
-        gs.fatal(_("Space time %s dataset <%s> not found") % (
-            strds.get_new_map_instance(None).get_type(), id))
 
-    # Fill the object with the content from the temporal database
-    strds.select(dbif=dbif)
 
-    # Print information about the space time raster dataset to stdout
-    strds.print_info()
-
-    # Get all maps that are registered in the strds and print
-    # information about the maps to stdout
-    maps = strds.get_registered_maps_as_objects(dbif=dbif)
-
-    # We iterate over the temporal sorted map list
-    for map in maps:
-        # We fill the map object with the content
-        # from the temporal database. We use the existing
-        # database connection, otherwise a new connection
-        # will be established for each map object
-        # which slows the processing down
-        map.select(dbif=dbif)
-        map.print_info()
-
-    # Close the database connection
-    dbif.close()
+    if __name__ == "__main__":
+        main()
 
 
 Creation of a space time dataset
@@ -332,52 +351,58 @@ for different space time datasets (raster, 3D raster and vector):
     import grass.temporal as tgis
     import grass.script as gs
 
-    # The id of the new space time dataset
-    id="test@PERMANENT"
-    # The title of the new space time dataset
-    title="This is a test dataset"
-    # The description of the space time dataset
-    description="The description"
-    # The type of the space time dataset (strds, str3ds or stvds)
-    type="strds"
-    # The temporal type of the space time dataset (absolute or relative)
-    temporal_type="absolute"
 
-    # Make sure the temporal database exists
-    # and set the temporal GIS environment
-    tgis.init()
+    def main():
+        # The id of the new space time dataset
+        id="test@PERMANENT"
+        # The title of the new space time dataset
+        title="This is a test dataset"
+        # The description of the space time dataset
+        description="The description"
+        # The type of the space time dataset (strds, str3ds or stvds)
+        type="strds"
+        # The temporal type of the space time dataset (absolute or relative)
+        temporal_type="absolute"
 
-    # We use the dataset factory to create an new space time dataset instance of a specific type
-    stds = tgis.dataset_factory(type, id)
+        # Make sure the temporal database exists
+        # and set the temporal GIS environment
+        tgis.init()
 
-    # We need a dtabase connection to insert the content of the space time dataset
-    dbif = tgis.SQLDatabaseInterfaceConnection()
-    dbif.connect()
+        # We use the dataset factory to create an new space time dataset instance of a specific type
+        stds = tgis.dataset_factory(type, id)
 
-    # First we check if the dataset is already in the database
-    if stds.is_in_db(dbif=dbif) and overwrite is False:
+        # We need a dtabase connection to insert the content of the space time dataset
+        dbif = tgis.SQLDatabaseInterfaceConnection()
+        dbif.connect()
+
+        # First we check if the dataset is already in the database
+        if stds.is_in_db(dbif=dbif) and overwrite is False:
+            dbif.close()
+            gs.fatal(_("Space time %s dataset <%s> is already in the database. "
+                       "Use the overwrite flag.") %
+                     (stds.get_new_map_instance(None).get_type(), name))
+
+        # We delete the exiting dataset and create a new one in case we are allowed to overwrite it
+        if stds.is_in_db(dbif=dbif) and overwrite is True:
+            gs.warning(_("Overwrite space time %s dataset <%s> "
+                         "and unregister all maps.") %
+                       (stds.get_new_map_instance(None).get_type(), name))
+            stds.delete(dbif=dbif)
+            stds = stds.get_new_instance(id)
+
+        # We set the initial values. This function also created the command history.
+        stds.set_initial_values(temporal_type=temporaltype, semantic_type="mean",
+                                title=title, description=description)
+
+        # Now we can insert the new space time dataset in the database
+        stds.insert(dbif=dbif)
+
+        # Close the database connection
         dbif.close()
-        gs.fatal(_("Space time %s dataset <%s> is already in the database. "
-                   "Use the overwrite flag.") %
-                 (stds.get_new_map_instance(None).get_type(), name))
 
-    # We delete the exiting dataset and create a new one in case we are allowed to overwrite it
-    if stds.is_in_db(dbif=dbif) and overwrite is True:
-        gs.warning(_("Overwrite space time %s dataset <%s> "
-                     "and unregister all maps.") %
-                   (stds.get_new_map_instance(None).get_type(), name))
-        stds.delete(dbif=dbif)
-        stds = stds.get_new_instance(id)
 
-    # We set the initial values. This function also created the command history.
-    stds.set_initial_values(temporal_type=temporaltype, semantic_type="mean",
-                            title=title, description=description)
-
-    # Now we can insert the new space time dataset in the database
-    stds.insert(dbif=dbif)
-
-    # Close the database connection
-    dbif.close()
+    if __name__ == "__main__":
+        main()
 
 
 Temporal shifting
@@ -388,34 +413,40 @@ Temporal shifting
     import grass.script as gs
     import grass.temporal as tgis
 
-    id="test@PERMANENT"
-    type="strds"
 
-    # Make sure the temporal database exists
-    tgis.init()
+    def main():
+        id="test@PERMANENT"
+        type="strds"
 
-    dbif = tgis.SQLDatabaseInterfaceConnection()
-    dbif.connect()
+        # Make sure the temporal database exists
+        tgis.init()
 
-    stds = tgis.dataset_factory(type, id)
+        dbif = tgis.SQLDatabaseInterfaceConnection()
+        dbif.connect()
 
-    if stds.is_in_db(dbif) is False:
+        stds = tgis.dataset_factory(type, id)
+
+        if stds.is_in_db(dbif) is False:
+            dbif.close()
+            gs.fatal(_("Space time dataset <%s> not found in temporal database") % (id))
+
+        stds.select(dbif=dbif)
+
+        stds.snap(dbif=dbif)
+
+        stds.update_command_string(dbif=dbif)
         dbif.close()
-        gs.fatal(_("Space time dataset <%s> not found in temporal database") % (id))
 
-    stds.select(dbif=dbif)
 
-    stds.snap(dbif=dbif)
-
-    stds.update_command_string(dbif=dbif)
-    dbif.close()
+    if __name__ == "__main__":
+        main()
 
 
 References
 ----------
 
 * Gebbert, S., Pebesma, E., 2014. *TGRASS: A temporal GIS for field based environmental modeling*. Environmental Modelling & Software. 2(1):201-219. `doi:10.1016/j.envsoft.2013.11.001 <https://doi.org/10.1016/j.envsoft.2013.11.001>`_
-* `TGRASS related articles in the GRASS GIS Wiki <https://grasswiki.osgeo.org/wiki/Temporal_data_processing>`_
+* `TGRASS related articles in the GRASS Wiki <https://grasswiki.osgeo.org/wiki/Temporal_data_processing>`_
 * Supplementary material of the publication *The GRASS GIS Temporal Framework*
   to be published in
   *International Journal of Geographical Information Science* in 2017, Download

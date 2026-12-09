@@ -10,16 +10,15 @@ AUTHOR(S): M. Hamish Bowman, Dept. Marine Science, Otago University,
 PURPOSE:   cs2cs reprojection frontend for a list of coordinates.
            Replacement for m.proj2 from GRASS 5
 
-COPYRIGHT: (c) 2006-2019 Hamish Bowman, and the GRASS Development Team
-           This program is free software under the GNU General Public
-           License (>=v2). Read the file COPYING that comes with GRASS
-           for details.
+SPDX-FileCopyrightText: 2006-2019 Hamish Bowman
+SPDX-FileCopyrightText: GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 """
 
 # notes:
 #  - cs2cs expects "x y" data so be sure to send it "lon lat" not "lat lon"
 #  - if you send cs2cs a third data column, beware it might be treated as "z"
-# todo:
+# TODO:
 #  - `cut` away x,y columns into a temp file, feed to cs2cs, then `paste`
 #    back to input file. see method in v.in.garmin.sh. that way additional
 #    numeric and string columns would survive the trip, and 3rd column would
@@ -99,8 +98,8 @@ COPYRIGHT: (c) 2006-2019 Hamish Bowman, and the GRASS Development Team
 # %end
 
 import sys
-import os
 import threading
+from pathlib import Path
 from grass.script.utils import separator, parse_key_val, encode, decode
 from grass.script import core as gcore
 
@@ -204,7 +203,7 @@ def main():
             gcore.fatal(_("Invalid PROJ.4 output specification"))
 
     if not out_proj:
-        gcore.fatal(_("Missing output projection parameters "))
+        gcore.fatal(_("Missing output projection parameters"))
     out_proj = out_proj.strip()
     gcore.verbose("Output parameters: '%s'" % out_proj)
 
@@ -221,7 +220,7 @@ def main():
         inf = sys.stdin
     else:
         infile = input
-        if not os.path.exists(infile):
+        if not Path(infile).exists():
             gcore.fatal(_("Unable to read input data"))
         inf = open(infile)
         gcore.debug("input file=[%s]" % infile)
@@ -245,7 +244,7 @@ def main():
 
     cmd = ["cs2cs"] + copyinp + outfmt + in_proj.split() + ["+to"] + out_proj.split()
 
-    p = gcore.Popen(cmd, stdin=gcore.PIPE, stdout=gcore.PIPE)
+    p = gcore.Popen(cmd, stdin=gcore.PIPE, stdout=gcore.PIPE, text=False)
 
     tr = TrThread(ifs, inf, p.stdin)
     tr.start()
