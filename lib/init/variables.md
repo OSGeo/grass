@@ -16,18 +16,19 @@ GRASS recognizes two types of variables:
 
 Environment variables are typically set in a shell, script, GRASS tool,
 or in system configuration.
-They are inherited by GRASS and any subprocesses it starts (including GRASS tools).
+They are inherited by GRASS and any subprocesses it starts
+(including GRASS tools).
 Given how environment variables work, GRASS tools cannot set environment
 variables for other tools unless they call them as subprocesses.
 That's where GRASS session variables come in.
 
 GRASS session variables can be set by GRASS tools and, at the same time,
 influence all tools within the same GRASS session. These variables are
-managed by GRASS using files in the background. The low level tool
+managed by GRASS using files in the background. The low-level tool
 which can modify these variables is *[g.gisenv](g.gisenv.md)*, hence
-they are sometimes called as *gisenv* or *GIS environment* variables.
+they are sometimes called *gisenv* or *GIS environment* variables.
 
-From implementation perspective, any setting that is modified
+From the implementation perspective, any setting that is modified
 programmatically by a GRASS tool to affect other tools
 (for example, changing the active monitor with *[d.mon](d.mon.md)*)
 must be implemented as a GRASS session variable rather
@@ -42,6 +43,7 @@ Python:
 
 ```python
 import os
+
 os.environ["VARIABLE"] = "value"
 ```
 
@@ -69,7 +71,7 @@ PowerShell (Windows):
 $Env:VARIABLE = "value"
 ```
 
-To set up environment variables permanently, depends on your operating
+How to set environment variables permanently depends on your operating
 system and shell.
 For example, to get personal Bash shell definitions
 (aliases, color listing option, ...) into GRASS,
@@ -82,7 +84,7 @@ GRASS variables in the `$HOME/.grass8/rc` file (Linux, Mac, BSD, ...) or
 in the `%APPDATA%\Roaming\GRASS8\rc` file (Windows) after the current
 GRASS session is closed.  
   
-Usage in Bash and similar shell:
+Usage in Bash and similar shells:
 
 ```sh
 g.gisenv set="VARIABLE=VALUE"
@@ -97,11 +99,14 @@ g.gisenv set=VARIABLE=VALUE
 In Python:
 
 ```python
+from grass.tools import Tools
+
+tools = Tools()
 tools.g_gisenv(set="VARIABLE=VALUE")
 ```
 
-Especially notable with in the shell syntax without quotes,
-the syntax uses two equals signs with different roles.
+The syntax uses two equals signs with different roles,
+which is most visible in the shell syntax without quotes.
 The first separates the tool **set** parameter from its value,
 while the second separates the variable name from its value.
 This allows *g.gisenv* to serve dual duty
@@ -114,7 +119,7 @@ For example:
 g.gisenv MAPSET
 ```
 
-Or with explicit get parameter:
+Or with the explicit **get** parameter:
 
 ```sh
 g.gisenv get=MAPSET
@@ -498,7 +503,8 @@ These variables are intended **for internal use** by the GRASS
 software to facilitate communication between the libraries, tools, scripts,
 and the GUI. The user may use these as a last resort if there is no
 other fitting API available.
-They would be typically set in a script for a specific set of tools called as subprocesses.
+They would typically be set in a script for a specific set of tools
+called as subprocesses.
 
 GRASS_OVERWRITE  
 \[all modules\]  
