@@ -176,7 +176,7 @@ jobs:
         id: docker_build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.repository_owner == 'OSGeo' && github.event_name != 'pull_request' }}
           context: .
           build-args: ${{ matrix.build_args }}
           tags: ${{ steps.meta.outputs.tags }}
