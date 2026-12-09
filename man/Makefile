@@ -2,7 +2,18 @@ MODULE_TOPDIR = ..
 
 include $(MODULE_TOPDIR)/include/Make/Other.make
 
-MANPAGES := $(patsubst $(HTMLDIR)/%.html,$(MANDIR)/%.$(MANSECT),$(wildcard $(HTMLDIR)/*.html))
+# Some source/*.md files exist only for the documentation site and have no man
+# page equivalent. index.md is the site landing page, keywords.md is a stub
+# for the tags plugin (the keyword index is rendered by Zensical), and the
+# *_intro.md pages are navigation-only introductions. The remaining ones are
+# the developer and user guides installed from doc/ and doc/development/;
+# they are derived from those directories so a newly added guide is excluded
+# automatically. grass_database and projectionintro are the exception: they
+# are reference pages that also ship as man pages.
+DOC_MD := $(wildcard $(MODULE_TOPDIR)/doc/*.md) \
+	$(wildcard $(MODULE_TOPDIR)/doc/development/*.md)
+WEB_ONLY_MD := index keywords development_intro command_line_intro \
+	$(filter-out grass_database projectionintro,$(basename $(notdir $(DOC_MD))))
 
 DSTFILES := \
 	$(HTMLDIR)/grassdocs.css \
@@ -18,17 +29,17 @@ DSTFILES := \
 	$(MDDIR)/source/grass_icon.png \
 	$(MDDIR)/source/favicon.ico \
 	$(MDDIR)/source/grassdocs.css \
-	$(MDDIR)/scripts/hook_list_scripts.py \
+	$(MDDIR)/scripts/grass_markdown.py \
 	$(MDDIR)/source/index.md \
+	$(MDDIR)/overrides/main.html \
+	$(MDDIR)/overrides/partials/copyright.html \
 	$(MDDIR)/overrides/partials/footer.html \
 	$(MDDIR)/overrides/partials/actions.html \
+	$(MDDIR)/overrides/partials/content.html \
 	$(MDDIR)/overrides/partials/source.html \
 	$(MDDIR)/overrides/fragments/tags/default/listing.html \
 	$(MDDIR)/source/keywords.md \
 	$(MDDIR)/source/development_intro.md \
-	$(MDDIR)/source/interfaces_overview.md \
-	$(MDDIR)/source/jupyter_intro.md \
-	$(MDDIR)/source/python_intro.md \
 	$(MDDIR)/source/command_line_intro.md
 
 categories = \
@@ -64,54 +75,68 @@ ifneq (@(type sphinx-build > /dev/null),)
 SPHINXBUILD   = sphinx-build
 endif
 
+# The documentation site is part of the default build when configure finds
+# zensical, so that the installation, which only copies the built tree,
+# includes it. Otherwise, or when configured using --without-docs-site, the
+# site is built only on demand with the build-mkdocs target, which then uses
+# zensical available at that time.
+ZENSICAL_COMMAND := $(or $(ZENSICAL),zensical)
+
 default: $(DSTFILES)
 	@echo "Generating manual pages index (help system)..."
 	$(MAKE) $(INDICES)
 	$(call build,check)
-	$(MAKE) manpages
 	$(MAKE) $(INDICES_MD)
-# $(MAKE) build-mkdocs
+	$(MAKE) manpages
+ifneq ($(ZENSICAL),)
+	$(MAKE) build-mkdocs
+endif
 
-# This must be a separate target so that evaluation of $(MANPAGES)
-# is delayed until the indices have been generated
-left := (
-right := )
+# The sweep script is shared with the CMake build, so both builds convert
+# the same set of pages. It skips pages whose man page is up to date, so
+# after the tool builds this effectively converts the index pages.
 manpages:
-	$(MAKE) $(subst $(left),\$(left),$(subst $(right),\$(right),$(MANPAGES)))
+	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) $(PYTHON) ./build_manpages.py \
+		$(MDDIR)/source $(MANDIR) $(GISBASE)/utils/g.md2man.py --exclude $(WEB_ONLY_MD)
 
 .PHONY: manpages
 
 define build
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_$(1).py $(2)
 endef
 
 define build_topics
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_topics.py
 endef
 
 define build_keywords
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_keywords.py
 endef
 
 define build_graphical_index
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_graphical_index.py
 endef
 
 define build_manual_gallery
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_manual_gallery.py
 endef
@@ -119,13 +144,15 @@ endef
 define build_pso
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
+	GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	$(PYTHON) ./parser_standard_options.py -t "$(GRASS_HOME)/lib/gis/parser_standard_options.c" \
 	-f "grass" -o "$(HTMLDIR)/parser_standard_options.html" -p 'id="opts_table" class="scroolTable"'
 endef
 
 define build_pso_md
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
-	MDDIR="${MDDIR}" \
+	MDDIR="${MDDIR}" GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" \
+	GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./parser_standard_options.py -t "$(GRASS_HOME)/lib/gis/parser_standard_options.c" \
 	-f "grass" -o "$(MDDIR)/source/parser_standard_options.md"
@@ -138,11 +165,13 @@ $(MDDIR)/source/topics.md: $(ALL_MD)
 define build_class_graphical
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
+	GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	$(PYTHON) ./build_class_graphical.py html $(HTMLDIR)
 endef
 
 define build_class_graphical_md
 GISBASE="$(RUN_GISBASE)" ARCH="$(ARCH)" ARCH_DISTDIR="$(ARCH_DISTDIR)" \
+	GRASS_DOCDIR="$(ARCH_DISTDIR)/docs/html" GRASS_MKDOCSDIR="$(ARCH_DISTDIR)/docs/mkdocs" \
 	VERSION_NUMBER=$(GRASS_VERSION_NUMBER) VERSION_DATE=$(GRASS_VERSION_DATE) \
 	$(PYTHON) ./build_class_graphical.py md $(MDDIR)/source
 endef
@@ -268,22 +297,31 @@ $(MDDIR)/source/keywords.md: mkdocs/keywords.md
 $(MDDIR)/source/development_intro.md: mkdocs/docs/development_intro.md
 	$(INSTALL_DATA) $< $@
 
-$(MDDIR)/source/python_intro.md: mkdocs/docs/python_intro.md
-	$(INSTALL_DATA) $< $@
-
 $(MDDIR)/source/command_line_intro.md: mkdocs/docs/command_line_intro.md
 	$(INSTALL_DATA) $< $@
 
-$(MDDIR)/scripts/hook_list_scripts.py: mkdocs/scripts/hook_list_scripts.py | $(MDDIR)/scripts
+$(MDDIR)/scripts/grass_markdown.py: mkdocs/scripts/grass_markdown.py | $(MDDIR)/scripts
 	$(INSTALL_DATA) $< $@
 
 $(MDDIR)/scripts:
 	$(MKDIR) $@
 
+$(MDDIR)/overrides/main.html: mkdocs/overrides/main.html | $(MDDIR)/overrides
+	$(INSTALL_DATA) $< $@
+
+$(MDDIR)/overrides:
+	$(MKDIR) $@
+
+$(MDDIR)/overrides/partials/copyright.html: mkdocs/overrides/partials/copyright.html | $(MDDIR)/overrides/partials
+	$(INSTALL_DATA) $< $@
+
 $(MDDIR)/overrides/partials/footer.html: mkdocs/overrides/partials/footer.html | $(MDDIR)/overrides/partials
 	$(INSTALL_DATA) $< $@
 
 $(MDDIR)/overrides/partials/actions.html: mkdocs/overrides/partials/actions.html | $(MDDIR)/overrides/partials
+	$(INSTALL_DATA) $< $@
+
+$(MDDIR)/overrides/partials/content.html: mkdocs/overrides/partials/content.html | $(MDDIR)/overrides/partials
 	$(INSTALL_DATA) $< $@
 
 $(MDDIR)/overrides/partials/source.html: mkdocs/overrides/partials/source.html | $(MDDIR)/overrides/partials
@@ -298,12 +336,16 @@ $(MDDIR)/overrides/fragments/tags/default:
 $(MDDIR)/overrides/fragments/tags/default/listing.html: mkdocs/overrides/fragments/tags/default/listing.html | $(MDDIR)/overrides/fragments/tags/default
 	$(INSTALL_DATA) $< $@
 
+# A failed build leaves an incomplete site, which is removed because the help
+# system uses the site whenever its directory exists.
 build-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Reference Manual" \
-	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Reference Manual" \
-	mkdocs build
+	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
+	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
+	"$(ZENSICAL_COMMAND)" build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Reference Manual" \
-	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Reference Manual" \
-	mkdocs serve
+	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
+	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
+	"$(ZENSICAL_COMMAND)" serve

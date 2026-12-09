@@ -34,7 +34,6 @@ void alloc_grids_water(const Geometry *geometry, const Outputs *outputs,
     grids->gama = G_alloc_matrix(geometry->my, geometry->mx);
     if (outputs->err != NULL)
         grids->gammas = G_alloc_matrix(geometry->my, geometry->mx);
-    grids->dif = G_alloc_fmatrix(geometry->my, geometry->mx);
 }
 
 void alloc_grids_sediment(const Geometry *geometry, const Outputs *outputs,
@@ -47,7 +46,6 @@ void alloc_grids_sediment(const Geometry *geometry, const Outputs *outputs,
 
     /* memory allocation for output grids */
 
-    grids->dif = G_alloc_fmatrix(geometry->my, geometry->mx);
     if (outputs->erdep != NULL || outputs->et != NULL)
         grids->er = G_alloc_fmatrix(geometry->my, geometry->mx);
 }
@@ -64,8 +62,9 @@ void alloc_walkers(int max_walkers, Simulation *sim, const Outputs *outputs)
 {
     G_debug(1, "beginning memory allocation for walkers");
 
-    sim->w = (struct point3D *)G_calloc(max_walkers, sizeof(struct point3D));
+    sim->w = (struct walker *)G_calloc(max_walkers, sizeof(struct walker));
     sim->vavg = (struct point2D *)G_calloc(max_walkers, sizeof(struct point2D));
+    sim->max_walkers = max_walkers;
     if (outputs->outwalk != NULL)
         sim->stack =
             (struct point3D *)G_calloc(max_walkers, sizeof(struct point3D));
@@ -83,27 +82,38 @@ void alloc_walkers(int max_walkers, Simulation *sim, const Outputs *outputs)
 
 /* ************************************************************************* */
 /* Read all input maps and input values into memory ************************ */
-int input_data(int rows, int cols, Simulation *sim, const Inputs *inputs,
+int input_data(const Geometry *geometry, Simulation *sim, const Inputs *inputs,
                const Outputs *outputs, Grids *grids)
 {
     int max_walkers;
     double unitconv = 0.000000278; /* mm/hr to m/s */
+    int rows = geometry->my, cols = geometry->mx;
 
     G_debug(1, "Running MAR 2011 version, started modifications on 20080211");
     G_debug(1, "Reading input data");
 
-    /* Elevation and gradients are mandatory */
+    /* Elevation is mandatory */
     grids->zz = read_float_raster_map(rows, cols, inputs->elevin, 1.0);
-    grids->v1 = read_double_raster_map(rows, cols, inputs->dxin, 1.0);
-    grids->v2 = read_double_raster_map(rows, cols, inputs->dyin, 1.0);
 
-    /* Update elevation map */
-    copy_matrix_undef_double_to_float_values(rows, cols, grids->v1, grids->zz);
-    copy_matrix_undef_double_to_float_values(rows, cols, grids->v2, grids->zz);
+    if (inputs->dxin == NULL || inputs->dyin == NULL) {
+        grids->v1 = G_alloc_matrix(rows, cols);
+        grids->v2 = G_alloc_matrix(rows, cols);
+        derivatives(geometry, grids->zz, grids->v1, grids->v2);
+    }
+    else {
+        grids->v1 = read_double_raster_map(rows, cols, inputs->dxin, 1.0);
+        grids->v2 = read_double_raster_map(rows, cols, inputs->dyin, 1.0);
+
+        copy_matrix_undef_double_to_float_values(rows, cols, grids->v1,
+                                                 grids->zz);
+        copy_matrix_undef_double_to_float_values(rows, cols, grids->v2,
+                                                 grids->zz);
+    }
 
     /* Manning surface roughnes: read map or use a single value */
     if (inputs->manin != NULL) {
         grids->cchez = read_float_raster_map(rows, cols, inputs->manin, 1.0);
+        copy_matrix_undef_float_values(rows, cols, grids->cchez, grids->zz);
     }
     else if (inputs->manin_val >=
              0.0) { /* If no value set its set to -999.99 */
@@ -133,6 +143,11 @@ int input_data(int rows, int cols, Simulation *sim, const Inputs *inputs,
     if (inputs->infil != NULL) {
         grids->inf =
             read_double_raster_map(rows, cols, inputs->infil, unitconv);
+        /* Null infiltration means no infiltration. */
+        for (int row = 0; row < rows; row++)
+            for (int col = 0; col < cols; col++)
+                if (grids->inf[row][col] == UNDEF)
+                    grids->inf[row][col] = 0.;
     }
     else if (inputs->infil_val >=
              0.0) { /* If no value set its set to -999.99 */
@@ -186,6 +201,7 @@ int grad_check(Setup *setup, const Geometry *geometry, const Settings *settings,
                const Inputs *inputs, const Outputs *outputs, Grids *grids)
 {
     int k, l;
+    int n = 0;
     double zx, zy, zd2, zd4, sinsl;
     double cc, cmul2;
     double sheer;
@@ -286,24 +302,28 @@ int grad_check(Setup *setup, const Geometry *geometry, const Settings *settings,
                 cchezmax = amax1(cchezmax, grids->cchez[k][l]);
                 /* saved sqrt(sinsl)*cchez to cchez array for output */
                 grids->cchez[k][l] *= sqrt(sinsl);
+                n += 1;
             } /* DEFined area */
         }
     }
-    if (grids->inf != NULL && smax < infmax)
-        G_warning(_("Infiltration exceeds the rainfall rate everywhere! No "
-                    "overland flow."));
-
-    cc = (double)geometry->mx * geometry->my;
+    if (n == 0) {
+        G_fatal_error(_("No values in the elevation raster."));
+    }
+    cc = (double)n;
 
     setup->si0 = setup->sisum / cc;
     setup->vmean = vsum / cc;
-    double chmean = chsum / cc;
+    setup->vmax = vmax;
+    setup->chmean = chsum / cc;
 
     if (grids->inf)
         setup->infmean = infsum / cc;
 
-    if (inputs->wdepth)
+    if (inputs->wdepth) {
         deltaw = 0.8 / (sigmax * vmax); /*time step for sediment */
+        setup->deltaw = deltaw;
+        setup->sigmax = sigmax;
+    }
     setup->deltap =
         0.25 * sqrt(geometry->stepx * geometry->stepy) /
         (setup->vmean > EPS ? setup->vmean : EPS); /*time step for water */
@@ -320,10 +340,11 @@ int grad_check(Setup *setup, const Geometry *geometry, const Settings *settings,
         (int)(settings->timesec /
               (setup->deltap * setup->timec)); /* number of iterations = number
                                                   of cells to pass */
-    setup->iterout =
-        (int)(settings->iterout /
-              (setup->deltap * setup->timec)); /* number of cells to pass for
-                                                  time series output */
+    if (settings->ts && settings->iterout > 0 &&
+        time_step_seconds(setup) > settings->iterout)
+        G_warning(_("Time step of %.2f s is longer than output_step of %d s, "
+                    "some output steps may be skipped"),
+                  time_step_seconds(setup), settings->iterout);
 
     fprintf(stderr, "\n");
     G_message(_("Min elevation \t= %.2f m\nMax elevation \t= %.2f m\n"), zmin,
@@ -332,7 +353,12 @@ int grad_check(Setup *setup, const Geometry *geometry, const Settings *settings,
                 "kg/m2s \n"),
               setup->si0);
     G_message(_("Mean flow velocity \t= %f m/s\n"), setup->vmean);
-    G_message(_("Mean Mannings \t= %f\n"), 1.0 / chmean);
+
+    // Prevent potential division by zero error
+    if (setup->chmean != 0.0)
+        G_message(_("Mean Mannings \t= %f\n"), 1.0 / setup->chmean);
+    else
+        G_message(_("Mean Mannings \t= undefined (chmean is zero)\n"));
 
     setup->deltap = amin1(setup->deltap, deltaw);
 
@@ -368,8 +394,6 @@ int grad_check(Setup *setup, const Geometry *geometry, const Settings *settings,
                 /*if(v1[k][l]*v1[k][l]+v2[k][l]*v2[k][l] > cellsize, warning,
                  *napocitaj ak viac ako 10%a*/
                 /* THIS IS CORRECT SOLUTION currently commented out */
-                if (grids->inf)
-                    grids->inf[k][l] *= settings->timesec;
                 if (inputs->wdepth)
                     grids->gama[k][l] = 0.;
                 if (outputs->et) {

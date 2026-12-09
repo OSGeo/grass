@@ -3,11 +3,8 @@
 
    \brief DBMI Library (base) - DBmscap management
 
-   (C) 1999-2009 by the GRASS Development Team
-
-   This program is free software under the GNU General Public
-   License (>=v2). Read the file COPYING that comes with GRASS
-   for details.
+   SPDX-FileCopyrightText: 1999-2009 GRASS Development Team
+   SPDX-License-Identifier: GPL-2.0-or-later
 
    \author Joel Jones (CERL/UIUC), Radim Blazek
  */
@@ -105,7 +102,7 @@ dbDbmscap *db_read_dbmscap(void)
        char comment[1024];
        int  line;
      */
-    char *dirpath;
+    char *dirpath = NULL;
     DIR *dir;
     struct dirent *ent;
 
@@ -157,8 +154,9 @@ dbDbmscap *db_read_dbmscap(void)
 
     /* opend db drivers directory */
 #ifdef _WIN32
-    dirpath = G_malloc(strlen("\\driver\\db\\") + strlen(G_gisbase()) + 1);
-    sprintf(dirpath, "%s\\driver\\db\\", G_gisbase());
+    size_t len = (strlen("\\driver\\db\\") + strlen(G_gisbase()) + 1);
+    dirpath = G_malloc(len);
+    snprintf(dirpath, len, "%s\\driver\\db\\", G_gisbase());
     G_convert_dirseps_to_host(dirpath);
 #else
     G_asprintf(&dirpath, "%s/driver/db/", G_gisbase());
@@ -189,9 +187,10 @@ dbDbmscap *db_read_dbmscap(void)
         name = G_str_replace(ent->d_name, ".exe", "");
 
 #ifdef _WIN32
-        dirpath = G_malloc(strlen("\\driver\\db\\") + strlen(G_gisbase()) +
-                           strlen(ent->d_name) + 1);
-        sprintf(dirpath, "%s\\driver\\db\\%s", G_gisbase(), ent->d_name);
+        len = strlen("\\driver\\db\\") + strlen(G_gisbase()) +
+              strlen(ent->d_name) + 1;
+        dirpath = G_malloc(len);
+        snprintf(dirpath, len, "%s\\driver\\db\\%s", G_gisbase(), ent->d_name);
         G_convert_dirseps_to_host(dirpath);
 #else
         G_asprintf(&dirpath, "%s/driver/db/%s", G_gisbase(), ent->d_name);

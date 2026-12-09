@@ -8,11 +8,8 @@
  * PURPOSE:      Produces a vector map of specified contours from a
  *               raster map layer.
  *
- * COPYRIGHT:    (C) 2001-2008 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2001-2008 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  ***************************************************************************/
 
@@ -170,8 +167,9 @@ int main(int argc, char *argv[])
             G_fatal_error(_("Unable to open database <%s> by driver <%s>"),
                           Fi->database, Fi->driver);
 
-        sprintf(buf, "create table %s ( cat integer, level double precision )",
-                Fi->table);
+        snprintf(buf, sizeof(buf),
+                 "create table %s ( cat integer, level double precision )",
+                 Fi->table);
 
         db_set_string(&sql, buf);
 
@@ -204,8 +202,8 @@ int main(int argc, char *argv[])
     if (!notable->answer) {
         db_begin_transaction(Driver);
         for (i = 0; i < nlevels; i++) {
-            sprintf(buf, "insert into %s values ( %d, %e )", Fi->table, i + 1,
-                    lev[i]);
+            snprintf(buf, sizeof(buf), "insert into %s values ( %d, %e )",
+                     Fi->table, i + 1, lev[i]);
             db_set_string(&sql, buf);
 
             G_debug(3, "SQL: %s", db_get_string(&sql));

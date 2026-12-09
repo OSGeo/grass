@@ -7,7 +7,7 @@ description: GRASS variables and environment variables
 A variable in scripting is a symbolic name that holds data which can be
 used and modified during script execution. Variables allow scripts to
 store and manipulate values dynamically, making them more flexible and
-reusable. In GRASS GIS, there are two types of variables:
+reusable. In GRASS, there are two types of variables:
 
 - [shell environment](#setting-shell-environment-variables) variables,
 - [GRASS gisenv](#setting-grass-gisenv-variables) variables.
@@ -273,6 +273,17 @@ set to override Python executable.
 On Mac OS X this should be the `pythonw` executable for the wxGUI to
 work.
 
+GRASS_RANDOM_SEED  
+\[libgis\]  
+seed for the random number generator of tools which let the user omit
+the seed, such as *[r.mapcalc](r.mapcalc.md)* and
+*[r.sim.water](r.sim.water.md)*; the same value gives the same result
+in every run. The value must be an integer from -2147483648 to
+4294967295; anything else is an error. When
+the variable is not set or empty, SOURCE_DATE_EPOCH is read the same
+way if set, and otherwise the seed comes from the time and the process
+ID.
+
 GRASS_VECTOR_LOWMEM  
 \[vectorlib\]  
 If the environment variable GRASS_VECTOR_LOWMEM exists, memory
@@ -380,7 +391,7 @@ default is set to the number of CPUs on the system. Setting to '1'
 effectively disables parallel processing.
 
 TMPDIR, TEMP, TMP  
-\[Various GRASS GIS commands and wxGUI\]  
+\[Various GRASS commands and wxGUI\]  
 The default wxGUI temporary directory is chosen from a
 platform-dependent list, but the user can control the selection of this
 directory by setting one of the TMPDIR, TEMP or TMP environment
@@ -535,10 +546,15 @@ g.gisenv set="MEMORYMB=6000"
 
 NPROCS  
 sets the number of threads for parallel computing
+(the default of the **nprocs** option of tools). When it is not set,
+tools use all available threads unless their documentation says
+otherwise.
 
 ```sh
-# set to use 12 threads (default: 1)
+# set to use 12 threads
 g.gisenv set="NPROCS=12"
+# go back to the default
+g.gisenv unset="NPROCS"
 ```
 
 OVERWRITE  

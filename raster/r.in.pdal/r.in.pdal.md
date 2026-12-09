@@ -22,7 +22,7 @@ example raw LiDAR or sidescan sonar swath data.
 
 The main difference between *r.in.pdal* and *[v.in.pdal](v.in.pdal.md)*
 is that *r.in.pdal* creates a raster instead of just importing the
-points into GRASS GIS. However, *r.in.pdal* does not merely rasterizes
+points into GRASS. However, *r.in.pdal* does not merely rasterizes
 the points from the point cloud. *r.in.pdal* uses binning to derive
 values for individual raster cells, so the value of a cell is typically
 an aggregation of values of individual points falling into one cell. In
@@ -34,7 +34,7 @@ In the basic case, binning is a method which counts the number of points
 which fall into one raster cell, i.e. bin. The number of points per cell
 (bin) indicates the density of points in the point cloud. The cell (bin)
 is always square or rectangular in case of *r.in.pdal* because the
-result is GRASS GIS 2D raster. The result of binning where the number of
+result is GRASS 2D raster. The result of binning where the number of
 point per cell is counted is sometimes called 2D (two dimensional)
 histogram because a histogram is used in univariate statistics (in one
 dimension) to count the number samples falling into a given bin.
@@ -171,7 +171,7 @@ g.region s=s-0.000001
 ```
 
 See *[g.region](g.region.md)* for details about computation region
-handling in GRASS GIS.
+handling in GRASS.
 
 The **zrange** parameter may be used for filtering the input data by
 vertical extent. Example uses include filtering out extreme outliers and
@@ -322,12 +322,31 @@ parameter is provided.
 
 ### Format and projection support
 
-The typical file extensions for the LAS format are .las and .laz
-(compressed). The compressed LAS (.laz) format can be imported only if
-libLAS has been compiled with LASzip support. It is also recommended to
-compile libLAS with GDAL which is used to test if the LAS coordinate
-reference system matches that of the GRASS project (previously called
-location).
+*r.in.pdal* reads all point cloud formats supported by the PDAL library.
+The typical file extensions for the LAS format are `.las` and `.laz`
+(compressed). Reading compressed LAS (`.laz`) requires PDAL built with
+either LASzip or lazperf. Cloud Optimized Point Clouds
+(COPC, `.copc.laz`) are supported as well. When importing a COPC file
+into a computational region smaller than the point cloud extent, the
+COPC spatial index is used to skip data outside the region, which speeds
+up the import; this optimization does not apply when the points are
+reprojected.
+
+The coordinate reference system (CRS) of the input is read from the file
+metadata and compared with the CRS of the current project (previously
+called location). When the two differ, the points are reprojected to the
+project's CRS during the import. The **-w** flag, which used to be
+required to allow the reprojection, is deprecated and has no effect.
+
+The **-o** flag skips the CRS check and assumes that the input is
+already in the project's CRS. Use it when the file has no CRS metadata
+or when the metadata is known to be wrong; without it, the import of a
+file without CRS metadata fails.
+
+The extent printed with the **-g** flag is reprojected as well, so that
+it matches the CRS of the current project and can be passed directly to
+*[g.region](g.region.md)*. For a file without CRS metadata, the extent
+is printed as stored in the file and a warning is issued.
 
 ### Memory consumption
 
@@ -355,6 +374,10 @@ memory use for these also depends on the number of data points.
 
 The default map **type**=`FCELL` is intended as compromise between
 preserving data precision and limiting system resource consumption.
+
+The **point_table_capacity** option controls how many points PDAL
+buffers at once while streaming the input. Larger values may speed up
+the import of large files at the cost of additional memory.
 
 ### Trim option
 

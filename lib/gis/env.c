@@ -3,10 +3,8 @@
 
    \brief GIS library - environment routines
 
-   (C) 2001-2025 by the GRASS Development Team
-
-   This program is free software under the GNU General Public License
-   (>=v2).  Read the file COPYING that comes with GRASS for details.
+   SPDX-FileCopyrightText: 2001-2026 GRASS Development Team
+   SPDX-License-Identifier: GPL-2.0-or-later
 
    \author Original author CERL
    \author Updated for GRASS7 by Glynn Clements
@@ -342,7 +340,7 @@ static FILE *open_env(const char *mode, int loc)
         /* TODO: better place ? */
         read_env(G_VAR_GISRC);
 
-        sprintf(buf, "%s/%s/VAR", G_location_path(), G_mapset());
+        snprintf(buf, sizeof(buf), "%s/%s/VAR", G_location_path(), G_mapset());
     }
 
     return fopen(buf, mode);

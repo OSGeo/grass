@@ -7,9 +7,10 @@ description: GRASS startup program
 ## SYNOPSIS
 
 **grass** \[**-h** \| **-help** \| **--help**\] \[**-v** \|
-**--version**\] \| \[**-c** \| **-c geofile** \| **-c
-EPSG:code\[:datum_trans\]**\] \| **-e** \| **-f** \| \[**--text** \|
-**--gtext** \| **--gui**\] \| **--config** \| \[**--tmp-project** \|
+**--version**\] \| \[**-c** \| **-c geofile** \|
+**-c spatial_reference_id** \| **-c EPSG:code\[:datum_trans\]**\] \|
+**-e** \| **-f** \| \[**--text** \| **--gtext** \| **--gui**\] \|
+**--config** \| \[**--tmp-project** \|
 **--tmp-mapset**\] \[\[\[**\<GISDBASE\>/**\]**\<PROJECT\>/**\]
 **\<MAPSET\>**\] \[**--exec EXECUTABLE**\]
 
@@ -29,20 +30,28 @@ in specified GISDBASE
 Creates new GRASS project in specified GISDBASE with coordinate
 reference system based on georeferenced file
 
-**-c EPSG:code**  
+**-c spatial_reference_id**
 Creates new GRASS project in specified GISDBASE with coordinate
-reference system defined by EPSG code
+reference system defined by a PROJ spatial reference ID (authority name
+and code), e.g. `EPSG:4326` or `ESRI:102022`. See
+<https://proj.org/en/stable/apps/projinfo.html> for supported definitions.
 
 **-c EPSG:code:datum_trans**  
 Creates new GRASS project in specified GISDBASE with coordinate
 reference system defined by EPSG code and datum transform parameters
+(GRASS custom syntax)
 
 **-e**  
 Exit after creation of project or mapset. Only with **-c** flag
 
-**-f**  
-Forces removal of .gislock if exists (use with care!). Only with --text
-flag
+**--timeout SECONDS**  
+Specifies how long, in seconds, to wait for a mapset lock to be acquired.
+
+**-f** \| **--force-remove-lock**  
+Forces removal of the lock file if it exists. Use with care.
+Use a different mapset for another concurrent session.
+Use a process manager to check if another process is using
+the mapset before using the flag.
 
 **--text**  
 Indicates that Text-based User Interface should be used (skip welcome
@@ -62,7 +71,7 @@ date, path, python_path, revision, svn_revision, version)
 
 **--exec EXECUTABLE**  
 Execute GRASS module or script. The provided executable will be executed
-in a GRASS GIS non-interactive session.
+in a GRASS non-interactive session.
 
 **--tmp-project**  
 Run using a temporary project which is created based on the given
@@ -96,7 +105,7 @@ Initial mapset directory which is a subdirectory of PROJECT
 
 ## DESCRIPTION
 
-This command is used to launch GRASS GIS. It will parse the command line
+This command is used to launch GRASS. It will parse the command line
 arguments and then initialize GRASS for the user. Since GRASS modules
 require a specific environment, this program must be called before any
 other GRASS module can run. The command line arguments are optional and
@@ -111,7 +120,8 @@ interface and mapset selected.
 If you specify a graphical user interface (**--gui**) the *grass*
 program will try to verify that the system you specified exists and that
 you can access it successfully. If any of these checks fail then *grass*
-will automatically switch back to the text user interface mode.
+will automatically switch back to the text user interface mode. Note:
+text mode requires an interactive shell terminal e.g. xterm.
 
 ### Running non-interactive jobs
 
@@ -127,7 +137,7 @@ subprocess itself can be interactive if that is what the user requires.
 
 ### Config flag
 
-The flag **--config option** prints GRASS GIS configuration and version
+The flag **--config option** prints GRASS configuration and version
 parameters, with the options:
 
 - **arch**: system architecture (e.g., `x86_64-pc-linux-gnu`)
@@ -143,7 +153,7 @@ parameters, with the options:
 
 ## SAMPLE DATA
 
-The GRASS GIS project provides several free sample geospatial datasets
+The GRASS project provides several free sample geospatial datasets
 as ready-to-use projects. They are available to download at
 <https://grass.osgeo.org/download/sample-data/>. The "North Carolina
 data set" is a modern package of geospatial data from North Carolina
@@ -301,6 +311,17 @@ Republic in the specified GISDBASE:
 grass -c EPSG:5514:3 $HOME/grassdata/myproject
 ```
 
+Creates a new GRASS project with ESRI code 102022 (Africa Albers Equal
+Area Conic, a PROJ spatial reference ID) in the specified GISDBASE:
+
+```sh
+grass -c ESRI:102022 $HOME/grassdata/myproject
+```
+
+Any PROJ spatial reference ID (authority name and code) is accepted;
+see <https://proj.org/en/stable/apps/projinfo.html> for supported
+definitions.
+
 Creates a new GRASS project from PROJ definition string (here:
 [gnomonic](https://proj4.org/operations/projections/gnom.html)) in the
 specified GISDBASE:
@@ -386,15 +407,15 @@ A very simple Python script ("test.py") may look like this:
 # import GRASS Python bindings (see also pygrass)
 import grass.script as gs
 
-gs.message('Current GRASS GIS environment:')
+gs.message("Current GRASS environment:")
 print(gs.gisenv())
 
-gs.message('Available raster maps:')
-for raster in gs.list_strings(type='raster'):
+gs.message("Available raster maps:")
+for raster in gs.list_strings(type="raster"):
     print(raster)
 
-gs.message('Available vector maps:')
-for vector in gs.list_strings(type='vector'):
+gs.message("Available vector maps:")
+for vector in gs.list_strings(type="vector"):
     print(vector)
 ```
 
@@ -497,10 +518,10 @@ environmental variable.
 
 List of [GRASS environment variables](variables.md)
 
-[GRASS GIS Web site](https://grass.osgeo.org)  
-[GRASS GIS User Wiki](https://grasswiki.osgeo.org/wiki/)  
-[GRASS GIS Bug Tracker](https://github.com/OSGeo/grass/issues)  
-[GRASS GIS 8 Programmer's Manual](https://grass.osgeo.org/programming8/)
+[GRASS Web site](https://grass.osgeo.org)  
+[GRASS User Wiki](https://grasswiki.osgeo.org/wiki/)  
+[GRASS Bug Tracker](https://github.com/OSGeo/grass/issues)  
+[GRASS 8 Programmer's Manual](https://grass.osgeo.org/programming8/)
 
 ## AUTHORS (of this page)
 

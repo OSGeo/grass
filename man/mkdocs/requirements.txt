@@ -1,6 +1,3 @@
-mkdocs
-mkdocs-glightbox
-mkdocs-material
-pymdown-extensions
-pyyaml-env-tag
-mkdocs-material[imaging]
+Pygments==2.20.0
+pymdown-extensions==13.1.2
+zensical==0.1.2

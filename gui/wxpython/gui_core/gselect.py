@@ -30,10 +30,8 @@ Classes:
  - :class:`SeparatorSelect`
  - :class:`SqlWhereSelect`
 
-(C) 2007-2023 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2007-2023 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Michael Barton
 @author Martin Landa <landa.martin gmail.com>
@@ -556,7 +554,7 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
         first_mapset = None
         for mapset in mapsets:
             mapset_node = self.AddItem(
-                _("Mapset") + ": " + mapset, node=True, mapset=mapset
+                _("Mapset: {mapset}").format(mapset=mapset), node=True, mapset=mapset
             )
             node = mapset_node
             if not first_mapset:
@@ -569,7 +567,7 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
                 if isinstance(filesdict[mapset], dict):
                     for elementType in filesdict[mapset].keys():
                         node = self.AddItem(
-                            _("Type: ") + elementType,
+                            _("Type: {element_type}").format(element_type=elementType),
                             mapset=mapset,
                             node=True,
                             parent=mapset_node,
@@ -593,7 +591,7 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
                         node=node,
                     )
             except Exception as e:
-                sys.stderr.write(_("GSelect: invalid item: %s") % e)
+                sys.stderr.write(_("GSelect: invalid item: %s") % e + "\n")
                 continue
 
             if not self.seltree.ItemHasChildren(mapset_node):
@@ -788,7 +786,7 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
                     try:
                         tgis.init(True)
                     except messages.FatalError as e:
-                        sys.stderr.write(_("Temporal GIS error:\n%s") % e)
+                        sys.stderr.write(_("Temporal GIS error:\n%s") % e + "\n")
                         self.tgis_error = True
                 except ImportError as e:
                     # PyGRASS (ctypes) is the likely cause
@@ -798,6 +796,7 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
                             "Some functionality will be not accessible"
                         )
                         % e
+                        + "\n"
                     )
                     self.tgis_error = True
         if "mapsets" in kargs:
@@ -1141,7 +1140,14 @@ class ColumnSelect(ComboCtrl):
         self.SetValue("")
 
     def InsertColumns(
-        self, vector, layer, excludeKey=False, excludeCols=None, type=None, dbInfo=None
+        self,
+        vector,
+        layer,
+        excludeKey=False,
+        excludeCols=None,
+        type=None,
+        dbInfo=None,
+        setDefaultValue=True,
     ):
         """Insert columns for a vector attribute table into the columns combobox
 
@@ -1150,6 +1156,8 @@ class ColumnSelect(ComboCtrl):
         :param excludeKey: exclude key column from the list?
         :param excludeCols: list of columns to be removed from the list
         :param type: only columns of given type (given as list)
+        :param dbInfo: dbInfo object
+        :param bool setDefaultValue: True to set default value
         """
         if not dbInfo:
             dbInfo = VectorDBInfo(vector)
@@ -1187,19 +1195,23 @@ class ColumnSelect(ComboCtrl):
         for col in self.columns:
             self.tcp.AddItem(col)
 
-        self.SetValue(self.defaultValue)
+        if setDefaultValue:
+            self.SetValue(self.defaultValue)
 
         if self.param:
             value = self.param.get("value", "")
             if value != "" and value in self.columns:
                 self.SetValue(value)
 
-    def InsertTableColumns(self, table, driver=None, database=None):
+    def InsertTableColumns(
+        self, table, driver=None, database=None, setDefaultValue=True
+    ):
         """Insert table columns
 
         :param str table: table name
         :param str driver: driver name
         :param str database: database name
+        :param bool setDefaultValue: True to set default value
         """
         self.columns[:] = []
 
@@ -1212,7 +1224,8 @@ class ColumnSelect(ComboCtrl):
 
         # update list
         self.tcp.DeleteAllItems()
-        self.SetValue(self.defaultValue)
+        if setDefaultValue:
+            self.SetValue(self.defaultValue)
 
         for col in self.columns:
             self.tcp.AddItem(col)
@@ -2258,7 +2271,9 @@ class GdalSelect(wx.Panel):
                     )
                 if ret:
                     raster_srid = gs.utils.decode(ret).replace(os.linesep, "")
-                    location_srid = gs.parse_command("g.proj", flags="g")
+                    location_srid = gs.parse_command(
+                        "g.proj", flags="p", format="shell"
+                    )
                     if raster_srid == location_srid["srid"].split(":")[-1]:
                         projectionMatch = "1"
             else:
@@ -2628,6 +2643,8 @@ class GdalSelect(wx.Panel):
         """
         try:
             from osgeo import gdal
+
+            gdal.DontUseExceptions()
         except ImportError:
             GError(
                 parent=self,
