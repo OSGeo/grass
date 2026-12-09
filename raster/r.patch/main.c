@@ -21,6 +21,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#ifndef _WIN32
+#include <sys/resource.h>
+#endif
 
 #include <grass/gis.h>
 #include <grass/glocale.h>
@@ -116,6 +119,31 @@ int main(int argc, char *argv[])
 
     if (nfiles < 2)
         G_fatal_error(_("The minimum number of input raster maps is two"));
+
+#ifndef _WIN32
+    /* each input is opened once per thread and uses two descriptors
+       (data and null file), so use fewer threads if they would not fit */
+    {
+        struct rlimit rl;
+
+        if (nprocs > 1 && getrlimit(RLIMIT_NOFILE, &rl) == 0 &&
+            rl.rlim_cur != RLIM_INFINITY) {
+            long max_threads = ((long)rl.rlim_cur - 16) / (2L * nfiles);
+
+            if (max_threads < 1)
+                max_threads = 1;
+            if (max_threads < nprocs) {
+                G_warning(_("Reducing the number of threads from %d to %ld "
+                            "to stay below the open files limit (%ld)"),
+                          nprocs, max_threads, (long)rl.rlim_cur);
+                nprocs = (int)max_threads;
+#if defined(_OPENMP)
+                omp_set_num_threads(nprocs);
+#endif
+            }
+        }
+    }
+#endif
 
     infd = G_malloc(nprocs * sizeof(int *));
     for (t = 0; t < nprocs; t++)
