@@ -197,24 +197,29 @@ problem.
 
 ### Performance
 
-To enable parallel processing, the user can specify the number of threads
-with the **nprocs** parameter (default 1). The **memory** parameter
-(default 300, in MB) sets how much memory the computation may use for its
-buffers. The region is processed in horizontal bands whose height is
-derived from this value, so a larger setting gives taller bands and fewer
-passes over the input. Very small values still produce the same result but
-re-read the search window halo more often. To take advantage of the
-parallelization, GRASS needs to be compiled with OpenMP enabled.
+*r.geomorphon* processes the raster in horizontal bands, and the threads
+share the rows of each band. The **memory** option (default 300 MB)
+limits the buffers. A larger value means fewer passes over the input,
+and the result does not depend on it. Memory use can slightly exceed the
+value. Peak memory changes little with the number of threads (201 to
+224 MB in the runs below). When a raster mask is active, *r.geomorphon*
+runs on one thread.
 
-On an 8 core Apple M3, the forms output scales by roughly 1.9x on 2
-threads, 3.5x on 4 threads and 5.3x on 8 threads on maps from 10 to 100
-million cells. These numbers are medians from cooldown-controlled runs on
-that machine; the benchmark script in the module source directory reports
-averages instead.
+![Run time, speedup, and memory of r.geomorphon by number of threads. With
+a radius of 50 cells, one thread takes 2.4 minutes and 64 threads take
+3.5 seconds. 8 threads give about 6.6 to 7.5 times the speed of one. On
+one thread, the run time grows with the radius, from 36 seconds for
+10 cells to 2.4 minutes for 50. Peak memory is about 224 MB, a little
+more than the 180 MB of the rasters.](r_geomorphon_benchmark_threads.png)
 
-Actual memory use can slightly exceed the **memory** value because each
-thread keeps a small per thread scratch row and the shared input strip
-holds one extra row beyond the band and its halo.
+**Larger search radii gain more from threads, up to 41 times with
+64 threads for a radius of 50 cells.**
+*Run time, speedup, and peak memory of landforms (forms output) with
+search radii of 10, 25, and 50 cells on the elevation of the North
+Carolina sample dataset interpolated from 10 m to 3 m (23 million
+cells), with the default **memory** value. The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with 2×
+Intel Xeon Platinum 8462Y+ (64 cores).*
 
 ## EXAMPLES
 

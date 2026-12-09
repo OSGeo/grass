@@ -1,95 +1,89 @@
-"""Benchmarking of r.geomorphon
-raster (2D)
+"""Benchmarking of r.geomorphon with different numbers of threads
+
+Computes landforms (forms output) with search radii of 10, 25, and 50
+cells on the elevation raster of the North Carolina sample dataset
+(nc_spm_08_grass7) interpolated from 10 m to 3 m, with the default memory
+option and the number of threads (nprocs) doubling from 1 up to the
+number of available cores.
+
+Run in a temporary mapset of the dataset, for example:
+
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
+        --exec python benchmark_r_geomorphon.py
+
+Writes the results to r_geomorphon_benchmark.json and a figure like the
+one in the Performance section to r_geomorphon_benchmark_threads.png in
+the current directory.
 """
 
-from grass.exceptions import CalledModuleError, GrassError
-from grass.pygrass.modules import Module
-import grass.benchmark as bm
+import os
+from subprocess import DEVNULL
 
-# Baselines held fixed while one dimension is swept.
-BASE_MAPSIZE = 50e6  # cells
-BASE_SEARCH = 25  # outer search radius in cells
-BASE_MEMORY = 300  # MB
-MAPSIZES = [10e6, 50e6, 100e6]
-SEARCHES = [10, 25, 50]
-METRICS = ["time", "speedup", "efficiency"]
+import grass.benchmark as bm
+import grass.script as gs
+from grass.pygrass.modules import Module
+
+RESOLUTION = 3  # meters
+SEARCHES = [10, 25, 50]  # cells
+REPEAT = 3
+ELEVATION = "benchmark_r_geomorphon_elevation"
+
+
+def nprocs_values():
+    """Powers of two up to the number of available cores, and that number"""
+    if hasattr(os, "sched_getaffinity"):
+        cores = len(os.sched_getaffinity(0))
+    else:
+        cores = os.cpu_count()
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
 
 
 def main():
-    # Sweep raster size at the baseline search radius.
-    results = []
-    for mapsize in MAPSIZES:
-        benchmark(
-            size=int(mapsize**0.5),
-            search=BASE_SEARCH,
-            memory=BASE_MEMORY,
-            label=f"r.geomorphon_{int(mapsize / 1e6)}M",
-            results=results,
-        )
-    plot(results, "rastersize")
-
-    # Sweep search radius at the baseline raster size.
+    gs.run_command("g.region", raster="elevation", res=RESOLUTION, flags="a")
+    gs.run_command(
+        "r.resamp.interp",
+        input="elevation",
+        output=ELEVATION,
+        method="bicubic",
+        overwrite=True,
+        quiet=True,
+    )
+    cells = gs.region()["cells"]
+    nprocs = nprocs_values()
     results = []
     for search in SEARCHES:
-        benchmark(
-            size=int(BASE_MAPSIZE**0.5),
+        module = Module(
+            "r.geomorphon",
+            elevation=ELEVATION,
+            forms="benchmark_r_geomorphon_forms",
             search=search,
-            memory=BASE_MEMORY,
-            label=f"r.geomorphon_search_{search}",
-            results=results,
+            overwrite=True,
+            run_=False,
+            stdout_=DEVNULL,
+            stderr_=DEVNULL,
         )
-    plot(results, "search")
-
-
-def benchmark(size, search, memory, label, results):
-    reference = "benchmark_r_geomorphon_reference"
-    output = "benchmark_r_geomorphon"
-    generate_map(rows=size, cols=size, fname=reference)
-    module = Module(
-        "r.geomorphon",
-        elevation=reference,
-        forms=output,
-        search=search,
-        memory=memory,
-        run_=False,
-        overwrite=True,
-    )
-    results.append(
-        bm.benchmark_nprocs(
-            module,
-            label=label,
-            max_nprocs=8,
-            repeat=3,
+        result = bm.benchmark_nprocs(
+            module, label=f"search {search} cells", nprocs=nprocs, repeat=REPEAT
         )
-    )
-    Module(
+        result.short_label = f"{search} cells"
+        # The input and the output, both with 4 bytes per cell.
+        result.data_size = cells * 8 / 2**20
+        results.append(result)
+    gs.run_command(
         "g.remove",
-        quiet=True,
-        flags="f",
         type="raster",
-        pattern="benchmark_r_geomorphon*",
+        pattern="benchmark_r_geomorphon_*",
+        flags="f",
+        quiet=True,
     )
-
-
-def plot(results, sweep):
-    for metric in METRICS:
-        bm.nprocs_plot(
-            results,
-            filename=f"r_geomorphon_{sweep}_{metric}.svg",
-            title=f"r.geomorphon {sweep} {metric}",
-            metric=metric,
-        )
-
-
-def generate_map(rows, cols, fname):
-    Module("g.region", flags="p", n=rows, e=cols, res=1, w=0, s=0)
-    # Generate using r.random.surface if r.surf.fractal fails
-    try:
-        print("Generating reference map using r.surf.fractal...")
-        Module("r.surf.fractal", output=fname, overwrite=True)
-    except (CalledModuleError, GrassError):
-        print("r.surf.fractal fails, using r.random.surface instead...")
-        Module("r.random.surface", output=fname, overwrite=True)
+    bm.save_results_to_file(results, "r_geomorphon_benchmark.json")
+    bm.nprocs_overview_plot(results, filename="r_geomorphon_benchmark_threads.png")
 
 
 if __name__ == "__main__":
