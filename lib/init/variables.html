@@ -13,7 +13,7 @@ system, and</li>
 <li><b>GRASS session variables</b>, which are managed by GRASS itself.</li>
 </ul>
 
-Environment variables are typically set in a shell, script, GRASS tool,
+Environment variables are typically set in a shell, a script,
 or in system configuration.
 They are inherited by GRASS and any subprocesses it starts
 (including GRASS tools).
@@ -67,14 +67,20 @@ $Env:VARIABLE = "value"
 
 How to set environment variables permanently depends on your operating
 system and shell.
-For example, to get personal Bash shell definitions
+To get personal shell definitions
 (aliases, color listing option, ...) into GRASS,
-store them in <code>$HOME/.grass8/bashrc</code>.
+store them in the file for your shell:
+<ul>
+<li><code>$HOME/.grass8/bashrc</code> for Bash,</li>
+<li><code>$HOME/.grass8/zshrc</code> for Zsh,</li>
+<li><code>$HOME/.grass8/cshrc</code> for Csh and Tcsh,</li>
+<li><code>%APPDATA%\GRASS8\env.bat</code> for cmd.exe and PowerShell (Windows).</li>
+</ul>
 
 <h2>Setting GRASS session variables</h2>
 
 Use <em><a href="g.gisenv.html">g.gisenv</a></em> within GRASS. This permanently
-predefines GRASS variables in the <code>$HOME/.grass8/rc</code> file (Linux, Mac, BSD, ...)
+predefines GRASS session variables in the <code>$HOME/.grass8/rc</code> file (Linux, Mac, BSD, ...)
 or in the <code>%APPDATA%\Roaming\GRASS8\rc</code> file (Windows) after the
 current GRASS session is closed.
 <br><br>
@@ -223,7 +229,7 @@ intended for <b>internal or low-level control</b></a>.</li>
   user interface) to define non-/graphical startup. Can also specify
   the name of the GUI to use, e.g. <code>wxpython</code>
   (<em><a href="wxGUI.html">wxGUI</a></em>). Also exists as a GRASS
-  gisenv variable (see below). If this shell variable exists at GRASS
+  session variable (see below). If this environment variable exists at GRASS
   startup, it will determine the GUI used. If it is not defined
   startup will default to the last GUI used.</dd>
 
@@ -393,7 +399,7 @@ intended for <b>internal or low-level control</b></a>.</li>
   <dd>[vectorlib]<br> By default GRASS temporary directory is located in
   <code>$LOCATION/$MAPSET/.tmp/$HOSTNAME</code>. If GRASS_VECTOR_TMPDIR_MAPSET is
   set to '0', the temporary directory is located in TMPDIR
-  (environmental variable defined by the user or GRASS initialization
+  (environment variable defined by the user or GRASS initialization
   script if not given).<br>
   Important note: This variable is currently used only in vector
   library. In other words the variable is ignored by raster or
@@ -595,7 +601,7 @@ g.gisenv set=DEBUG=0
     <br>process id of the start-up shell script</dd>
 
   <dt>GUI</dt>
-  <dd>See <code>GRASS_GUI</code> environmental variable for details.</dd>
+  <dd>See <code>GRASS_GUI</code> environment variable for details.</dd>
 
   <dt>LOCATION</dt>
   <dd>full path to project (previously called location) directory</dd>
@@ -645,13 +651,19 @@ g.gisenv unset="NPROCS"
 
 <dl>
   <dt><code>$HOME/.grass8/rc</code></dt>
-  <dd>stores the GRASS session variables (not shell environment variables)</dd>
+  <dd>stores the GRASS session variables (not environment variables)</dd>
 
   <dt><code>$HOME/.grass8/bashrc</code></dt>
-  <dd>stores the shell environment variables (Bash only)</dd>
+  <dd>stores the environment variables (Bash only)</dd>
+
+  <dt><code>$HOME/.grass8/zshrc</code></dt>
+  <dd>stores the environment variables (Zsh only)</dd>
+
+  <dt><code>$HOME/.grass8/cshrc</code></dt>
+  <dd>stores the environment variables (Csh and Tcsh only)</dd>
 
   <dt><code>$HOME/.grass8/env.bat</code></dt>
-  <dd>stores the shell environment variables (MS Windows only)</dd>
+  <dd>stores the environment variables (MS Windows only)</dd>
 
   <dt><code>$HOME/.grass8/login</code></dt>
   <dd>stores the DBMI passwords in this hidden file.
