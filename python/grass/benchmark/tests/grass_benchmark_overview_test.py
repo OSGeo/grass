@@ -100,6 +100,10 @@ def test_format_memory_and_speedup():
         [make_result(f"{i}M cells", 10 * i) for i in range(1, 8)],
         [make_result("flat", 10, nprocs=(1, 2, 4, 8, 16, 32, 64), scaling=False)],
         [make_result("short runs", 0.02)],
+        [
+            make_result("weighted average", 10, data_size=50, nprocs=(1, 2)),
+            make_result("median", 20, data_size=50, nprocs=(1, 2)),
+        ],
     ],
 )
 def test_plot_is_written(tmp_path, results):
@@ -121,3 +125,35 @@ def test_plot_is_written(tmp_path, results):
 def test_invalid_input(tmp_path, results, unit):
     with pytest.raises(ValueError, match=r"results|nprocs|Unit"):
         nprocs_overview_plot(results, filename=str(tmp_path / "x.png"), unit=unit)
+
+
+def test_line_names_touch_nothing():
+    """Names of lines stay inside the time panel and apart from other texts"""
+    plt = pytest.importorskip("matplotlib.pyplot")
+    from grass.benchmark import overview
+
+    for count in range(2, 8):
+        nprocs = [2**i for i in range(count)]
+        results = [
+            make_result("weighted average", 10, nprocs=nprocs),
+            make_result("median", 20, nprocs=nprocs),
+            make_result("1 operation", 5, nprocs=nprocs),
+        ]
+        series = [overview._series_from_result(result) for result in results]
+        figure, axes = plt.subplots(figsize=(2.4, 3.9))
+        overview._time_panel(axes, series, overview._series_colors(3), "Threads")
+        panel = axes.get_window_extent()
+        names = [t for t in axes.texts if t.get_text() in {s["label"] for s in series}]
+        assert names, count
+        for name in names:
+            box = name.get_window_extent()
+            assert panel.x0 <= box.x0, (count, name.get_text())
+            assert box.x1 <= panel.x1, (count, name.get_text())
+            for other in axes.texts:
+                if other is not name:
+                    assert not box.overlaps(other.get_window_extent()), (
+                        count,
+                        name.get_text(),
+                        other.get_text(),
+                    )
+        plt.close(figure)

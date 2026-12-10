@@ -190,7 +190,6 @@ def _time_panel(axes, series, colors, unit_label):
             va="center",
             annotation_clip=False,
         )
-        _name_line(axes, one, [s for s in series if s is not one], halo)
     axes.set_yscale("log")
     axes.set_ylim(bottom, top)
     decades = [10**power for power in range(-3, 5)]
@@ -207,53 +206,74 @@ def _time_panel(axes, series, colors, unit_label):
     axes.set_xlabel(unit_label, color=MUTED)
     axes.set_title("Run time (log)", loc="left", color=INK, fontweight="bold")
     _style_axes(axes)
+    # Names go last, so that they can avoid the time labels and other lines.
+    if len(series) <= 3:
+        for one in series:
+            _name_line(axes, one, [s for s in series if s is not one], halo)
+
+
+def _line_time(line, x):
+    """Time of a line at nprocs *x* as drawn (straight segments, log time)."""
+    nprocs, times = line["nprocs"], line["time"]
+    for i in range(len(nprocs) - 1):
+        if nprocs[i] <= x <= nprocs[i + 1]:
+            share = (x - nprocs[i]) / (nprocs[i + 1] - nprocs[i])
+            return times[i] ** (1 - share) * times[i + 1] ** share
+    return times[0] if x < nprocs[0] else times[-1]
 
 
 def _name_line(axes, one, others, halo):
-    """Name a line of the time panel at a place where other lines are not close.
+    """Name a line of the time panel where the name touches nothing else.
 
-    The name is left out when there is no such place or with more than three
-    lines. The speedup panel names every line.
+    Places along the line are tried from the last segment back, above and
+    below the line. A place is used only when the name stays inside the
+    panel, does not overlap any other text, and no line crosses it. When no
+    place is free, the line is left without a name: the speedup panel names
+    every line.
     """
-    nprocs, times = one["nprocs"], one["time"]
-    if len(others) > 2:
-        return
-
-    def other_time(other, i):
-        """Time of the other line at the measured nprocs nearest to *i*."""
-        j = min(
-            range(len(other["nprocs"])),
-            key=lambda j: abs(other["nprocs"][j] - nprocs[i]),
+    nprocs = one["nprocs"]
+    # A line drawn over another one cannot be told apart by a name.
+    if any(
+        all(
+            abs(math.log10(a / b)) < 0.01
+            for a, b in zip(one["time"], o["time"], strict=True)
         )
-        return other["time"][j]
-
-    def distance(other, i):
-        return abs(math.log10(other_time(other, i) / times[i]))
-
-    def room(i):
-        return min((distance(other, i) for other in others), default=1)
-
-    at = min(range(len(nprocs)), key=lambda i: abs(nprocs[i] - nprocs[-1] / 2))
-    away = [i for i in range(1, len(nprocs) - 1) if nprocs[i] >= nprocs[-1] * 0.2]
-    if room(at) < 0.1 and away:
-        at = max(away, key=room)
-    if room(at) < 0.08:
+        for o in others
+    ):
         return
-    nearest = min(others, key=lambda other: distance(other, at), default=None)
-    above = (
-        nearest is not None and other_time(nearest, at) < times[at] and room(at) < 0.25
-    )
-    axes.annotate(
-        one["label"],
-        (nprocs[at], times[at]),
-        (0, 7 if above else -11),
-        textcoords="offset points",
-        color=MUTED,
-        fontsize=FONT_SIZE - 1.5,
-        ha="center",
-        path_effects=halo,
-        zorder=5,
-    )
+    to_display = axes.transData.transform
+    panel = axes.get_window_extent()
+    for i in reversed(range(len(nprocs) - 1)):
+        x = (nprocs[i] + nprocs[i + 1]) / 2
+        time = _line_time(one, x)
+        for above in (False, True):
+            name = axes.annotate(
+                one["label"],
+                (x, time),
+                (0, 6 if above else -6),
+                textcoords="offset points",
+                color=MUTED,
+                fontsize=FONT_SIZE - 1.5,
+                ha="center",
+                va="bottom" if above else "top",
+                path_effects=halo,
+                zorder=5,
+            )
+            box = name.get_window_extent().expanded(1.0, 1.15)
+            inside = panel.x0 <= box.x0 and box.x1 <= panel.x1
+            texts = [t for t in axes.texts if t is not name]
+            touches = any(box.overlaps(t.get_window_extent()) for t in texts)
+            to_data = axes.transData.inverted().transform
+            left, right = to_data((box.x0, 0))[0], to_data((box.x1, 0))[0]
+            samples = [left, (left + right) / 2, right]
+            crossed = any(
+                box.y0 <= to_display((at, _line_time(line, at)))[1] <= box.y1
+                for line in [one, *others]
+                for at in samples
+            )
+            if inside and not touches and not crossed:
+                return
+            name.remove()
 
 
 def _speedup_panel(axes, series, colors, unit_label, unit):
@@ -440,24 +460,6 @@ def _memory_panel(axes, series, colors, data_label):
                 fontsize=FONT_SIZE - 3,
                 linespacing=1.0,
             )
-        axes.text(
-            0.02,
-            -0.115,
-            "■",
-            color=DATA,
-            transform=axes.transAxes,
-            fontsize=FONT_SIZE + 1,
-            va="top",
-        )
-        axes.text(
-            0.17,
-            -0.12,
-            data_label,
-            color=MUTED,
-            transform=axes.transAxes,
-            fontsize=FONT_SIZE - 2,
-            va="top",
-        )
     axes.set_yscale("log")
     axes.set(
         xlim=(-0.6, max(len(series), 2) - 0.4),
@@ -475,10 +477,36 @@ def _memory_panel(axes, series, colors, data_label):
         ha="right" if tilt else "center",
         rotation_mode="anchor",
     )
+    if with_data:
+        _data_legend(axes, data_label)
     title = "Memory and data (log)" if with_data else "Peak memory (log)"
     axes.set_title(title, loc="left", color=INK, fontweight="bold")
     _style_axes(axes)
     axes.grid(visible=False)
+
+
+def _data_legend(axes, data_label):
+    """Legend of the gray bars below the bar labels, which can be long and tilted."""
+    bottom = min(label.get_window_extent().y0 for label in axes.get_xticklabels())
+    top = min(-0.12, axes.transAxes.inverted().transform((0, bottom))[1] - 0.03)
+    axes.text(
+        0.02,
+        top + 0.005,
+        "■",
+        color=DATA,
+        transform=axes.transAxes,
+        fontsize=FONT_SIZE + 1,
+        va="top",
+    )
+    axes.text(
+        0.17,
+        top,
+        data_label,
+        color=MUTED,
+        transform=axes.transAxes,
+        fontsize=FONT_SIZE - 2,
+        va="top",
+    )
 
 
 def _halo():
