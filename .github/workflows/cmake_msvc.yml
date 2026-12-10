@@ -135,7 +135,7 @@ jobs:
             -DWITH_OPENGL=OFF
       - name: Build
         # Keep going after a failure so that one run shows every error.
-        run: cmake --build build --config Release -j $env:NUMBER_OF_PROCESSORS -- -k 0
+        run: cmake --build build -j $env:NUMBER_OF_PROCESSORS -- -k 0
       - name: Install
         run: cmake --install build
       - name: Set up the runtime environment for the tests
