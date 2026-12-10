@@ -120,7 +120,7 @@ g.gisenv get=MAPSET
 
 <h2>List of selected environment variables</h2>
 
-The variables are set from the terminal shell or startup scripts.
+The variables are typically set in a shell, a script, or startup files.
 Several groups of GRASS-related environment variables exist:
 <ul>
 <li>runtime, session, and configuration variables,</li>
@@ -638,10 +638,7 @@ g.gisenv unset="NPROCS"
       <li>0 - maps are protected (default),</li>
       <li>1 - maps with identical names will be overwritten.</li>
     </ul>
-    This variable is automatically created
-    by <em><a href="g.parser.html">g.parser</a></em> so that the
-    <code>--overwrite</code> option will
-    be inherited by dependent modules as the script runs. Setting either the
+    Setting either the
     GRASS_OVERWRITE environment variable detailed above or the OVERWRITE GRASS session
     variable will cause maps with identical names to be overwritten.</dd>
 </dl>
@@ -664,7 +661,7 @@ g.gisenv unset="NPROCS"
   <dt><code>$HOME/.grass8/env.bat</code></dt>
   <dd>stores the environment variables (MS Windows only)</dd>
 
-  <dt><code>$HOME/.grass8/login</code></dt>
+  <dt><code>$HOME/.grass8/dblogin</code></dt>
   <dd>stores the DBMI passwords in this hidden file.
     Only the file owner can access this file.</dd>
 
