@@ -83,6 +83,7 @@ def main():
         )
         # The input with 4 bytes per cell and the output with 8.
         result.data_size = cells * 12 / 2**20
+        result.short_label = f"{window}\N{MULTIPLICATION SIGN}{window}"
         results.append(result)
     gs.run_command(
         "g.remove",
