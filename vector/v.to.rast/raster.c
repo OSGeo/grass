@@ -135,8 +135,7 @@ static int configure_plot(void)
     /* configure the plot routines */
     if (dense)
         setup_plot(0, page.rows, 0, page.cols, dot);
-    else
-        G_setup_plot(-0.5, page.rows - 0.5, -0.5, page.cols - 0.5, move, cont);
+    G_setup_plot(-0.5, page.rows - 0.5, -0.5, page.cols - 0.5, move, cont);
 
     return 0;
 }
