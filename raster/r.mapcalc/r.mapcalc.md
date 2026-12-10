@@ -884,6 +884,9 @@ Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+ (64
 cores), with the data on an SSD. The lines end at 8 threads, where the
 speedup is highest.*
 
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## KNOWN ISSUES
 
 The *result* variable on the left hand side of the equation should not
