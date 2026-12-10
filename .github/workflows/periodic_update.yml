@@ -86,6 +86,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install dependencies
+        timeout-minutes: 15
         run: |
           sudo apt update
           sudo apt install -y --no-install-recommends --no-install-suggests \
