@@ -1,6 +1,6 @@
 """Benchmarking of r.mapcalc with different numbers of threads
 
-Computes three expressions of increasing cost per cell (one operation, six
+Computes three expressions of increasing cost per cell (one operation, eight
 arithmetic operations, and six math functions) on two synthetic rasters of
 20,000 by 20,000 cells, with the number of threads (nprocs) doubling from
 1 up to 8 or the number of available cores, whichever is lower. On the
@@ -32,7 +32,7 @@ REPEAT = 3
 # Label, short label for the memory bars, and expression of inputs a and b.
 EXPRESSIONS = [
     ("1 operation", "1 op.", "{a} + {b}"),
-    ("6 operations", "6 op.", "({a} + {b} - 2 * {b} + {a} * {b} - {a} / {b}) / 2"),
+    ("8 operations", "8 op.", "({a} + {b} - 2 * {b} + {a} * {b} - {a} / {b}) / 2"),
     (
         "6 math functions",
         "6 func.",

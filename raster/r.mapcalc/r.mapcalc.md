@@ -878,11 +878,11 @@ rasters.](r_mapcalc_benchmark_threads.png)
 **A single operation gains the least from threads, and longer
 expressions are about 3 times faster with 8 threads.**
 *Run time, speedup, and peak memory for three expressions on two rasters
-of 400 million cells: one operation, six arithmetic operations, and six
-math functions. The gray bars show the uncompressed size of the rasters.
-Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+ (64
-cores), with the data on an SSD. The lines end at 8 threads, where the
-speedup is highest.*
+of 400 million cells: one operation, eight arithmetic operations, and
+six math functions. The gray bars show the uncompressed size of the
+rasters. Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+
+(64 cores), with the data on an SSD. The lines end at 8 threads, where
+the speedup is highest.*
 
 How to choose **nprocs** and other options for large data is described
 in [Performance and large data processing](performance_large_data.md).
