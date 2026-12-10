@@ -8,10 +8,8 @@ Core functions to be used in Python scripts.
 
     grass.parser()
 
-(C) 2008-2026 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2008-2026 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 .. sectionauthor:: Glynn Clements
 .. sectionauthor:: Martin Landa <landa.martin gmail.com>
@@ -1035,9 +1033,9 @@ def _parse_opts(lines: list) -> tuple[dict[str, str], dict[str, bool]]:
             break
         try:
             var, val = line.split(b"=", 1)
-        except ValueError:
+        except ValueError as err:
             msg = "invalid output from g.parser: {}".format(line)
-            raise SyntaxError(msg)
+            raise SyntaxError(msg) from err
         try:
             var = decode(var)
             val = decode(val)
@@ -1045,7 +1043,7 @@ def _parse_opts(lines: list) -> tuple[dict[str, str], dict[str, bool]]:
             msg = "invalid output from g.parser ({error}): {line}".format(
                 error=error, line=line
             )
-            raise SyntaxError(msg)
+            raise SyntaxError(msg) from error
         if var.startswith("flag_"):
             flags[var[5:]] = bool(int(val))
         elif var.startswith("opt_"):
@@ -1962,7 +1960,8 @@ def create_project(
     :param str path: path to GRASS database or project; if path to database, project
                      name must be specified with name parameter
     :param str name: project name to create
-    :param crs: CRS of the new project EPSG or filename (defaults to 'XY')
+    :param crs: CRS of the new project as an EPSG code, an authority name and code
+                (e.g., ``ESRI:102022``), or a filename (defaults to 'XY')
     :param epsg: if given create new project based on EPSG code
     :param proj4: if given create new project based on Proj4 definition
     :param str filename: if given create new project based on georeferenced file
@@ -2018,6 +2017,7 @@ def create_project(
         shutil.rmtree(os.path.join(mapset_path.directory, mapset_path.location))
 
     # translate crs to specific case
+    srid = None
     if crs:
         if str(crs).upper() == "XY":
             epsg = proj4 = filename = wkt = pack = None
@@ -2029,6 +2029,8 @@ def create_project(
                 datum_trans = None
         elif any(str(crs).endswith(ext) for ext in [".grass_raster", ".grr", ".rpack"]):
             pack = crs
+        elif not Path(crs).exists():
+            srid = str(crs)
         else:
             filename = crs
 
@@ -2046,6 +2048,17 @@ def create_project(
             quiet=True,
             flags="t",
             epsg=epsg,
+            project=mapset_path.location,
+            stderr=PIPE,
+            env=local_env(),
+            **kwargs,
+        )
+    elif srid:
+        ps = pipe_command(
+            "g.proj",
+            quiet=True,
+            flags="t",
+            srid=srid,
             project=mapset_path.location,
             stderr=PIPE,
             env=local_env(),
@@ -2101,13 +2114,20 @@ def create_project(
     else:
         _create_location_xy(mapset_path.directory, mapset_path.location)
 
-    if ps is not None and (epsg or proj4 or filename or wkt):
+    if ps is not None and (epsg or srid or proj4 or filename or wkt):
         error = ps.communicate(stdin)[1]
         try_remove(tmp_gisrc)
         tmp_gisrc = None
 
-        if ps.returncode != 0 and error:
-            raise ScriptError(repr(error))
+        if ps.returncode != 0:
+            raise ScriptError(
+                repr(error)
+                if error
+                else (
+                    f"g.proj failed with return code {ps.returncode}, "
+                    "but no error message was produced"
+                )
+            )
 
     # If a session was created for messages, but not used for subprocesses,
     # we still need to clean it up.
@@ -2256,7 +2276,7 @@ def _set_location_description(path, location, text):
     try:
         _set_project_description(Path(path) / location, text)
     except OSError as e:
-        raise ScriptError(repr(e))
+        raise ScriptError(repr(e)) from e
 
 
 def _create_location_xy(database, location):
@@ -2273,7 +2293,7 @@ def _create_location_xy(database, location):
     try:
         create_xy_project(Path(database) / location)
     except OSError as e:
-        raise ScriptError(repr(e))
+        raise ScriptError(repr(e)) from e
 
 
 # interface to g.version

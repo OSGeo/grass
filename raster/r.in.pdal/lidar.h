@@ -4,16 +4,17 @@
  *               adapted from v.in.lidar
  * AUTHOR(S):    Vaclav Petras
  * PURPOSE:      common lidar-related definitions
- * COPYRIGHT:    (C) 2015 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the COPYING file that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2015 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 
 #ifndef GRASS_LIDAR_H
 #define GRASS_LIDAR_H
+
+/* For HAVE_LONG_LONG_INT, so that the type below is the same wherever this
+   header is included. */
+#include <grass/config.h>
 
 #define LAS_ALL   0
 #define LAS_FIRST 1
