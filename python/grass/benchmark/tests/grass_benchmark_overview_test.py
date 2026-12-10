@@ -127,33 +127,72 @@ def test_invalid_input(tmp_path, results, unit):
         nprocs_overview_plot(results, filename=str(tmp_path / "x.png"), unit=unit)
 
 
-def test_line_names_touch_nothing():
-    """Names of lines stay inside the time panel and apart from other texts"""
+def placed_names(series):
+    """Draw the time panel and check the names placed in it.
+
+    Each name stays inside the panel, overlaps no other text, and no line
+    crosses it. Returns the names as a dictionary of label to text.
+    """
     plt = pytest.importorskip("matplotlib.pyplot")
     from grass.benchmark import overview
 
-    for count in range(2, 8):
-        nprocs = [2**i for i in range(count)]
-        results = [
-            make_result("weighted average", 10, nprocs=nprocs),
-            make_result("median", 20, nprocs=nprocs),
-            make_result("1 operation", 5, nprocs=nprocs),
-        ]
-        series = [overview._series_from_result(result) for result in results]
-        figure, axes = plt.subplots(figsize=(2.4, 3.9))
-        overview._time_panel(axes, series, overview._series_colors(3), "Threads")
-        panel = axes.get_window_extent()
-        names = [t for t in axes.texts if t.get_text() in {s["label"] for s in series}]
-        assert names, count
-        for name in names:
-            box = name.get_window_extent()
-            assert panel.x0 <= box.x0, (count, name.get_text())
-            assert box.x1 <= panel.x1, (count, name.get_text())
-            for other in axes.texts:
-                if other is not name:
-                    assert not box.overlaps(other.get_window_extent()), (
-                        count,
-                        name.get_text(),
-                        other.get_text(),
-                    )
-        plt.close(figure)
+    figure, axes = plt.subplots(figsize=(2.4, 3.9))
+    overview._time_panel(axes, series, overview._series_colors(len(series)), "Threads")
+    panel = axes.get_window_extent()
+    labels = {one["label"] for one in series}
+    names = {t.get_text(): t for t in axes.texts if t.get_text() in labels}
+    to_data = axes.transData.inverted().transform
+    for label, name in names.items():
+        box = name.get_window_extent()
+        assert panel.x0 <= box.x0, label
+        assert box.x1 <= panel.x1, label
+        for other in axes.texts:
+            if other is not name:
+                assert not box.overlaps(other.get_window_extent()), (
+                    label,
+                    other.get_text(),
+                )
+        left, right = to_data((box.x0, 0))[0], to_data((box.x1, 0))[0]
+        for one in series:
+            for step in range(41):
+                x = left + (right - left) * step / 40
+                y = axes.transData.transform((x, overview._line_time(one, x)))[1]
+                assert not box.y0 < y < box.y1, (label, one["label"], x)
+    plt.close(figure)
+    return names
+
+
+@pytest.mark.parametrize("count", range(2, 8))
+def test_line_names_touch_nothing(count):
+    """Names of lines stay inside the time panel, apart from texts and lines"""
+    from grass.benchmark import overview
+
+    nprocs = [2**i for i in range(count)]
+    results = [
+        make_result("weighted average", 10, nprocs=nprocs),
+        make_result("median", 20, nprocs=nprocs),
+        make_result("1 operation", 5, nprocs=nprocs),
+    ]
+    names = placed_names([overview._series_from_result(r) for r in results])
+    assert names
+
+
+def test_line_name_moves_off_a_blocked_segment():
+    """A name leaves the last segment when lines run just above and below it"""
+    from grass.benchmark import overview
+
+    nprocs = [1, 2, 4, 8, 16, 32]
+    times = [100 / n for n in nprocs]
+    # Far from the first line up to 8 threads and close on both sides from
+    # 16 on, so that both places for its name on the last segment are crossed.
+    above = [300 / n for n in nprocs[:4]] + [t * 1.25 for t in times[4:]]
+    below = [30 / n for n in nprocs[:4]] + [t / 1.25 for t in times[4:]]
+    results = [
+        SimpleNamespace(
+            nprocs=nprocs, label=label, all_times=[[t, t, t] for t in values]
+        )
+        for label, values in (("first", times), ("above", above), ("below", below))
+    ]
+    names = placed_names([overview._series_from_result(r) for r in results])
+    if "first" in names:
+        assert names["first"].xy[0] < 16
