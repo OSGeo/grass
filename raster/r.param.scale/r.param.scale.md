@@ -45,25 +45,27 @@ Note that the aspect map is calculated differently from
 ### Performance
 
 *r.param.scale* fits the surface for bands of rows in parallel. Large
-windows gain the most from threads. A small window can be slower with a
-few threads than with one, and the 19×19 window had its best speedup
-with 32 of the 64 cores. Each thread holds one window of input rows. The
+windows gain the most from threads, and a small window can be slower
+with a few threads than with one. With more than 16 threads, the run
+time jumps between neighboring thread counts, and which counts are fast
+depends on the machine. Each thread holds one window of input rows. The
 **memory** option limits all row buffers together, and the rest of it
 goes to rows of output (`memory=0` uses the minimum).
 
 ![Run time, speedup, and memory of r.param.scale by number of threads. For
-a 19×19 window, one thread takes 16 seconds and 32 threads take
-2.0 seconds, the fastest, while 64 threads take 3.5 seconds. For a 3×3
-window, 64 threads give 2.8 times the speed of one. Memory with
-64 threads is 231 to 272 MB.](r_param_scale_benchmark_threads.png)
+a 19×19 window, one thread takes 16 seconds and 16 threads take 3.1
+seconds, 5 times faster. For a 3×3 window, 16 threads give 1.9 times the
+speed of one. Memory with 16 threads is 208 to 219 MB.](r_param_scale_benchmark_threads.png)
 
-**Larger windows gain more from threads, up to 7.8 times with 32 threads
-for a 19×19 window.**
+**Larger windows gain more from threads, 5 times with 16 threads for a
+19×19 window.**
 *Run time, speedup, and peak memory of slope (`method=slope`) in 3×3,
 9×9, and 19×19 windows on the North Carolina sample elevation (10 m)
 interpolated to 3 m (23 million cells). The gray bars show the
 uncompressed size of the input and the output. Median of 12 runs on
-three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores).*
+three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores). The lines end
+at 16 threads because above that the run time depended on the exact
+thread count.*
 
 ## EXAMPLE
 
