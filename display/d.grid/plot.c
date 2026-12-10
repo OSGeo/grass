@@ -8,9 +8,9 @@
 
 #include "local_proto.h"
 
-int plot_grid(double grid_size, double east, double north, int do_text,
-              int gcolor, int tcolor, int bgcolor, int fontsize, int mark_type,
-              double line_width, int direction)
+int plot_grid(double ew_size, double ns_size, double east, double north,
+              int do_text, int gcolor, int tcolor, int bgcolor, int fontsize,
+              int mark_type, double line_width, int direction)
 {
     double x, y, y0;
     double e1, e2;
@@ -31,9 +31,9 @@ int plot_grid(double grid_size, double east, double north, int do_text,
 
     /* Draw vertical grids */
     if (window.west > east)
-        x = ceil((window.west - east) / grid_size) * grid_size + east;
+        x = ceil((window.west - east) / ew_size) * ew_size + east;
     else
-        x = east - ceil((east - window.west) / grid_size) * grid_size;
+        x = east - ceil((east - window.west) / ew_size) * ew_size;
 
     if (direction != DIRN_LAT) {
         while (x <= window.east) {
@@ -44,7 +44,7 @@ int plot_grid(double grid_size, double east, double north, int do_text,
                 D_line_abs(x, window.north, x, window.south);
                 D_line_width(0); /* reset so text doesn't use it */
             }
-            x += grid_size;
+            x += ew_size;
         }
         D_text_rotation(0.0); /* reset */
     }
@@ -59,9 +59,9 @@ int plot_grid(double grid_size, double east, double north, int do_text,
     e2 = (window.west * 2 + window.east) / 3;
 
     if (window.south > north)
-        y = ceil((window.south - north) / grid_size) * grid_size + north;
+        y = ceil((window.south - north) / ns_size) * ns_size + north;
     else
-        y = north - ceil((north - window.south) / grid_size) * grid_size;
+        y = north - ceil((north - window.south) / ns_size) * ns_size;
 
     if (direction != DIRN_LON) {
         while (y <= window.north) {
@@ -74,7 +74,7 @@ int plot_grid(double grid_size, double east, double north, int do_text,
                 D_line_abs(e2, y, window.west, y);
                 D_line_width(0); /* reset so text doesn't use it */
             }
-            y += grid_size;
+            y += ns_size;
         }
         D_text_rotation(0.0);
     }
@@ -83,13 +83,13 @@ int plot_grid(double grid_size, double east, double north, int do_text,
     if (mark_type != MARK_GRID) {
         /* reset x and y */
         if (window.west > east)
-            x = ceil((window.west - east) / grid_size) * grid_size + east;
+            x = ceil((window.west - east) / ew_size) * ew_size + east;
         else
-            x = east - ceil((east - window.west) / grid_size) * grid_size;
+            x = east - ceil((east - window.west) / ew_size) * ew_size;
         if (window.south > north)
-            y0 = ceil((window.south - north) / grid_size) * grid_size + north;
+            y0 = ceil((window.south - north) / ns_size) * ns_size + north;
         else
-            y0 = north - ceil((north - window.south) / grid_size) * grid_size;
+            y0 = north - ceil((north - window.south) / ns_size) * ns_size;
 
         /* plot marks */
         while (x <= window.east) {
@@ -101,18 +101,18 @@ int plot_grid(double grid_size, double east, double north, int do_text,
                     plot_fiducial(x, y, gcolor, 0.0);
                 else if (mark_type == MARK_DOT)
                     plot_dot(x, y, gcolor);
-                y += grid_size;
+                y += ns_size;
             }
-            x += grid_size;
+            x += ew_size;
         }
     }
 
     /* Draw vertical labels */
     if (do_text) {
         if (window.west > east)
-            x = ceil((window.west - east) / grid_size) * grid_size + east;
+            x = ceil((window.west - east) / ew_size) * ew_size + east;
         else
-            x = east - ceil((east - window.west) / grid_size) * grid_size;
+            x = east - ceil((east - window.west) / ew_size) * ew_size;
 
         if (direction != DIRN_LAT) {
             while (x <= window.east) {
@@ -163,7 +163,7 @@ int plot_grid(double grid_size, double east, double north, int do_text,
                 D_use_color(tcolor);
                 D_pos_abs(tx, ty);
                 D_text(text);
-                x += grid_size;
+                x += ew_size;
             }
             D_text_rotation(0.0); /* reset */
         }
@@ -172,9 +172,9 @@ int plot_grid(double grid_size, double east, double north, int do_text,
     /* Draw horizontal labels */
     if (do_text) {
         if (window.south > north)
-            y = ceil((window.south - north) / grid_size) * grid_size + north;
+            y = ceil((window.south - north) / ns_size) * ns_size + north;
         else
-            y = north - ceil((north - window.south) / grid_size) * grid_size;
+            y = north - ceil((north - window.south) / ns_size) * ns_size;
 
         if (direction != DIRN_LON) {
             while (y <= window.north) {
@@ -225,7 +225,7 @@ int plot_grid(double grid_size, double east, double north, int do_text,
                 D_pos_abs(tx, ty);
                 D_text(text);
 
-                y += grid_size;
+                y += ns_size;
             }
             D_text_rotation(0.0);
         }
