@@ -44,6 +44,9 @@ input. Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+
 (64 cores), with the data on an SSD. The lines end at 32 threads. With
 64, the gain depended on the storage and was at most 17% more.*
 
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## EXAMPLE
 
 Resample elevation raster map to a lower resolution (from 6m to 20m;
