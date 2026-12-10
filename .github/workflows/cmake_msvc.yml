@@ -11,8 +11,6 @@ name: CMake MSVC
 # pytest_args_msvc_deselect.txt, one line each, in this order:
 # - test_gis_lib_getl opens the file with msvcrt.dll, the C runtime of the
 #   MinGW build, while the MSVC build uses the Universal C Runtime.
-# - grass_pygrass_grid_test expects AttributeError where Python 3.14 raises
-#   PicklingError.
 # - test_grass_lib_usable_after_init is marked xfail on Windows, but the
 #   reason only applies to the MinGW build, so it passes here.
 
@@ -149,9 +147,9 @@ jobs:
         # unspecified order, so a wrong DLL gets loaded and the library
         # fails with "The specified procedure could not be found". The
         # OSGeo4W launcher avoids this by resetting PATH the same way.
-        # The GRASS library directories are on PATH for the pytest process
-        # itself, as in the OSGeo4W job; the launcher sets them up only for
-        # what it runs.
+        # The pytest steps add the GRASS library directories for the pytest
+        # process itself, as in the OSGeo4W job; the launcher sets them up
+        # only for what it runs.
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $conda = $env:CONDA_PREFIX
@@ -162,8 +160,7 @@ jobs:
             "$env:SystemRoot\System32", "$env:SystemRoot", "$env:SystemRoot\System32\Wbem",
             "$env:SystemRoot\System32\WindowsPowerShell\v1.0"
           ) -join ";"
-          $gisbase = grass --config path
-          "PATH=$gisbase\lib;$gisbase\bin;$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "PATH=$env:PATH" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "PYTHONPATH=$(grass --config python_path)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Test executing of the grass command
         # Same as test_simple.sh in the Linux jobs. A Python tool checks that
@@ -174,6 +171,8 @@ jobs:
           grass --tmp-project EPSG:4326 --exec t.create --help
       - name: Run pytest with multiple workers in parallel
         run: |
+          $gisbase = grass --config path
+          $env:PATH = "$gisbase\lib;$gisbase\bin;$env:PATH"
           python -m pytest `
             '@.github/workflows/pytest_args_ci.txt' `
             '@.github/workflows/pytest_args_parallel.txt' `
@@ -185,6 +184,8 @@ jobs:
       - name: Run pytest with a single worker (for tests marked with needs_solo_run)
         if: ${{ !cancelled() }}
         run: |
+          $gisbase = grass --config path
+          $env:PATH = "$gisbase\lib;$gisbase\bin;$env:PATH"
           python -m pytest `
             '@.github/workflows/pytest_args_ci.txt' `
             '@.github/workflows/pytest_args_not_parallel.txt' `
@@ -194,9 +195,22 @@ jobs:
       - name: Run pytest with a single worker (for gunittest-based tests)
         if: ${{ !cancelled() }}
         run: |
+          $gisbase = grass --config path
+          $env:PATH = "$gisbase\lib;$gisbase\bin;$env:PATH"
           python -m pytest `
             '@.github/workflows/pytest_args_ci.txt' `
             '@.github/workflows/pytest_args_deselect.txt' `
             '@.github/workflows/pytest_args_gunittest.txt' `
             '@.github/workflows/pytest_args_msvc_deselect.txt' `
             --junitxml=pytest.gunittest.junit.xml
+      - name: Run pytest for the grass.lib loading tests standalone
+        if: ${{ !cancelled() }}
+        # The library directory is deliberately not added to PATH here: the
+        # tests provide their own environment, so this pins what works
+        # without the setup done by the other steps.
+        run: |
+          python -m pytest `
+            '@.github/workflows/pytest_args_msvc_deselect.txt' `
+            python/grass/script/tests/grass_script_setup_lib_loading_test.py `
+            python/grass/app/tests/grass_app_runtime_lib_loading_test.py `
+            --junitxml=pytest.lib_loading.junit.xml
