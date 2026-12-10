@@ -335,8 +335,11 @@ def set_paths(install_path, grass_config_dir):
     set_proj_data_for_conda(install_path=install_path, env=os.environ)
 
 
-def _find_conda_prefix(install_path):
-    """Return the prefix of the conda environment GRASS is installed in, or None"""
+def find_conda_prefix(install_path):
+    """Return the prefix of the conda environment GRASS is installed in, or None
+
+    :param install_path: GRASS installation path (GISBASE)
+    """
     install_path = Path(install_path).resolve()
     for path in (install_path, *install_path.parents):
         if (path / "conda-meta").is_dir():
@@ -361,7 +364,7 @@ def set_proj_data_for_conda(install_path, env):
     """
     if env.get("PROJ_DATA") or env.get("PROJ_LIB"):
         return
-    prefix = _find_conda_prefix(install_path)
+    prefix = find_conda_prefix(install_path)
     if not prefix:
         return
     # Directories used by the activation script of the proj conda package
