@@ -53,7 +53,7 @@ Bash and Zsh:
 export VARIABLE=value
 ```
 
-Csh:
+Csh and Tcsh:
 
 ```sh
 setenv VARIABLE value
@@ -78,9 +78,8 @@ To get personal shell definitions
 store them in the file for your shell:
 
 - `$HOME/.grass8/bashrc` for Bash,
-- `$HOME/.grass8/zshrc` for Zsh,
-- `$HOME/.grass8/cshrc` for Csh and Tcsh,
-- `%APPDATA%\GRASS8\env.bat` for cmd.exe and PowerShell (Windows).
+- `$HOME/.grass8/zshrc` for Zsh, and
+- `$HOME/.grass8/cshrc` for Csh and Tcsh.
 
 ## Setting GRASS session variables
 
