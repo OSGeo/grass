@@ -46,14 +46,17 @@ def nprocs_values():
 
 def main():
     gs.run_command("g.region", raster="elevation", res=RESOLUTION, flags="a")
+    interpolated = "benchmark_r_geomorphon_interpolated"
     gs.run_command(
         "r.resamp.interp",
         input="elevation",
-        output=ELEVATION,
+        output=interpolated,
         method="bicubic",
         overwrite=True,
         quiet=True,
     )
+    # Single precision like the 10 m elevation it comes from.
+    gs.mapcalc(f"{ELEVATION} = float({interpolated})", overwrite=True, quiet=True)
     cells = gs.region()["cells"]
     nprocs = nprocs_values()
     results = []
@@ -72,7 +75,8 @@ def main():
             module, label=f"search {search} cells", nprocs=nprocs, repeat=REPEAT
         )
         result.short_label = f"{search} cells"
-        # The input and the output, both with 4 bytes per cell.
+        # The single-precision input and the integer forms output, both with
+        # 4 bytes per cell.
         result.data_size = cells * 8 / 2**20
         results.append(result)
     gs.run_command(
