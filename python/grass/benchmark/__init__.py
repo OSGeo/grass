@@ -70,6 +70,11 @@ CPU time and peak memory of each run are measured on Linux and macOS. The result
 file includes a description of the machine and
 the GRASS version from :func:`machine_info`.
 
+On Linux, the peak memory of a run is at least that of the tool, and it is
+that of the process running the benchmark when that process has ever been
+larger. So run the benchmark from a small script like the one above, and draw
+the figure after all runs, as there, or in a separate process.
+
 How the manual figures are made
 -------------------------------
 

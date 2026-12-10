@@ -117,6 +117,10 @@ def _run(module):
     read standard input or capture its output, and only on platforms with
     :py:func:`os.wait4`; otherwise, they are None and the object is run with
     its *run* method. A measured Module has only *time* and *returncode* set.
+
+    On Linux, the peak memory of a child process starts from the peak of the
+    process which started it, so *max_memory* is the larger of the tool's peak
+    and the peak of the Python process running the benchmark.
     """
     if (
         not hasattr(module, "make_cmd")
@@ -164,6 +168,10 @@ def benchmark_single(module, label, repeat=5):
     Returns an object with attributes *time* (an average execution time),
     *all_times* (list of measured execution times),
     and *label* (the provided parameter as is).
+
+    On Linux, the recorded peak memory of a run is at least that of the tool,
+    and it is that of the process running the benchmark when that process has
+    ever been larger (see :func:`benchmark_nprocs`).
     """
     machine = machine_info()
     term_size = shutil.get_terminal_size()
@@ -225,6 +233,14 @@ def benchmark_nprocs(
     when the output of the module is not captured (e.g., it goes to DEVNULL).
     For a tool which runs other tools, the peak memory is that of the largest
     of them.
+
+    On Linux, the peak memory of a child process starts from the peak of the
+    process which started it. So the recorded peak memory of a run is at least
+    that of the tool, and it is the peak of the Python process running the
+    benchmark when that process has ever been larger, for example after
+    drawing a figure or loading large arrays. To measure the tools, run the
+    benchmark from a small script, and draw figures after all runs or in a
+    separate process.
 
     *label* is a text to add to the result (for user-facing display).
 
@@ -307,6 +323,10 @@ def benchmark_resolutions(module, resolutions, label, repeat=5, nprocs=None):
     *all_times* (list of lists of measured execution times), *resolutions*
     (the provided parameter as is), *cells* (number of cells in the region),
     and *label* (the provided parameter as is).
+
+    On Linux, the recorded peak memory of a run is at least that of the tool,
+    and it is that of the process running the benchmark when that process has
+    ever been larger (see :func:`benchmark_nprocs`).
     """
     machine = machine_info()
     term_size = shutil.get_terminal_size()
