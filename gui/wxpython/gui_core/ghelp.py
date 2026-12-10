@@ -825,12 +825,8 @@ class HelpWindow(HtmlWindow):
         self.loaded = False
         self.history = []
         self.historyIdx = 0
-        self.markdown = True
-        # check if mkdocs is used (add slash at the end)
+        # The pages are in the documentation site (add slash at the end).
         self.fspath = os.path.join(os.getenv("GRASS_MKDOCSDIR"), "site", "")
-        if not Path(self.fspath).exists():
-            self.markdown = False
-            self.fspath = os.path.join(os.getenv("GRASS_DOCDIR"), "")
 
         self._setFont()
         self.SetBorders(10)
@@ -871,14 +867,14 @@ class HelpWindow(HtmlWindow):
 
     def OnOpeningURL(self, type, url):
         """A workaround reloading the extracted mkdocs tool page content"""
-        if self.markdown and url.startswith(self.fspath) and url.endswith(".html"):
+        if url.startswith(self.fspath) and url.endswith(".html"):
             wx.CallAfter(self.LoadPage, url)
         return (wx.html.HTML_OPEN, url)
 
     def LoadPage(self, path):
-        # Pages outside of the site, i.e., pages of addons and pages missing
-        # in the site, are plain HTML pages without the content to extract.
-        if not self.markdown or not path.startswith(self.fspath):
+        # A page outside of the site is a web page opened by a link,
+        # which is loaded as it is.
+        if not path.startswith(self.fspath):
             super().LoadPage(path)
             return
         try:
@@ -930,25 +926,14 @@ class HelpPanel(wx.Panel):
         self.content.LoadPage(path)
 
     def GetFile(self):
-        """Get HTML file"""
+        """Get HTML file of the documentation site or None
+
+        The site has no page when it was not built, for an addon, and for
+        a tool compiled after the site was built.
+        """
         fMan = os.path.join(self.content.fspath, self.command + ".html")
         if Path(fMan).is_file():
             return fMan
-
-        # A page can be missing in the site, e.g., when a tool was compiled
-        # after the site was built.
-        if self.content.markdown:
-            fMan = os.path.join(os.getenv("GRASS_DOCDIR"), self.command + ".html")
-            if Path(fMan).is_file():
-                return fMan
-
-        # check also addons
-        faMan = os.path.join(
-            os.getenv("GRASS_ADDON_BASE"), "docs", "html", self.command + ".html"
-        )
-        if os.getenv("GRASS_ADDON_BASE") and Path(faMan).is_file():
-            return faMan
-
         return None
 
     def IsLoaded(self):
