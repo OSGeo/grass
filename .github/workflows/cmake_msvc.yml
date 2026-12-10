@@ -60,6 +60,8 @@ jobs:
   build-msvc:
     name: MSVC build
     runs-on: windows-2022
+    env:
+      PYTHONWARNINGS: always
     defaults:
       run:
         shell: pwsh
@@ -107,13 +109,15 @@ jobs:
             pytest
             pytest-timeout
             pytest-xdist
-            python
+            python=3.14
             pywin32
             wxpython
             zlib
             zstd
       - name: Set up MSVC
-        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
+        with:
+          arch: x64
       - name: Print versions
         run: |
           Write-Host "MSVC $env:VCToolsVersion"
