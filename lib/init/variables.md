@@ -86,7 +86,7 @@ store them in the file for your shell:
 
 Use *[g.gisenv](g.gisenv.md)* within GRASS. This permanently predefines
 GRASS session variables in the `$HOME/.grass8/rc` file (Linux, Mac, BSD, ...) or
-in the `%APPDATA%\Roaming\GRASS8\rc` file (Windows) after the current
+in the `%APPDATA%\GRASS8\rc` file (Windows) after the current
 GRASS session is closed.  
   
 Usage in Bash and similar shells:
@@ -159,7 +159,7 @@ GRASS_ADDON_BASE
 allows specifying additional GISBASE for local GRASS modules (normally
 installed as GRASS Addons by `g.extension` module) extra to standard
 distribution. The default on GNU/Linux is `$HOME/.grass8/addons`, on MS
-Windows `%APPDATA%\Roaming\GRASS8\addons`.
+Windows `%APPDATA%\GRASS8\addons`.
 
 GRASS_ADDON_ETC  
 \[libgis, g.findetc\]  
@@ -629,7 +629,7 @@ toggles map overwrite.
 This variable is automatically created by *[g.parser](g.parser.md)* so
 that the `--overwrite` option will be inherited by dependent modules as
 the script runs. Setting either the GRASS_OVERWRITE environment variable
-or the OVERWRITE GRASS session variable detailed below will cause maps with
+detailed above or the OVERWRITE GRASS session variable will cause maps with
 identical names to be overwritten.
 
 ## GRASS-related files
@@ -659,7 +659,8 @@ here. Applies to current user. To generate the file, use:
 `touch $HOME/GIS_ERROR_LOG`  
 See also GIS_ERROR_LOG variable.
 
-Note: On MS Windows the files are stored in `%APPDATA%`.
+Note: On MS Windows, the files are stored in `%APPDATA%\GRASS8` instead
+of `$HOME/.grass8`.
 
 ## See also
 

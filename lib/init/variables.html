@@ -81,7 +81,7 @@ store them in the file for your shell:
 
 Use <em><a href="g.gisenv.html">g.gisenv</a></em> within GRASS. This permanently
 predefines GRASS session variables in the <code>$HOME/.grass8/rc</code> file (Linux, Mac, BSD, ...)
-or in the <code>%APPDATA%\Roaming\GRASS8\rc</code> file (Windows) after the
+or in the <code>%APPDATA%\GRASS8\rc</code> file (Windows) after the
 current GRASS session is closed.
 <br><br>
 Usage in Bash and similar shells:
@@ -153,7 +153,7 @@ intended for <b>internal or low-level control</b></a>.</li>
     by <code>g.extension</code> module) extra to standard
     distribution. The default on GNU/Linux
     is <code>$HOME/.grass8/addons</code>, on MS
-    Windows <code>%APPDATA%\Roaming\GRASS8\addons</code>.</dd>
+    Windows <code>%APPDATA%\GRASS8\addons</code>.</dd>
 
   <dt>GRASS_ADDON_ETC</dt>
   <dd>[libgis, g.findetc]<br>
@@ -643,8 +643,8 @@ g.gisenv unset="NPROCS"
     by <em><a href="g.parser.html">g.parser</a></em> so that the
     <code>--overwrite</code> option will
     be inherited by dependent modules as the script runs. Setting either the
-    GRASS_OVERWRITE environment variable or the OVERWRITE GRASS session variable detailed
-    below will cause maps with identical names to be overwritten.</dd>
+    GRASS_OVERWRITE environment variable detailed above or the OVERWRITE GRASS session
+    variable will cause maps with identical names to be overwritten.</dd>
 </dl>
 
 <h2>GRASS-related files</h2>
@@ -676,7 +676,8 @@ g.gisenv unset="NPROCS"
    See also GIS_ERROR_LOG variable.</dd>
 </dl>
 
-Note: On MS Windows the files are stored in <code>%APPDATA%</code>.
+Note: On MS Windows, the files are stored in <code>%APPDATA%\GRASS8</code> instead
+of <code>$HOME/.grass8</code>.
 
 <h2>See also</h2>
 
