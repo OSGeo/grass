@@ -221,6 +221,9 @@ cells), with the default **memory** value. The gray bars show the
 uncompressed size of the rasters. Median of 3 runs on a node with 2×
 Intel Xeon Platinum 8462Y+ (64 cores).*
 
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## EXAMPLES
 
 ### Geomorphon calculation: extraction of terrestrial landforms
