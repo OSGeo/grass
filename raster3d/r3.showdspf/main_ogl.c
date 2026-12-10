@@ -111,11 +111,8 @@ int main(int argc, char **argv)
 
     G_gisinit(argv[0]);
 
-    g3 = G_define_option();
+    g3 = G_define_standard_option(G_OPT_R3_INPUT);
     g3->key = "grid3";
-    g3->type = TYPE_STRING;
-    g3->required = YES;
-    g3->gisprompt = "old,grid3,3d-raster";
     g3->description = "Name of an existing 3D raster map";
 
     dspf = G_define_option();

@@ -19,12 +19,8 @@
 # % keyword: raster3d
 # %end
 
-# %option
-# % key: map
-# % type: string
-# % gisprompt: old,grid3,3d-raster
+# %option G_OPT_R3_MAP
 # % description: 3D raster map to be displayed
-# % required : yes
 # %end
 
 import grass.script as gs
