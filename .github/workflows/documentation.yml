@@ -320,6 +320,17 @@ jobs:
           # standalone libpython sitemap so each URL is listed only once (#5935).
           rm -f "${MKDOCS_DIR}/site/libpython/sitemap.xml"
 
+      # The main branch is published as the development manual, so its links
+      # should stay within it. Pull requests to main run this too, so that the
+      # step is tested before a merge. Release branches are published as the
+      # stable manual and are not changed.
+      - name: Make links within the development manual relative
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        run: |
+          python grass/utils/replace_links.py "${MKDOCS_DIR}/site" \
+            --base-url https://grass.osgeo.org/grass-stable/manuals/ \
+            --social-base-url https://grass.osgeo.org/grass-devel/manuals/
+
       - name: Make logs available
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
