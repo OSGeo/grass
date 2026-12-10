@@ -265,7 +265,10 @@ def _name_line(axes, one, others, halo):
             touches = any(box.overlaps(t.get_window_extent()) for t in texts)
             to_data = axes.transData.inverted().transform
             left, right = to_data((box.x0, 0))[0], to_data((box.x1, 0))[0]
-            samples = [left, (left + right) / 2, right]
+            # A point every few pixels, so that a steep line cannot pass
+            # between them.
+            count = max(3, int(box.width / 3))
+            samples = [left + (right - left) * k / (count - 1) for k in range(count)]
             crossed = any(
                 box.y0 <= to_display((at, _line_time(line, at)))[1] <= box.y1
                 for line in [one, *others]
