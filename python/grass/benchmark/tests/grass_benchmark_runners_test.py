@@ -124,12 +124,20 @@ def test_runs_in_order_without_shuffle():
     assert module.nprocs == [1, 1, 2, 2]
 
 
+class ScalingObject(TimedObject):
+    """An object which takes 8 seconds divided by nprocs."""
+
+    def run(self):
+        self.time = 8.0 / self.nprocs[-1]
+
+
 @pytest.mark.usefixtures("no_grass_version")
 def test_speedup_is_relative_to_smallest_nprocs():
-    module = TimedObject()
+    module = ScalingObject()
     result = benchmark_nprocs(module, "test", nprocs=[2, 8], repeat=1)
-    assert result.speedup == [1.0, 1.0]
-    assert result.efficiency == [0.5, 0.125]
+    assert result.times == [4.0, 1.0]
+    assert result.speedup == [1.0, 4.0]
+    assert result.efficiency == [0.5, 0.5]
 
 
 @pytest.mark.parametrize(
