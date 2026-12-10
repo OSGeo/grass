@@ -157,8 +157,6 @@ void process(void)
                 /* Per-thread scratch, allocated once before the band loop. */
                 DCELL **ring = rings[tid];
                 DCELL *window_ptr = window_ptrs[tid];
-                /* On the stack of the thread, so that it shares no cache
-                 * line with data of other threads. */
                 double obs_ptr[6];
 
                 /* Seed the ring with the first wsize-1 window rows; one new
