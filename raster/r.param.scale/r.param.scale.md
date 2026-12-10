@@ -67,6 +67,9 @@ three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores). The lines end
 at 16 threads because above that the run time depended on the exact
 thread count.*
 
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## EXAMPLE
 
 The next commands will create a geomorphological map of the Spearfish
