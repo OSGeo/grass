@@ -16,8 +16,11 @@ import pytest
 from grass.benchmark import benchmark_nprocs, machine_info, runners
 from grass.exceptions import CalledModuleError
 
-# Allocates about 50 MiB and keeps it while it sleeps a little.
-ALLOCATE = "data = bytearray(50 * 2**20); import time; time.sleep(0.05)"
+# Allocates and touches 300 MiB, so that it counts as resident memory.
+ALLOCATE_MIB = 300
+ALLOCATE = (
+    f"data = bytearray({ALLOCATE_MIB} * 2**20); data[::4096] = b'x' * len(data[::4096])"
+)
 
 needs_wait4 = pytest.mark.skipif(not hasattr(os, "wait4"), reason="needs os.wait4")
 
@@ -75,13 +78,18 @@ def no_grass_version(monkeypatch):
 
 @needs_wait4
 @pytest.mark.usefixtures("no_grass_version")
-def test_each_run_has_memory_of_its_own_process():
+def test_each_run_has_at_least_the_memory_of_the_tool():
+    """The peak memory of a run includes what the tool allocated.
+
+    On Linux, it can also include the peak of the process running the
+    benchmark, so there is no upper bound to check.
+    """
     result = benchmark_nprocs(FakeModule(ALLOCATE), "test", nprocs=[1, 2], repeat=2)
     for memory, cpu_times in zip(
         result.all_max_memory, result.all_cpu_times, strict=True
     ):
         assert len(memory) == 2
-        assert all(50 < value < 500 for value in memory)
+        assert all(value >= ALLOCATE_MIB for value in memory)
         assert all(value is not None for value in cpu_times)
 
 
