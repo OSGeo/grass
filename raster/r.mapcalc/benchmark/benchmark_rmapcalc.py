@@ -7,7 +7,7 @@ arithmetic operations, and six math functions) on two synthetic rasters of
 machine measured for the manual, the best speedup was with 4 to 8
 threads, and 32 and 64 threads were slower than one.
 
-Run in a temporary mapset of any project, for example:
+Run in a temporary mapset of a projected or XY project, for example:
 
     grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
         --exec python benchmark_rmapcalc.py
