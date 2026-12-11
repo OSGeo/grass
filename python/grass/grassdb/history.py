@@ -304,12 +304,12 @@ def _add_entry_to_JSON(history_path, entry):
     path = Path(history_path)
     try:
         try:
-            content = path.read_text(encoding="utf-8")
+            content = path.read_bytes()
         except FileNotFoundError:
-            content = ""
+            content = b""
         if content:
             try:
-                existing_data = json.loads(content)
+                existing_data = json.loads(content.decode("utf-8"))
             except ValueError as ve:
                 # Keep content which cannot be parsed instead of replacing it.
                 raise ValueError(
