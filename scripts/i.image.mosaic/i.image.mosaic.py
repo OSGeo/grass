@@ -37,15 +37,14 @@ import grass.script as gs
 
 
 def copy_colors(fh, map, offset):
-    p = gs.pipe_command("r.colors.out", map=map)
-    for line in p.stdout:
-        f = gs.decode(line).rstrip("\r\n").split(" ")
-        if offset:
-            if f[0] in {"nv", "default"}:
-                continue
-            f[0] = str(float(f[0]) + offset)
-        fh.write(gs.encode(" ".join(f) + "\n"))
-    p.wait()
+    with gs.pipe_command("r.colors.out", map=map) as p:
+        for line in p.stdout:
+            f = gs.decode(line).rstrip("\r\n").split(" ")
+            if offset:
+                if f[0] in {"nv", "default"}:
+                    continue
+                f[0] = str(float(f[0]) + offset)
+            fh.write(gs.encode(" ".join(f) + "\n"))
 
 
 def get_limit(map):
