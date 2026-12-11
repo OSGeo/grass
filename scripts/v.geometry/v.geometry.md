@@ -50,7 +50,9 @@ count total reflects only the aligned features.
 
 *v.geometry* runs one *[v.to.db](v.to.db.md)* for each requested metric,
 up to **nprocs** of them at the same time, so more processes than
-metrics bring nothing.
+metrics bring nothing. How to choose **nprocs** and other options for
+large data is described in
+[Performance and large data processing](performance_large_data.md).
 
 ![Run time, speedup, and memory of v.geometry by number of processes. Five
 area metrics take 16 seconds with one process and 5.6 seconds with
