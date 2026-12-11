@@ -239,15 +239,10 @@ int Vect_list_append_array(struct ilist *list, const int *vals, int n_vals)
  */
 int Vect_list_append_list(struct ilist *alist, const struct ilist *blist)
 {
-    int i;
-
     if (alist == NULL || blist == NULL)
         return 1;
 
-    for (i = 0; i < blist->n_values; i++)
-        Vect_list_append(alist, blist->value[i]);
-
-    return 0;
+    return Vect_list_append_array(alist, blist->value, blist->n_values);
 }
 
 /**
