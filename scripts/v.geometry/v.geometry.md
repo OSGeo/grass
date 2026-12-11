@@ -70,8 +70,9 @@ The peak memory in the figure is that of the largest process, which is
 *v.geometry* itself collecting the results of all metrics. It grows with
 the number of processes, from 450 MB with one process to 608 MB with 8
 for five area metrics. Each *v.to.db* that runs at the same time needs
-its own memory, about 300 MB for the grid of 160,000 squares, so five
-metrics in parallel need about 2 GB in total.
+its own memory, 275 to 325 MB each for the grid of 160,000 squares in a
+check on another machine, so five metrics at once need an estimated
+2 GB in total.
 
 ## EXAMPLES
 
