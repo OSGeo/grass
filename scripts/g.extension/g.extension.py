@@ -609,9 +609,12 @@ def etree_fromurl(url):
 
 
 def check_progs():
-    """Check if the necessary programs are available"""
-    # git to be tested once supported instead of `svn`
-    for prog in (MAKE, "gcc", "git"):
+    """Check if the programs for building addons from source are available
+
+    A compiler is not checked because addons without C or C++ code need none.
+    """
+    progs = ["cmake", "git"] if RuntimePaths().is_cmake_build else [MAKE, "git"]
+    for prog in progs:
         if not gs.find_program(prog, "--help"):
             gs.fatal(_("'%s' required. Please install '%s' first.") % (prog, prog))
 
