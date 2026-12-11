@@ -1,85 +1,149 @@
 ---
-description: GRASS variables and environment variables
+description: Environment variables and GRASS session variables
 ---
 
-# GRASS variables and environment variables
+# Environment variables and GRASS session variables
 
-A variable in scripting is a symbolic name that holds data which can be
-used and modified during script execution. Variables allow scripts to
-store and manipulate values dynamically, making them more flexible and
-reusable. In GRASS, there are two types of variables:
+A variable is a named value used to configure program behavior.
+Its scope and lifetime determine whether it affects a single running tool,
+a set of related processes, or an entire working session.
 
-- [shell environment](#setting-shell-environment-variables) variables,
-- [GRASS gisenv](#setting-grass-gisenv-variables) variables.
+In relation to an operating system and processes,
+GRASS recognizes two types of variables:
 
-There are a number of *shell* environment variable groups:
+- **environment variables**, which are managed by the operating system, and
+- **GRASS session variables**, which are managed by GRASS itself.
 
-- [variables for
-  rendering](#list-of-selected-grass-environment-variables-for-rendering)
-- [variables for internal
-  use](#list-of-selected-internal-grass-environment-variables)
+Environment variables are typically set in a shell, a script,
+or in system configuration.
+They are inherited by GRASS and any subprocesses it starts
+(including GRASS tools).
+Given how environment variables work, GRASS tools cannot set environment
+variables for other tools unless they call them as subprocesses.
+That's where GRASS session variables come in.
 
-*Note:* Any setting which needs to be modifiable by a GRASS module (e.g.
-MONITOR by *[d.mon](d.mon.md)*) has to be a GRASS gisenv variable.
+GRASS session variables can be set by GRASS tools and, at the same time,
+influence all tools within the same GRASS session. These variables are
+managed by GRASS using files in the background. The low-level tool
+which can modify these variables is *[g.gisenv](g.gisenv.md)*, hence
+they are sometimes called *gisenv* or *GIS environment* variables.
 
-## Setting shell environment variables
+From the implementation perspective, any setting that is modified
+programmatically by a GRASS tool to affect other tools
+(for example, changing the active monitor with *[d.mon](d.mon.md)*)
+must be implemented as a GRASS session variable rather
+than an environment variable.
 
-Setting shell environment variables depends on the shell being used:  
-  
-Bash:
+## Setting environment variables
+
+Setting environment variables depends on the language, shell,
+or environment being used:
+
+Python:
+
+```python
+import os
+
+os.environ["VARIABLE"] = "value"
+```
+
+Bash and Zsh:
 
 ```sh
 export VARIABLE=value
 ```
 
-Csh:
+Csh and Tcsh:
 
 ```sh
 setenv VARIABLE value
 ```
 
-Cmd.exe (Windows):
+cmd.exe (Windows):
 
-```sh
+```bat
 set VARIABLE=value
 ```
 
-To set up shell environment variables permanently:
+PowerShell (Windows):
 
-- To get personal BASH shell definitions (aliases, color listing option,
-  ...) into GRASS, store them in:  
-  `$HOME/.grass8/bashrc`
-- To get personal CSH shell definitions (aliases, color listing option,
-  ...) into GRASS, store them in:  
-  `$HOME/.grass8/cshrc`
+```powershell
+$Env:VARIABLE = "value"
+```
 
-## Setting GRASS gisenv variables
+How to set environment variables permanently depends on your operating
+system and shell.
+To get personal shell definitions
+(aliases, color listing option, ...) into GRASS,
+store them in the file for your shell:
 
-Use *[g.gisenv](g.gisenv.md)* within GRASS. This permanently predefines
-GRASS variables in the `$HOME/.grass8/rc` file (Linux, Mac, BSD, ...) or
-in the `%APPDATA%\Roaming\GRASS8\rc` file (Windows) after the current
-GRASS session is closed.  
-  
-Usage:
+- `$HOME/.grass8/bashrc` for Bash,
+- `$HOME/.grass8/zshrc` for Zsh, and
+- `$HOME/.grass8/cshrc` for Csh and Tcsh.
+
+## Setting GRASS session variables
+
+Use *[g.gisenv](g.gisenv.md)* within GRASS. The change takes effect
+immediately in the current GRASS session. When a session started
+interactively with the `grass` command ends, its variables are saved
+to the `rc` file in the GRASS configuration directory and used as
+the starting values for the next session. The file is
+`$HOME/.grass8/rc` on Linux and BSD,
+`$HOME/Library/GRASS/GRASS8/rc` on macOS, and
+`%APPDATA%\GRASS8\rc` on Windows.
+Sessions which only execute a command (`grass --exec`) and sessions
+created from Python do not save their variables to this file.
+
+Usage in Bash and similar shells:
 
 ```sh
 g.gisenv set="VARIABLE=VALUE"
 ```
 
-It looks unusual with two equals signs, but *g.gisenv* serves dual duty
-for getting and setting GRASS variables.
+Or sometimes in a simpler, less robust way as:
+
+```sh
+g.gisenv set=VARIABLE=VALUE
+```
+
+In Python:
+
+```python
+from grass.tools import Tools
+
+tools = Tools()
+tools.g_gisenv(set="VARIABLE=VALUE")
+```
+
+The syntax uses two equals signs with different roles,
+which is most visible in the shell syntax without quotes.
+The first separates the tool **set** parameter from its value,
+while the second separates the variable name from its value.
+This allows *g.gisenv* to serve dual duty
+for both getting and setting GRASS session variables.
 
 If the user just specifies a variable name, it defaults to **get** mode.
 For example:
 
 ```sh
 g.gisenv MAPSET
-PERMANENT
 ```
 
-## List of selected (GRASS related) shell environment variables
+Or with the explicit **get** parameter:
 
-> \[ To be set from the terminal shell or startup scripts \]
+```sh
+g.gisenv get=MAPSET
+```
+
+## List of selected environment variables
+
+The variables are typically set in a shell, a script, or startup files.
+Several groups of GRASS-related environment variables exist:
+
+- general runtime and configuration variables,
+- [variables affecting **rendering**](#list-of-selected-environment-variables-for-rendering),
+  and
+- [variables intended for **internal or low-level control**](#list-of-selected-internal-and-low-level-environment-variables).
 
 GISBASE  
 directory where GRASS lives. This is set automatically by the startup
@@ -100,7 +164,7 @@ GRASS_ADDON_BASE
 allows specifying additional GISBASE for local GRASS modules (normally
 installed as GRASS Addons by `g.extension` module) extra to standard
 distribution. The default on GNU/Linux is `$HOME/.grass8/addons`, on MS
-Windows `%APPDATA%\Roaming\GRASS8\addons`.
+Windows `%APPDATA%\GRASS8\addons`.
 
 GRASS_ADDON_ETC  
 \[libgis, g.findetc\]  
@@ -171,8 +235,9 @@ GRASS_GUI
 either `text` (text user interface), `gtext` (text user interface with
 GUI welcome screen), or `gui` (graphical user interface) to define
 non-/graphical startup. Can also specify the name of the GUI to use,
-e.g. `wxpython` (*[wxGUI](wxGUI.md)*). Also exists as a GRASS gisenv
-variable (see below). If this shell variable exists at GRASS startup, it
+e.g. `wxpython` (*[wxGUI](wxGUI.md)*). Also exists as a GRASS session
+variable (see below). If this environment variable exists at GRASS
+startup, it
 will determine the GUI used. If it is not defined startup will default
 to the last GUI used.
 
@@ -262,7 +327,7 @@ GRASS_SH
 path to bourne shell interpreter used to run shell scripts.
 
 GRASS_SIGSEGV_ON_ERROR  
-Raise SIGSEGV if an error occurs\]  
+Raise SIGSEGV if an error occurs.  
 This variable can be set for debugging purpose. The call of
 G_fatal_error() will end in a segmentation violation. GDB can be used to
 trace the source of the error.
@@ -337,7 +402,7 @@ GRASS_VECTOR_TMPDIR_MAPSET
 \[vectorlib\]  
 By default GRASS temporary directory is located in
 `$LOCATION/$MAPSET/.tmp/$HOSTNAME`. If GRASS_VECTOR_TMPDIR_MAPSET is set
-to '0', the temporary directory is located in TMPDIR (environmental
+to '0', the temporary directory is located in TMPDIR (environment
 variable defined by the user or GRASS initialization script if not
 given).  
 Important note: This variable is currently used only in vector library.
@@ -398,11 +463,11 @@ directory by setting one of the TMPDIR, TEMP or TMP environment
 variables Hence the wxGUI uses $TMPDIR if it is set, then $TEMP,
 otherwise /tmp.
 
-### List of selected GRASS environment variables for rendering
+### List of selected environment variables for rendering
 
-> \[ In addition to those which are understood by specific *[GRASS
-> display drivers](displaydrivers.md)*, the following variables affect
-> rendering. \]
+In addition to those which are understood by specific
+*[GRASS display drivers](displaydrivers.md)*, the following variables affect
+rendering.
 
 GRASS_RENDER_IMMEDIATE  
 tells the display library which driver to use; possible values:
@@ -443,12 +508,14 @@ For specific driver-related variables see:
 - *[PS (Postscript) display driver](psdriver.md)*
 - *[HTML display driver](htmldriver.md)*
 
-### List of selected internal GRASS environment variables
+### List of selected internal and low-level environment variables
 
-> \[ These variables are intended **for internal use only** by the GRASS
-> software to facilitate communication between the GIS engine, GRASS
-> scripts, and the GUI. The user should not set these in a GRASS
-> session. They are meant to be set locally for specific commands. \]
+These variables are intended **for internal use** by the GRASS
+software to facilitate communication between the libraries, tools, scripts,
+and the GUI. The user may use these as a last resort if there is no
+other fitting API available.
+They would typically be set in a script for a specific set of tools
+called as subprocesses.
 
 GRASS_OVERWRITE  
 \[all modules\]  
@@ -460,7 +527,7 @@ toggles map overwrite.
 This variable is automatically created by *[g.parser](g.parser.md)* so
 that the `--overwrite` option will be inherited by dependent modules as
 the script runs. Setting either the GRASS_OVERWRITE environment variable
-or the OVERWRITE gisenv variable detailed below will cause maps with
+or the OVERWRITE GRASS session variable detailed below will cause maps with
 identical names to be overwritten.
 
 GRASS_VERBOSE  
@@ -498,9 +565,9 @@ GRASS_MASK
 use the raster map specified by name as mask, instead of a raster called
 MASK in the current mapset.
 
-## List of selected GRASS gisenv variables
+## List of selected GRASS session variables
 
-> \[ Use *[g.gisenv](g.gisenv.md)* to get/set/unset/change them \]
+Use *[g.gisenv](g.gisenv.md)* to get/set/unset/change them.
 
 DEBUG  
 \[entire GRASS\]  
@@ -523,7 +590,7 @@ lock ID to prevent parallel GRASS use,
 process id of the start-up shell script
 
 GUI  
-See `GRASS_GUI` environmental variable for details.
+See `GRASS_GUI` environment variable for details.
 
 LOCATION  
 full path to project (previously called location) directory
@@ -566,24 +633,29 @@ toggles map overwrite.
 - 0 - maps are protected (default),
 - 1 - maps with identical names will be overwritten.
 
-This variable is automatically created by *[g.parser](g.parser.md)* so
-that the `--overwrite` option will be inherited by dependent modules as
-the script runs. Setting either the GRASS_OVERWRITE environment variable
-or the OVERWRITE gisenv variable detailed below will cause maps with
+Setting either the GRASS_OVERWRITE environment variable
+detailed above or the OVERWRITE GRASS session variable will cause maps with
 identical names to be overwritten.
 
-## GRASS-related Files
+## GRASS-related files
 
 `$HOME/.grass8/rc`  
-stores the GRASS gisenv variables (not shell environment variables)
+stores the GRASS session variables (not environment variables)
 
 `$HOME/.grass8/bashrc`  
-stores the shell environment variables (Bash only)
+stores the environment variables and other shell definitions (Bash only)
+
+`$HOME/.grass8/zshrc`  
+stores the environment variables and other shell definitions (Zsh only)
+
+`$HOME/.grass8/cshrc`  
+stores the shell definitions for the interactive shell (Csh and Tcsh only)
 
 `$HOME/.grass8/env.bat`  
-stores the shell environment variables (MS Windows only)
+stores the environment variables as `export VARIABLE=value` lines
+(MS Windows only)
 
-`$HOME/.grass8/login`  
+`$HOME/.grass8/dblogin`  
 stores the DBMI passwords in this hidden file. Only the file owner can
 access this file.
 
@@ -593,8 +665,10 @@ here. Applies to current user. To generate the file, use:
 `touch $HOME/GIS_ERROR_LOG`  
 See also GIS_ERROR_LOG variable.
 
-Note: On MS Windows the files are stored in `%APPDATA%`.
+Note: The `$HOME/.grass8` directory is used on Linux and BSD. On macOS,
+these files are stored in `$HOME/Library/GRASS/GRASS8` and on
+MS Windows in `%APPDATA%\GRASS8`.
 
-## SEE ALSO
+## See also
 
 *[g.gisenv](g.gisenv.md), [g.parser](g.parser.md)*
