@@ -75,8 +75,29 @@ def main():
     gs.run_command(
         "r.contour",
         input=ELEVATION,
-        output=CONTOURS,
+        output=f"{CONTOURS}_level",
         step=CONTOUR_STEP,
+        overwrite=True,
+        quiet=True,
+    )
+    # r.contour gives all lines of a level the same category, and v.geometry
+    # reports by category, so give each line its own.
+    gs.run_command(
+        "v.category",
+        input=f"{CONTOURS}_level",
+        output=f"{CONTOURS}_nocat",
+        option="del",
+        cat=-1,
+        type="line",
+        overwrite=True,
+        quiet=True,
+    )
+    gs.run_command(
+        "v.category",
+        input=f"{CONTOURS}_nocat",
+        output=CONTOURS,
+        option="add",
+        type="line",
         overwrite=True,
         quiet=True,
     )
