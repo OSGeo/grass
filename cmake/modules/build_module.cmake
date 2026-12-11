@@ -25,7 +25,7 @@ function(build_module)
         SRC_REGEX
         RUNTIME_OUTPUT_DIR
         PACKAGE
-        HTML_FILE_NAME
+        DOC_FILE_NAME
     )
     set(multiValueArgs
         SOURCES
@@ -170,7 +170,7 @@ function(build_module)
         else()
             set_target_properties(${G_NAME} PROPERTIES FOLDER Binaries)
         endif()
-        set(default_html_file_name ${G_NAME})
+        set(default_doc_file_name ${G_NAME})
         set(PGM_NAME ${G_NAME})
         if(WIN32)
             set(PGM_NAME ${G_NAME}.exe)
@@ -201,8 +201,8 @@ function(build_module)
             "${OUTDIR}/${GRASS_INSTALL_INCLUDEDIR}/export/${G_NAME}_export.h"
         )
         # Default is to use library target name without grass_ prefix
-        string(REPLACE "grass_" "" default_html_file_name ${G_NAME})
-        set(PGM_NAME ${default_html_file_name})
+        string(REPLACE "grass_" "" default_doc_file_name ${G_NAME})
+        set(PGM_NAME ${default_doc_file_name})
 
         generate_export_header(
             ${G_NAME}
@@ -212,10 +212,10 @@ function(build_module)
         add_dependencies(${G_NAME} python_doc_utils)
     endif()
 
-    if(G_HTML_FILE_NAME)
-        set(HTML_FILE_NAME ${G_HTML_FILE_NAME})
+    if(G_DOC_FILE_NAME)
+        set(DOC_FILE_NAME ${G_DOC_FILE_NAME})
     else()
-        set(HTML_FILE_NAME ${default_html_file_name})
+        set(DOC_FILE_NAME ${default_doc_file_name})
     endif()
 
     get_property(MODULE_LIST GLOBAL PROPERTY MODULE_LIST)
@@ -298,14 +298,14 @@ function(build_module)
     if(
         WITH_DOCS
         AND NOT G_NO_DOCS
-        AND EXISTS "${G_SRC_DIR}/${HTML_FILE_NAME}.md"
+        AND EXISTS "${G_SRC_DIR}/${DOC_FILE_NAME}.md"
     )
         if(RUN_HTML_DESCR)
             set(HTML_DESCR "HTML_DESCR")
         endif()
 
         generate_docs(
-            ${HTML_FILE_NAME}
+            ${DOC_FILE_NAME}
             TARGET ${G_NAME}
             SOURCEDIR ${G_SRC_DIR}
             ${HTML_DESCR}

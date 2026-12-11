@@ -10,8 +10,6 @@ function(build_gui_in_subdir dir_name)
     set(G_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/${G_NAME})
     set(G_TARGET_NAME g.gui.${G_NAME})
 
-    set(HTML_FILE_NAME ${G_TARGET_NAME})
-
     file(GLOB PYTHON_FILES CONFIGURE_DEPENDS "${G_SRC_DIR}/*.py")
     if(NOT PYTHON_FILES)
         message(FATAL_ERROR "[${G_TARGET_NAME}]: No PYTHON_FILES found.")
