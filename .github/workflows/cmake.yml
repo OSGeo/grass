@@ -1,9 +1,9 @@
 ---
 name: CMake
 
-# Documentation content under doc/ does not affect this build, only the
-# CMakeLists.txt files there do, so they are added back after the doc/**
-# exclusion (later patterns take precedence).
+# Documentation content under doc/ is only rendered into the documentation
+# site by this build, so only the CMakeLists.txt files there trigger it. They
+# are added back after the doc/** exclusion (later patterns take precedence).
 on:
   push:
     paths:
@@ -28,7 +28,6 @@ on:
       - "!.github/workflows/python-code-quality.yml"
       - "!.github/workflows/additional_checks.yml"
       - "!.github/workflows/documentation.yml"
-      - "!man/mkdocs/requirements.txt"
       - "!python/grass/docs/requirements.txt"
       - "doc/CMakeLists.txt"
       - "doc/**/CMakeLists.txt"
@@ -66,6 +65,7 @@ jobs:
       - run: |
           cmake --version
       - name: Install dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils ninja-build libpq-dev \
@@ -83,6 +83,12 @@ jobs:
       - name: Create installation directory
         run: |
           mkdir "${HOME}/install"
+      # With Zensical available when configuring, the documentation site is
+      # part of the build and of the installation.
+      - name: Install Zensical
+        timeout-minutes: 10
+        run: |
+          pip install --break-system-packages -r man/mkdocs/requirements.txt
       - name: Configure
         run: |
           cmake -S "${GITHUB_WORKSPACE}" -B "${GITHUB_WORKSPACE}/build" -G Ninja \
@@ -106,7 +112,11 @@ jobs:
         run: .github/workflows/print_versions.sh
       - name: Test executing of the grass command
         run: .github/workflows/test_simple.sh
+      - name: Check that the documentation site is installed
+        run: |
+          test -f "$(grass --config path)/docs/mkdocs/site/index.html"
       - name: Install Python test dependencies
+        timeout-minutes: 10
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
           pip install --break-system-packages -r .github/workflows/optional_requirements.txt

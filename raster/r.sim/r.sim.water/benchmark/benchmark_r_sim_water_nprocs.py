@@ -1,113 +1,153 @@
 """Benchmarking of r.sim.water with different numbers of threads
 
-Runs r.sim.water with nprocs from 1 to MAX_NPROCS on the elevation raster
-of the SECREF North Carolina dataset (secref_northcarolina_usa_epsg6542)
-at several resolutions of the same extent. At resolutions coarser than
-the original 1 m, the elevation is the average of the 1 m cells. Otherwise
-r.sim.water runs with its defaults, so the number of walkers (twice the
-number of cells) and the number of iterations grow with finer resolution.
+Runs r.sim.water on the elevation raster of the North Carolina sample
+dataset (nc_spm_08_grass7) interpolated from 10 m to 3 m and averaged to
+6 m and 12 m, with the number of threads (nprocs) doubling from 1 up to
+the number of available cores. Otherwise r.sim.water runs with its
+defaults, so the number of walkers (twice the number of cells) and the
+number of iterations grow with finer resolution.
 
 Run in a temporary mapset of the dataset, for example:
 
-    grass --tmp-mapset ~/grassdata/secref_northcarolina_usa_epsg6542 \
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
         --exec python benchmark_r_sim_water_nprocs.py
 
-The plots and the results as JSON are written to the current directory.
-To redo the plots from saved results without running the benchmark, pass
-the JSON file as an argument.
-
-The plots show the mean of the repeated runs with the range of the runs
-shaded (see grass.benchmark.nprocs_plot).
+Each run is a separate process. Its wall time, CPU time, and peak memory
+are appended as one JSON line to r_sim_water_benchmark.jsonl in the
+current directory. The order of the thread counts alternates between
+repeats. With one thread, a run at 3 m took 22 minutes on an
+Intel Xeon Platinum 8462Y+.
 
 @author Vaclav Petras
 """
 
-import sys
-from subprocess import DEVNULL
+import json
+import os
+import subprocess
+import time
 
-from grass.pygrass.modules import Module
-
-import grass.benchmark as bm
 import grass.script as gs
 
-# Users can modify the resolutions (in meters), the number of threads and
-# the number of repeats. With the default duration, the serial run at 1 m
-# takes about two minutes.
-RESOLUTIONS = [4, 2, 1]
-MAX_NPROCS = 16
+# Resolutions in meters, each 3 m or a multiple of it, and the number of
+# repeats.
+RESOLUTIONS = [12, 6, 3]
 REPEAT = 3
+OUTPUT = "r_sim_water_benchmark.jsonl"
+
+
+def available_cores():
+    if hasattr(os, "sched_getaffinity"):
+        return len(os.sched_getaffinity(0))
+    return os.cpu_count()
+
+
+def nprocs_values():
+    cores = available_cores()
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
+
+
+def interpolate():
+    """Interpolate the 10 m elevation to 3 m"""
+    gs.run_command("g.region", raster="elevation", res=3, flags="a")
+    gs.run_command(
+        "r.resamp.interp",
+        input="elevation",
+        output="benchmark_r_sim_water_3m",
+        method="bicubic",
+        overwrite=True,
+        quiet=True,
+    )
+
+
+def prepare(resolution):
+    """Set the region and create the elevation, dx, and dy rasters"""
+    elevation = "benchmark_r_sim_water_elevation"
+    gs.run_command("g.region", raster="benchmark_r_sim_water_3m")
+    if resolution == 3:
+        gs.run_command(
+            "g.copy",
+            raster=("benchmark_r_sim_water_3m", elevation),
+            overwrite=True,
+            quiet=True,
+        )
+    else:
+        gs.run_command("g.region", res=resolution, flags="a")
+        gs.run_command(
+            "r.resamp.stats",
+            input="benchmark_r_sim_water_3m",
+            output=elevation,
+            method="average",
+            overwrite=True,
+            quiet=True,
+        )
+    gs.run_command(
+        "r.slope.aspect",
+        elevation=elevation,
+        dx="benchmark_r_sim_water_dx",
+        dy="benchmark_r_sim_water_dy",
+        flags="e",
+        overwrite=True,
+        quiet=True,
+    )
+    return gs.region()["cells"]
+
+
+def run(command, label, cells, nprocs, repeat):
+    """Run the command in a new process and record its time and memory"""
+    start = time.perf_counter()
+    process = subprocess.Popen([*command, f"nprocs={nprocs}"])
+    _, status, usage = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    record = {
+        "size": label,
+        "cells": cells,
+        "nprocs": nprocs,
+        "repeat": repeat,
+        "wall": time.perf_counter() - start,
+        "cpu": usage.ru_utime + usage.ru_stime,
+        # Linux reports the peak resident memory in KiB.
+        "maxrss_mib": usage.ru_maxrss / 1024,
+        "rc": process.returncode,
+    }
+    print(json.dumps(record), flush=True)
+    with open(OUTPUT, "a", encoding="utf-8") as file:
+        file.write(json.dumps(record) + "\n")
+    if process.returncode:
+        msg = f"{command[0]} failed with nprocs={nprocs}"
+        raise RuntimeError(msg)
 
 
 def main():
-    if len(sys.argv) > 1:
-        results = bm.load_results_from_file(sys.argv[1]).results
-    else:
-        results = []
-        for resolution in RESOLUTIONS:
-            benchmark(resolution, results)
-        bm.save_results_to_file(results, "r_sim_water_benchmark.json")
-    plot(results)
-
-
-def plot(results):
-    """Plot time, speedup and efficiency with the range of the runs"""
-    for metric in ["time", "speedup", "efficiency"]:
-        # Twice the 600 pixels of the documentation, shown at half the size.
-        bm.nprocs_plot(
-            results,
-            filename=f"r_sim_water_benchmark_{metric}.png",
-            title=f"r.sim.water {metric}",
-            metric=metric,
-            figsize=(6, 4.5),
-            dpi=200,
-        )
-
-
-def benchmark(resolution, results):
-    elevation = "benchmark_r_sim_water_elevation"
-    dx = "benchmark_r_sim_water_dx"
-    dy = "benchmark_r_sim_water_dy"
-    depth = "benchmark_r_sim_water_depth"
-
-    Module("g.region", raster="elevation")
-    Module("g.region", res=resolution, flags="a")
-    # Average the 1 m cells rather than taking the nearest one.
-    Module(
-        "r.resamp.stats",
-        input="elevation",
-        output=elevation,
-        method="average",
-        overwrite=True,
-    )
-    Module("r.slope.aspect", elevation=elevation, dx=dx, dy=dy, flags="e")
-    cells = gs.region()["cells"]
-
-    module = Module(
-        "r.sim.water",
-        elevation=elevation,
-        dx=dx,
-        dy=dy,
-        depth=depth,
-        random_seed=1,
-        run_=False,
-        stdout_=DEVNULL,
-        overwrite=True,
-        quiet=True,
-    )
-    results.append(
-        bm.benchmark_nprocs(
-            module,
-            label=f"{cells / 1000:.0f}k cells ({resolution} m)",
-            max_nprocs=MAX_NPROCS,
-            repeat=REPEAT,
-        )
-    )
-    Module(
+    nprocs = nprocs_values()
+    interpolate()
+    for resolution in RESOLUTIONS:
+        cells = prepare(resolution)
+        command = [
+            "r.sim.water",
+            "elevation=benchmark_r_sim_water_elevation",
+            "dx=benchmark_r_sim_water_dx",
+            "dy=benchmark_r_sim_water_dy",
+            "depth=benchmark_r_sim_water_depth",
+            "seed=1",
+            "--overwrite",
+            "--quiet",
+        ]
+        for repeat in range(REPEAT):
+            order = nprocs if repeat % 2 == 0 else nprocs[::-1]
+            for value in order:
+                run(command, f"{resolution} m", cells, value, repeat)
+    gs.run_command(
         "g.remove",
-        quiet=True,
-        flags="f",
         type="raster",
         pattern="benchmark_r_sim_water_*",
+        flags="f",
+        quiet=True,
     )
 
 

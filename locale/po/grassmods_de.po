@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_de\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-11-28 22:16+0000\n"
 "PO-Revision-Date: 2025-07-26 01:36+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: German <https://weblate.osgeo.org/projects/grass-gis/grassmods/de/>\n"
@@ -18729,27 +18729,12 @@ msgstr "Zeit-Intervall für die Erstellung von Ausgabekarten [Minuten]"
 msgid "Water diffusion constant"
 msgstr "Wasserdiffusionskoeffizienten"
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Anzahl der Level, welche für jeden Komponent benutzt werden sollen."
-
 msgid "Print run summary to standard output"
 msgstr ""
 
 #, fuzzy, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "Lat/Long Location wird nicht unterstützt von %s. Bitte, projezieren Sie die Karte zuerst."
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, c-format
-msgid "Number of threads: %d"
-msgstr ""
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr "Es sollen mehr als 100 Dateien erstellt werden !!!!!"
@@ -19900,9 +19885,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr "Lokale (Sonnen-)Zeit (muss nur für Modus 1 angegeben werden) [Dezimal-Stunden]"
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr ""
-
 msgid "Read the input files in this number of chunks"
 msgstr "Lese die Eingabedateien in dieser Anzahl von Blöcken."
 
@@ -19914,14 +19896,6 @@ msgstr ""
 
 msgid "Use the low-memory version of the program"
 msgstr "Verwende die Version des Programms mit geringem Speicherverbrauch. "
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, c-format
-msgid "Number of threads <%d>"
-msgstr ""
 
 msgid "You must give the longitude raster if you use civil time"
 msgstr "Sie müssen eine Rasterkarte mit Breitengraden angeben, wenn Sie zivile Zeit verwenden."
@@ -33493,9 +33467,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-msgid "Number of threads for parallel computing"
-msgstr ""
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -33521,9 +33492,6 @@ msgstr "Maximale Distanz zwischen den Punkten auf einer Isolinie (zum Einfügen 
 
 msgid "Conversion factor for values used for approximation"
 msgstr "Konvertierungsfaktor für die Werte, die für die Annährung genutzt werden sollen."
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
-msgstr ""
 
 #, c-format
 msgid "Output vector map name <%s> is not valid map name"
@@ -35036,6 +35004,10 @@ msgstr "Zeige BMP Bilder von dem PNG-Treiber."
 
 msgid "Image file"
 msgstr "Bild-Datei"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Anzahl der Level, welche für jeden Komponent benutzt werden sollen."
 
 #, fuzzy
 #~ msgid "Unregister maps"

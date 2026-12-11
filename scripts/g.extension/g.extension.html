@@ -129,22 +129,44 @@ necessary to compile just in case of C).
 <h3>Using an alternative addon server (MS-Windows)</h3>
 
 On MS-Windows, <em>g.extension</em> downloads precompiled addon ZIPs from the
-official WinGRASS server (<code>http://wingrass.fsv.cvut.cz</code>) by default.
-The base URL of the server can be redirected to a mirror or a private addon
-server by setting <code>ADDONS_BASE_URL</code>. The setting affects both the
-addon listing (<code>g.extension -l</code>, <code>-c</code>, <code>-g</code>)
-and the install download URL, so listing and install always come from the same
-place.
+GRASS project server (<code>https://grass.osgeo.org/addons/</code>) by default.
+The ZIPs for the GRASS version and the CPU architecture in use are taken from
+there, for example from
+<code>.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/</code>. The addon
+listing (<code>g.extension -l</code>, <code>-c</code>, <code>-g</code>) comes
+from the general addon index of the server, which also includes addons which
+did not compile for MS-Windows, so an addon from the listing may fail to
+install. A private addon server can be used instead by setting
+<code>ADDONS_BASE_URL</code>. The setting affects both the addon listing and
+the install download URL, so listing and install then always come from the
+same place.
 
-<p> The alternative server must host the precompiled addon ZIPs in the directory
-layout <code>{base}/grass{MM}/addons/grass-{M.M.P}/</code> (for example
-<code>.../grass85/addons/grass-8.5.0/</code>), one ZIP per extension, together
-with a <code>modules.xml</code> file listing them in that same directory (and a
-<code>toolboxes.xml</code> file if toolbox operations with <code>-t</code> are
-to be used). Note that this setup differs from the official WinGRASS server,
-where the addon listing is served separately from <code>grass.osgeo.org</code>,
-so an exact mirror of the official server would install addons but fail on
-<code>g.extension -l</code>.
+<p> The base URL may point at any of these directories, which
+<em>g.extension</em> tries in this order, using the first one which has the
+<code>modules.xml</code> file (the addon ZIPs are then taken from the same
+directory):
+
+<ul>
+<li>a directory with one subdirectory per platform
+  (<code>osgeo4w-x86_64</code>), each with one subdirectory per GRASS
+  version; this is the layout of the GRASS project server under
+  <code>https://grass.osgeo.org/addons/grass8/binaries</code>, so a copy of
+  that directory can be used as an alternative server (with the
+  <code>modules.xml</code> file in each version directory),</li>
+<li>a directory with one subdirectory per GRASS version, named by the
+  version (<code>8.5.0</code>, or <code>8.6.0dev</code> for a development
+  version),</li>
+<li>the directory with the files itself.</li>
+</ul>
+
+<p> The directory with the files holds the precompiled addon ZIPs, one per
+extension, and a <code>modules.xml</code> file listing them (and a
+<code>toolboxes.xml</code> file if toolbox operations with <b>-t</b> are to be
+used), for example <code>{base}/8.5.0/r.tpi.zip</code> and
+<code>{base}/8.5.0/modules.xml</code> on a server with one directory per
+version. The server can also be a local directory or a mapped network drive
+given as a <code>file://</code> URL, for example
+<code>file:///D:/grass-addons</code>.
 
 <p>
 The setting can be applied in two ways:
@@ -158,8 +180,8 @@ g.gisenv set="ADDONS_BASE_URL=https://your.server.example"
 </li>
 <li>As a shell environment variable named <code>GRASS_ADDONS_BASE_URL</code> (useful
     for one-off shell sessions or CI jobs). The environment variable takes
-    precedence over the gisenv setting; if neither is set, the default
-    WinGRASS server is used.</li>
+    precedence over the gisenv setting; if neither is set, the GRASS project
+    server is used.</li>
 </ul>
 
 <p>
@@ -172,7 +194,9 @@ g.gisenv unset=ADDONS_BASE_URL
 <p>
 Alternative servers are:
 <ul>
-<li><a href="https://ecodiv.earth/share/AddonServer">https://ecodiv.earth/share/AddonServer</a> (Python extensions only)</li>
+<li><a href="https://ecodiv.earth/share/AddonServer">https://ecodiv.earth/share/AddonServer</a>
+  (Python extensions only; point the base URL at the directory for the GRASS
+  version in use)</li>
 </ul>
 
 <p>
@@ -198,13 +222,13 @@ g.extension r.stream.distance
 
 <h3>Installing from an alternative addon server (MS-Windows)</h3>
 
-On MS-Windows, redirect the addon server to a mirror or private host,
-then use <em>g.extension</em> the usual way. Listing and install both go through the
+On MS-Windows, redirect the addon server to a private addon server, then use
+<em>g.extension</em> the usual way. Listing and install both go through the
 configured server.
 
 <div class="code"><pre>
 # Point at the alternative server (persists across GRASS sessions)
-g.gisenv set="ADDONS_BASE_URL=https://ecodiv.earth/share/AddonServer"
+g.gisenv set="ADDONS_BASE_URL=https://addons.example.org/grass"
 
 # List what the alternative server provides
 g.extension -l
@@ -212,7 +236,7 @@ g.extension -l
 # Install an extension from it
 g.extension extension=r.tpi
 
-# Revert to the default WinGRASS server
+# Revert to the GRASS project server
 g.gisenv unset=ADDONS_BASE_URL
 </pre></div>
 
@@ -221,13 +245,14 @@ For a one-off shell session, set the environment variable instead:
 
 <div class="code"><pre>
 # cmd.exe
-set GRASS_ADDONS_BASE_URL=https://ecodiv.earth/share/AddonServer
+set GRASS_ADDONS_BASE_URL=https://addons.example.org/grass
 g.extension extension=r.tpi
 </pre></div>
 
 <h3>Download and install of an extension when behind a proxy</h3>
 
-Example for an open http proxy:
+Example for an open http proxy. The proxy given for <code>http</code> is used
+for <code>https</code> too unless one is given with <code>https=&lt;value&gt;</code>:
 <div class="code"><pre>
 # syntax: http://proxyurl:proxyport
 g.extension extension=r.stream.distance proxy="http=http://proxy.example.com:8080"
@@ -333,12 +358,11 @@ On MS-Windows, modules cannot be compiled locally
 <!-- what does it mean?? -->
 (a Python replacement for Python scripts should be implemented), so
 <em>g.extension</em> installs precompiled binaries. These come from the
-official WinGRASS server by default, but the server can be redirected to an
+GRASS project server by default, but the server can be redirected to an
 alternative host that provides precompiled addon ZIPs together with a
 <code>modules.xml</code> listing (and a <code>toolboxes.xml</code> for
-<code>-t</code>) in the layout
-<code>{base}/grass{MM}/addons/grass-{M.M.P}/</code>. See <em>Using an
-alternative addon server</em> for details.
+<b>-t</b>). See <em>Using an alternative addon server</em> for the
+supported layouts.
 
 <h2>TROUBLESHOOTING</h2>
 
