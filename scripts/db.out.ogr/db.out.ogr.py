@@ -53,7 +53,6 @@
 # % required: no
 # %end
 
-import os
 from pathlib import Path
 
 from grass.script.utils import try_remove, basename
@@ -70,57 +69,42 @@ def main():
     if format.lower() == "dbf":
         format = "ESRI_Shapefile"
 
-    olayer = basename(output, "csv") if format.lower() == "csv" else None
+    output_layer = options["table"] or None
+    if not output_layer and format.lower() == "csv":
+        output_layer = basename(output, "csv")
 
     # is there a simpler way of testing for --overwrite?
     dbffile = input + ".dbf"
     if Path(dbffile).exists() and not gcore.overwrite():
         gcore.fatal(_("File <%s> already exists") % dbffile)
 
-    if olayer:
-        try:
-            gcore.run_command(
-                "v.out.ogr",
-                quiet=True,
-                input=input,
-                layer=layer,
-                output=output,
-                format=format,
-                type="point,line,area",
-                olayer=olayer,
-            )
-        except CalledModuleError:
-            gcore.fatal(_("Module <%s> failed") % "v.out.ogr")
-
-    else:
-        try:
-            gcore.run_command(
-                "v.out.ogr",
-                quiet=True,
-                input=input,
-                layer=layer,
-                output=output,
-                format=format,
-                type="point,line,area",
-            )
-        except CalledModuleError:
-            gcore.fatal(_("Module <%s> failed") % "v.out.ogr")
+    try:
+        gcore.run_command(
+            "v.out.ogr",
+            quiet=True,
+            input=input,
+            layer=layer,
+            output=output,
+            format=format,
+            type="point,line,area",
+            output_layer=output_layer,
+        )
+    except CalledModuleError:
+        gcore.fatal(_("Module <%s> failed") % "v.out.ogr")
 
     if format == "ESRI_Shapefile":
-        exts = ["shp", "shx", "prj"]
         if output.endswith(".dbf"):
-            outname = basename(output, "dbf")
-            for ext in exts:
-                try_remove("%s.%s" % (outname, ext))
-            outname += ".dbf"
+            outname = Path(output)
         else:
-            for ext in exts:
-                try_remove(os.path.join(output, "%s.%s" % (input, ext)))
-            outname = os.path.join(output, input + ".dbf")
+            outname = Path(output) / (Path(output_layer or input).name + ".dbf")
+        for ext in (".shp", ".shx", ".prj"):
+            try_remove(outname.with_suffix(ext))
     elif format.lower() == "csv":
-        outname = output + ".csv"
+        outname = Path(output)
+        if outname.is_dir():
+            outname /= Path(output_layer).name + ".csv"
     else:
-        outname = input
+        outname = output_layer or input
 
     gcore.message(_("Exported table <%s>") % outname)
 
