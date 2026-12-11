@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_ja\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-11-28 22:16+0000\n"
 "PO-Revision-Date: 2025-07-26 01:36+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Japanese <https://weblate.osgeo.org/projects/grass-gis/grassmods/ja/>\n"
@@ -18654,27 +18654,12 @@ msgstr ""
 msgid "Water diffusion constant"
 msgstr ""
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computation."
-msgstr "区画数"
-
 msgid "Print run summary to standard output"
 msgstr ""
 
 #, fuzzy, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "緯度/経度投影はこの時点ではサポートされていません.  "
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, c-format
-msgid "Number of threads: %d"
-msgstr ""
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr ""
@@ -19812,9 +19797,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr ""
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr ""
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -19825,14 +19807,6 @@ msgid "Do not incorporate the shadowing effect of terrain"
 msgstr ""
 
 msgid "Use the low-memory version of the program"
-msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, c-format
-msgid "Number of threads <%d>"
 msgstr ""
 
 msgid "You must give the longitude raster if you use civil time"
@@ -33256,9 +33230,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-msgid "Number of threads for parallel computing"
-msgstr ""
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -33281,9 +33252,6 @@ msgid "Maximum distance between points on isoline (to insert additional points)"
 msgstr ""
 
 msgid "Conversion factor for values used for approximation"
-msgstr ""
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
 msgstr ""
 
 #, c-format
@@ -34786,6 +34754,10 @@ msgstr "PNG ドライバーから BMP 画像を見る"
 
 msgid "Image file"
 msgstr "画像ファイル"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "区画数"
 
 #, fuzzy
 #~ msgid "Unregister maps"

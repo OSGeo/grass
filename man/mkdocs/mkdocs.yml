@@ -45,7 +45,6 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-    logo: material/library
 
 # Customization
 extra:
@@ -176,6 +175,7 @@ nav:
       - Temporal overview: temporalintro.md
       - Display drivers: displaydrivers.md
       - Projections and transformations: projectionintro.md
+      - Performance and large data: performance_large_data.md
 
   - Tools:
       - Tools: full_index.md
