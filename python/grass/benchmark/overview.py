@@ -10,6 +10,7 @@
 
 """Overview figure of nprocs benchmarks for the Performance sections of manuals"""
 
+import itertools
 import math
 import statistics
 
@@ -17,13 +18,21 @@ from .plots import get_pyplot
 
 # Background of the manual pages, so that the figure has no visible border.
 BACKGROUND = "#f7f7f7"
-# Colors of the GRASS brand, light to dark, by the number of series.
+# Series colors, light to dark, from a ramp through three GRASS brand colors:
+# Alt-Green, Dark Green, and Blue. The colors are spaced evenly in OKLab
+# lightness between the ends of the ramp. For thin lines, lightness is what
+# keeps neighbors apart, also with color vision deficiencies, which reduce
+# the difference between green and blue. One series is Brand Green.
+SERIES_RAMP = ["#6ed079", "#088b36", "#00393f"]
+# The ramp sampled by _ramp_colors for up to six series (within one unit of
+# rounding in a channel), kept as a table so that the colors are easy to see.
 SERIES_COLORS = {
     1: ["#4cb05b"],
-    2: ["#4cb05b", "#00393f"],
-    3: ["#4cb05b", "#088b36", "#00393f"],
-    4: ["#4cb05b", "#088b36", "#27575c", "#002024"],
-    5: ["#4cb05b", "#088b36", "#27575c", "#00393f", "#002024"],
+    2: ["#6ed079", "#00393f"],
+    3: ["#6ed079", "#078738", "#00393f"],
+    4: ["#6ed079", "#329f4a", "#006d3f", "#00393f"],
+    5: ["#6ed079", "#42ab56", "#078738", "#005f40", "#00393f"],
+    6: ["#6ed079", "#4cb35d", "#239641", "#02773c", "#005740", "#00393f"],
 }
 # Grays for text, secondary text, grid, axis and reference lines, and data.
 INK = "#021905"
@@ -37,22 +46,89 @@ UNIT_LABELS = {"thread": "Threads (nprocs)", "process": "Processes (nprocs)"}
 MULTIPLICATION_SIGN = "\N{MULTIPLICATION SIGN}"
 
 
+def _srgb_to_linear(value):
+    if value <= 0.04045:
+        return value / 12.92
+    return ((value + 0.055) / 1.055) ** 2.4
+
+
+def _linear_to_srgb(value):
+    value = min(max(value, 0.0), 1.0)
+    if value <= 0.0031308:
+        return 12.92 * value
+    return 1.055 * value ** (1 / 2.4) - 0.055
+
+
+def _hex_to_oklab(color):
+    """OKLab coordinates (L, a, b) of a color given as #rrggbb
+
+    The matrices are those published with OKLab by Bjoern Ottosson
+    (https://bottosson.github.io/posts/oklab/).
+    """
+    red, green, blue = (
+        _srgb_to_linear(int(color[i : i + 2], 16) / 255) for i in (1, 3, 5)
+    )
+    long = (0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue) ** (1 / 3)
+    medium = (0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue) ** (
+        1 / 3
+    )
+    short = (0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue) ** (1 / 3)
+    return (
+        0.2104542553 * long + 0.7936177850 * medium - 0.0040720468 * short,
+        1.9779984951 * long - 2.4285922050 * medium + 0.4505937099 * short,
+        0.0259040371 * long + 0.7827717662 * medium - 0.8086757660 * short,
+    )
+
+
+def _oklab_to_hex(lab):
+    """Color as #rrggbb from OKLab coordinates, clipped to sRGB"""
+    lightness, a, b = lab
+    long = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3
+    medium = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3
+    short = (lightness - 0.0894841775 * a - 1.2914855480 * b) ** 3
+    rgb = (
+        4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short,
+        -1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short,
+        -0.0041960863 * long - 0.7034186147 * medium + 1.7076147010 * short,
+    )
+    return "#" + "".join(f"{round(_linear_to_srgb(c) * 255):02x}" for c in rgb)
+
+
+def _ramp_colors(count):
+    """Colors at even steps of lightness along the series ramp.
+
+    The ramp is a sequence of straight segments in OKLab between the colors
+    of SERIES_RAMP, whose lightness decreases from one color to the next.
+    """
+    anchors = [_hex_to_oklab(color) for color in SERIES_RAMP]
+    first, last = anchors[0][0], anchors[-1][0]
+    colors = []
+    for i in range(count):
+        target = first + (last - first) * i / (count - 1)
+        for start, end in itertools.pairwise(anchors):
+            if end[0] <= target or end is anchors[-1]:
+                fraction = (start[0] - target) / (start[0] - end[0])
+                colors.append(
+                    _oklab_to_hex(
+                        [
+                            p + (q - p) * fraction
+                            for p, q in zip(start, end, strict=True)
+                        ]
+                    )
+                )
+                break
+    return colors
+
+
 def _series_colors(count):
     """Colors for a number of series, light for the first, dark for the last.
 
-    Up to five series, the colors are fixed. More series are meant to be
-    read as a continuum, so they get colors spaced evenly between the five,
-    and neighbors are then too close to tell apart without labels.
+    Up to six series, the colors are fixed. More series get colors from the
+    same rule, and neighbors are then too close to tell apart without labels.
     """
     if count in SERIES_COLORS:
         return SERIES_COLORS[count]
-    from matplotlib.colors import (  # pylint: disable=import-outside-toplevel
-        LinearSegmentedColormap,
-        to_hex,
-    )
-
-    colormap = LinearSegmentedColormap.from_list("series", SERIES_COLORS[5])
-    return [to_hex(colormap(i / (count - 1))) for i in range(count)]
+    return _ramp_colors(count)
 
 
 def _format_seconds(value):

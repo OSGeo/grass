@@ -4,6 +4,7 @@
 
 """Tests of the overview figure of nprocs benchmarks in grass.benchmark"""
 
+import itertools
 from types import SimpleNamespace
 
 import pytest
@@ -11,10 +12,14 @@ import pytest
 from grass.benchmark import nprocs_overview_plot
 from grass.benchmark.overview import (
     MULTIPLICATION_SIGN,
+    SERIES_COLORS,
+    SERIES_RAMP,
     _format_memory,
     _format_seconds,
     _format_speedup,
+    _hex_to_oklab,
     _nice_ticks,
+    _ramp_colors,
     _series_colors,
     _spread,
 )
@@ -55,13 +60,24 @@ def test_spread_keeps_order_and_gap():
     assert sum(placed) == pytest.approx(5.05)
 
 
-def test_series_colors_are_fixed_up_to_five_and_spaced_beyond():
-    pytest.importorskip("matplotlib")
-    assert _series_colors(3) == ["#4cb05b", "#088b36", "#00393f"]
+def test_series_colors_are_fixed_up_to_six_and_computed_beyond():
+    assert _series_colors(3) == ["#6ed079", "#078738", "#00393f"]
     colors = _series_colors(7)
     assert len(colors) == len(set(colors)) == 7
-    assert colors[0] == "#4cb05b"
-    assert colors[-1] == "#002024"
+    assert colors[0] == SERIES_RAMP[0]
+    assert colors[-1] == SERIES_RAMP[-1]
+    steps = [
+        _hex_to_oklab(a)[0] - _hex_to_oklab(b)[0] for a, b in itertools.pairwise(colors)
+    ]
+    # Rounding to 8 bits per channel moves the lightness by less than 0.005.
+    assert max(steps) - min(steps) < 0.01
+
+
+@pytest.mark.parametrize("count", [2, 3, 4, 5, 6])
+def test_series_colors_follow_the_rule(count):
+    for fixed, computed in zip(SERIES_COLORS[count], _ramp_colors(count), strict=True):
+        for i in (1, 3, 5):
+            assert abs(int(fixed[i : i + 2], 16) - int(computed[i : i + 2], 16)) <= 1
 
 
 @pytest.mark.parametrize(
