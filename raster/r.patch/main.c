@@ -121,8 +121,8 @@ int main(int argc, char *argv[])
         G_fatal_error(_("The minimum number of input raster maps is two"));
 
 #ifndef _WIN32
-    /* each input is opened once per thread and uses two descriptors
-       (data and null file), so use fewer threads if they would not fit */
+    /* Each input is opened once per thread and uses up to two descriptors
+       (data and null file), so use fewer threads if they would not fit. */
     {
         struct rlimit rl;
 
@@ -130,12 +130,19 @@ int main(int argc, char *argv[])
             rl.rlim_cur != RLIM_INFINITY) {
             long max_threads = ((long)rl.rlim_cur - 16) / (2L * nfiles);
 
-            if (max_threads < 1)
+            if (max_threads < 1) {
+                G_warning(_("Using one thread instead of %d, but the input "
+                            "raster maps may still exceed the open files "
+                            "limit (%ld)"),
+                          nprocs, (long)rl.rlim_cur);
                 max_threads = 1;
-            if (max_threads < nprocs) {
+            }
+            else if (max_threads < nprocs) {
                 G_warning(_("Reducing the number of threads from %d to %ld "
                             "to stay below the open files limit (%ld)"),
                           nprocs, max_threads, (long)rl.rlim_cur);
+            }
+            if (max_threads < nprocs) {
                 nprocs = (int)max_threads;
 #if defined(_OPENMP)
                 omp_set_num_threads(nprocs);
