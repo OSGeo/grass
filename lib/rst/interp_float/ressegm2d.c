@@ -73,6 +73,7 @@ int IL_resample_interp_segments_2d(
     int c, r;
     int overlap1;
     int p_size;
+    int in_points_size; /* number of input cells stored in in_points */
     struct quaddata *data;
     double xmax, xmin, ymax, ymin;
     int totsegm; /* total number of segments */
@@ -123,13 +124,24 @@ int IL_resample_interp_segments_2d(
 
     if (div == 1) {
         p_size = inp_seg_c * inp_seg_r;
+        in_points_size = p_size;
     }
     else {
         p_size = (overlap1 * 2 + inp_seg_c) * (overlap1 * 2 + inp_seg_r);
+        /* input_data() stores all input columns of every row of the segment
+         * band, so the buffer must hold a whole band of input cells and not
+         * just the cells of a single segment. */
+        in_points_size = (overlap1 * 2 + inp_seg_r) * inp_cols;
+    }
+    if (inp_seg_r < 1 || inp_seg_c < 1) {
+        fprintf(stderr,
+                "Cannot segment the input raster into pieces of at least one "
+                "cell.\n");
+        return -1;
     }
     if (!in_points) {
         if (!(in_points = (struct fcell_triple *)G_malloc(
-                  sizeof(struct fcell_triple) * p_size * div))) {
+                  sizeof(struct fcell_triple) * in_points_size))) {
             fprintf(stderr, "Cannot allocate memory for in_points\n");
             return -1;
         }
