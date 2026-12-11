@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bhuvan Somisetty
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Tests of grass.grassdb.history"""
 
 import json
