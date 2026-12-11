@@ -11,3 +11,63 @@ def test_install(tools, name):
     """Test that a tools installs and gives help message"""
     tools.g_extension(extension=name)
     assert tools.call_cmd([name, "--help"]).stderr
+
+
+TOOL_SOURCE = """\
+#!/usr/bin/env python3
+
+# %module
+# % description: Tests installation of a tool documented only in Markdown.
+# % keyword: general
+# %end
+
+import grass.script as gs
+
+
+def main():
+    gs.parser()
+
+
+if __name__ == "__main__":
+    main()
+"""
+
+MAKEFILE = """\
+MODULE_TOPDIR = ../..
+
+PGM = {name}
+
+include $(MODULE_TOPDIR)/include/Make/Script.make
+
+default: script
+"""
+
+CMAKELISTS = """\
+cmake_minimum_required(VERSION 3.22)
+
+project({name})
+
+include(build_addon)
+
+build_addon(${{PROJECT_NAME}} SOURCES {name}.py DOCFILES {name}.md)
+"""
+
+
+@pytest.mark.skipif(sys.platform.startswith("win"), reason="Temporarily disable tests.")
+def test_install_markdown_only(tools, tmp_path):
+    """Test that a tool without the legacy HTML page installs"""
+    name = "g.test.mdonly"
+    source = tmp_path / name
+    source.mkdir()
+    (source / f"{name}.py").write_text(TOOL_SOURCE)
+    (source / f"{name}.md").write_text("## DESCRIPTION\n\nThis is a test tool.\n")
+    (source / "Makefile").write_text(MAKEFILE.format(name=name))
+    (source / "CMakeLists.txt").write_text(CMAKELISTS.format(name=name))
+    prefix = tmp_path / "addons"
+
+    tools.g_extension(extension=name, url=str(source), prefix=str(prefix))
+
+    assert (prefix / "scripts" / name).exists()
+    assert (prefix / "docs" / "mkdocs" / "source" / f"{name}.md").exists()
+    assert (prefix / "docs" / "man" / "man1" / f"{name}.1").exists()
+    assert not (prefix / "docs" / "html" / f"{name}.html").exists()
