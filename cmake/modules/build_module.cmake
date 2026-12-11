@@ -69,7 +69,6 @@ function(build_module)
     if(NOT G_SRC_DIR)
         set(G_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR})
     endif()
-    set(html_file "${G_SRC_DIR}/${G_NAME}.html")
 
     foreach(G_HEADER ${G_HEADERS})
         if(EXISTS "${G_SRC_DIR}/${G_HEADER}")
@@ -296,35 +295,19 @@ function(build_module)
         endif()
     endforeach()
 
-    set(G_HTML_FILE_NAME "${HTML_FILE_NAME}.html")
-    set(html_file_search ${G_SRC_DIR}/${G_HTML_FILE_NAME})
-    if(NOT G_NO_DOCS AND NOT EXISTS ${html_file_search})
-        set(G_NO_DOCS YES)
-    endif()
-
-    if(WITH_DOCS AND NOT G_NO_DOCS)
-        set(html_file)
-        if(EXISTS ${html_file_search})
-            set(html_file ${html_file_search})
-        endif()
-
-        if(NOT html_file)
-            return()
-        endif()
-
-        get_filename_component(HTML_FILE_NAME ${html_file} NAME)
-        get_filename_component(PGM_SOURCE_DIR ${html_file} PATH)
-
-        string(REPLACE ".html" "" PGM_NAME "${HTML_FILE_NAME}")
-
+    if(
+        WITH_DOCS
+        AND NOT G_NO_DOCS
+        AND EXISTS "${G_SRC_DIR}/${HTML_FILE_NAME}.md"
+    )
         if(RUN_HTML_DESCR)
             set(HTML_DESCR "HTML_DESCR")
         endif()
 
         generate_docs(
-            ${PGM_NAME}
+            ${HTML_FILE_NAME}
             TARGET ${G_NAME}
-            SOURCEDIR ${PGM_SOURCE_DIR}
+            SOURCEDIR ${G_SRC_DIR}
             ${HTML_DESCR}
         )
     endif() # WITH_DOCS
