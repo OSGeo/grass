@@ -138,6 +138,38 @@ with 1 km resolution DEM) an relative elevation difference of at least 136
 m is required to be noticed as non-flat. Flatness distance threshold may
 be helpful to avoid this problem.
 
+<h3>Performance</h3>
+
+<p>
+<em>r.geomorphon</em> processes the raster in horizontal bands, and the
+threads share the rows of each band. The <b>memory</b> option (default
+300 MB) limits the buffers. A larger value means fewer passes over the
+input, and the result does not depend on it. Memory use can slightly
+exceed the value. Peak memory changes little with the number of threads
+(201 to 224 MB in the runs below). When a raster mask is active,
+<em>r.geomorphon</em> runs on one thread.
+
+<div align="center" style="margin: 10px">
+  <a href="r_geomorphon_benchmark_threads.png"><img src="r_geomorphon_benchmark_threads.png"
+  width="700" height="414"
+  alt="Run time, speedup, and memory of r.geomorphon by number of threads. With a radius of 50 cells, one thread takes 2.4 minutes and 64 threads take 3.5 seconds. 8 threads give about 6.6 to 7.5 times the speed of one. On one thread, the run time grows with the radius, from 36 seconds for 10 cells to 2.4 minutes for 50. Peak memory is about 224 MB, a little more than the 180 MB of the rasters." border="0"></a>
+</div>
+
+<p>
+<b>Larger search radii gain more from threads, up to 41 times with
+64 threads for a radius of 50 cells.</b>
+<em>Run time, speedup, and peak memory of landforms (forms output) with
+search radii of 10, 25, and 50 cells on the elevation of the North
+Carolina sample dataset interpolated from 10 m to 3 m (23 million
+cells), with the default <b>memory</b> value. The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with
+2&times; Intel Xeon Platinum 8462Y+ (64 cores).</em>
+
+<p>
+How to choose <b>nprocs</b> and other options for large data is
+described in <a href="performance_large_data.html">Performance and large
+data processing</a>.
+
 <h2>EXAMPLES</h2>
 
 <h3>Geomorphon calculation: extraction of terrestrial landforms</h3>
