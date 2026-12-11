@@ -83,11 +83,17 @@ store them in the file for your shell:
 
 ## Setting GRASS session variables
 
-Use *[g.gisenv](g.gisenv.md)* within GRASS. This permanently predefines
-GRASS session variables in the `$HOME/.grass8/rc` file (Linux, Mac, BSD, ...) or
-in the `%APPDATA%\GRASS8\rc` file (Windows) after the current
-GRASS session is closed.  
-  
+Use *[g.gisenv](g.gisenv.md)* within GRASS. The change takes effect
+immediately in the current GRASS session. When a session started
+interactively with the `grass` command ends, its variables are saved
+to the `rc` file in the GRASS configuration directory and used as
+the starting values for the next session. The file is
+`$HOME/.grass8/rc` on Linux and BSD,
+`$HOME/Library/GRASS/GRASS8/rc` on macOS, and
+`%APPDATA%\GRASS8\rc` on Windows.
+Sessions which only execute a command (`grass --exec`) and sessions
+created from Python do not save their variables to this file.
+
 Usage in Bash and similar shells:
 
 ```sh
@@ -134,7 +140,7 @@ g.gisenv get=MAPSET
 The variables are typically set in a shell, a script, or startup files.
 Several groups of GRASS-related environment variables exist:
 
-- runtime, session, and configuration variables,
+- general runtime and configuration variables,
 - [variables affecting **rendering**](#list-of-selected-environment-variables-for-rendering),
   and
 - [variables intended for **internal or low-level control**](#list-of-selected-internal-and-low-level-environment-variables).
@@ -321,7 +327,7 @@ GRASS_SH
 path to bourne shell interpreter used to run shell scripts.
 
 GRASS_SIGSEGV_ON_ERROR  
-Raise SIGSEGV if an error occurs\]  
+Raise SIGSEGV if an error occurs.  
 This variable can be set for debugging purpose. The call of
 G_fatal_error() will end in a segmentation violation. GDB can be used to
 trace the source of the error.
@@ -635,16 +641,17 @@ identical names to be overwritten.
 stores the GRASS session variables (not environment variables)
 
 `$HOME/.grass8/bashrc`  
-stores the environment variables (Bash only)
+stores the environment variables and other shell definitions (Bash only)
 
 `$HOME/.grass8/zshrc`  
-stores the environment variables (Zsh only)
+stores the environment variables and other shell definitions (Zsh only)
 
 `$HOME/.grass8/cshrc`  
-stores the environment variables (Csh and Tcsh only)
+stores the shell definitions for the interactive shell (Csh and Tcsh only)
 
 `$HOME/.grass8/env.bat`  
-stores the environment variables (MS Windows only)
+stores the environment variables as `export VARIABLE=value` lines
+(MS Windows only)
 
 `$HOME/.grass8/dblogin`  
 stores the DBMI passwords in this hidden file. Only the file owner can
@@ -656,8 +663,9 @@ here. Applies to current user. To generate the file, use:
 `touch $HOME/GIS_ERROR_LOG`  
 See also GIS_ERROR_LOG variable.
 
-Note: On MS Windows, the files are stored in `%APPDATA%\GRASS8` instead
-of `$HOME/.grass8`.
+Note: The `$HOME/.grass8` directory is used on Linux and BSD. On macOS,
+these files are stored in `$HOME/Library/GRASS/GRASS8` and on
+MS Windows in `%APPDATA%\GRASS8`.
 
 ## See also
 

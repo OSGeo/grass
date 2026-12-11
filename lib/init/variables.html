@@ -78,10 +78,16 @@ store them in the file for your shell:
 
 <h2>Setting GRASS session variables</h2>
 
-Use <em><a href="g.gisenv.html">g.gisenv</a></em> within GRASS. This permanently
-predefines GRASS session variables in the <code>$HOME/.grass8/rc</code> file (Linux, Mac, BSD, ...)
-or in the <code>%APPDATA%\GRASS8\rc</code> file (Windows) after the
-current GRASS session is closed.
+Use <em><a href="g.gisenv.html">g.gisenv</a></em> within GRASS. The change takes effect
+immediately in the current GRASS session. When a session started
+interactively with the <code>grass</code> command ends, its variables are saved
+to the <code>rc</code> file in the GRASS configuration directory and used as
+the starting values for the next session. The file is
+<code>$HOME/.grass8/rc</code> on Linux and BSD,
+<code>$HOME/Library/GRASS/GRASS8/rc</code> on macOS, and
+<code>%APPDATA%\GRASS8\rc</code> on Windows.
+Sessions which only execute a command (<code>grass --exec</code>) and sessions
+created from Python do not save their variables to this file.
 <br><br>
 Usage in Bash and similar shells:
 <div class="code"><pre>
@@ -123,7 +129,7 @@ g.gisenv get=MAPSET
 The variables are typically set in a shell, a script, or startup files.
 Several groups of GRASS-related environment variables exist:
 <ul>
-<li>runtime, session, and configuration variables,</li>
+<li>general runtime and configuration variables,</li>
 <li><a href="#list-of-selected-environment-variables-for-rendering">variables
 affecting <b>rendering</b></a>, and</li>
 <li><a href="#list-of-selected-internal-and-low-level-environment-variables">variables
@@ -318,7 +324,7 @@ intended for <b>internal or low-level control</b></a>.</li>
     path to bourne shell interpreter used to run shell scripts.</dd>
 
   <dt>GRASS_SIGSEGV_ON_ERROR</dt>
-  <dd>Raise SIGSEGV if an error occurs]<br>
+  <dd>Raise SIGSEGV if an error occurs.<br>
   This variable can be set for debugging purpose. The call
   of G_fatal_error() will end in a segmentation violation. GDB can be used
   to trace the source of the error.</dd>
@@ -650,16 +656,17 @@ g.gisenv unset="NPROCS"
   <dd>stores the GRASS session variables (not environment variables)</dd>
 
   <dt><code>$HOME/.grass8/bashrc</code></dt>
-  <dd>stores the environment variables (Bash only)</dd>
+  <dd>stores the environment variables and other shell definitions (Bash only)</dd>
 
   <dt><code>$HOME/.grass8/zshrc</code></dt>
-  <dd>stores the environment variables (Zsh only)</dd>
+  <dd>stores the environment variables and other shell definitions (Zsh only)</dd>
 
   <dt><code>$HOME/.grass8/cshrc</code></dt>
-  <dd>stores the environment variables (Csh and Tcsh only)</dd>
+  <dd>stores the shell definitions for the interactive shell (Csh and Tcsh only)</dd>
 
   <dt><code>$HOME/.grass8/env.bat</code></dt>
-  <dd>stores the environment variables (MS Windows only)</dd>
+  <dd>stores the environment variables as <code>export VARIABLE=value</code> lines
+    (MS Windows only)</dd>
 
   <dt><code>$HOME/.grass8/dblogin</code></dt>
   <dd>stores the DBMI passwords in this hidden file.
@@ -672,8 +679,9 @@ g.gisenv unset="NPROCS"
    See also GIS_ERROR_LOG variable.</dd>
 </dl>
 
-Note: On MS Windows, the files are stored in <code>%APPDATA%\GRASS8</code> instead
-of <code>$HOME/.grass8</code>.
+Note: The <code>$HOME/.grass8</code> directory is used on Linux and BSD. On macOS,
+these files are stored in <code>$HOME/Library/GRASS/GRASS8</code> and on
+MS Windows in <code>%APPDATA%\GRASS8</code>.
 
 <h2>See also</h2>
 
