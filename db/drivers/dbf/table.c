@@ -20,6 +20,7 @@
 #include <windows.h>
 #endif
 
+#include <limits.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -94,6 +95,25 @@ int find_table(char *table)
     return (-1);
 }
 
+/* Returns TRUE if all values of a numeric field are within the range of
+ * int. A value of 11 or fewer digits is converted to double exactly. */
+static int values_fit_int(DBFHandle dbf, int field)
+{
+    int nrows = DBFGetRecordCount(dbf);
+
+    for (int row = 0; row < nrows; row++) {
+        double value;
+
+        if (DBFIsAttributeNULL(dbf, row, field))
+            continue;
+        value = DBFReadDoubleAttribute(dbf, row, field);
+        if (value < INT_MIN || value > INT_MAX)
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
 int load_table_head(int t)
 {
     int i, ncol, dtype, type = 0, width, decimals;
@@ -137,7 +157,16 @@ int load_table_head(int t)
             type = DBF_INT;
             break;
         case FTDouble:
-            type = DBF_DOUBLE;
+            /* Shapelib reports numeric fields of width 10 or more as double
+             * because their values may not fit into int, but this driver
+             * writes integer columns with width 11, the width of the
+             * smallest 32-bit int including the sign. Read such a field as
+             * integer only if all its values fit, because other software
+             * may store larger values in the same width. */
+            if (decimals == 0 && width <= 11 && values_fit_int(dbf, i))
+                type = DBF_INT;
+            else
+                type = DBF_DOUBLE;
             break;
         case FTInvalid:
             G_warning("invalid/unsupported DBFFieldType");

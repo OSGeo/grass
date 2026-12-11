@@ -1,0 +1,119 @@
+# SPDX-FileCopyrightText: 2026 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+"""Tests of the DBF database driver"""
+
+import os
+import struct
+from io import StringIO
+from pathlib import Path
+
+import pytest
+
+import grass.script as gs
+from grass.tools import Tools
+
+
+@pytest.fixture(scope="module")
+def session(tmp_path_factory):
+    """A session which uses the DBF driver for attributes"""
+    project = tmp_path_factory.mktemp("dbf_driver") / "xy_test"
+    gs.create_project(project)
+    with gs.setup.init(project, env=os.environ.copy()) as session:
+        gs.run_command(
+            "db.connect",
+            driver="dbf",
+            database="$GISDBASE/$LOCATION_NAME/$MAPSET/dbf/",
+            env=session.env,
+        )
+        yield session
+
+
+@pytest.fixture(scope="module")
+def tools(session):
+    """Tools in the session which uses the DBF driver"""
+    with Tools(session=session) as tools:
+        yield tools
+
+
+def column_types(tools, table):
+    columns = tools.db_describe(table=table, format="json").json["columns"]
+    return {column["column"]: column["type"] for column in columns}
+
+
+def write_dbf(path, fields, records):
+    """Write a dBASE III file with numeric fields without decimals
+
+    Fields are (name, width) pairs. This stands for a file written by other
+    software than the driver.
+    """
+    header_length = 32 + 32 * len(fields) + 1
+    record_length = 1 + sum(width for _, width in fields)
+    header = struct.pack(
+        "<BBBBIHH20x", 3, 126, 1, 1, len(records), header_length, record_length
+    )
+    for name, width in fields:
+        header += struct.pack("<11sc4xBB14x", name.encode(), b"N", width, 0)
+    body = b"".join(
+        b" "
+        + b"".join(
+            str(value).rjust(width).encode()
+            for value, (_, width) in zip(record, fields, strict=True)
+        )
+        for record in records
+    )
+    path.write_bytes(header + b"\r" + body + b"\x1a")
+
+
+def test_integer_column_is_integer(tools):
+    """An integer column is read back as integer, not as double"""
+    tools.db_execute(sql="CREATE TABLE types (i integer, d double precision)")
+    assert column_types(tools, "types") == {
+        "i": "INTEGER",
+        "d": "DOUBLE PRECISION",
+    }
+
+
+def test_integer_limits(tools):
+    """The smallest and largest 32-bit values are read back unchanged"""
+    tools.db_execute(sql="CREATE TABLE limits (i integer)")
+    tools.db_execute(sql="INSERT INTO limits (i) VALUES (-2147483648)")
+    tools.db_execute(sql="INSERT INTO limits (i) VALUES (2147483647)")
+    result = tools.db_select(sql="SELECT i FROM limits", format="json").json
+    assert result["info"]["columns"][0]["sql_type"] == "INTEGER"
+    assert [record["i"] for record in result["records"]] == [
+        -2147483648,
+        2147483647,
+    ]
+
+
+def test_values_too_large_for_integer(session, tools):
+    """A wide field with a value which does not fit into int is double"""
+    env = gs.gisenv(env=session.env)
+    directory = Path(env["GISDBASE"], env["LOCATION_NAME"], env["MAPSET"], "dbf")
+    directory.mkdir(exist_ok=True)
+    write_dbf(
+        directory / "wide.dbf",
+        fields=[("n10", 10), ("n11", 11), ("small", 11)],
+        records=[(1, 1, 1), (9999999999, -9999999999, -2147483648)],
+    )
+    assert column_types(tools, "wide") == {
+        "n10": "DOUBLE PRECISION",
+        "n11": "DOUBLE PRECISION",
+        "small": "INTEGER",
+    }
+    records = tools.db_select(sql="SELECT * FROM wide", format="json").json["records"]
+    assert [tuple(record.values()) for record in records] == [
+        (1, 1, 1),
+        (9999999999, -9999999999, -2147483648),
+    ]
+
+
+def test_v_db_addtable(tools):
+    """A table can be added to a vector map, which checks the type of cat"""
+    tools.v_in_ascii(input=StringIO("1|1\n2|2\n"), output="points")
+    tools.v_db_addtable(map="points", columns="name varchar(40)")
+    assert column_types(tools, "points") == {
+        "cat": "INTEGER",
+        "name": "CHARACTER",
+    }
