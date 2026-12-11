@@ -4,9 +4,9 @@ This guide covers developer workflows for building GRASS with CMake:
 configuring and compiling, running GRASS directly from the build
 directory, recompiling only modified code, and compiling addons. For
 dependencies and general installation instructions, see
-[INSTALL.md](../../INSTALL.md). If you are coming from the Autotools
-build, see the [comparison table](#comparison-with-autotools) at the
-end.
+[INSTALL.md](https://github.com/OSGeo/grass/blob/main/INSTALL.md).
+If you are coming from the Autotools build, see the
+[comparison table](#comparison-with-autotools) at the end.
 
 ## Configuring
 
