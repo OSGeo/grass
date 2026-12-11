@@ -63,25 +63,25 @@ so more processes than metrics bring nothing.
 <div align="center" style="margin: 10px">
   <a href="v_geometry_benchmark_threads.png"><img src="v_geometry_benchmark_threads.png"
   width="681" height="393"
-  alt="Run time, speedup, and memory of v.geometry by number of processes. Five area metrics take 16 seconds with one process and 6.0 seconds with nprocs set to 8, which runs all five at the same time. Peak memory grows with the number of metrics, up to 607 MB for five." border="0"></a>
+  alt="Run time, speedup, and memory of v.geometry by number of processes. Five area metrics take 16 seconds with one process and 5.6 seconds with nprocs set to 8, which runs all five at the same time. Peak memory grows with the number of metrics, up to 608 MB for five." border="0"></a>
 </div>
 
 <p>
-<b>Several metrics are computed up to 2.7 times faster in parallel.</b>
+<b>Several metrics are computed up to 2.9 times faster in parallel.</b>
 <em>Run time, speedup, and peak memory for two area metrics
 (<code>area</code> and <code>perimeter</code>) and five (the same with
 <code>compactness</code>, <code>fractal_dimension</code>, and
-<code>bbox</code>) of a grid of 160,000 squares, and for five line
-metrics (<code>length</code>, <code>sinuosity</code>,
-<code>azimuth</code>, <code>start</code>, and <code>end</code>) of
-10,554 contour lines. Median of 3 runs on a node with 2&times; Intel
+<code>bbox</code>) of a grid of 160,000 squares, and for three line
+metrics (<code>length</code>, <code>sinuosity</code>, and
+<code>azimuth</code>) of 10,554 contour lines, each with its own
+category. Median of 3 runs on a node with 2&times; Intel
 Xeon Gold 6130 (32 cores), with the data on an SSD.</em>
 
 <p>
 The peak memory in the figure is that of the largest process, which is
 <em>v.geometry</em> itself collecting the results of all metrics. It
 grows with the number of processes, from 450 MB with one process to
-607 MB with 8 for five area metrics. Each <em>v.to.db</em> that runs at
+608 MB with 8 for five area metrics. Each <em>v.to.db</em> that runs at
 the same time needs its own memory, about 300 MB for the grid of 160,000
 squares, so five metrics in parallel need about 2 GB in total.
 

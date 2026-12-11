@@ -53,22 +53,22 @@ up to **nprocs** of them at the same time, so more processes than
 metrics bring nothing.
 
 ![Run time, speedup, and memory of v.geometry by number of processes. Five
-area metrics take 16 seconds with one process and 6.0 seconds with
+area metrics take 16 seconds with one process and 5.6 seconds with
 nprocs set to 8, which runs all five at the same time. Peak memory grows
-with the number of metrics, up to 607 MB for
+with the number of metrics, up to 608 MB for
 five.](v_geometry_benchmark_threads.png)
 
-**Several metrics are computed up to 2.7 times faster in parallel.**
+**Several metrics are computed up to 2.9 times faster in parallel.**
 *Run time, speedup, and peak memory for two area metrics (`area` and
 `perimeter`) and five (the same with `compactness`, `fractal_dimension`,
-and `bbox`) of a grid of 160,000 squares, and for five line metrics
-(`length`, `sinuosity`, `azimuth`, `start`, and `end`) of 10,554 contour
-lines. Median of 3 runs on a node with 2× Intel Xeon Gold 6130
+and `bbox`) of a grid of 160,000 squares, and for three line metrics
+(`length`, `sinuosity`, and `azimuth`) of 10,554 contour lines, each
+with its own category. Median of 3 runs on a node with 2× Intel Xeon Gold 6130
 (32 cores), with the data on an SSD.*
 
 The peak memory in the figure is that of the largest process, which is
 *v.geometry* itself collecting the results of all metrics. It grows with
-the number of processes, from 450 MB with one process to 607 MB with 8
+the number of processes, from 450 MB with one process to 608 MB with 8
 for five area metrics. Each *v.to.db* that runs at the same time needs
 its own memory, about 300 MB for the grid of 160,000 squares, so five
 metrics in parallel need about 2 GB in total.

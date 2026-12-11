@@ -1,7 +1,7 @@
 """Benchmarking of v.geometry with different numbers of processes
 
 Computes two and five area metrics of a grid of 400 by 400 squares, and
-five line metrics of 1 m contour lines of the elevation raster of the
+three line metrics of 1 m contour lines of the elevation raster of the
 North Carolina sample dataset (nc_spm_08_grass7) interpolated from 10 m
 to 3 m, with 1, 2, 4, and 8 processes (nprocs). v.geometry runs one
 v.to.db per metric, so it uses at most as many processes as there are
@@ -32,7 +32,8 @@ GRID_SIZE = 400  # squares in each direction
 RESOLUTION = 3  # meters
 CONTOUR_STEP = 1  # meters
 AREA_METRICS = ["area", "perimeter", "compactness", "fractal_dimension", "bbox"]
-LINE_METRICS = ["length", "sinuosity", "azimuth", "start", "end"]
+# start and end are left out: v.geometry merges them under the same keys.
+LINE_METRICS = ["length", "sinuosity", "azimuth"]
 GRID = "benchmark_v_geometry_grid"
 ELEVATION = "benchmark_v_geometry_elevation"
 CONTOURS = "benchmark_v_geometry_contours"
@@ -117,8 +118,8 @@ def main():
             metric=AREA_METRICS,
         ),
         benchmark(
-            "5 line metrics",
-            "5 line",
+            "3 line metrics",
+            "3 line",
             map=CONTOURS,
             type="line",
             metric=LINE_METRICS,
