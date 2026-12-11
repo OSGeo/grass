@@ -126,7 +126,9 @@ def test_read_plain_text_invalid_utf8(tmp_path):
     """Undecodable bytes are replaced instead of raising"""
     path = tmp_path / ".wxgui_history"
     path.write_bytes(b"g.region \xff\n")
-    assert history.read(path) == [{"command": "g.region �", "command_info": None}]
+    assert history.read(path) == [
+        {"command": "g.region \N{REPLACEMENT CHARACTER}", "command_info": None}
+    ]
 
 
 def test_read_plain_text_missing_file(tmp_path):
@@ -191,7 +193,9 @@ def test_read_json_invalid_utf8(tmp_path):
     """Undecodable bytes are replaced instead of raising"""
     path = tmp_path / ".wxgui_history.json"
     path.write_bytes(b'[{"command": "g.region \xff", "command_info": null}]')
-    assert history.read(path) == [{"command": "g.region �", "command_info": None}]
+    assert history.read(path) == [
+        {"command": "g.region \N{REPLACEMENT CHARACTER}", "command_info": None}
+    ]
 
 
 def test_read_json_missing_file(tmp_path):
