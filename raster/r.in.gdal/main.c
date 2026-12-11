@@ -1196,7 +1196,6 @@ static void ImportBand(GDALRasterBandH hBand, const char *output,
         Rast_set_cell_format(0);
         break;
 
-    case GDT_Int16:
     case GDT_UInt16:
         data_type = CELL_TYPE;
         eGDT = GDT_Int32;
@@ -1206,6 +1205,8 @@ static void ImportBand(GDALRasterBandH hBand, const char *output,
         /* TODO: complex */
 
     default:
+        /* Signed integers need 4 bytes because shorter cells have no sign
+           bit. */
         data_type = CELL_TYPE;
         eGDT = GDT_Int32;
         Rast_set_cell_format(3);
