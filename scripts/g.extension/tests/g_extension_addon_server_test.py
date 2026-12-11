@@ -56,6 +56,8 @@ def g_extension(session):
     spec.loader.exec_module(module)
     module.VERSION = VERSION.split(".")
     module.BUILD_PLATFORM = "x86_64-w64-mingw32"
+    # The tests may run with GRASS in a conda environment.
+    module.in_conda_environment = lambda: False
     return module
 
 
@@ -92,6 +94,21 @@ def server(request, tmp_path_factory):
         yield f"http://127.0.0.1:{httpd.server_address[1]}"
     httpd.shutdown()
     httpd.server_close()
+
+
+@pytest.mark.parametrize(
+    ("build_platform", "in_conda", "platform"),
+    [
+        ("x86_64-w64-mingw32", False, "osgeo4w-x86_64"),
+        ("amd64-windows10.0.20348", True, "conda-win-64"),
+        ("arm64-windows10.0.26100", True, "conda-win-arm64"),
+    ],
+)
+def test_platform(g_extension, monkeypatch, build_platform, in_conda, platform):
+    """The platform is named by the distribution and the CPU architecture"""
+    monkeypatch.setattr(g_extension, "BUILD_PLATFORM", build_platform)
+    monkeypatch.setattr(g_extension, "in_conda_environment", lambda: in_conda)
+    assert g_extension.windows_addons_platform() == platform
 
 
 @pytest.mark.parametrize(("base", "directory"), LAYOUTS.items())

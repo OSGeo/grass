@@ -132,7 +132,10 @@ On MS-Windows, <em>g.extension</em> downloads precompiled addon ZIPs from the
 GRASS project server (<code>https://grass.osgeo.org/addons/</code>) by default.
 The ZIPs for the GRASS version and the CPU architecture in use are taken from
 there, for example from
-<code>.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/</code>. The addon
+<code>.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/</code>. With GRASS
+from a conda package, the platform directory is <code>conda-win-64</code>
+instead of <code>osgeo4w-x86_64</code>, because compiled addons work only with
+the libraries they were compiled with. The addon
 listing (<code>g.extension -l</code>, <code>-c</code>, <code>-g</code>) comes
 from the general addon index of the server, which also includes addons which
 did not compile for MS-Windows, so an addon from the listing may fail to
