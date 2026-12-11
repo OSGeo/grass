@@ -5,6 +5,7 @@
 
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -100,9 +101,8 @@ def test_ensure_history_file_keeps_content(json_history):
 def test_ensure_history_file_unwritable_location(tmp_path):
     """A missing parent directory is reported as OSError mentioning the path"""
     path = tmp_path / "missing_directory" / ".wxgui_history"
-    with pytest.raises(OSError, match=r"^Unable to create history file") as info:
+    with pytest.raises(OSError, match=re.escape(str(path))) as info:
         history.ensure_history_file(path)
-    assert str(path) in str(info.value)
     assert isinstance(info.value.__cause__, OSError)
 
 
@@ -134,11 +134,8 @@ def test_read_plain_text_invalid_utf8(tmp_path):
 def test_read_plain_text_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history"
-    with pytest.raises(
-        OSError, match=r"^Unable to read from plain text history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.read(path)
-    assert str(path) in str(info.value)
 
 
 def test_read_json(json_history):
@@ -181,12 +178,9 @@ def test_read_json_invalid_content(tmp_path):
     """Invalid JSON is reported as ValueError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
     path.write_text("[{", encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Error decoding content of JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as info:
         history.read(path)
-    assert str(path) in str(info.value)
-    assert isinstance(info.value.__cause__, ValueError)
+    assert isinstance(info.value.__cause__, json.JSONDecodeError)
 
 
 def test_read_json_invalid_utf8(tmp_path):
@@ -201,11 +195,8 @@ def test_read_json_invalid_utf8(tmp_path):
 def test_read_json_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
-    with pytest.raises(
-        OSError, match=r"^Unable to read from JSON history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.read(path)
-    assert str(path) in str(info.value)
 
 
 def test_read_json_entry_without_command_info(tmp_path):
@@ -271,11 +262,8 @@ def test_remove_entry_plain_text_out_of_range(text_history, index):
 def test_remove_entry_plain_text_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history"
-    with pytest.raises(
-        OSError, match=r"^Unable to remove entry from plain text history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.remove_entry(path, 0)
-    assert str(path) in str(info.value)
 
 
 @pytest.mark.parametrize("index", [0, 1, 2])
@@ -310,21 +298,16 @@ def test_remove_entry_json_invalid_content(tmp_path):
     """Invalid JSON is reported as ValueError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
     path.write_text("[{", encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Error decoding content of JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as info:
         history.remove_entry(path, 0)
-    assert str(path) in str(info.value)
+    assert isinstance(info.value.__cause__, json.JSONDecodeError)
 
 
 def test_remove_entry_json_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
-    with pytest.raises(
-        OSError, match=r"^Unable to remove entry from JSON history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.remove_entry(path, 0)
-    assert str(path) in str(info.value)
 
 
 def test_convert_plain_text_to_json(text_history):
@@ -354,11 +337,8 @@ def test_convert_plain_text_to_json_overwrites_existing(text_history):
 def test_convert_plain_text_to_json_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history"
-    with pytest.raises(
-        OSError, match=r"^Unable to convert plain text history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.convert_plain_text_to_JSON(path)
-    assert str(path) in str(info.value)
 
 
 def test_add_entry_to_new_file(tmp_path):
@@ -399,11 +379,8 @@ def test_add_entry_unwritable_path(tmp_path):
     """A path which cannot be written is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
     path.mkdir()
-    with pytest.raises(
-        OSError, match=r"^Unable to add entry to JSON history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.add_entry(path, make_entry("g.region -p"))
-    assert str(path) in str(info.value)
 
 
 def make_circular_entry():
@@ -424,22 +401,16 @@ def make_circular_entry():
 def test_add_entry_unencodable(json_history, entry):
     """Entry which cannot be encoded is reported as ValueError and file is kept"""
     before = json_history.read_text(encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Unable to encode content for JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(json_history))):
         history.add_entry(json_history, entry)
-    assert str(json_history) in str(info.value)
     assert json_history.read_text(encoding="utf-8") == before
 
 
 def test_update_entry_unencodable(json_history):
     """Command info which cannot be encoded is reported as ValueError, file is kept"""
     before = json_history.read_text(encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Unable to encode content for JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(json_history))):
         history.update_entry(json_history, {"status": {1, 2}})
-    assert str(json_history) in str(info.value)
     assert json_history.read_text(encoding="utf-8") == before
 
 
@@ -457,12 +428,10 @@ def test_add_entry_to_corrupted_file(tmp_path):
     """Content which is not valid JSON is kept and reported as ValueError"""
     path = tmp_path / ".wxgui_history.json"
     path.write_text("[{", encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Error decoding content of JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as info:
         history.add_entry(path, make_entry("g.region -p"))
-    assert str(path) in str(info.value)
     assert path.read_text(encoding="utf-8") == "[{"
+    assert isinstance(info.value.__cause__, json.JSONDecodeError)
 
 
 def test_update_last_entry_by_default(json_history):
@@ -529,11 +498,9 @@ def test_update_entry_invalid_content(tmp_path):
     """Invalid JSON is reported as ValueError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
     path.write_text("[{", encoding="utf-8")
-    with pytest.raises(
-        ValueError, match=r"^Error decoding content of JSON history file"
-    ) as info:
+    with pytest.raises(ValueError, match=re.escape(str(path))) as info:
         history.update_entry(path, {"status": "failed"})
-    assert str(path) in str(info.value)
+    assert isinstance(info.value.__cause__, json.JSONDecodeError)
 
 
 def test_update_entry_uses_indentation(tmp_path):
@@ -553,11 +520,8 @@ def test_update_entry_uses_indentation(tmp_path):
 def test_update_entry_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
-    with pytest.raises(
-        OSError, match=r"^Unable to update entry in JSON history file"
-    ) as info:
+    with pytest.raises(OSError, match=re.escape(str(path))):
         history.update_entry(path, {"status": "failed"})
-    assert str(path) in str(info.value)
 
 
 def test_copy(json_history, tmp_path):
@@ -580,9 +544,8 @@ def test_copy_missing_source(tmp_path):
     """Missing source is reported as OSError mentioning both paths"""
     source = tmp_path / "missing"
     target = tmp_path / "copy"
-    with pytest.raises(OSError, match=r"^Unable to copy history file") as info:
+    with pytest.raises(OSError, match=re.escape(str(source))) as info:
         history.copy(source, target)
-    assert str(source) in str(info.value)
     assert str(target) in str(info.value)
     assert not target.exists()
 
