@@ -133,6 +133,26 @@ def test_style_callback_wins_over_named_options(simple_dataset):
         }
 
 
+def test_style_callback_may_return_none(simple_dataset):
+    """A feature for which style_callback returns None gets the named options"""
+    pytest.importorskip("ipyleaflet")
+
+    m = interactivemap.InteractiveMap(use_region=True, map_backend="ipyleaflet")
+    m.add_vector(
+        simple_dataset.vector_name,
+        opacity=0.4,
+        style_callback=lambda f: (
+            {"color": "red"} if f["properties"]["cat"] == 1 else None
+        ),
+    )
+    style_callback = ipyleaflet_layer(m).style_callback
+    assert style_callback({"properties": {"cat": 1}}) == {
+        "opacity": 0.4,
+        "color": "red",
+    }
+    assert style_callback({"properties": {"cat": 2}}) == {"opacity": 0.4}
+
+
 @pytest.mark.parametrize(
     ("with_style", "with_option", "with_callback", "expected"),
     [

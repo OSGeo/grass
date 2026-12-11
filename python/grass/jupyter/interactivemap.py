@@ -308,9 +308,11 @@ class Vector(Layer):
                     # The layer style overrides style_callback in ipyleaflet,
                     # so the named options go under the callback instead.
                     self._layer_kwargs["style"] = given_style
+                    # ipyleaflet accepts None from a callback as no style for
+                    # that feature, so None adds nothing to the named options.
                     self._layer_kwargs["style_callback"] = lambda feature: {
                         **style,
-                        **given(feature),
+                        **(given(feature) or {}),
                     }
             geo_json = ipyleaflet.GeoJSON(
                 data=data, name=self._title, **self._layer_kwargs
