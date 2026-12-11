@@ -25,7 +25,7 @@ function(build_module)
         SRC_REGEX
         RUNTIME_OUTPUT_DIR
         PACKAGE
-        HTML_FILE_NAME
+        DOC_FILE_NAME
     )
     set(multiValueArgs
         SOURCES
@@ -69,7 +69,6 @@ function(build_module)
     if(NOT G_SRC_DIR)
         set(G_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR})
     endif()
-    set(html_file "${G_SRC_DIR}/${G_NAME}.html")
 
     foreach(G_HEADER ${G_HEADERS})
         if(EXISTS "${G_SRC_DIR}/${G_HEADER}")
@@ -171,7 +170,7 @@ function(build_module)
         else()
             set_target_properties(${G_NAME} PROPERTIES FOLDER Binaries)
         endif()
-        set(default_html_file_name ${G_NAME})
+        set(default_doc_file_name ${G_NAME})
         set(PGM_NAME ${G_NAME})
         if(WIN32)
             set(PGM_NAME ${G_NAME}.exe)
@@ -202,8 +201,8 @@ function(build_module)
             "${OUTDIR}/${GRASS_INSTALL_INCLUDEDIR}/export/${G_NAME}_export.h"
         )
         # Default is to use library target name without grass_ prefix
-        string(REPLACE "grass_" "" default_html_file_name ${G_NAME})
-        set(PGM_NAME ${default_html_file_name})
+        string(REPLACE "grass_" "" default_doc_file_name ${G_NAME})
+        set(PGM_NAME ${default_doc_file_name})
 
         generate_export_header(
             ${G_NAME}
@@ -213,10 +212,10 @@ function(build_module)
         add_dependencies(${G_NAME} python_doc_utils)
     endif()
 
-    if(G_HTML_FILE_NAME)
-        set(HTML_FILE_NAME ${G_HTML_FILE_NAME})
+    if(G_DOC_FILE_NAME)
+        set(DOC_FILE_NAME ${G_DOC_FILE_NAME})
     else()
-        set(HTML_FILE_NAME ${default_html_file_name})
+        set(DOC_FILE_NAME ${default_doc_file_name})
     endif()
 
     get_property(MODULE_LIST GLOBAL PROPERTY MODULE_LIST)
@@ -296,35 +295,19 @@ function(build_module)
         endif()
     endforeach()
 
-    set(G_HTML_FILE_NAME "${HTML_FILE_NAME}.html")
-    set(html_file_search ${G_SRC_DIR}/${G_HTML_FILE_NAME})
-    if(NOT G_NO_DOCS AND NOT EXISTS ${html_file_search})
-        set(G_NO_DOCS YES)
-    endif()
-
-    if(WITH_DOCS AND NOT G_NO_DOCS)
-        set(html_file)
-        if(EXISTS ${html_file_search})
-            set(html_file ${html_file_search})
-        endif()
-
-        if(NOT html_file)
-            return()
-        endif()
-
-        get_filename_component(HTML_FILE_NAME ${html_file} NAME)
-        get_filename_component(PGM_SOURCE_DIR ${html_file} PATH)
-
-        string(REPLACE ".html" "" PGM_NAME "${HTML_FILE_NAME}")
-
+    if(
+        WITH_DOCS
+        AND NOT G_NO_DOCS
+        AND EXISTS "${G_SRC_DIR}/${DOC_FILE_NAME}.md"
+    )
         if(RUN_HTML_DESCR)
             set(HTML_DESCR "HTML_DESCR")
         endif()
 
         generate_docs(
-            ${PGM_NAME}
+            ${DOC_FILE_NAME}
             TARGET ${G_NAME}
-            SOURCEDIR ${PGM_SOURCE_DIR}
+            SOURCEDIR ${G_SRC_DIR}
             ${HTML_DESCR}
         )
     endif() # WITH_DOCS
