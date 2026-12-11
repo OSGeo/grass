@@ -33,6 +33,15 @@ and [Unsupported SQL](https://www.sqlite.org/omitted.html)).
 
 All SQL operators supported by SQLite.
 
+## Parallel processing
+
+SQLite lets only one process write to a database at a time. By default,
+each mapset has its own database, so run tools that write attribute data
+in parallel in separate mapsets, one per process, rather than several in
+one mapset. When several processes write to one database at the same
+time, updates can be lost with only a warning. See also [Performance and
+large data processing](performance_large_data.md).
+
 ## Browsing table data in DB
 
 A convenient SQLite front-end is
