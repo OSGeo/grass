@@ -172,7 +172,7 @@ else:
 import grass.script as gs
 from grass.script import task as gtask
 from grass.script.utils import try_rmdir
-from grass.app.runtime import RuntimePaths, find_conda_prefix
+from grass.app.runtime import RuntimePaths
 
 # temp dir
 REMOVE_TMPDIR = True
@@ -1660,6 +1660,14 @@ def get_addons_base_url_override():
     return value.rstrip("/")
 
 
+def in_conda_environment():
+    """Return True when the running Python is in a conda environment
+
+    GRASS from a conda package runs with the Python of its environment.
+    """
+    return Path(sys.prefix, "conda-meta").is_dir()
+
+
 def windows_addons_platform():
     """Return name of the platform the precompiled addons are taken for
 
@@ -1669,7 +1677,7 @@ def windows_addons_platform():
     (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
     """
     cpu = BUILD_PLATFORM.split("-")[0]
-    if find_conda_prefix(RuntimePaths().gisbase):
+    if in_conda_environment():
         # The build platform of MSVC builds starts with amd64, which conda
         # calls 64.
         conda_cpu = {"amd64": "64"}.get(cpu, cpu)

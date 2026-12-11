@@ -57,7 +57,7 @@ def g_extension(session):
     module.VERSION = VERSION.split(".")
     module.BUILD_PLATFORM = "x86_64-w64-mingw32"
     # The tests may run with GRASS in a conda environment.
-    module.find_conda_prefix = lambda install_path: None
+    module.in_conda_environment = lambda: False
     return module
 
 
@@ -104,16 +104,10 @@ def server(request, tmp_path_factory):
         ("arm64-windows10.0.26100", True, "conda-win-arm64"),
     ],
 )
-def test_platform(
-    g_extension, monkeypatch, tmp_path, build_platform, in_conda, platform
-):
+def test_platform(g_extension, monkeypatch, build_platform, in_conda, platform):
     """The platform is named by the distribution and the CPU architecture"""
     monkeypatch.setattr(g_extension, "BUILD_PLATFORM", build_platform)
-    monkeypatch.setattr(
-        g_extension,
-        "find_conda_prefix",
-        lambda install_path: tmp_path if in_conda else None,
-    )
+    monkeypatch.setattr(g_extension, "in_conda_environment", lambda: in_conda)
     assert g_extension.windows_addons_platform() == platform
 
 
