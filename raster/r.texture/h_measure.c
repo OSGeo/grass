@@ -356,7 +356,8 @@ float f9_entropy(struct matvec *mv)
 /* Difference Variance */
 float f10_dvar(struct matvec *mv)
 {
-    int i, tmp;
+    int i;
+    double range, tmp;
     float sum = 0, sum_sqr = 0, var = 0;
     float *P = mv->Pxpyd;
     int Ng = mv->Ng;
@@ -369,7 +370,10 @@ float f10_dvar(struct matvec *mv)
     }
     /* tmp = Ng * Ng; */
     if (Ng > 1) {
-        tmp = (tone[Ng - 1] - tone[0]) * (tone[Ng - 1] - tone[0]);
+        /* Use double because tmp * tmp overflows int for a tone range
+           above 215. */
+        range = tone[Ng - 1] - tone[0];
+        tmp = range * range;
         var = ((tmp * sum_sqr) - (sum * sum)) / (tmp * tmp);
     }
 
