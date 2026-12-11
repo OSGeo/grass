@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -854,96 +854,96 @@ msgstr ""
 msgid "Format specifier exceeds the buffer size (%d)"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:92 ../lib/gis/cmprbzip.c:172
+#: ../lib/gis/cmprbzip.c:101 ../lib/gis/cmprbzip.c:185
 msgid "GRASS needs to be compiled with BZIP2 for BZIP2 compression"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:99 ../lib/gis/cmprbzip.c:179 ../lib/gis/cmprlz4.c:84
-#: ../lib/gis/cmprlz4.c:150 ../lib/gis/cmprzlib.c:103 ../lib/gis/cmprzlib.c:181
-#: ../lib/gis/cmprzstd.c:113 ../lib/gis/cmprzstd.c:198
-#: ../lib/gis/compress.c:328
+#: ../lib/gis/cmprbzip.c:108 ../lib/gis/cmprbzip.c:192 ../lib/gis/cmprlz4.c:87
+#: ../lib/gis/cmprlz4.c:157 ../lib/gis/cmprzlib.c:106 ../lib/gis/cmprzlib.c:188
+#: ../lib/gis/cmprzstd.c:116 ../lib/gis/cmprzstd.c:205
+#: ../lib/gis/compress.c:333
 msgid "No source buffer"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:102 ../lib/gis/cmprbzip.c:182 ../lib/gis/cmprlz4.c:87
-#: ../lib/gis/cmprlz4.c:153 ../lib/gis/cmprzlib.c:106 ../lib/gis/cmprzlib.c:184
-#: ../lib/gis/cmprzstd.c:116 ../lib/gis/cmprzstd.c:201
+#: ../lib/gis/cmprbzip.c:111 ../lib/gis/cmprbzip.c:195 ../lib/gis/cmprlz4.c:90
+#: ../lib/gis/cmprlz4.c:160 ../lib/gis/cmprzlib.c:109 ../lib/gis/cmprzlib.c:191
+#: ../lib/gis/cmprzstd.c:119 ../lib/gis/cmprzstd.c:208
 msgid "No destination buffer"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:109 ../lib/gis/cmprbzip.c:189 ../lib/gis/cmprlz4.c:94
-#: ../lib/gis/cmprlz4.c:160 ../lib/gis/cmprzlib.c:113 ../lib/gis/cmprzlib.c:191
-#: ../lib/gis/cmprzstd.c:123 ../lib/gis/cmprzstd.c:208
-#: ../lib/gis/compress.c:330
+#: ../lib/gis/cmprbzip.c:118 ../lib/gis/cmprbzip.c:202 ../lib/gis/cmprlz4.c:97
+#: ../lib/gis/cmprlz4.c:167 ../lib/gis/cmprzlib.c:116 ../lib/gis/cmprzlib.c:198
+#: ../lib/gis/cmprzstd.c:126 ../lib/gis/cmprzstd.c:215
+#: ../lib/gis/compress.c:335
 #, c-format
 msgid "Invalid source buffer size %d"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:111 ../lib/gis/cmprbzip.c:191 ../lib/gis/cmprlz4.c:96
-#: ../lib/gis/cmprlz4.c:162 ../lib/gis/cmprzlib.c:115 ../lib/gis/cmprzlib.c:193
-#: ../lib/gis/cmprzstd.c:125 ../lib/gis/cmprzstd.c:210
-#: ../lib/gis/compress.c:252
+#: ../lib/gis/cmprbzip.c:120 ../lib/gis/cmprbzip.c:204 ../lib/gis/cmprlz4.c:99
+#: ../lib/gis/cmprlz4.c:169 ../lib/gis/cmprzlib.c:118 ../lib/gis/cmprzlib.c:200
+#: ../lib/gis/cmprzstd.c:128 ../lib/gis/cmprzstd.c:217
+#: ../lib/gis/compress.c:257
 #, c-format
 msgid "Invalid destination buffer size %d"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:138
+#: ../lib/gis/cmprbzip.c:147
 #, c-format
 msgid "BZIP2 version %s compression error %d"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:203
+#: ../lib/gis/cmprbzip.c:216
 #, c-format
 msgid "BZIP2 version %s decompression error %d"
 msgstr ""
 
-#: ../lib/gis/cmprbzip.c:214 ../lib/gis/cmprlz4.c:180 ../lib/gis/cmprzlib.c:216
-#: ../lib/gis/cmprzstd.c:232
+#: ../lib/gis/cmprbzip.c:227 ../lib/gis/cmprlz4.c:187 ../lib/gis/cmprzlib.c:223
+#: ../lib/gis/cmprzstd.c:239
 #, c-format
 msgid "Got uncompressed size %d, expected %d"
 msgstr ""
 
-#: ../lib/gis/cmprlz4.c:117
+#: ../lib/gis/cmprlz4.c:120
 msgid "LZ4 compression error"
 msgstr ""
 
-#: ../lib/gis/cmprlz4.c:171
+#: ../lib/gis/cmprlz4.c:178
 msgid "LZ4 decompression error"
 msgstr ""
 
-#: ../lib/gis/cmprzlib.c:147
+#: ../lib/gis/cmprzlib.c:150
 #, c-format
 msgid "ZLIB compression error %d: %s"
 msgstr ""
 
-#: ../lib/gis/cmprzlib.c:206
+#: ../lib/gis/cmprzlib.c:213
 #, c-format
 msgid "ZLIB decompression error %d: %s"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:78 ../lib/gis/cmprzstd.c:106 ../lib/gis/cmprzstd.c:191
+#: ../lib/gis/cmprzstd.c:81 ../lib/gis/cmprzstd.c:109 ../lib/gis/cmprzstd.c:198
 msgid "GRASS needs to be compiled with ZSTD for ZSTD compression"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:84
+#: ../lib/gis/cmprzstd.c:87
 #, c-format
 msgid "ZSTD compression bound error %d: %s"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:89
+#: ../lib/gis/cmprzstd.c:92
 msgid "ZSTD compression bound exceeds supported size"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:148 ../lib/gis/cmprzstd.c:218
+#: ../lib/gis/cmprzstd.c:151 ../lib/gis/cmprzstd.c:225
 #, c-format
 msgid "ZSTD compression error %d: %s"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:155
+#: ../lib/gis/cmprzstd.c:158
 msgid "ZSTD compressed size exceeds supported size"
 msgstr ""
 
-#: ../lib/gis/cmprzstd.c:223
+#: ../lib/gis/cmprzstd.c:230
 msgid "ZSTD uncompressed size exceeds supported size"
 msgstr ""
 
@@ -974,43 +974,43 @@ msgstr ""
 msgid "Unknown color format '%s'"
 msgstr ""
 
-#: ../lib/gis/compress.c:140 ../lib/gis/compress.c:202
-#: ../lib/gis/compress.c:219 ../lib/gis/compress.c:234
+#: ../lib/gis/compress.c:140 ../lib/gis/compress.c:207
+#: ../lib/gis/compress.c:224 ../lib/gis/compress.c:239
 msgid "Request for unsupported compressor"
 msgstr ""
 
-#: ../lib/gis/compress.c:250
+#: ../lib/gis/compress.c:255
 msgid "No destination buffer allocated"
 msgstr ""
 
-#: ../lib/gis/compress.c:257
+#: ../lib/gis/compress.c:262
 #, c-format
 msgid "Invalid read size %d"
 msgstr ""
 
-#: ../lib/gis/compress.c:277
+#: ../lib/gis/compress.c:282
 #, c-format
 msgid "Unable to read %d bytes: end of file"
 msgstr ""
 
-#: ../lib/gis/compress.c:279
+#: ../lib/gis/compress.c:284
 #, c-format
 msgid "Unable to read %d bytes: %s"
 msgstr ""
 
-#: ../lib/gis/compress.c:354 ../lib/gis/compress.c:378
-#: ../lib/gis/compress.c:417
+#: ../lib/gis/compress.c:359 ../lib/gis/compress.c:383
+#: ../lib/gis/compress.c:422
 msgid "Unable to write compression flag"
 msgstr ""
 
-#: ../lib/gis/compress.c:364 ../lib/gis/compress.c:388
-#: ../lib/gis/compress.c:432
+#: ../lib/gis/compress.c:369 ../lib/gis/compress.c:393
+#: ../lib/gis/compress.c:437
 #, c-format
 msgid "Unable to write %d bytes: nothing written"
 msgstr ""
 
-#: ../lib/gis/compress.c:367 ../lib/gis/compress.c:391
-#: ../lib/gis/compress.c:434
+#: ../lib/gis/compress.c:372 ../lib/gis/compress.c:396
+#: ../lib/gis/compress.c:439
 #, c-format
 msgid "Unable to write %d bytes: %s"
 msgstr ""
@@ -1150,11 +1150,15 @@ msgstr ""
 msgid "System not initialized. Programmer forgot to call G_gisinit()."
 msgstr ""
 
-#: ../lib/gis/home.c:37
+#: ../lib/gis/home.c:36
 msgid "Unable to determine user's home directory"
 msgstr ""
 
-#: ../lib/gis/home.c:130
+#: ../lib/gis/home.c:113
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr ""
+
+#: ../lib/gis/home.c:134
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1381,22 +1385,27 @@ msgstr ""
 msgid "This location has no description."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:30
+#: ../lib/gis/omp_threads.c:40
 msgid "Option is NULL."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:32
+#: ../lib/gis/omp_threads.c:42
 msgid "Option key is NULL."
 msgstr ""
 
-#: ../lib/gis/omp_threads.c:47
+#: ../lib/gis/omp_threads.c:53
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
+msgstr ""
+
+#: ../lib/gis/omp_threads.c:84
 #, c-format
 msgid "One thread is set up for parallel computing."
 msgid_plural "%d threads are set up for parallel computing."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../lib/gis/omp_threads.c:53
+#: ../lib/gis/omp_threads.c:90
 msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled. Only one thread will be used."
 msgstr ""
 
@@ -3698,7 +3707,7 @@ msgstr ""
 msgid "WARNING"
 msgstr ""
 
-#: ../lib/init/grass.py:140 ../lib/init/grass.py:2420
+#: ../lib/init/grass.py:140 ../lib/init/grass.py:2421
 msgid "Exiting..."
 msgstr ""
 
@@ -3822,7 +3831,7 @@ msgstr ""
 msgid "standard flags"
 msgstr ""
 
-#: ../lib/init/grass.py:341 ../lib/init/grass.py:1889
+#: ../lib/init/grass.py:341 ../lib/init/grass.py:1890
 msgid "deprecated, use --tmp-project instead"
 msgstr ""
 
@@ -3902,77 +3911,77 @@ msgid ""
 "Switching to text based interface mode."
 msgstr ""
 
-#: ../lib/init/grass.py:674 ../python/grass/app/cli.py:87
+#: ../lib/init/grass.py:675 ../python/grass/app/cli.py:87
 msgid "Error creating project: {}"
 msgstr ""
 
-#: ../lib/init/grass.py:701
+#: ../lib/init/grass.py:702
 #, python-brace-format
 msgid "Unable to create new project because the project <{location}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:707
+#: ../lib/init/grass.py:708
 #, python-brace-format
 msgid "Unable to create new project <{location}> because <{path}> is a file."
 msgstr ""
 
-#: ../lib/init/grass.py:711
+#: ../lib/init/grass.py:712
 #, python-brace-format
 msgid "Unable to create new project <{location}> because the directory <{path}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:716
+#: ../lib/init/grass.py:717
 #, python-brace-format
 msgid "Unable to create new project in the directory <{path}> for an unknown reason."
 msgstr ""
 
-#: ../lib/init/grass.py:798
+#: ../lib/init/grass.py:799
 msgid "Mapset <{}> already exists. Unable to create a new temporary mapset of that name."
 msgstr ""
 
-#: ../lib/init/grass.py:803
+#: ../lib/init/grass.py:804
 msgid "Mapset <{}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:811
+#: ../lib/init/grass.py:812
 msgid "A new mapset can be created using '-c' flag."
 msgstr ""
 
-#: ../lib/init/grass.py:813
+#: ../lib/init/grass.py:814
 msgid "Maybe you meant a different directory."
 msgstr ""
 
-#: ../lib/init/grass.py:841
+#: ../lib/init/grass.py:842
 msgid "Provide CRS to create a project"
 msgstr ""
 
-#: ../lib/init/grass.py:845
+#: ../lib/init/grass.py:846
 msgid "Creating new GRASS project <{}>..."
 msgstr ""
 
-#: ../lib/init/grass.py:856
+#: ../lib/init/grass.py:857
 #, python-brace-format
 msgid "Unable to create new mapset <{mapset}> because <{path}> is a file."
 msgstr ""
 
-#: ../lib/init/grass.py:865
+#: ../lib/init/grass.py:866
 msgid "The mapset <{}> is missing the WIND file (computational region). It will be fixed now. Note that this warning may become an error in future versions."
 msgstr ""
 
-#: ../lib/init/grass.py:875
+#: ../lib/init/grass.py:876
 #, python-brace-format
 msgid "No CRS is needed for creating mapset <{mapset}>, but <{geofile}> was provided as CRS. Did you mean to create a new project?"
 msgstr ""
 
-#: ../lib/init/grass.py:881
+#: ../lib/init/grass.py:882
 msgid "Creating new GRASS mapset <{}>..."
 msgstr ""
 
-#: ../lib/init/grass.py:905
+#: ../lib/init/grass.py:906
 msgid "GRASS database directory, project and mapset not set properly. Use GUI or command line to set them."
 msgstr ""
 
-#: ../lib/init/grass.py:965
+#: ../lib/init/grass.py:966
 #, python-brace-format
 msgid ""
 "Error reading data path information from g.gisenv.\n"
@@ -3983,164 +3992,164 @@ msgid ""
 "Check the <{file}> file."
 msgstr ""
 
-#: ../lib/init/grass.py:1253
+#: ../lib/init/grass.py:1254
 msgid "Building user fontcap..."
 msgstr ""
 
-#: ../lib/init/grass.py:1319
+#: ../lib/init/grass.py:1320
 msgid "The SHELL variable is not set"
 msgstr ""
 
-#: ../lib/init/grass.py:1336
+#: ../lib/init/grass.py:1337
 #, python-brace-format
 msgid "Unsupported shell <{sh}>: {env_file}"
 msgstr ""
 
-#: ../lib/init/grass.py:1353
+#: ../lib/init/grass.py:1354
 #, python-format
 msgid "Executing <%s> ..."
 msgstr ""
 
-#: ../lib/init/grass.py:1377
+#: ../lib/init/grass.py:1378
 #, python-brace-format
 msgid ""
 "Execution of <{cmd}> failed:\n"
 "{error}"
 msgstr ""
 
-#: ../lib/init/grass.py:1390
+#: ../lib/init/grass.py:1391
 #, python-format
 msgid "Execution of <%s> finished."
 msgstr ""
 
-#: ../lib/init/grass.py:1432
+#: ../lib/init/grass.py:1433
 #, python-brace-format
 msgid "Unable to close GUI. {0}"
 msgstr ""
 
-#: ../lib/init/grass.py:1451
+#: ../lib/init/grass.py:1452
 #, python-format
 msgid "Welcome to GRASS %s"
 msgstr ""
 
-#: ../lib/init/grass.py:1477
+#: ../lib/init/grass.py:1478
 msgid "GRASS homepage:"
 msgstr ""
 
 #. GTC Running through: SHELL NAME
-#: ../lib/init/grass.py:1479
+#: ../lib/init/grass.py:1480
 msgid "This version running through:"
 msgstr ""
 
-#: ../lib/init/grass.py:1482
+#: ../lib/init/grass.py:1483
 msgid "Help is available with the command:"
 msgstr ""
 
-#: ../lib/init/grass.py:1483
+#: ../lib/init/grass.py:1484
 msgid "See the licence terms with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1484
+#: ../lib/init/grass.py:1485
 msgid "See citation options with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1489
+#: ../lib/init/grass.py:1490
 msgid "If required, restart the GUI with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1491
+#: ../lib/init/grass.py:1492
 msgid "Start the GUI with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1493
+#: ../lib/init/grass.py:1494
 msgid "When ready to quit enter:"
 msgstr ""
 
-#: ../lib/init/grass.py:1675
+#: ../lib/init/grass.py:1676
 msgid "2D and 3D raster masks present"
 msgstr ""
 
-#: ../lib/init/grass.py:1676
+#: ../lib/init/grass.py:1677
 msgid "Raster mask present"
 msgstr ""
 
-#: ../lib/init/grass.py:1677
+#: ../lib/init/grass.py:1678
 msgid "3D raster mask present"
 msgstr ""
 
-#: ../lib/init/grass.py:1722
+#: ../lib/init/grass.py:1723
 msgid "Done."
 msgstr ""
 
-#: ../lib/init/grass.py:1724
+#: ../lib/init/grass.py:1725
 msgid "Goodbye from GRASS"
 msgstr ""
 
-#: ../lib/init/grass.py:1809
+#: ../lib/init/grass.py:1810
 #, python-format
 msgid "Parameter <%s> not supported"
 msgstr ""
 
-#: ../lib/init/grass.py:1858
+#: ../lib/init/grass.py:1859
 #, python-format
 msgid "use mapset %(metavar)s"
 msgstr ""
 
-#: ../lib/init/grass.py:1864
+#: ../lib/init/grass.py:1865
 #, python-format
 msgid "use temporary mapset in project %(metavar)s"
 msgstr ""
 
-#: ../lib/init/grass.py:1872
+#: ../lib/init/grass.py:1873
 msgid "path to mapset (or project if creating one)"
 msgstr ""
 
-#: ../lib/init/grass.py:1875
+#: ../lib/init/grass.py:1876
 msgid "use temporary mapset"
 msgstr ""
 
-#: ../lib/init/grass.py:1882
+#: ../lib/init/grass.py:1883
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
-#: ../lib/init/grass.py:1896 ../python/grass/app/cli.py:122
+#: ../lib/init/grass.py:1897 ../python/grass/app/cli.py:122
 msgid "mapset locking timeout in seconds"
 msgstr ""
 
-#: ../lib/init/grass.py:1902 ../python/grass/app/cli.py:128
+#: ../lib/init/grass.py:1903 ../python/grass/app/cli.py:128
 msgid "remove lock if present"
 msgstr ""
 
-#: ../lib/init/grass.py:1916
+#: ../lib/init/grass.py:1917
 msgid "Option --tmp-location is deprecated, use --tmp-project instead\n"
 msgstr ""
 
-#: ../lib/init/grass.py:1961
+#: ../lib/init/grass.py:1962
 msgid "execute module or script (followed by executable with arguments)"
 msgstr ""
 
-#: ../lib/init/grass.py:2023
+#: ../lib/init/grass.py:2024
 msgid "Flag -e requires also flag -c"
 msgstr ""
 
-#: ../lib/init/grass.py:2025
+#: ../lib/init/grass.py:2026
 msgid "Flag -c requires name of project or mapset"
 msgstr ""
 
-#: ../lib/init/grass.py:2028
+#: ../lib/init/grass.py:2029
 msgid "Either --tmp-project or --tmp-mapset can be used, not both"
 msgstr ""
 
-#: ../lib/init/grass.py:2035
+#: ../lib/init/grass.py:2036
 msgid "Coordinate reference system argument (e.g. EPSG) is needed for --tmp-project"
 msgstr ""
 
-#: ../lib/init/grass.py:2042
+#: ../lib/init/grass.py:2043
 msgid "Only one argument (e.g. EPSG) is needed for --tmp-project, mapset name <{}> provided"
 msgstr ""
 
-#: ../lib/init/grass.py:2262
+#: ../lib/init/grass.py:2263
 #, python-brace-format
 msgid ""
 "Unable to start GRASS. You have the choice to:\n"
@@ -4157,31 +4166,31 @@ msgid ""
 "See also: https://grass.osgeo.org/{cmd_name}/manuals/helptext.html"
 msgstr ""
 
-#: ../lib/init/grass.py:2283
+#: ../lib/init/grass.py:2284
 msgid "Starting GRASS..."
 msgstr ""
 
-#: ../lib/init/grass.py:2301
+#: ../lib/init/grass.py:2302
 #, python-brace-format
 msgid ""
 "Neither an interactive terminal nor a graphical user interface is available.\n"
 "Run {cmd_name} from a terminal, use --exec to run a command, or use --text to read commands from standard input."
 msgstr ""
 
-#: ../lib/init/grass.py:2345
+#: ../lib/init/grass.py:2346
 msgid "Failed to start GRASS, grassdata directory cannot be found or created."
 msgstr ""
 
-#: ../lib/init/grass.py:2352
+#: ../lib/init/grass.py:2353
 msgid "Failed to start GRASS, no default project to copy in the installation or copying failed."
 msgstr ""
 
-#: ../lib/init/grass.py:2457
+#: ../lib/init/grass.py:2458
 #, python-format
 msgid "Launching <%s> GUI in the background, please wait..."
 msgstr ""
 
-#: ../lib/init/grass.py:2495
+#: ../lib/init/grass.py:2496
 #, python-format
 msgid "Failed to start shell '%s'"
 msgstr ""
@@ -4423,13 +4432,13 @@ msgstr ""
 msgid "Need at least 2 keyframes for interpolation"
 msgstr ""
 
-#: ../lib/ogsf/gk2.c:212 ../lib/ogsf/gsd_img_ppm.c:51
+#: ../lib/ogsf/gk2.c:210 ../lib/ogsf/gsd_img_ppm.c:51
 #: ../lib/ogsf/gsd_img_ppm.c:96 ../lib/ogsf/gsd_img_tif.c:65
 #, c-format
 msgid "Unable to open file <%s> for writing"
 msgstr ""
 
-#: ../lib/ogsf/gk2.c:270 ../lib/ogsf/gk2.c:283
+#: ../lib/ogsf/gk2.c:264 ../lib/ogsf/gk2.c:277
 msgid "Check no. of frames requested and keyframes marked"
 msgstr ""
 
@@ -6884,7 +6893,7 @@ msgstr ""
 msgid "Building topology from PostGIS topology schema <%s>..."
 msgstr ""
 
-#: ../lib/vector/Vlib/build_pg.c:218 ../lib/vector/Vlib/open_pg.c:1525
+#: ../lib/vector/Vlib/build_pg.c:218 ../lib/vector/Vlib/open_pg.c:1530
 #, c-format
 msgid "Inconsistency in topology: number of nodes %d (should be %d)"
 msgstr ""
@@ -6909,7 +6918,7 @@ msgstr ""
 msgid "Updating TopoGeometry data..."
 msgstr ""
 
-#: ../lib/vector/Vlib/build_pg.c:431 ../lib/vector/Vlib/open.c:1374
+#: ../lib/vector/Vlib/build_pg.c:431 ../lib/vector/Vlib/open.c:1377
 #: ../lib/vector/Vlib/write_pg.c:629 ../lib/vector/Vlib/write_pg.c:897
 msgid "Unable to open PG file"
 msgstr ""
@@ -7590,8 +7599,8 @@ msgstr ""
 msgid "Unable to open directory '%s'"
 msgstr ""
 
-#: ../lib/vector/Vlib/map.c:491 ../lib/vector/Vlib/open.c:1482
-#: ../lib/vector/Vlib/open.c:1488
+#: ../lib/vector/Vlib/map.c:491 ../lib/vector/Vlib/open.c:1485
+#: ../lib/vector/Vlib/open.c:1491
 #, c-format
 msgid "Filepath '%s/%s' exceeds max length"
 msgstr ""
@@ -7881,11 +7890,11 @@ msgstr ""
 msgid "Size of 'coor' file differs from value saved in sidx file"
 msgstr ""
 
-#: ../lib/vector/Vlib/open.c:1335
+#: ../lib/vector/Vlib/open.c:1338
 msgid "Unable to open OGR file"
 msgstr ""
 
-#: ../lib/vector/Vlib/open.c:1362
+#: ../lib/vector/Vlib/open.c:1365
 msgid "OGR output also detected, using OGR"
 msgstr ""
 
@@ -8037,62 +8046,62 @@ msgstr ""
 msgid "Empty bounding box"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:793
+#: ../lib/vector/Vlib/open_pg.c:797
 #, c-format
 msgid "Inconsistency in topology: unable to read node %d"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:860
+#: ../lib/vector/Vlib/open_pg.c:864
 #, c-format
 msgid "Inconsistency in topology: node %d - unexpected feature type %d"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1033
+#: ../lib/vector/Vlib/open_pg.c:1037
 #, c-format
 msgid "Area %d without boundary detected"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1092
+#: ../lib/vector/Vlib/open_pg.c:1096
 #, c-format
 msgid "Isle %d without boundary detected"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1159
+#: ../lib/vector/Vlib/open_pg.c:1163
 msgid "Unable to get map bounding box from topology"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1166
+#: ../lib/vector/Vlib/open_pg.c:1170
 #, c-format
 msgid ""
 "Unable to parse map bounding box:\n"
 "%s"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1190
+#: ../lib/vector/Vlib/open_pg.c:1195
 #, c-format
 msgid "Different number of nodes detected (%d, %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1217 ../lib/vector/Vlib/open_pg.c:1240
+#: ../lib/vector/Vlib/open_pg.c:1222 ../lib/vector/Vlib/open_pg.c:1245
 #, c-format
 msgid "Different number of areas detected (%d, %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1415
+#: ../lib/vector/Vlib/open_pg.c:1420
 msgid "To be implemented: isles not attached in Topo-Geo-only mode"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1617
+#: ../lib/vector/Vlib/open_pg.c:1622
 #, c-format
 msgid "Inconsistency in topology: number of points %d (should be %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1670
+#: ../lib/vector/Vlib/open_pg.c:1675
 #, c-format
 msgid "Inconsistency in topology: number of lines %d (should be %d)"
 msgstr ""
 
-#: ../lib/vector/Vlib/open_pg.c:1728
+#: ../lib/vector/Vlib/open_pg.c:1733
 #, c-format
 msgid "Inconsistency in topology: number of centroids %d (should be %d)"
 msgstr ""
@@ -9052,37 +9061,37 @@ msgstr ""
 msgid "Error creating mapset: {}"
 msgstr ""
 
-#: ../python/grass/app/data.py:236
+#: ../python/grass/app/data.py:239
 #, python-brace-format
 msgid "Mapset <{mapset}> locked (attempt {try_number}), but will retry in {sleep_time:.2f} seconds..."
 msgstr ""
 
-#: ../python/grass/app/data.py:293
+#: ../python/grass/app/data.py:296
 msgid "Path '{}' doesn't exist"
 msgstr ""
 
-#: ../python/grass/app/data.py:295
+#: ../python/grass/app/data.py:298
 msgid "Path '{}' not accessible."
 msgstr ""
 
-#: ../python/grass/app/data.py:301
+#: ../python/grass/app/data.py:304
 msgid "You are not the owner of '{}'."
 msgstr ""
 
-#: ../python/grass/app/data.py:316
+#: ../python/grass/app/data.py:319
 #, python-brace-format
 msgid "File {file} owned by {user} found."
 msgstr ""
 
-#: ../python/grass/app/data.py:321
+#: ../python/grass/app/data.py:324
 msgid "On the command line, you can force GRASS to start by using the -f flag."
 msgstr ""
 
-#: ../python/grass/app/data.py:324
+#: ../python/grass/app/data.py:327
 msgid "In Python, you can start a session with force_unlock=True."
 msgstr ""
 
-#: ../python/grass/app/data.py:327
+#: ../python/grass/app/data.py:330
 #, python-brace-format
 msgid ""
 "Selected mapset is currently being used by another GRASS session. {lock_info} Concurrent access to a mapset is not allowed. However, you can either use another mapset within the same project or remove the lock if you are sure that no other session is active.\n"
@@ -9091,12 +9100,12 @@ msgid ""
 "Make sure you have sufficient access permissions to remove the lock file. You may want to use a process manager to check that no other process is using the mapset."
 msgstr ""
 
-#: ../python/grass/app/data.py:344
+#: ../python/grass/app/data.py:347
 #, python-brace-format
 msgid "Removing lock in the selected mapset: {lock_info}"
 msgstr ""
 
-#: ../python/grass/app/data.py:351
+#: ../python/grass/app/data.py:354
 #, python-brace-format
 msgid ""
 "Unable to properly access lock file '{name}' or run the lock program.\n"
@@ -9411,7 +9420,7 @@ msgstr ""
 msgid "Encountered error while running m.proj: {}"
 msgstr ""
 
-#: ../python/grass/jupyter/utils.py:488
+#: ../python/grass/jupyter/utils.py:485
 msgid "filename must end in '.gif'"
 msgstr ""
 
@@ -9427,47 +9436,37 @@ msgstr ""
 msgid "Map <{}> not found in current mapset"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:491
+#: ../python/grass/pygrass/modules/grid/grid.py:494
 msgid "Parameter patch_backend must be 'r.patch' or 'RasterRow'"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:495
+#: ../python/grass/pygrass/modules/grid/grid.py:498
 msgid "Patching backend 'r.patch' doesn't work for overlap > 0"
 msgstr ""
 
-#: ../python/grass/pygrass/modules/grid/grid.py:691
+#: ../python/grass/pygrass/modules/grid/grid.py:690
 msgid "Execution of subprocesses was not successful"
 msgstr ""
 
-#: ../python/grass/pygrass/raster/__init__.py:196
+#: ../python/grass/pygrass/raster/__init__.py:195
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr ""
 
-#: ../python/grass/pygrass/raster/__init__.py:209
-#, python-brace-format
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr ""
-
-#: ../python/grass/pygrass/raster/__init__.py:213
+#: ../python/grass/pygrass/raster/__init__.py:207
 msgid "Raster type not defined"
 msgstr ""
 
-#: ../python/grass/pygrass/raster/__init__.py:317
+#: ../python/grass/pygrass/raster/__init__.py:311
 #, python-brace-format
 msgid "Mode type: {0} not supported ('r', 'w','rw')"
 msgstr ""
 
-#: ../python/grass/pygrass/raster/__init__.py:337
+#: ../python/grass/pygrass/raster/__init__.py:331
 #, python-format
 msgid "Index out of range: %r."
 msgstr ""
 
-#: ../python/grass/pygrass/raster/__init__.py:522
-#, python-brace-format
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr ""
-
-#: ../python/grass/pygrass/raster/__init__.py:552
+#: ../python/grass/pygrass/raster/__init__.py:547
 #, python-brace-format
 msgid "Raster map <{0}> does not exist"
 msgstr ""
@@ -9492,6 +9491,11 @@ msgstr ""
 #: ../python/grass/pygrass/vector/abstract.py:111
 #, python-brace-format
 msgid "Map name {0} not valid"
+msgstr ""
+
+#: ../python/grass/pygrass/raster/abstract.py:442
+#, python-brace-format
+msgid "Raster map <{0}> already exists and will be not overwritten"
 msgstr ""
 
 #: ../python/grass/pygrass/raster/category.py:71
@@ -9603,21 +9607,21 @@ msgstr ""
 msgid "Unable to list mapsets"
 msgstr ""
 
-#: ../python/grass/script/core.py:2325
+#: ../python/grass/script/core.py:2340
 #, python-brace-format
 msgid "Debug level {0}"
 msgstr ""
 
-#: ../python/grass/script/core.py:2332
+#: ../python/grass/script/core.py:2347
 msgid "WARNING: Ignoring unsupported debug level (must be >=0 and <=5): {}\n"
 msgstr ""
 
-#: ../python/grass/script/core.py:2355
+#: ../python/grass/script/core.py:2370
 #, python-format
 msgid "Illegal filename <%s>. Cannot be 'NULL' or start with '.'."
 msgstr ""
 
-#: ../python/grass/script/core.py:2362
+#: ../python/grass/script/core.py:2377
 #, python-format
 msgid "Illegal filename <%(s)s>. <%(il)s> not allowed.\n"
 msgstr ""
@@ -9846,7 +9850,7 @@ msgid "Unknown temporal type \"%s\""
 msgstr ""
 
 #: ../python/grass/temporal/abstract_space_time_dataset.py:342
-#: ../python/grass/temporal/abstract_space_time_dataset.py:1161
+#: ../python/grass/temporal/abstract_space_time_dataset.py:1166
 #, python-format
 msgid "Wrong granularity: \"%s\""
 msgstr ""
@@ -9861,151 +9865,151 @@ msgstr ""
 msgid "Created register table <%s> for space time %s  dataset <%s>"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:760
-#: ../python/grass/temporal/abstract_space_time_dataset.py:1020
+#: ../python/grass/temporal/abstract_space_time_dataset.py:763
+#: ../python/grass/temporal/abstract_space_time_dataset.py:1025
 msgid "The space time datasets must be of the same temporal type"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:766
-#: ../python/grass/temporal/abstract_space_time_dataset.py:1026
+#: ../python/grass/temporal/abstract_space_time_dataset.py:769
+#: ../python/grass/temporal/abstract_space_time_dataset.py:1031
 msgid "The temporal map type of the sample dataset must be interval"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:1769
+#: ../python/grass/temporal/abstract_space_time_dataset.py:1774
 msgid "Invalid spatial relation <{}> requested. Only values 'overlaps', 'is_contained', and 'contains' are allowed."
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:1937
+#: ../python/grass/temporal/abstract_space_time_dataset.py:1942
 msgid "Unable to get map ids from register table <{}>"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2050
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2055
 #, python-format
 msgid "Unable to shift dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2059
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2064
 #: ../python/grass/temporal/datetime_math.py:444
 #, python-format
 msgid "Wrong granularity format: %s"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2226
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2231
 #, python-format
 msgid "Unable to snap dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2333
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2338
 #, python-format
 msgid "Unable to rename dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2345
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2350
 msgid "Renaming of space time datasets is not supported for PostgreSQL."
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2415
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2420
 #, python-format
 msgid "Delete space time %s  dataset <%s> from temporal database"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2422
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2427
 #, python-format
 msgid "Unable to delete dataset <%(ds)s> of type %(type)s from the temporal database. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2438
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2443
 #, python-format
 msgid "Drop map register table: %s"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2496
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2501
 msgid "Error in register table request"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2531
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2536
 #, python-format
 msgid "Unable to register map in dataset <%(ds)s> of type %(type)s. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2544
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2549
 msgid "Only a map that was inserted in the temporal database can be registered in a space time dataset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2577
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2582
 #, python-format
 msgid "Map <%(id)s> with layer %(l)s has invalid time"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2581
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2586
 #, python-format
 msgid "Map <%s> has invalid time"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2600
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2605
 #, python-format
 msgid "Temporal type of space time dataset <%(id)s> and map <%(map)s> with layer %(l)s are different"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2613
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2618
 #, python-format
 msgid "Temporal type of space time dataset <%(id)s> and map <%(map)s> are different"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2634
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2639
 #, python-format
 msgid "Set temporal unit for space time %s dataset <%s> to %s"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2645
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2650
 #, python-format
 msgid "Relative time units of space time dataset <%(id)s> and map <%(map)s> with layer %(l)s are different"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2658
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2663
 #, python-format
 msgid "Relative time units of space time dataset <%(id)s> and map <%(map)s> are different"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2667
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2672
 msgid "Maps can only registered in a database in the current mapset"
-msgstr ""
-
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2674
-#, python-format
-msgid "Map <%(map)s> with layer %(l)s is already registered."
 msgstr ""
 
 #: ../python/grass/temporal/abstract_space_time_dataset.py:2679
 #, python-format
+msgid "Map <%(map)s> with layer %(l)s is already registered."
+msgstr ""
+
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2684
+#, python-format
 msgid "Map <%s> is already registered."
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2732
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2737
 msgid "Maps can only unregistered in a database in the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2744
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2749
 #, python-format
 msgid "Map <%(map)s> with layer %(l)s is not registered in space time dataset <%(base)s>"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2757
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2762
 #, python-format
 msgid "Map <%(map)s> is not registered in space time dataset <%(base)s>"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2812
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2817
 #, python-format
 msgid "Unable to update dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2822
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2827
 #, python-format
 msgid "Update metadata, spatial and temporal extent from all registered maps of <%s>"
 msgstr ""
 
-#: ../python/grass/temporal/abstract_space_time_dataset.py:2840
+#: ../python/grass/temporal/abstract_space_time_dataset.py:2845
 #, python-brace-format
 msgid "The temporal framework requires SQLite 3.33 or later to update a space time dataset, but the Python sqlite3 module uses SQLite {version}. Please update SQLite or switch the temporal database to the PostgreSQL backend with t.connect."
 msgstr ""
@@ -10084,28 +10088,28 @@ msgid ""
 "But database file does not exist."
 msgstr ""
 
-#: ../python/grass/temporal/core.py:730
+#: ../python/grass/temporal/core.py:563
 msgid "Unable to initialize the temporal DBMI interface. Please use t.connect to specify the driver and the database string"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:788
+#: ../python/grass/temporal/core.py:782
 msgid ""
 "Run t.upgrade command to upgrade your temporal database.\n"
 "Consider creating a backup of your temporal database to avoid losing data in case something goes wrong.\n"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:794
+#: ../python/grass/temporal/core.py:788
 msgid "You need to export it by restoring the GRASS version used for creating this DB.Notes: Use t.rast.export and t.vect.export to make a backup of your existing space time datasets. To save the timestamps of your existing maps and space time datasets, use t.rast.list, t.vect.list and t.rast3d.list. You can register the existing time stamped maps easily if you export columns=id,start_time,end_time into text files and use t.register to register them again in new created space time datasets (t.create). After the backup remove the existing temporal database, a new one will be created automatically.\n"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:821 ../python/grass/temporal/core.py:1038
+#: ../python/grass/temporal/core.py:815 ../python/grass/temporal/core.py:1032
 #, python-format
 msgid ""
 "Unable to receive temporal database metadata.\n"
 "Current temporal database info:%(info)s"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:832
+#: ../python/grass/temporal/core.py:826
 #, python-format
 msgid ""
 "Unsupported temporal database: version mismatch.\n"
@@ -10114,7 +10118,7 @@ msgid ""
 "Current temporal database info:%(info)s"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:851
+#: ../python/grass/temporal/core.py:845
 #, python-brace-format
 msgid ""
 "Temporal database version mismatch detected.\n"
@@ -10123,17 +10127,17 @@ msgid ""
 "Current temporal database info: {info}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:868
+#: ../python/grass/temporal/core.py:862
 #, python-brace-format
 msgid "The format of your actual temporal database is not supported any more. {m}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:950
+#: ../python/grass/temporal/core.py:944
 #, python-format
 msgid "Creating temporal database: %s"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:960
+#: ../python/grass/temporal/core.py:954
 #, python-format
 msgid ""
 "Unable to create SQLite temporal database\n"
@@ -10141,56 +10145,56 @@ msgid ""
 "Please use t.connect to set a read- and writable temporal database path"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1050
+#: ../python/grass/temporal/core.py:1044
 msgid "Temporal database is up-to-date. Operation canceled"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1062
+#: ../python/grass/temporal/core.py:1056
 #, python-format
 msgid "Unsupported TGIS DB upgrade scenario: from version %s to %s"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1069
+#: ../python/grass/temporal/core.py:1063
 #, python-format
 msgid "Upgrading temporal database <%s> from version %s to %s..."
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1218
+#: ../python/grass/temporal/core.py:1212
 #, python-brace-format
 msgid "Unable to mogrify sql statement. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1244
+#: ../python/grass/temporal/core.py:1238
 #, python-brace-format
 msgid "Unable to check table. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1264
+#: ../python/grass/temporal/core.py:1258
 #, python-brace-format
 msgid "Unable to execute sql statement. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1278
+#: ../python/grass/temporal/core.py:1272
 #, python-brace-format
 msgid "Unable to fetch one. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1292
+#: ../python/grass/temporal/core.py:1286
 #, python-brace-format
 msgid "Unable to fetch all. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1313
+#: ../python/grass/temporal/core.py:1307
 #, python-brace-format
 msgid "Unable to execute transaction. {reason}"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1322
+#: ../python/grass/temporal/core.py:1316
 #, python-brace-format
 msgid "You have no permission to access mapset <{mapset}>, or mapset <{mapset}> has no temporal database. Accessible mapsets are: <{mapsets}>"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1431
+#: ../python/grass/temporal/core.py:1425
 #, python-format
 msgid ""
 "Unable to connect to %(db)s database: %(string)s\n"
@@ -10198,14 +10202,14 @@ msgid ""
 "Please use t.connect to set a read- and writable temporal database backend"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1614
+#: ../python/grass/temporal/core.py:1612
 #, python-format
 msgid ""
 "Unable to execute :\n"
 " %(sql)s"
 msgstr ""
 
-#: ../python/grass/temporal/core.py:1653
+#: ../python/grass/temporal/core.py:1651
 #, python-format
 msgid ""
 "Unable to execute transaction:\n"
@@ -10235,49 +10239,50 @@ msgstr ""
 msgid "Unable to parse time string: %s"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:156
+#: ../python/grass/temporal/extract.py:155
 msgid "You need to specify the base name of new created maps"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:186
+#: ../python/grass/temporal/extract.py:185
 #: ../python/grass/temporal/list_stds.py:516
 #, python-brace-format
 msgid "Nothing found in the database for space time dataset <{name}> (type: {element_type}): {detail}"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:193
+#: ../python/grass/temporal/extract.py:192
 #: ../python/grass/temporal/list_stds.py:523
 msgid "Dataset is empty or where clause is too constrained or incorrect"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:197
+#: ../python/grass/temporal/extract.py:196
 #: ../python/grass/temporal/list_stds.py:527
 msgid "Dataset is empty"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:256
-#: ../python/grass/temporal/mapcalc.py:283
+#: ../python/grass/temporal/extract.py:255
+#: ../python/grass/temporal/mapcalc.py:280
 #: ../python/grass/temporal/open_stds.py:333
 #, python-format
 msgid "Map <%s> is already in temporal database, use overwrite flag to overwrite"
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:265
+#: ../python/grass/temporal/extract.py:264
 #, python-format
 msgid "Applying r.mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:268
+#: ../python/grass/temporal/extract.py:275
 #, python-format
 msgid "Applying r3.mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/extract.py:271
+#: ../python/grass/temporal/extract.py:287
 #, python-format
 msgid "Applying v.extract where statement: \"%s\""
 msgstr ""
 
 #: ../python/grass/temporal/extract.py:312
+#: ../python/grass/temporal/extract.py:325
 msgid "Error in computation process"
 msgstr ""
 
@@ -10308,44 +10313,45 @@ msgstr ""
 msgid "Empty entry in map list, this should not happen"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:137
+#: ../python/grass/temporal/mapcalc.py:134
 msgid "Starting spatio-temporal sampling..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:139
+#: ../python/grass/temporal/mapcalc.py:136
 msgid "Starting temporal sampling..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:157
+#: ../python/grass/temporal/mapcalc.py:154
 msgid "No samples found for map calculation"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:186
+#: ../python/grass/temporal/mapcalc.py:183
 msgid "Found more than a single map in a sample granule. Only the first map is used for computation. Use t.rast.aggregate.ds to create synchronous raster datasets."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:210
+#: ../python/grass/temporal/mapcalc.py:207
 msgid "No maps registered in input dataset <{}>"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:230
+#: ../python/grass/temporal/mapcalc.py:227
 msgid "Starting mapcalc computation..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:309
+#: ../python/grass/temporal/mapcalc.py:306
 #, python-format
 msgid "Apply mapcalc expression: \"%s\""
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:329
+#: ../python/grass/temporal/mapcalc.py:339
+#: ../python/grass/temporal/mapcalc.py:349
 msgid "Error while mapcalc computation"
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:335
+#: ../python/grass/temporal/mapcalc.py:352
 msgid "Starting map registration in temporal database..."
 msgstr ""
 
-#: ../python/grass/temporal/mapcalc.py:389
+#: ../python/grass/temporal/mapcalc.py:406
 msgid "Removing {}/{} ({}%) maps because empty..."
 msgstr ""
 

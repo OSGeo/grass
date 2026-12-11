@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_id_ID\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-11-28 22:16+0000\n"
 "PO-Revision-Date: 2025-07-26 01:36+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Indonesian <https://weblate.osgeo.org/projects/grass-gis/grassmods/id/>\n"
@@ -18357,25 +18357,11 @@ msgstr ""
 msgid "Water diffusion constant"
 msgstr ""
 
-msgid "Number of threads which will be used for parallel computation."
-msgstr ""
-
 msgid "Print run summary to standard output"
 msgstr ""
 
 #, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
-msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, c-format
-msgid "Number of threads: %d"
 msgstr ""
 
 msgid "More than 100 files are going to be created !!!!!"
@@ -19496,9 +19482,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr ""
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr ""
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -19509,14 +19492,6 @@ msgid "Do not incorporate the shadowing effect of terrain"
 msgstr ""
 
 msgid "Use the low-memory version of the program"
-msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, c-format
-msgid "Number of threads <%d>"
 msgstr ""
 
 msgid "You must give the longitude raster if you use civil time"
@@ -25218,22 +25193,28 @@ msgstr ""
 msgid "Unable to temporally shift the space time %s dataset <%s>"
 msgstr ""
 
-#, c-format, python-format
-msgid "%s= or %s= must be specified"
+msgid "Unable to connect to a temporal database in the current mapset. Nothing to unregister"
 msgstr ""
 
-msgid "Unregister maps"
+#, python-brace-format
+msgid "Maps can only be unregistered from a space time dataset in the current mapset, but <{mapid}> is in mapset <{mapset}>"
 msgstr ""
 
-#, python-format
-msgid "Unable to find %s map <%s> in temporal database"
+#, python-brace-format
+msgid "Unable to read map list from file <{filename}>: {error}"
 msgstr ""
 
-#, python-format
-msgid "Unregister maps from space time dataset <%s>"
+msgid "Collecting SQL statements to unregister {} maps"
 msgstr ""
 
-msgid "Unregister maps from the temporal database"
+#, python-brace-format
+msgid "Unable to find {map_type} map <{map_id}> in temporal database"
+msgstr ""
+
+msgid "Unregistering maps from space time dataset <{}>"
+msgstr ""
+
+msgid "Unregistering maps from the temporal database"
 msgstr ""
 
 msgid "The number of columns must be equal to the number of space time raster datasets"
@@ -27048,6 +27029,10 @@ msgid "Native"
 msgstr ""
 
 msgid "Print current status in shell script style"
+msgstr ""
+
+#, c-format
+msgid "%s= or %s= must be specified"
 msgstr ""
 
 #, c-format
@@ -32671,9 +32656,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-msgid "Number of threads for parallel computing"
-msgstr ""
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -32696,9 +32678,6 @@ msgid "Maximum distance between points on isoline (to insert additional points)"
 msgstr ""
 
 msgid "Conversion factor for values used for approximation"
-msgstr ""
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
 msgstr ""
 
 #, c-format

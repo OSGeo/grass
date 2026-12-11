@@ -537,7 +537,8 @@ initial mapset
 MEMORYMB  
 \[entire GRASS with focus on raster related data processing\]  
 sets the maximum memory to be used (in MB), i.e. the cache size for
-raster rows
+raster rows (see [Performance and large data
+processing](performance_large_data.md))
 
 ```sh
 # set to 6 GB (default: 300 MB)
@@ -546,10 +547,16 @@ g.gisenv set="MEMORYMB=6000"
 
 NPROCS  
 sets the number of threads for parallel computing
+(the default of the **nprocs** option of tools). When it is not set,
+tools use all available threads unless their documentation says
+otherwise (see [Performance and large data
+processing](performance_large_data.md)).
 
 ```sh
-# set to use 12 threads (default: 1)
+# set to use 12 threads
 g.gisenv set="NPROCS=12"
+# go back to the default
+g.gisenv unset="NPROCS"
 ```
 
 OVERWRITE  

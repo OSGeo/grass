@@ -66,9 +66,10 @@ struct ppa_result *k_function(struct kdtree *tree,
 #pragma omp parallel
     {
         double *local_counts = G_calloc(num_distances, sizeof(double));
+        int i;
 
 #pragma omp for
-        for (int i = 0; i < n; i++) {
+        for (i = 0; i < n; i++) {
             double coords[2] = {points[i].x, points[i].y};
             int self = i;
             int *uids = NULL;

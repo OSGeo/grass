@@ -429,7 +429,7 @@ def get_tgis_db_version_from_metadata(metadata=None):
 ###############################################################################
 
 
-def get_tgis_metadata(dbif=None):
+def get_tgis_metadata(dbif=None, mapset: str | None = None):
     """Return the tgis metadata table as a list of rows (dicts) or None if not
     present
 
@@ -442,8 +442,8 @@ def get_tgis_metadata(dbif=None):
     # Select metadata if the table is present
     try:
         statement = "SELECT * FROM tgis_metadata;\n"
-        dbif.execute(statement)
-        rows = dbif.fetchall()
+        dbif.execute(statement, mapset=mapset)
+        rows = dbif.fetchall(mapset=mapset)
     except Exception:
         rows = None
 
@@ -545,6 +545,28 @@ def get_available_temporal_mapsets(mapsets: str | None = None) -> dict:
 ###############################################################################
 
 
+def _get_dbmi(driver_string, msgr):
+    """Return the Python DBMI module for a temporal database driver name."""
+    if driver_string == "sqlite":
+        return sqlite3
+    if driver_string == "pg":
+        try:
+            import psycopg2
+        except ImportError:
+            msgr.error(
+                "Unable to locate the Postgresql SQL Python interface module psycopg2."
+            )
+            raise
+        return psycopg2
+    msgr.fatal(
+        _(
+            "Unable to initialize the temporal DBMI interface. "
+            "Please use t.connect to specify the driver and the"
+            " database string"
+        )
+    )
+
+
 def init(
     raise_fatal_error: bool = False,
     skip_db_version_check: bool = False,
@@ -603,9 +625,10 @@ def init(
                          a temporal database in the current mapset.
                          Use this when the calling process only needs the
                          global TGIS state (backend, mapset, interfaces)
-                         but does not require a temporal database in the
-                         current mapset for operations (like listing
-                         datasets, getting metainformation, ...).
+                         but should not create a temporal database in the
+                         current mapset if none exists.
+                         The backend and SQL parameter style are taken from
+                         an existing temporal database connection, or the default.
     """
     # We need to set the correct database backend and several global variables
     # from the GRASS mapset specific environment variables of g.gisenv and t.connect
@@ -691,6 +714,11 @@ def init(
             msgr.warning("TGIS_DISABLE_TIMESTAMP_WRITE is True")
 
     if skip_db_init:
+        # Use an existing connection definition, but never create one
+        driver_string = ciface.get_driver_name(current_mapset)
+        if driver_string:
+            tgis_backend = decode(driver_string)
+            tgis_dbmi_paramstyle = _get_dbmi(tgis_backend, msgr).paramstyle
         return
 
     msgr.debug(1, "Initiate the temporal database")
@@ -703,35 +731,8 @@ def init(
 
     if driver_string is not None and driver_string != "":
         driver_string = decode(driver_string)
-        if driver_string == "sqlite":
-            tgis_backend = driver_string
-            try:
-                import sqlite3
-            except ImportError:
-                msgr.error(
-                    "Unable to locate the sqlite SQL Python interface module sqlite3."
-                )
-                raise
-            dbmi = sqlite3
-        elif driver_string == "pg":
-            tgis_backend = driver_string
-            try:
-                import psycopg2
-            except ImportError:
-                msgr.error(
-                    "Unable to locate the Postgresql SQL Python "
-                    "interface module psycopg2."
-                )
-                raise
-            dbmi = psycopg2
-        else:
-            msgr.fatal(
-                _(
-                    "Unable to initialize the temporal DBMI interface. "
-                    "Please use t.connect to specify the driver and the"
-                    " database string"
-                )
-            )
+        dbmi = _get_dbmi(driver_string, msgr)
+        tgis_backend = driver_string
     else:
         # Set the default sqlite3 connection in case nothing was defined
         gs.run_command("t.connect", flags="d", superquiet=True)
@@ -739,13 +740,6 @@ def init(
         driver_string = ciface.get_driver_name(current_mapset)
         database_string = ciface.get_database_name(current_mapset)
         tgis_backend = driver_string
-        try:
-            import sqlite3
-        except ImportError:
-            msgr.error(
-                "Unable to locate the sqlite SQL Python interface module sqlite3."
-            )
-            raise
         dbmi = sqlite3
 
     tgis_database_string = database_string
@@ -1449,8 +1443,12 @@ class DBConnection:
         close all temporal databases that have been opened. Use a dictionary
         to manage different connections.
         """
+        if not self.connected:
+            return
+
         self.connection.commit()
         self.cursor.close()
+        self.connection.close()
         self.connected = False
 
     def mogrify_sql_statement(self, content):
