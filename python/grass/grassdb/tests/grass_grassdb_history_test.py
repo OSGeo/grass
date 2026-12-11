@@ -434,6 +434,17 @@ def test_add_entry_to_corrupted_file(tmp_path):
     assert isinstance(info.value.__cause__, json.JSONDecodeError)
 
 
+def test_add_entry_to_file_with_invalid_utf8(tmp_path):
+    """Content which is not valid UTF-8 is kept and reported as ValueError"""
+    path = tmp_path / ".wxgui_history.json"
+    content = b'[{"command": "g.region \xff", "command_info": null}]'
+    path.write_bytes(content)
+    with pytest.raises(ValueError, match=re.escape(str(path))) as info:
+        history.add_entry(path, make_entry("g.region -p"))
+    assert path.read_bytes() == content
+    assert isinstance(info.value.__cause__, UnicodeDecodeError)
+
+
 def test_update_last_entry_by_default(json_history):
     """Command info of the last entry is updated when no index is given"""
     before = history.read(json_history)
