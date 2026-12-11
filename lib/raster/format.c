@@ -1,6 +1,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <limits.h>
 
 #include <grass/config.h>
 #include <grass/gis.h>
@@ -86,17 +87,53 @@ int Rast__check_format(int fd)
         return 1;
 
     /* allocate space to hold the row address array */
-    fcb->row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
+    fcb->row_ptr = G_calloc((size_t)fcb->cellhd.rows + 1, sizeof(off_t));
 
     /* read the row address array */
     return Rast__read_row_ptrs(fd);
+}
+
+/* The row address array of a map with many rows can be larger than a single
+ * read() or write() call transfers (macOS rejects more than INT_MAX bytes),
+ * so these two helpers transfer it in pieces. They return 1 on success and 0
+ * otherwise. */
+static int read_all(int fd, void *buf, size_t len)
+{
+    unsigned char *p = buf;
+
+    while (len > 0) {
+        ssize_t n = read(fd, p, len > INT_MAX ? INT_MAX : len);
+
+        if (n <= 0)
+            return 0;
+        p += n;
+        len -= (size_t)n;
+    }
+
+    return 1;
+}
+
+static int write_all(int fd, const void *buf, size_t len)
+{
+    const unsigned char *p = buf;
+
+    while (len > 0) {
+        ssize_t n = write(fd, p, len > INT_MAX ? INT_MAX : len);
+
+        if (n <= 0)
+            return 0;
+        p += n;
+        len -= (size_t)n;
+    }
+
+    return 1;
 }
 
 static int read_row_ptrs(int nrows, int old, off_t *row_ptr, int fd)
 {
     unsigned char nbytes;
     unsigned char *buf, *b;
-    unsigned int n;
+    size_t n;
     unsigned int row;
 
     assert(nrows >= 0);
@@ -107,8 +144,8 @@ static int read_row_ptrs(int nrows, int old, off_t *row_ptr, int fd)
      */
 
     if (old) {
-        n = ((unsigned int)nrows + 1) * sizeof(off_t);
-        if (read(fd, row_ptr, n) != n)
+        n = ((size_t)nrows + 1) * sizeof(off_t);
+        if (!read_all(fd, row_ptr, n))
             return -1;
         return 1;
     }
@@ -125,9 +162,9 @@ static int read_row_ptrs(int nrows, int old, off_t *row_ptr, int fd)
     if (nbytes == 0)
         return -1;
 
-    n = ((unsigned int)nrows + 1) * nbytes;
+    n = ((size_t)nrows + 1) * nbytes;
     buf = G_malloc(n);
-    if (read(fd, buf, n) != n)
+    if (!read_all(fd, buf, n))
         goto badread;
 
     for (row = 0, b = buf; row <= (unsigned int)nrows; row++) {
@@ -188,7 +225,8 @@ static int write_row_ptrs(int nrows, off_t *row_ptr, int fd)
 {
     int nbytes = sizeof(off_t);
     unsigned char *buf, *b;
-    int len, row, result;
+    size_t len, row;
+    int result;
 
     if (lseek(fd, 0L, SEEK_SET) == -1) {
         int err = errno;
@@ -196,11 +234,11 @@ static int write_row_ptrs(int nrows, off_t *row_ptr, int fd)
                       strerror(err), err);
     }
 
-    len = (nrows + 1) * nbytes + 1;
+    len = ((size_t)nrows + 1) * nbytes + 1;
     b = buf = G_malloc(len);
     *b++ = nbytes;
 
-    for (row = 0; row <= nrows; row++) {
+    for (row = 0; row <= (size_t)nrows; row++) {
         off_t v = row_ptr[row];
         int i;
 
@@ -212,7 +250,7 @@ static int write_row_ptrs(int nrows, off_t *row_ptr, int fd)
         b += nbytes;
     }
 
-    result = (write(fd, buf, len) == len);
+    result = write_all(fd, buf, len);
     G_free(buf);
 
     return result;
