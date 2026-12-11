@@ -2199,8 +2199,11 @@ def install_extension_std_platforms(name, source, url, branch):
         g_c_compiler = os.getenv("CC") or runtime_paths.grass_cmake_c_compiler
         g_cxx_compiler = os.getenv("CXX") or runtime_paths.grass_cmake_cxx_compiler
 
+        # The prefix lets a cmake from elsewhere find the dependencies installed
+        # next to GRASS (e.g., PROJ and GDAL in a conda environment).
         c_prefix_path = (
             f"{g_cmake_config_dir}{grass_cmake_prefix_path}{cmake_prefix_path}"
+            f";{runtime_paths.prefix}"
         )
         c_mod_path = f"{g_cmake_module_dir}{cmake_module_path}"
         c_compiler = f"-DCMAKE_C_COMPILER={g_c_compiler}" if g_c_compiler else ""
