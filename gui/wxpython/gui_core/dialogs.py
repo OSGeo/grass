@@ -482,7 +482,7 @@ def CreateNewVector(
         GError(parent=parent, message=_("Unable to create vector map <%s>.") % outmap)
         dlg.Destroy()
         return None
-    if dlg.table.IsEnabled() and not key:
+    if dlg.table.IsEnabled() and dlg.table.IsChecked() and not key:
         GError(
             parent=parent,
             message=_("Invalid or empty key column.\nUnable to create vector map <%s>.")

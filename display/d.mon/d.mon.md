@@ -12,7 +12,7 @@ named by the user. The user can get a list of running monitors by
 setting the **-l** flag on the command line. Note that some monitor
 [drivers](displaydrivers.md) use environment *[variables](variables.md)*
 or the specific *[driver
-documentation](variables.md#list-of-selected-grass-environment-variables-for-rendering)*.
+documentation](variables.md#list-of-selected-environment-variables-for-rendering)*.
 
 When a monitor is *started*, it is therefore also (automatically)
 *selected* for output, unless the **-s** flag is set by the user; the
@@ -133,7 +133,7 @@ d.mon stop=wx0
 [d.vect](d.vect.md), [d.frame](d.frame.md)*
 
 See also [list of variables for
-rendering](variables.md#list-of-selected-grass-environment-variables-for-rendering),
+rendering](variables.md#list-of-selected-environment-variables-for-rendering),
 [display drivers](displaydrivers.md)
 
 ## AUTHOR

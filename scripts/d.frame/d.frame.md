@@ -70,7 +70,7 @@ d.mon -r
 [d.redraw](d.redraw.md)*
 
 [GRASS environment variables for
-rendering](variables.md#list-of-selected-grass-environment-variables-for-rendering)
+rendering](variables.md#list-of-selected-environment-variables-for-rendering)
 (GRASS_RENDER_FRAME)
 
 ## AUTHORS
