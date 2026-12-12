@@ -155,6 +155,13 @@ files open need more RAM. See also the Wiki page
 <a href="https://grasswiki.osgeo.org/wiki/Large_raster_data_processing">Hints for large raster data processing</a>.
 
 <p>
+Each input map is opened once per thread and uses up to two file descriptors
+(cell data and null file), so with <b>nprocs</b> greater than 1 the limit is
+reached sooner. On UNIX-based operating systems, <em>r.patch</em> lowers the
+number of threads with a warning when the input maps would not fit under
+the soft limit.
+
+<p>
 Operating systems usually limit the length of the command line
 which limits the number of input raster maps user can pass to the module
 using the option <b>input</b>. In that case,
