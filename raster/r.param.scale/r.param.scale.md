@@ -46,26 +46,22 @@ Note that the aspect map is calculated differently from
 
 *r.param.scale* fits the surface for bands of rows in parallel. Large
 windows gain the most from threads, and a small window can be slower
-with a few threads than with one. With more than 16 threads, the run
-time jumps between neighboring thread counts, and which counts are fast
-depends on the machine. Each thread holds one window of input rows. The
-**memory** option limits all row buffers together, and the rest of it
-goes to rows of output (`memory=0` uses the minimum).
+with a few threads than with one. Each thread holds one window of input
+rows. The **memory** option limits all row buffers together, and the
+rest of it goes to rows of output (`memory=0` uses the minimum).
 
 ![Run time, speedup, and memory of r.param.scale by number of threads. For
-a 19×19 window, one thread takes 16 seconds and 16 threads take 3.1
-seconds, 5 times faster. For a 3×3 window, 16 threads give 1.9 times the
-speed of one. Memory with 16 threads is 208 to 219 MB.](r_param_scale_benchmark_threads.png)
+a 19×19 window, one thread takes 15 seconds and 64 threads take 1.3
+seconds, 12 times faster. For a 3×3 window, 64 threads give 3.1 times the
+speed of one. Memory with 64 threads is 231 to 272 MB.](r_param_scale_benchmark_threads.png)
 
-**Larger windows gain more from threads, 5 times with 16 threads for a
+**Larger windows gain more from threads, 12 times with 64 threads for a
 19×19 window.**
 *Run time, speedup, and peak memory of slope (`method=slope`) in 3×3,
 9×9, and 19×19 windows on the North Carolina sample elevation (10 m)
 interpolated to 3 m (23 million cells). The gray bars show the
-uncompressed size of the input and the output. Median of 12 runs on
-three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores). The lines end
-at 16 threads because above that the run time depended on the exact
-thread count.*
+uncompressed size of the input and the output. Median of 9 runs on
+three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores).*
 
 How to choose **nprocs** and other options for large data is described
 in [Performance and large data processing](performance_large_data.md).
