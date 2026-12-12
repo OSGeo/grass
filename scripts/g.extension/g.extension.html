@@ -346,8 +346,10 @@ introduced with version 2.25. With older versions of git, the entire AddOns
 repository will be downloaded.
 
 On UNIX like systems, installation is done with the
-<em>make</em> command line tool. For AddOns written in C / C++, a respective
-build environment is needed.
+<em>make</em> command line tool, or with <em>cmake</em> when GRASS was built
+with CMake. For AddOns written in C / C++, a respective build environment is
+needed. With a CMake build, an AddOn without C or C++ code may still need a
+compiler unless its CMakeLists.txt declares no languages.
 
 
 <h2>KNOWN ISSUES</h2>

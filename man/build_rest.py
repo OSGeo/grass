@@ -144,7 +144,7 @@ Miscellaneous & Variables
     :maxdepth: 1
 
         Miscellaneous commands manual <miscellaneous>
-        GRASS variables and environment variables <variables>
+        Environment variables and GRASS session variables <variables>
 
 Temporal processing
 ~~~~~~~~~~~~~~~~~~~~
