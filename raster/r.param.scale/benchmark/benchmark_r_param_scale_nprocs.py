@@ -3,9 +3,7 @@
 Computes slope (method=slope) in 3x3, 9x9, and 19x19 windows on the
 elevation raster of the North Carolina sample dataset (nc_spm_08_grass7)
 interpolated from 10 m to 3 m, with the number of threads (nprocs)
-doubling from 1 up to 16 or the number of available cores, whichever is
-lower. Above 16 threads, the run time on the machines measured for the
-manual depended on the exact thread count.
+doubling from 1 up to the number of available cores, and that number.
 
 Run in a temporary mapset of the dataset, for example:
 
@@ -27,17 +25,15 @@ from grass.pygrass.modules import Module
 RESOLUTION = 3  # meters
 WINDOWS = [3, 9, 19]
 REPEAT = 3
-MAX_NPROCS = 16
 ELEVATION = "benchmark_r_param_scale_elevation"
 
 
 def nprocs_values():
-    """Powers of two up to MAX_NPROCS or the number of available cores"""
+    """Powers of two up to the number of available cores, and that number"""
     if hasattr(os, "sched_getaffinity"):
         cores = len(os.sched_getaffinity(0))
     else:
         cores = os.cpu_count() or 1
-    cores = min(cores, MAX_NPROCS)
     values = []
     nprocs = 1
     while nprocs < cores:
