@@ -488,4 +488,9 @@ macro(find_M)
             set_property(TARGET LIBM PROPERTY INTERFACE_LINK_LIBRARIES m)
         endif()
     endif()
+    if(NOT TARGET LIBM)
+        # The C runtime has the math functions (e.g., on Windows), so there
+        # is no library to link.
+        add_library(LIBM INTERFACE IMPORTED GLOBAL)
+    endif()
 endmacro()
