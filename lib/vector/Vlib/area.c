@@ -136,7 +136,6 @@ int Vect_get_area_centroid(struct Map_info *Map, int area)
  */
 int Vect_get_area_boundaries(struct Map_info *Map, int area, struct ilist *List)
 {
-    int i, line;
     const struct Plus_head *Plus;
     struct P_area *Area;
 
@@ -150,10 +149,7 @@ int Vect_get_area_boundaries(struct Map_info *Map, int area, struct ilist *List)
     if (Area == NULL)
         G_fatal_error(_("Attempt to read topo for dead area (%d)"), area);
 
-    for (i = 0; i < Area->n_lines; i++) {
-        line = Area->lines[i];
-        Vect_list_append(List, line);
-    }
+    Vect_list_append_array(List, Area->lines, Area->n_lines);
 
     return (List->n_values);
 }
@@ -172,7 +168,6 @@ int Vect_get_area_boundaries(struct Map_info *Map, int area, struct ilist *List)
  */
 int Vect_get_isle_boundaries(struct Map_info *Map, int isle, struct ilist *List)
 {
-    int i, line;
     const struct Plus_head *Plus;
     struct P_isle *Isle;
 
@@ -186,10 +181,7 @@ int Vect_get_isle_boundaries(struct Map_info *Map, int isle, struct ilist *List)
     if (Isle == NULL)
         G_fatal_error(_("Attempt to read topo for dead isle (%d)"), isle);
 
-    for (i = 0; i < Isle->n_lines; i++) {
-        line = Isle->lines[i];
-        Vect_list_append(List, line);
-    }
+    Vect_list_append_array(List, Isle->lines, Isle->n_lines);
 
     return (List->n_values);
 }
