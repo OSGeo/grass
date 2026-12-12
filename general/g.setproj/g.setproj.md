@@ -14,7 +14,7 @@ can be run.
 The user will be prompted for the projection name. Most projections are
 supported. The [PROJ](https://proj.org/) abbreviations for the names are
 used with two exceptions, viz. 'll', for latitude / longitude geographic
-co-ordinates, and 'stp', for the State Plane Co-ordinate system (used in
+coordinates, and 'stp', for the State Plane Coordinate system (used in
 the USA).
 
 After the projection name, the user will be asked for a geodetic datum.
@@ -41,7 +41,7 @@ output map.
 *[g.proj](g.proj.md), [m.proj](m.proj.md), [r.proj](r.proj.md),
 [v.proj](v.proj.md), [PROJ](https://proj.org) site*
 
-**Further reading**
+Further reading:
 
 - A guide to [Map
   Projections](https://web.archive.org/web/20080513234144/http://erg.usgs.gov/isb/pubs/MapProjections/projections.html)

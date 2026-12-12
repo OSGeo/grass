@@ -1,8 +1,9 @@
-## KEYWORDS
-
-[display](display.md), [GUI](topic_GUI.md),
-[raster](keywords.md#raster), [editing](keywords.md#editing),
-[digitizer](keywords.md#digitizer)
+---
+title: g.gui.rdigit
+description: wxGUI Raster Digitizer
+index: wxGUI
+keywords: [display, GUI, raster, editing, digitizer]
+---
 
 ## DESCRIPTION
 

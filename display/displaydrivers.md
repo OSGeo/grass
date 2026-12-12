@@ -1,3 +1,10 @@
+---
+description: Display drivers
+index: display
+---
+
+# Display drivers
+
 The current command line rendering mechanism is direct rendering into a
 file. The driver is selected by setting the `GRASS_RENDER_IMMEDIATE`
 variable or by running *[d.mon](d.mon.md)* module.
@@ -15,7 +22,7 @@ variable or by running *[d.mon](d.mon.md)* module.
 
 If environmental variable GRASS_RENDER_COMMAND is defined, rendering is
 redirected by display library to the given external command defined by
-this variable. Currently only Python scrips are supported.
+this variable. Currently only Python scripts are supported.
 
 Lets start with simple example of Python script called *render.py*:
 
@@ -28,14 +35,14 @@ import sys
 import grass.script as gs
 from grass.script import task as gtask
 
-os.environ['GRASS_RENDER_IMMEDIATE'] = 'default'
-os.environ['GRASS_RENDER_FILE'] = 'output.png'
+os.environ["GRASS_RENDER_IMMEDIATE"] = "default"
+os.environ["GRASS_RENDER_FILE"] = "output.png"
 
 cmd, dcmd = gtask.cmdstring_to_tuple(sys.argv[1])
 
-gs.run_command('d.text', text="Test of GRASS_RENDER_COMMAND redirection")
+gs.run_command("d.text", text="Test of GRASS_RENDER_COMMAND redirection")
 
-os.environ['GRASS_RENDER_FILE_READ'] = 'TRUE'
+os.environ["GRASS_RENDER_FILE_READ"] = "TRUE"
 gs.run_command(cmd, **dcmd)
 ```
 
@@ -60,4 +67,4 @@ GRASS_RENDER_COMMAND redirection"*.
 ## SEE ALSO
 
 *[d.mon](d.mon.md),
-[variables](variables.md#list-of-selected-grass-environment-variables-for-rendering)*
+[variables](variables.md#list-of-selected-environment-variables-for-rendering)*

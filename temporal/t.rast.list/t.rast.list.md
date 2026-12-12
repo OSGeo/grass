@@ -196,9 +196,7 @@ dataset [t.vect.list](t.vect.list.md#using-method-option)
 
 ```python
 result = json.loads(
-    gs.read_command(
-        "t.rast.list", input="tempmean_monthly", format="json"
-    )
+    gs.read_command("t.rast.list", input="tempmean_monthly", format="json")
 )
 for item in result["data"]:
     print(item["name"])
@@ -208,7 +206,7 @@ for item in result["data"]:
 
 Semantic label can be assigned to raster maps by
 *[r.semantic.label](r.semantic.label.md)* module or even when
-registrating raster maps into STRDS by
+registering raster maps into STRDS by
 *[t.register](t.register.md#support-for-semantic-labels)*.
 
 Name of STRDS can be extended by semantic label used for filtering. Name

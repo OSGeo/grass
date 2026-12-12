@@ -5,7 +5,7 @@ coordinates. Only simple bearing/distance or coordinate pairs are
 handled. It assumes a cartesian coordinate system.
 
 Input can be entered via standard input (default) or from the file
-**input=***name*. Specifying the input as "-" also specifies standard
+**input**=*name*. Specifying the input as "-" also specifies standard
 input, and is useful for using the program in a pipeline. Output will be
 to standard output unless a file name other than "-" is specified. The
 input file must closely adhere to the following format, where up to a 10
@@ -43,7 +43,7 @@ Unless specified with the **coord** option, calculations begin from
 ## NOTES
 
 For those unfamiliar with the notation for bearings: Picture yourself in
-the center of a circle. The first hemispere notation tell you whether
+the center of a circle. The first hemisphere notation tell you whether
 you should face north or south. Then you read the angle and either turn
 that many degrees to the east or west, depending on the second
 hemisphere notation. Finally, you move \<distance\> units in that

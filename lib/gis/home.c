@@ -3,16 +3,13 @@
  *
  * \brief GIS Library - Get user's home or config directory.
  *
- * (C) 2001-2014 by the GRASS Development Team
- *
- * This program is free software under the GNU General Public License
- * (>=v2). Read the file COPYING that comes with GRASS for details.
+ * SPDX-FileCopyrightText: 2001-2014 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * \author Original author CERL
  */
 
 #include <stdlib.h>
-#include <string.h>
 #include <grass/gis.h>
 #include <grass/glocale.h>
 
@@ -58,7 +55,7 @@ const char *G__home(void)
     if (G_is_initialized(&initialized))
         return home;
 
-#ifdef __MINGW32__
+#ifdef _WIN32
     {
         char buf[GPATH_MAX];
 
@@ -66,10 +63,13 @@ const char *G__home(void)
         home = getenv("USERPROFILE");
 
         if (!home) {
-            sprintf(buf, "%s%s", getenv("HOMEDRIVE"), getenv("HOMEPATH"));
+            const char *drive = getenv("HOMEDRIVE");
+            const char *path = getenv("HOMEPATH");
 
-            if (strlen(buf) >= 0)
+            if (drive && path) {
+                snprintf(buf, sizeof(buf), "%s%s", drive, path);
                 home = G_store(buf);
+            }
         }
 
         if (!home)
@@ -106,14 +106,22 @@ const char *G_config_path(void)
         return config_path;
 
     config_dir = getenv("GRASS_CONFIG_DIR");
-    if (!config_dir)
-#ifdef __MINGW32__
+    if (!config_dir) {
+#ifdef _WIN32
         config_dir = getenv("APPDATA");
+        if (!config_dir)
+            G_fatal_error(_("Unable to determine user's config directory: "
+                            "APPDATA is not set"));
 #else
         config_dir = G_home();
 #endif
-
+    }
+#if defined(__APPLE__)
+    snprintf(buf, GPATH_MAX, "%s%c%s%c%s", config_dir, HOST_DIRSEP, "Library",
+             HOST_DIRSEP, CONFIG_DIR);
+#else
     snprintf(buf, GPATH_MAX, "%s%c%s", config_dir, HOST_DIRSEP, CONFIG_DIR);
+#endif
     config_path = G_store(buf);
 
 #if 0

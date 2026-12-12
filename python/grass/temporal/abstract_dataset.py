@@ -2,10 +2,8 @@
 The abstract_dataset module provides the AbstractDataset class
 that is the base class for all map layer and Space Time Datasets.
 
-(C) 2011-2013 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2011-2013 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 :authors: Soeren Gebbert
 """
@@ -17,6 +15,7 @@ from abc import ABCMeta, abstractmethod
 from .core import get_current_mapset, get_tgis_message_interface, init_dbif
 from .spatial_topology_dataset_connector import SpatialTopologyDatasetConnector
 from .temporal_topology_dataset_connector import TemporalTopologyDatasetConnector
+
 
 ###############################################################################
 
@@ -125,19 +124,19 @@ class AbstractDataset(
     def reset(self, ident):
         """Reset the internal structure and set the identifier
 
-         This method creates the dataset specific internal objects
-         that store the base information, the spatial and temporal extent
-         and the metadata. It must be implemented in the dataset
-         specific subclasses. This is the code for the
-         vector dataset:
+        This method creates the dataset specific internal objects
+        that store the base information, the spatial and temporal extent
+        and the metadata. It must be implemented in the dataset
+        specific subclasses. This is the code for the
+        vector dataset:
 
-         .. code-block:: python
+        .. code-block:: python
 
-             self.base = VectorBase(ident=ident)
-             self.absolute_time = VectorAbsoluteTime(ident=ident)
-             self.relative_time = VectorRelativeTime(ident=ident)
-             self.spatial_extent = VectorSpatialExtent(ident=ident)
-             self.metadata = VectorMetadata(ident=ident)
+            self.base = VectorBase(ident=ident)
+            self.absolute_time = VectorAbsoluteTime(ident=ident)
+            self.relative_time = VectorRelativeTime(ident=ident)
+            self.spatial_extent = VectorSpatialExtent(ident=ident)
+            self.metadata = VectorMetadata(ident=ident)
 
         :param ident: The identifier of the dataset that  "name@mapset" or
                       in case of vector maps "name:layer@mapset"
@@ -218,6 +217,42 @@ class AbstractDataset(
     def print_shell_info(self):
         """Print information about this class in shell style"""
 
+    def get_metadata_dict(self) -> dict:
+        """Build a dictionary from internal metadata storage for JSON output.
+
+        Uses dict merging to automatically capture all metadata from the
+        internal D dictionaries. This approach ensures:
+
+        - Complete metadata coverage (no missing fields)
+        - No manual key enumeration required
+        - Automatic updates when new metadata fields are added
+        - Parity with print_shell_info() output
+
+        :return: Complete metadata dictionary ready for JSON serialization
+        """
+        # Merge all internal data dictionaries.
+        # Each component (base, temporal_extent, spatial_extent, metadata)
+        # stores its data in a D dict that gets merged here.
+        data = {}
+
+        # Add base metadata (id, name, mapset, creator, etc.)
+        if hasattr(self, "base") and hasattr(self.base, "D"):
+            data.update(self.base.D)
+
+        # Add temporal extent metadata (start_time, end_time, etc.)
+        if hasattr(self, "temporal_extent") and hasattr(self.temporal_extent, "D"):
+            data.update(self.temporal_extent.D)
+
+        # Add spatial extent metadata (north, south, east, west, etc.)
+        if hasattr(self, "spatial_extent") and hasattr(self.spatial_extent, "D"):
+            data.update(self.spatial_extent.D)
+
+        # Add general metadata (title, description, etc.)
+        if hasattr(self, "metadata") and hasattr(self.metadata, "D"):
+            data.update(self.metadata.D)
+
+        return data
+
     @abstractmethod
     def print_self(self):
         """Print the content of the internal structure to stdout"""
@@ -233,18 +268,21 @@ class AbstractDataset(
 
     def get_id(self):
         """Return the unique identifier of the dataset
+
         :return: The id of the dataset "name(:layer)@mapset" as string
         """
         return self.base.get_id()
 
     def get_name(self):
         """Return the name
+
         :return: The name of the dataset as string
         """
         return self.base.get_name()
 
     def get_mapset(self):
         """Return the mapset
+
         :return: The mapset in which the dataset was created as string
         """
         return self.base.get_mapset()
@@ -298,6 +336,7 @@ class AbstractDataset(
 
     def get_relative_time_unit(self):
         """Returns the relative time unit
+
         :return: The relative time unit as string, None if not present
         """
         return self.relative_time.get_unit()
@@ -576,15 +615,14 @@ class AbstractDatasetComparisonKeyStartTime:
     """This comparison key can be used to sort lists of abstract datasets
     by start time
 
-     Example:
+    :Example:
+      .. code-block:: python
 
-     .. code-block:: python
+        # Return all maps in a space time raster dataset as map objects
+        map_list = strds.get_registered_maps_as_objects()
 
-         # Return all maps in a space time raster dataset as map objects
-         map_list = strds.get_registered_maps_as_objects()
-
-         # Sort the maps in the list by start time
-         sorted_map_list = sorted(map_list, key=AbstractDatasetComparisonKeyStartTime)
+        # Sort the maps in the list by start time
+        sorted_map_list = sorted(map_list, key=AbstractDatasetComparisonKeyStartTime)
     """
 
     def __init__(self, obj, *args) -> None:
@@ -628,15 +666,14 @@ class AbstractDatasetComparisonKeyEndTime:
     """This comparison key can be used to sort lists of abstract datasets
     by end time
 
-     Example:
+    :Example:
+      .. code-block:: python
 
-     .. code-block:: python
+        # Return all maps in a space time raster dataset as map objects
+        map_list = strds.get_registered_maps_as_objects()
 
-         # Return all maps in a space time raster dataset as map objects
-         map_list = strds.get_registered_maps_as_objects()
-
-         # Sort the maps in the list by end time
-         sorted_map_list = sorted(map_list, key=AbstractDatasetComparisonKeyEndTime)
+        # Sort the maps in the list by end time
+        sorted_map_list = sorted(map_list, key=AbstractDatasetComparisonKeyEndTime)
     """
 
     def __init__(self, obj, *args) -> None:

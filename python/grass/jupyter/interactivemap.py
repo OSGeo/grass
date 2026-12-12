@@ -6,18 +6,20 @@
 # PURPOSE:   This module contains functions for interactive visualizations
 #            in Jupyter Notebooks.
 #
-# COPYRIGHT: (C) 2021-2024 Caitlin Haedrich, and by the GRASS Development Team
-#
-#            This program is free software under the GNU General Public
-#            License (>=v2). Read the file COPYING that comes with GRASS
-#            for details.
+# SPDX-FileCopyrightText: 2021-2024 Caitlin Haedrich
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 """Interactive visualizations map with folium or ipyleaflet"""
 
 import os
 import base64
+import functools
 import json
 from pathlib import Path
+
+import grass.script as gs
+
 from .reprojection_renderer import ReprojectionRenderer
 
 from .utils import (
@@ -31,6 +33,27 @@ from .utils import (
     query_vector,
     reproject_latlon,
 )
+
+# Without a referrer policy, the browser may omit the Referer header which
+# OpenStreetMap requires, e.g., in the output frame of Google Colab. This is
+# the default for tile layers in Leaflet 2.0 which neither backend bundles yet.
+BASEMAP_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+
+@functools.cache
+def _ipyleaflet_tile_layer():
+    """Return ipyleaflet TileLayer class with the Leaflet referrerPolicy option
+
+    ipyleaflet does not expose the option, but its JavaScript side passes
+    every trait tagged with o=True to Leaflet as an option.
+    """
+    import ipyleaflet  # pylint: disable=import-outside-toplevel
+    from traitlets import Unicode  # pylint: disable=import-outside-toplevel
+
+    class TileLayerWithReferrerPolicy(ipyleaflet.TileLayer):
+        referrer_policy = Unicode(BASEMAP_REFERRER_POLICY).tag(sync=True, o=True)
+
+    return TileLayerWithReferrerPolicy
 
 
 def get_backend(interactive_map):
@@ -63,12 +86,12 @@ class Layer:  # pylint: disable=too-few-public-methods
     ):
         """Reproject GRASS raster, export to PNG, and compute bounding box.
 
-        param str name: layer name
-        param str title: title of layer to display in layer control legend
-        param bool use_region: use computational region of current mapset
-        param str saved_region: name of saved computation region
-        param renderer: instance of ReprojectionRenderer
-        **kwargs: keyword arguments passed to folium/ipyleaflet layer instance
+        :param str name: layer name
+        :param str title: title of layer to display in layer control legend
+        :param bool use_region: use computational region of current mapset
+        :param str saved_region: name of saved computation region
+        :param renderer: instance of ReprojectionRenderer
+        :param kwargs: keyword arguments passed to folium/ipyleaflet layer instance
         """
         self._name = name
         self._layer_kwargs = kwargs
@@ -87,14 +110,16 @@ class Layer:  # pylint: disable=too-few-public-methods
 class Raster(Layer):
     """Overlays rasters on a folium or ipyleaflet map.
 
-    Basic Usage:
-    >>> m = folium.Map()
-    >>> gj.Raster("elevation", opacity=0.5).add_to(m)
-    >>> m
+    :Basic usage:
+      .. code-block:: pycon
 
-    >>> m = ipyleaflet.Map()
-    >>> gj.Raster("elevation", opacity=0.5).add_to(m)
-    >>> m
+        >>> m = folium.Map()
+        >>> gj.Raster("elevation", opacity=0.5).add_to(m)
+        >>> m
+
+        >>> m = ipyleaflet.Map()
+        >>> gj.Raster("elevation", opacity=0.5).add_to(m)
+        >>> m
     """
 
     def __init__(
@@ -142,17 +167,78 @@ class Raster(Layer):
             interactive_map.add(image)
 
 
+# Vector style options and the Leaflet path options they become, which both
+# backends pass to Leaflet. color, fill_color and width are named as in
+# d.vect.
+VECTOR_STYLE_OPTIONS = {
+    "color": "color",
+    "fill_color": "fillColor",
+    "width": "weight",
+    "opacity": "opacity",
+    "fill_opacity": "fillOpacity",
+}
+
+
+def leaflet_color(value):
+    """Convert a GRASS color to a color Leaflet understands
+
+    GRASS color names and R:G:B triplets, as gs.parse_color reads them,
+    become hex colors. Other values, such as hex colors or CSS color names,
+    are returned unchanged.
+
+    :param value: color as given by the user
+    :return: hex color, or *value* unchanged
+    """
+    if not isinstance(value, str):
+        return value
+    message = _("Invalid color: {}").format(value)
+    try:
+        rgb = gs.parse_color(value)
+    except ValueError as error:
+        raise ValueError(message) from error
+    if rgb is None:
+        return value
+    if not all(0 <= component <= 1 for component in rgb):
+        raise ValueError(message)
+    return "#{:02x}{:02x}{:02x}".format(*(round(c * 255) for c in rgb))
+
+
+def vector_style(options):
+    """Translate GRASS vector style options to Leaflet path options
+
+    Takes the recognized options out of *options* and returns them as a
+    dictionary Leaflet understands. Options which are not about style are
+    left in place, so what remains can go to the backend unchanged.
+
+    :param dict options: keyword arguments given to a vector layer
+    :return dict: Leaflet path options, empty if none were given
+    """
+    style = {}
+    for name, leaflet_name in VECTOR_STYLE_OPTIONS.items():
+        value = options.pop(name, None)
+        # An option given as None counts as not given, as style=None and
+        # style_function=None do.
+        if value is not None:
+            style[leaflet_name] = value
+    for key in ("color", "fillColor"):
+        if key in style:
+            style[key] = leaflet_color(style[key])
+    return style
+
+
 class Vector(Layer):
     """Adds vectors to a folium or ipyleaflet map.
 
-    Basic Usage:
-    >>> m = folium.Map()
-    >>> gj.Vector("roadsmajor").add_to(m)
-    >>> m
+    :Basic usage:
+      .. code-block:: pycon
 
-    >>> m = ipyleaflet.Map()
-    >>> gj.Vector("roadsmajor").add_to(m)
-    >>> m
+        >>> m = folium.Map()
+        >>> gj.Vector("roadsmajor").add_to(m)
+        >>> m
+
+        >>> m = ipyleaflet.Map()
+        >>> gj.Vector("roadsmajor").add_to(m)
+        >>> m
     """
 
     def __init__(
@@ -170,9 +256,42 @@ class Vector(Layer):
 
     def add_to(self, interactive_map):
         """Add vector to map"""
+        # The two backends take styling differently, folium through a
+        # callable and ipyleaflet through a dictionary, so the same options
+        # are translated once here and handed to each in its own form.
+        style = vector_style(self._layer_kwargs)
+        # Passing style=None is how a caller asks for the backend default,
+        # but ipyleaflet only accepts a dictionary.
+        if self._layer_kwargs.get("style", {}) is None:
+            del self._layer_kwargs["style"]
+        given_style = {}
+        if style:
+            # The named options override the same keys of a style given
+            # directly, as the opacity shim did before them.
+            given_style = {
+                key: value
+                for key, value in self._layer_kwargs.pop("style", {}).items()
+                if key not in style
+            }
         if get_backend(interactive_map) == "folium":
             import folium  # pylint: disable=import-outside-toplevel
 
+            if style:
+                # A style keyword would replace folium's styler, so it is
+                # merged here in ipyleaflet's order: named options, then
+                # style_function, then the rest of the style.
+                given = self._layer_kwargs.get("style_function")
+                if given is None:
+                    self._layer_kwargs["style_function"] = lambda _feature: {
+                        **given_style,
+                        **style,
+                    }
+                else:
+                    self._layer_kwargs["style_function"] = lambda feature: {
+                        **style,
+                        **given(feature),
+                        **given_style,
+                    }
             folium.GeoJson(
                 str(self._filename), name=self._title, **self._layer_kwargs
             ).add_to(interactive_map)
@@ -181,14 +300,20 @@ class Vector(Layer):
 
             with open(self._filename, encoding="utf-8") as file:
                 data = json.load(file)
-            # allow using opacity directly to keep interface
-            # consistent for both backends
-            if "opacity" in self._layer_kwargs:
-                opacity = self._layer_kwargs.pop("opacity")
-                if "style" in self._layer_kwargs:
-                    self._layer_kwargs["style"]["opacity"] = opacity
+            if style:
+                given = self._layer_kwargs.get("style_callback")
+                if given is None:
+                    self._layer_kwargs["style"] = {**given_style, **style}
                 else:
-                    self._layer_kwargs["style"] = {"opacity": opacity}
+                    # The layer style overrides style_callback in ipyleaflet,
+                    # so the named options go under the callback instead.
+                    self._layer_kwargs["style"] = given_style
+                    # ipyleaflet accepts None from a callback as no style for
+                    # that feature, so None adds nothing to the named options.
+                    self._layer_kwargs["style_callback"] = lambda feature: {
+                        **style,
+                        **(given(feature) or {}),
+                    }
             geo_json = ipyleaflet.GeoJSON(
                 data=data, name=self._title, **self._layer_kwargs
             )
@@ -198,19 +323,28 @@ class Vector(Layer):
 class InteractiveMap:
     """This class creates interactive GRASS maps with folium or ipyleaflet.
 
-    Basic Usage:
+    :Basic usage:
+      .. code-block:: pycon
 
-    >>> m = InteractiveMap()
-    >>> m.add_vector("streams")
-    >>> m.add_raster("elevation")
-    >>> m.show()
+        >>> m = InteractiveMap()
+        >>> m.add_vector("streams")
+        >>> m.add_raster("elevation")
+        >>> m.show()
+
+    :Different basemap:
+      .. code-block:: pycon
+
+        >>> m = InteractiveMap(tiles="Esri.WorldImagery")
+
+      The basemap is any tile provider from the xyzservices package, see
+      https://xyzservices.readthedocs.io/en/stable/gallery.html for the list.
     """
 
     def __init__(
         self,
         width=400,
         height=400,
-        tiles="CartoDB positron",
+        tiles="Esri.WorldGrayCanvas",
         API_key=None,  # pylint: disable=invalid-name
         use_region=False,
         saved_region=None,
@@ -220,18 +354,16 @@ class InteractiveMap:
 
         If map_backend is not specified, InteractiveMap tries to import
         ipyleaflet first, then folium if it fails. The backend can be
-        specified explicitely with valid values "folium" and "ipyleaflet" .
+        specified explicitly with valid values "folium" and "ipyleaflet" .
 
-        In case of folium backend, tiles parameter is passed directly
-        to folium.Map() which supports several built-in tilesets
-        (including "OpenStreetMap", "Stamen Toner", "Stamen Terrain",
-        "Stamen Watercolor", "Mapbox Bright", "Mapbox Control Room", "CartoDB positron",
-        "CartoDB dark_matter") as well as custom tileset URL (i.e.
-        "http://{s}.yourtiles.com/{z}/{x}/{y}.png"). For more information, visit
-        folium documentation:
-        https://python-visualization.github.io/folium/modules.html
-        In case of ipyleaflet, only the tileset name and not the URL is
-        currently supported.
+        The basemap is given by the tiles parameter as a name of a tile
+        provider from the xyzservices package (e.g., "Esri.WorldGrayCanvas",
+        "Esri.WorldImagery", "OpenStreetMap.Mapnik") or as an
+        xyzservices.TileProvider object. The names work the same with both
+        backends. See https://xyzservices.readthedocs.io/en/stable/gallery.html
+        for the available providers. Providers which require an API key
+        (e.g., "CartoDB.Positron") get it from the API_key parameter.
+        With tiles=None, the map has no basemap.
 
         Raster and vector data are always reprojected to Pseudo-Mercator.
         With use_region=True or saved_region=myregion, the region extent
@@ -245,8 +377,9 @@ class InteractiveMap:
 
         :param int height: height in pixels of figure (default 400)
         :param int width: width in pixels of figure (default 400)
-        :param str tiles: map tileset to use
-        :param str API_key: API key for Mapbox or Cloudmade tiles
+        :param tiles: name of a tile provider, xyzservices.TileProvider object,
+                      or None for no basemap
+        :param str API_key: API key for tile providers which require one
         :param bool use_region: use computational region of current mapset
         :param str saved_region: name of saved computation region
         :param str map_backend: "ipyleaflet" or "folium" or None
@@ -260,9 +393,9 @@ class InteractiveMap:
                 import folium  # pylint: disable=import-outside-toplevel
 
                 return folium
-            except ImportError as err:
+            except ImportError:
                 if error:
-                    raise err
+                    raise
                 return None
 
         def _import_ipyleaflet(error):
@@ -270,9 +403,9 @@ class InteractiveMap:
                 import ipyleaflet  # pylint: disable=import-outside-toplevel
 
                 return ipyleaflet
-            except ImportError as err:
+            except ImportError:
                 if error:
-                    raise err
+                    raise
                 return None
 
         if not map_backend:
@@ -293,7 +426,6 @@ class InteractiveMap:
             import ipywidgets as widgets  # pylint: disable=import-outside-toplevel
 
             self._ipywidgets = widgets
-            import xyzservices  # pylint: disable=import-outside-toplevel
 
         # Store height and width
         self.width = int(width)
@@ -307,21 +439,19 @@ class InteractiveMap:
         # Store Region
         self.region = None
 
-        if self._ipyleaflet:
-            basemap = xyzservices.providers.query_name(tiles)
-            if API_key and basemap.get("accessToken"):
-                basemap["accessToken"] = API_key
-            layout = self._ipywidgets.Layout(width=f"{width}px", height=f"{height}px")
-            self.map = self._ipyleaflet.Map(
-                basemap=basemap, layout=layout, scroll_wheel_zoom=True
-            )
+        basemap = None if tiles is None else self._basemap_layer(tiles, API_key)
 
+        if self._ipyleaflet:
+            layout = self._ipywidgets.Layout(width=f"{width}px", height=f"{height}px")
+            # Without a basemap, the layers are given explicitly, otherwise the
+            # map adds its default basemap.
+            map_layers = {"layers": ()} if basemap is None else {"basemap": basemap}
+            self.map = self._ipyleaflet.Map(
+                layout=layout, scroll_wheel_zoom=True, **map_layers
+            )
         else:
             self.map = self._folium.Map(
-                width=self.width,
-                height=self.height,
-                tiles=tiles,
-                API_key=API_key,  # pylint: disable=invalid-name
+                width=self.width, height=self.height, tiles=basemap
             )
         # Set LayerControl default
         self.layer_control_object = None
@@ -331,14 +461,101 @@ class InteractiveMap:
             use_region=use_region, saved_region=saved_region
         )
 
+    def _basemap_layer(self, tiles, api_key):
+        """Create the tile layer of the current backend from a tile provider
+
+        :param tiles: name of a tile provider or xyzservices.TileProvider object
+        :param api_key: API key for the provider or None
+        """
+        import xyzservices  # pylint: disable=import-outside-toplevel
+
+        if isinstance(tiles, str):
+            if tiles.lower() == "openstreetmap":
+                # Short name accepted by folium, so it may be in use.
+                tiles = "OpenStreetMap.Mapnik"
+            tiles = xyzservices.providers.query_name(tiles)
+        if tiles.requires_token():
+            if not api_key:
+                raise ValueError(
+                    _(
+                        "Tile provider <{}> requires an API key,"
+                        " provide it with the API_key parameter"
+                    ).format(tiles.name)
+                )
+            # The name of the key attribute differs between providers
+            # (apikey, accessToken, ...); xyzservices marks it with a placeholder.
+            key_attributes = [
+                attribute
+                for attribute, value in tiles.items()
+                if isinstance(value, str) and "<insert your" in value
+            ]
+            tiles = tiles(**dict.fromkeys(key_attributes, api_key))
+        elif api_key:
+            gs.warning(
+                _(
+                    "Tile provider <{}> does not take an API key, ignoring it"
+                    " (if it should take one, update the xyzservices package)"
+                ).format(tiles.name)
+            )
+        # Providers stop at different zoom levels (Esri.WorldGrayCanvas at 16,
+        # Leaflet assumes 18 when not specified) while GRASS data often needs
+        # a closer look, so let the map zoom to level 20 and upscale the tiles
+        # beyond the provider's own maximum.
+        native_max_zoom = tiles.get("max_zoom", 18)
+        max_zoom = max(native_max_zoom, 20)
+
+        if self._ipyleaflet:
+            return _ipyleaflet_tile_layer()(
+                url=tiles.build_url(scale_factor="{r}"),
+                attribution=tiles.get("html_attribution") or tiles.get("attribution"),
+                name=tiles.name,
+                min_zoom=tiles.get("min_zoom", 1),
+                max_native_zoom=native_max_zoom,
+                max_zoom=max_zoom,
+            )
+        return self._folium.TileLayer(
+            # folium 0.15 takes max_zoom from the provider, not the parameter.
+            tiles=tiles(max_zoom=max_zoom),
+            max_native_zoom=native_max_zoom,
+            max_zoom=max_zoom,
+            referrer_policy=BASEMAP_REFERRER_POLICY,
+        )
+
     def add_vector(self, name, title=None, **kwargs):
         """Imports vector into temporary WGS84 location, re-formats to a GeoJSON and
         adds to map.
 
+        The style can be set with these options, which work the same with both
+        backends:
+
+        ``color``, ``fill_color``
+            GRASS color name or R:G:B triplet, or any other color Leaflet
+            understands, such as a hex color
+        ``width``
+            line width in pixels
+        ``opacity``, ``fill_opacity``
+            opacity between 0 and 1
+
+        An option given as None is ignored. The options override the same
+        keys in a ``style`` dictionary. A ``style_function`` (folium) or
+        ``style_callback`` (ipyleaflet) is applied on top of them, so it can
+        still change the style of single features. Other keys of a ``style``
+        dictionary still win over those, as in ipyleaflet itself. Points are
+        drawn as markers, which these options do not change.
+
+        :Example:
+          .. code-block:: pycon
+
+            >>> m = InteractiveMap()
+            >>> m.add_vector("roadsmajor", color="red", width=2)
+            >>> m.add_vector(
+            ...     "lakes", color="0:0:255", fill_color="cyan", fill_opacity=0.5
+            ... )
+
         :param str name: name of vector to be added to map;
                          positional-only parameter
         :param str title: vector name for layer control
-        :**kwargs: keyword arguments passed to GeoJSON overlay
+        :param kwargs: keyword arguments passed to GeoJSON overlay
         """
         self.vector_name.append(name)
         Vector(name, title=title, renderer=self._renderer, **kwargs).add_to(self.map)
@@ -350,14 +567,15 @@ class InteractiveMap:
         Color table for the raster can be modified with `r.colors` before calling
         this function.
 
-        .. note:: This will only work if the raster is located in the current mapset.
-        To change the color table of a raster located outside the current mapset,
-        switch to that mapset with `g.mapset`, modify the color table with `r.color`
-        then switch back to the initial mapset and run this function.
+        .. note::
+            This will only work if the raster is located in the current mapset.
+            To change the color table of a raster located outside the current mapset,
+            switch to that mapset with ``g.mapset``, modify the color table with ``r.color``
+            then switch back to the initial mapset and run this function.
 
         :param str name: name of raster to add to display; positional-only parameter
         :param str title: raster name for layer control
-        :**kwargs: keyword arguments passed to image overlay
+        :param kwargs: keyword arguments passed to image overlay
         """
         self.raster_name.append(name)
         Raster(name, title=title, renderer=self._renderer, **kwargs).add_to(self.map)
@@ -367,7 +585,8 @@ class InteractiveMap:
 
         A Layer Control is added by default. Call this function to customize
         layer control object. Accepts keyword arguments to be passed to leaflet
-        layer control object"""
+        layer control object
+        """
 
         if self._folium:
             self.layer_control_object = self._folium.LayerControl(**kwargs)
@@ -547,7 +766,7 @@ class InteractiveRegionController:
             self.bottom_output_widget.clear_output()
             print(
                 _(
-                    "Region changed to: n={n}, s={s}, e={e}, w={w} "
+                    "Region changed to: n={north}, s={south}, e={east}, w={west} "
                     "nsres={nsres} ewres={ewres}"
                 ).format(**region)
             )

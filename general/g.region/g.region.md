@@ -12,7 +12,8 @@ use the current geographic region settings.
 
 ## DEFINITIONS
 
-**Region:**  
+### Region
+
 In GRASS, a *region* refers to a geographic area with some defined
 boundaries, based on a specific map coordinate system and map
 projection. Each region also has associated with it the specific
@@ -20,9 +21,9 @@ east-west and north-south resolutions of its smallest units (rectangular
 units called "cells").
 
 The region's boundaries are given as the northernmost, southernmost,
-easternmost, and westernmost points that define its extent (cell edges).
-The north and south boundaries are commonly called *northings*, while
-the east and west boundaries are called *eastings*.
+easternmost, westernmost, bottommost, and topmost points that define
+its extent (cell edges). The north and south boundaries are commonly
+called *northings*, while the east and west boundaries are called *eastings*.
 
 The region's cell resolution defines the size of the smallest piece of
 data recognized (imported, analyzed, displayed, stored, etc.) by GRASS
@@ -34,7 +35,8 @@ Typically all raster and display modules are affected by the current
 region settings, but not vector modules. Some special modules diverge
 from this rule, for example raster import modules and *v.in.region*.
 
-**Default Region:**  
+### Default Region
+
 Each GRASS project (previously called location) has a fixed geographic
 region, called the default geographic region (stored in the region file
 `DEFAULT_WIND` under the special mapset `PERMANENT`), that defines the
@@ -45,13 +47,15 @@ to the default region with the **-d** flag. The default region is
 initially set when the project is first created and can be reset using
 the **-s** flag.
 
-**Current Region:**  
+### Current Region
+
 Each mapset has a current geographic region. This region defines the
 geographic area in which all GRASS displays and raster analyses will be
 done. Raster data will be resampled, if necessary, to meet the cell
 resolutions of the current geographic region setting.
 
-**Saved Regions:**  
+### Saved Region
+
 Each GRASS MAPSET may contain any number of pre-defined, and named,
 geographic regions. These region definitions are stored in the user's
 current mapset location under the `windows` directory (also referred to
@@ -61,6 +65,18 @@ geographic region. Users may also access saved region definitions stored
 under other mapsets in the current project, if these mapsets are
 included in the user's mapset search path or the '@' operator is used
 (`region_name@mapset`).
+
+### 3D region
+
+The region extent is common between 2D and 3D maps.
+However, the 3D resolution, used for 3D raster maps, is set separately
+from the 2D resolution that is used for 2D raster maps.
+Updating the 2D resolution of the region will not affect its 3D resolution,
+and vice versa.
+
+Therefore, people working with 3D raster maps should take care to adjust the
+3D resolution of the region using the **res3**, **nsres3**, **ewres3**,
+or **tbres** parameters.
 
 ## NOTES
 
@@ -85,47 +101,51 @@ the number of columns.
 The **-p** (or **-g**) option is recognized last. This means that all
 changes are applied to the region settings before printing occurs.
 
-The **-g** flag prints the current region settings in shell script
-style. This format can be given back to *g.region* on its command line.
+The **format=shell** parameter prints the current region settings in shell
+script style. This format can be given back to *g.region* on its command line.
 This may also be used to save region settings as shell environment
-variables with the UNIX eval command, "`` eval `g.region -g` ``".
+variables with the UNIX eval command, "`` eval `g.region -p format=shell` ``".
+
+The **-g** flag is deprecated and will be removed in a future release. Please
+use **format=shell** instead.
 
 With **-u** flag current region is not updated even if one or more
 options for changing region is used (**res=**, **raster=**, etc). This
 can be used for example to print modified region values for further use
 without actually modifying the current region. Similarly, **-o** flag
 forces to update current region file even when e.g., only printing was
-specified. Flag **-o** was added in GRASS GIS version 8 to simulate
+specified. Flag **-o** was added in GRASS version 8 to simulate
 *g.region* behavior in prior versions when current region file was
 always updated unless **-u** was specified.
 
 ### Additional parameter information
 
-**zoom=***name*  
-Shrink current region settings to the smallest region encompassing all
-non-NULL data in the named raster map layer that fall inside the user's
-current region. In this way you can tightly zoom in on isolated clumps
-within a bigger map.
+Option **zoom** shrinks current region settings to the smallest region
+encompassing all non-NULL data in the named raster map layer that fall
+inside the user's current region. In this way you can tightly zoom in on
+isolated clumps within a bigger map.
 
-If the user also includes the **raster=***name* option on the command
-line, **zoom=***name* will set the current region settings to the
+If the user also includes the **raster** option on the command
+line, **zoom** will set the current region settings to the
 smallest region encompassing all non-NULL data in the named **zoom** map
 that fall inside the region stated in the cell header for the named
 **raster** map.
 
-**align=***name*  
-Set the current resolution equal to that of the named raster map, and
-align the current region to a row and column edge in the named map.
-Alignment only moves the existing region edges outward to the edges of
-the next nearest cell in the named raster map - not to the named map's
-edges. To perform the latter function, use the **raster=***name* option.
+Option **align** sets the current resolution equal to that of the provided
+raster map, and align the current region to a row and column edge in the
+named map. Alignment only moves the existing region edges outward to the edges
+of the next nearest cell in the named raster map - not to the named map's
+edges. To perform the latter function, use the **raster**=*name* option.
 
 ## EXAMPLES
 
 ### Printing extent and raster resolution in 2D and 3D
 
-<span class="code">` g.region -p `</span>  
 This will print the current region in the format:
+
+```sh
+g.region -p
+```
 
 ```sh
 projection: 1 (UTM)
@@ -142,9 +162,12 @@ rows:       700
 cols:       950
 ```
 
-<span class="code">` g.region -p3 `</span>  
 This will print the current region and the 3D region (used for voxels)
 in the format:
+
+```sh
+g.region -p3
+```
 
 ```sh
 projection: 1 (UTM)
@@ -169,9 +192,12 @@ cols3:      950
 depths:     1
 ```
 
-<span class="code">` g.region -g `</span>  
-The **-g** option prints the region in the following script style
+The **format=shell** option prints the region in the following script style
 (key=value) format:
+
+```sh
+g.region -p format=shell
+```
 
 ```sh
 n=4928000
@@ -184,9 +210,13 @@ rows=700
 cols=950
 ```
 
-<span class="code">` g.region -bg `</span>  
-The **-bg** option prints the region in the following script style
-(key=value) format plus the boundary box in latitude-longitude/WGS84:
+The **-b** flag with **format=shell** option prints the region in the following
+script style (key=value) format plus the boundary box in latitude-
+longitude/WGS84:
+
+```sh
+g.region -b format=shell
+```
 
 ```sh
 n=4928000
@@ -203,8 +233,11 @@ LL_N=44.50164277
 LL_S=44.37302019
 ```
 
-<span class="code">` g.region -l `</span>  
 The **-l** option prints the region in the following format:
+
+```sh
+g.region -l
+```
 
 ```sh
 long: -103.86789484 lat: 44.50165890 (north/west corner)
@@ -217,9 +250,12 @@ Center longitude: 103:44:59.170374W [-103.74977]
 Center latitude:  44:26:14.439781N [44.43734]
 ```
 
-<span class="code">` g.region -pm `</span>  
 This will print the current region in the format (latitude-longitude
 project):
+
+```sh
+g.region -pm
+```
 
 ```sh
 projection: 3 (Latitude-Longitude)
@@ -240,45 +276,44 @@ degrees.
 
 ### Changing extent and raster resolution using values
 
-<span class="code">` g.region n=7360100 e=699000 `</span>  
-will reset the northing and easting for the current region, but leave
+`g.region n=7360100 e=699000`  
+This will reset the northing and easting for the current region, but leave
 the south edge, west edge, and the region cell resolutions unchanged.
 
-<span class="code">` g.region n=51:36:05N e=10:10:05E s=51:29:55N w=9:59:55E res=0:00:01 `</span>  
-will reset the northing, easting, southing, westing and resolution for
+`g.region n=51:36:05N e=10:10:05E s=51:29:55N w=9:59:55E res=0:00:01`  
+This will reset the northing, easting, southing, westing and resolution for
 the current region, here in DMS latitude-longitude style (decimal
 degrees and degrees with decimal minutes can also be used).
 
-<span class="code">` g.region -dp s=698000 `</span>  
-will set the current region from the default region for the GRASS
+`g.region -dp s=698000`  
+This will set the current region from the default region for the GRASS
 project, reset the south edge to 698000, and then print the result.
 
-<span class="code">` g.region n=n+1000 w=w-500 `</span>  
+`g.region n=n+1000 w=w-500`  
 The n=*value* may also be specified as a function of its current value:
 n=n+*value* increases the current northing, while n=n-*value* decreases
 it. This is also true for s=*value*, e=*value*, and w=*value*. In this
 example the current region's northern boundary is extended by 1000 units
 and the current region's western boundary is decreased by 500 units.
 
-<span class="code">` g.region n=s+1000 e=w+1000 `</span>  
+`g.region n=s+1000 e=w+1000`  
 This form allows the user to set the region boundary values relative to
 one another. Here, the northern boundary coordinate is set equal to 1000
 units larger than the southern boundary's coordinate value, and the
 eastern boundary's coordinate value is set equal to 1000 units larger
 than the western boundary's coordinate value. The corresponding forms
-s=n-*value* and
-
-w=e-*value* may be used to set the values of the region's southern and
+`s=n-value` and
+`w=e-value` may be used to set the values of the region's southern and
 western boundaries, relative to the northern and eastern boundary
 values.
 
 ### Changing extent and raster resolution using maps
 
-<span class="code">` g.region raster=soils `</span>  
+`g.region raster=soils`  
 This form will make the current region settings exactly the same as
 those given in the cell header file for the raster map layer *soils*.
 
-<span class="code">` g.region raster=soils zoom=soils `</span>  
+`g.region raster=soils zoom=soils`  
 This form will first look up the cell header file for the raster map
 layer *soils*, use this as the current region setting, and then shrink
 the region down to the smallest region which still encompasses all
@@ -287,13 +322,13 @@ non-NULL data in the map layer *soils*. Note that if the parameter
 all non-NULL data values in the soils map that were located within the
 *current region* settings.
 
-<span class="code">` g.region -up raster=soils `</span>  
+`g.region -up raster=soils`  
 The **-u** option suppresses the re-setting of the current region
 definition. This can be useful when it is desired to only extract region
 information. In this case, the cell header file for the soils map layer
 is printed without changing the current region settings.
 
-<span class="code">` g.region -up zoom=soils save=soils `</span>  
+`g.region -up zoom=soils save=soils`  
 This will zoom into the smallest region which encompasses all non-NULL
 soils data values, and save the new region settings in a file to be
 called *soils* and stored under the `windows` directory in the user's
@@ -301,7 +336,7 @@ current mapset. The current region settings are not changed.
 
 ### Changing extent and raster resolution in 3D
 
-<span class="code">` g.region b=0 t=3000 tbres=200 res3=100 g.region -p3 `</span>  
+`g.region b=0 t=3000 tbres=200 res3=100 g.region -p3`  
 This will define the 3D region for voxel computations. In this example a
 volume with bottom (0m) to top (3000m) at horizontal resolution (100m)
 and vertical resolution (200m) is defined.
@@ -312,7 +347,7 @@ Extracting a spatial subset of the external vector map `soils.shp` into
 new external vector map `soils_cut.shp` using the OGR *ogr2ogr* tool:  
 
 ```sh
-eval `g.region -g`
+eval `g.region -p format=shell`
 ogr2ogr -spat $w $s $e $n soils_cut.shp soils.shp
 ```
 
@@ -326,7 +361,7 @@ Extracting a spatial subset of the external raster map
 tool:  
 
 ```sh
-eval `g.region -g`
+eval `g.region -p format=shell`
 gdalwarp -t_srs "`g.proj -wf`" -te $w $s $e $n \
          p016r035_7t20020524_z17_nn30.tif \
          p016r035_7t20020524_nc_spm_wake_nn30.tif
@@ -341,38 +376,27 @@ coordinate reference system since it is reprojected on the fly.
 g.region -p format=json
 ```
 
+Possible output:
+
 ```sh
 {
-    "projection": "99 (Lambert Conformal Conic)",
-    "zone": 0,
-    "datum": "nad83",
-    "ellipsoid": "a=6378137 es=0.006694380022900787",
-    "region": {
-        "north": 320000,
-        "south": 10000,
-        "west": 120000,
-        "east": 935000,
-        "ns-res": 500,
-        "ns-res3": 1000,
-        "ew-res": 500,
-        "ew-res3": 1000
-    },
-    "top": 500,
-    "bottom": -500,
-    "tbres": 100,
-    "rows": 620,
-    "rows3": 310,
-    "cols": 1630,
-    "cols3": 815,
-    "depths": 10,
-    "cells": 1010600,
-    "cells3": 2526500
+    "north": 223550,
+    "south": 223480,
+    "west": 637830,
+    "east": 637900,
+    "nsres": 10,
+    "ewres": 10,
+    "rows": 7,
+    "cols": 7,
+    "cells": 49,
 }
 ```
 
 ```sh
 g.region -l format=json
 ```
+
+Possible output:
 
 ```sh
 {
@@ -391,12 +415,53 @@ g.region -l format=json
 }
 ```
 
+### Python example
+
+To get the latitude and longitude coordinates of the region center using
+Python, use the `format=json` option along with the `-l` flag:
+
+```python
+import grass.script as gs
+
+# Run the g.region command with the -l flag and JSON output format
+data = gs.parse_command(
+    "g.region",
+    flags="l",
+    format="json",
+)
+
+print(f"center longitude: {data['center_long']}")
+print(f"center latitude: {data['center_lat']}")
+```
+
+```text
+center longitude: -78.679022655614958
+center latitude: 35.736431420327719
+```
+
+To convert region bbox to wgs84 decimal degrees bbox, use the **g.region**
+command with the `-bg` flags and JSON output format:
+
+```python
+import grass.script as gs
+
+# Get WGS84 bounding box
+region = gs.parse_command(
+    "g.region",
+    flags="b",
+    format="json",
+)
+bbox = [region[k] for k in ("ll_w", "ll_s", "ll_e", "ll_n")]
+
+print(f"Region bbox to wgs84 decimal degrees bbox: {bbox}")
+```
+
 ## SEE ALSO
 
 *[g.access](g.access.md), [g.mapsets](g.mapsets.md),
 [g.proj](g.proj.md)  
 Environment variables: [GRASS_REGION and
-WIND_OVERRIDE](variables.md#list-of-selected-internal-grass-environment-variables)*
+WIND_OVERRIDE](variables.md#list-of-selected-internal-and-low-level-environment-variables)*
 
 ## AUTHOR
 

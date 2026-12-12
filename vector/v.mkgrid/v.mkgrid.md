@@ -68,7 +68,7 @@ Creating a 10x12 lat/lon grid, cells 2 arc-min a side, with lower left
 corner at 167deg 52min east, 47deg 6min south. For use with e.g. QGIS
 you can then pull this grid into a project with projected coordinate
 reference system (CRS) using *v.proj* before exporting as a vector file
-with *v.out.ogr* (within GRASS GIS you could just use *d.grid -w* from
+with *v.out.ogr* (within GRASS you could just use *d.grid -w* from
 the project with projected CRS for the same effect):
 
 ```sh
@@ -106,8 +106,8 @@ v.mkgrid type=point map=pointpattern2
 v.patch input=pointpattern1,pointpattern2 output=pointpattern3
 ```
 
-![](v_mkgrid_ppattern.png)  
-Different point patterns for sampling design
+![Different point patterns for sampling design](v_mkgrid_ppattern.png)  
+*Different point patterns for sampling design*
 
 ### Creating hexagons in a metric projection
 
@@ -122,8 +122,8 @@ v.mkgrid map=hexagons -h
 d.grid 5000
 ```
 
-![](v_mkgrid_hexagons.png)  
-Hexagon map
+![Hexagon map](v_mkgrid_hexagons.png)  
+*Hexagon map*
 
 ### Using hexagons for point density
 
@@ -160,8 +160,8 @@ considered). The last command sets the vector map color table to
 v.colors map=hexagons use=attr column=count color=viridis
 ```
 
-![](v_mkgrid.png)  
-Point density in a hexagonal grid
+![Point density in a hexagonal grid](v_mkgrid.png)  
+*Point density in a hexagonal grid*
 
 ## SEE ALSO
 

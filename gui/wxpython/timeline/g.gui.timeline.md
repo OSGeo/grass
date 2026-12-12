@@ -1,3 +1,9 @@
+---
+title: g.gui.timeline
+description: wxGUI Timeline Tool
+index: topic_GUI|GUI
+---
+
 ## DESCRIPTION
 
 The **Timeline Tool** is a *[wxGUI](wxGUI.md)* component which allows

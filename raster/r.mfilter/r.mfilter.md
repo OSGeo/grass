@@ -4,8 +4,7 @@
 according to the matrix *filter* designed by the user (see *FILTERS*
 below).
 
-![](r_mfilter.png)
-
+![Illustration for a custom 3x3 filter](r_mfilter.png)  
 *Figure: Illustration for a custom 3x3 filter*
 
 The filter is applied *repeat* times (default *value* is 1). The
@@ -129,7 +128,7 @@ of cells for 9x9 matrix, benchmark on the right shows execution time for
 
 Note that parallelization is implemented only for the parallel filter,
 not the sequential one. To take advantage of the parallelization, GRASS
-GIS needs to compiled with OpenMP enabled.
+needs to compiled with OpenMP enabled.
 
 ## NOTES
 

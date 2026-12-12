@@ -6,10 +6,8 @@
 Classes:
  - preferences::VDigitSettingsDialog
 
-(C) 2007-2011 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2007-2011 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Martin Landa <landa.martin gmail.com>
 """
@@ -292,15 +290,15 @@ class VDigitSettingsDialog(wx.Dialog):
             border=10,
         )
 
-        self.selectIn = CheckBox(
+        self.selectInside = CheckBox(
             parent=panel,
             id=wx.ID_ANY,
             label=_("Select only features inside of selection bounding box"),
         )
-        self.selectIn.SetValue(
+        self.selectInside.SetValue(
             UserSettings.Get(group="vdigit", key="selectInside", subkey="enabled")
         )
-        self.selectIn.SetToolTip(
+        self.selectInside.SetToolTip(
             _(
                 "By default are selected all features overlapping selection bounding "
                 "box "
@@ -315,7 +313,7 @@ class VDigitSettingsDialog(wx.Dialog):
         )
 
         sizer.Add(flexSizer, proportion=0, flag=wx.EXPAND)
-        sizer.Add(self.selectIn, proportion=0, flag=wx.EXPAND | wx.ALL, border=1)
+        sizer.Add(self.selectInside, proportion=0, flag=wx.EXPAND | wx.ALL, border=1)
         sizer.Add(self.checkForDupl, proportion=0, flag=wx.EXPAND | wx.ALL, border=1)
         border.Add(
             sizer,
@@ -657,7 +655,7 @@ class VDigitSettingsDialog(wx.Dialog):
                 and attrb in tree.GetLayerInfo(item, key="vdigit")["geomAttr"]
             ):
                 check.SetValue(True)
-                column.SetStringSelection(
+                column.SetValue(
                     tree.GetLayerInfo(item, key="vdigit")["geomAttr"][attrb]["column"]
                 )
                 type = "area" if attrb == "area" else "length"
@@ -985,6 +983,8 @@ class VDigitSettingsDialog(wx.Dialog):
             checked = self.FindWindowById(val["check"]).IsChecked()
             column = self.FindWindowById(val["column"]).GetValue()
             unitsIdx = self.FindWindowById(val["units"]).GetSelection()
+            if unitsIdx == wx.NOT_FOUND:
+                unitsIdx = 0
             if item and not tree.GetLayerInfo(item, key="vdigit"):
                 tree.SetLayerInfo(item, key="vdigit", value={"geomAttr": {}})
 
@@ -1059,7 +1059,7 @@ class VDigitSettingsDialog(wx.Dialog):
             group="vdigit",
             key="selectInside",
             subkey="enabled",
-            value=self.selectIn.IsChecked(),
+            value=self.selectInside.IsChecked(),
         )
 
         # on-exit

@@ -1,3 +1,9 @@
+---
+title: g.gui.dbmgr
+description: wxGUI Attribute Table Manager
+index: topic_GUI|GUI
+---
+
 ## DESCRIPTION
 
 The **Attribute Table Manager** is a *[wxGUI](wxGUI.md)* component to

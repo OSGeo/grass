@@ -34,11 +34,11 @@ obscure. When using **lines**, auto-scaled text similar to "4 of 16
 categories" will be placed at the bottom of the legend.
 
 The **thin** option sets the thinning factor. For raster maps with a 0th
-category, **thin=***10* gives cats \[0,10,20,...\]. For raster maps
-starting at category 1, **thin=***10* gives cats \[1,11,21,...\].
+category, **thin**=*10* gives cats \[0,10,20,...\]. For raster maps
+starting at category 1, **thin**=*10* gives cats \[1,11,21,...\].
 
 The **use** option lets the user create a legend made up of arbitrary
-category values. e.g. **use=***1000,100,10,0,-10,-100,-1000*
+category values. e.g. **use**=*1000,100,10,0,-10,-100,-1000*
 
 The **range** option lets the user define the minimum and maximum
 categories to be used in the legend. It may also be used to define the
@@ -96,9 +96,16 @@ The flag **-b** will show the background. Options **bgcolor** and
 **border_color** can be used to choose the color of border and
 background fill.
 
-The flag **-l** will switch to logarithmic scale. In case this flag is
-used, the provided step in **label_step** is interpreted in the
-logarithmic space.
+The flag **-l** will switch to logarithmic scale: the color gradient
+and the positions of the labels follow the logarithm of the values,
+while the labels show the values of the raster unchanged. In this case,
+**label_step** is interpreted in the logarithmic space: labels are
+placed at powers of ten, **label_step** orders of magnitude apart. A
+range which contains no power of ten is labeled at its minimum and
+maximum. Since the logarithm is not defined for zero and negative
+values, a range which includes them is placed on the scale with its
+values shifted so that the minimum becomes 1. This is the same shift
+*r.colors* uses for its **-g** flag.
 
 ## EXAMPLE
 

@@ -1,3 +1,8 @@
+---
+title: PostgreSQL Database Driver
+description: PostgreSQL DATABASE DRIVER
+---
+
 PostgreSQL database driver enables GRASS to store vector attributes in
 PostgreSQL server.
 
@@ -67,8 +72,7 @@ COPY t1 FROM 'filename' USING DELIMITERS ',';
 ## Geometry import from PostgreSQL table into GRASS
 
 *[v.in.db](v.in.db.md)* creates a new vector (points) map from a
-database table containing coordinates. See [here](v.in.db.md) for
-examples.
+database table containing coordinates.
 
 ## PostGIS: PostgreSQL with vector geometry
 
@@ -109,8 +113,7 @@ v.info -t test
 
 #### Geometry Converters
 
-- [PostGIS with
-  shp2pgsql](https://postgis.net/workshops/postgis-intro/loading_data.html#loading-with-shp2pgsql):  
+- [PostGIS with shp2pgsql](https://postgis.net/workshops/postgis-intro/loading_data.html#loading-with-shp2pgsql):
   `shp2pgsql -D lakespy2 lakespy2 test > lakespy2.sql`
 - [e00pg](https://e00pg.sourceforge.net/): E00 to PostGIS filter, see
   also *[v.in.e00](v.in.e00.md)*.
@@ -122,9 +125,9 @@ v.info -t test
 
 *[db.connect](db.connect.md), [db.execute](db.execute.md)*
 
-[Database management in GRASS GIS](databaseintro.md)  
+[Database management in GRASS](databaseintro.md)  
 [Help pages for database modules](database.md)  
-[SQL support in GRASS GIS](sql.md)  
+[SQL support in GRASS](sql.md)  
 
 ## REFERENCES
 

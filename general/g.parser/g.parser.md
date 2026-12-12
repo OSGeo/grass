@@ -1,7 +1,8 @@
-## KEYWORDS
-
-[general](general.md), [support](topic_support.md),
-[scripts](keywords.md#scripts)
+---
+title: g.parser
+description: Provides full parser support for GRASS scripts.
+keywords: [general, support, scripts]
+---
 
 ## SYNOPSIS
 
@@ -442,7 +443,7 @@ if __name__ == "__main__":
 # %end
 
 if [ -z "$GISBASE" ] ; then
-    echo "You must be in GRASS GIS to run this program." 1>&2
+    echo "You must be in GRASS to run this program." 1>&2
     exit 1
 fi
 
@@ -504,7 +505,7 @@ use strict;
 # %end
 
 if ( !$ENV{'GISBASE'} ) {
-    printf(STDERR  "You must be in GRASS GIS to run this program.\n");
+    printf(STDERR  "You must be in GRASS to run this program.\n");
     exit 1;
 }
 
@@ -535,8 +536,8 @@ printf ("Value of GIS_OPT_vect: '%s'\n", $ENV{'GIS_OPT_VECTOR'});
 
 ### Easy creation of a script
 
-By using the **--script** flag with any GRASS GIS module (must be run in
-a GRASS GIS session) header, description, keywords, parameters, flags
+By using the **--script** flag with any GRASS module (must be run in
+a GRASS session) header, description, keywords, parameters, flags
 and a template main Python script section will be printed in the
 terminal which can be saved to a file and used for further script
 programming.
@@ -555,17 +556,9 @@ v.what.rast --script
 # MODULE:       v.what.rast_wrapper
 # AUTHOR(S):    username
 # PURPOSE:      Wrapper for v.what.rast
-# COPYRIGHT:    (C) 2017 by username, and the GRASS Development Team
-#
-#  This program is free software; you can redistribute it and/or modify
-#  it under the terms of the GNU General Public License as published by
-#  the Free Software Foundation; either version 2 of the License, or
-#  (at your option) any later version.
-#
-#  This program is distributed in the hope that it will be useful,
-#  but WITHOUT ANY WARRANTY; without even the implied warranty of
-#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#  GNU General Public License for more details.
+# SPDX-FileCopyrightText: 2017 username
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 ############################################################################
 
@@ -642,10 +635,12 @@ import sys
 
 import grass.script as gs
 
+
 def main():
     # put code here
 
     return 0
+
 
 if __name__ == "__main__":
     options, flags = gs.parser()
@@ -662,7 +657,7 @@ Overview table: [Parser standard options](parser_standard_options.md)
 [Style Guide: Developing Python
 scripts](https://github.com/OSGeo/grass/blob/main/doc/development/style_guide.md#developing-python-scripts)
 
-Related Wiki pages: [Using GRASS GIS with other programming
+Related Wiki pages: [Using GRASS with other programming
 languages](https://grasswiki.osgeo.org/wiki/Category:Linking_to_other_languages)
 
 ## AUTHOR

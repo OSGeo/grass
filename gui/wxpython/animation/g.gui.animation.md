@@ -1,3 +1,9 @@
+---
+title: g.gui.animation
+description: wxGUI Animation tool
+index: topic_GUI|GUI
+---
+
 ## DESCRIPTION
 
 The **Animation Tool** is a *[wxGUI](wxGUI.md)* component for animating

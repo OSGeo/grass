@@ -386,7 +386,7 @@ ver | findstr XP >NUL
 if not errorlevel 1 goto:Rtouch_next
 if not exist "%ProgramFiles%\R" goto:Rtouch_next
 reg query "HKU\S-1-5-19" >NUL 2>&1 && ( goto Rtouch_next ) || (
-        echo Please run this as Administator.
+        echo Please run this as Administrator.
         goto :eof
 )
 :Rtouch_next
@@ -586,3 +586,4 @@ echo PATH.  (From the Windows cmd line the command PATH shows your current
 echo Windows path.)  You may optionally make copies of this script with names
 echo like R.bat, Rscript.bat, Rcmd.bat so that each has a different default.
 echo.
+
