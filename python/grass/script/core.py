@@ -30,7 +30,7 @@ import json
 import csv
 import io
 from collections.abc import Mapping
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory, mkdtemp
 from pathlib import Path
 from typing import TYPE_CHECKING, TypeVar
 
@@ -1939,6 +1939,60 @@ def create_location(*args, **kwargs):
     return create_project(*args, **kwargs)
 
 
+def _install_staged_project(
+    staging_project: Path,
+    target_project: Path,
+    location: str,
+    *,
+    overwrite: bool,
+) -> None:
+    """Move a staged project directory into its target path.
+
+    If *target_project* exists and *overwrite* is True, move it aside to a
+    temporary backup directory on the same filesystem first and restore it if
+    moving the staged project into place fails.
+    """
+    backup_parent = None
+    backup_project = None
+    try:
+        if target_project.exists() or target_project.is_symlink():
+            if not overwrite:
+                msg = f"Project <{location}> already exists"
+                raise ScriptError(msg)
+            backup_parent = Path(
+                mkdtemp(dir=target_project.parent, prefix=".tmp_backup_project_")
+            )
+            backup_project = backup_parent / location
+            target_project.rename(backup_project)
+        try:
+            staging_project.rename(target_project)
+        except OSError as error:
+            if not overwrite and (
+                target_project.exists() or target_project.is_symlink()
+            ):
+                msg = f"Project <{location}> already exists"
+                raise ScriptError(msg) from error
+            raise
+    except BaseException:
+        if backup_project is not None and (
+            backup_project.exists() or backup_project.is_symlink()
+        ):
+            if not (target_project.exists() or target_project.is_symlink()):
+                try:
+                    backup_project.rename(target_project)
+                except OSError:
+                    # Preserve the backup on disk rather than deleting user data.
+                    backup_parent = None
+                    raise
+            else:
+                # Keep backup_parent if another entry appeared at target_project.
+                backup_parent = None
+        raise
+    finally:
+        if backup_parent is not None:
+            shutil.rmtree(backup_parent, ignore_errors=True)
+
+
 def create_project(
     path,
     name=None,
@@ -1984,37 +2038,16 @@ def create_project(
     # resolve dbase, location and mapset
     mapset_path = resolve_mapset_path(path=path, location=name)
 
+    dbase_dir = Path(mapset_path.directory)
+    target_project = dbase_dir / mapset_path.location
+
     # create dbase if not exists
-    Path(mapset_path.directory).mkdir(exist_ok=True)
-
-    env = None
-    tmp_gisrc = None
-
-    def local_env():
-        """Create runtime environment and session"""
-        # Rather than simply caching, we use local variables to have an indicator of
-        # whether the session file has been created or not.
-        nonlocal env, tmp_gisrc
-        if not env:
-            # Lazy-importing to avoid circular dependencies.
-            # pylint: disable=import-outside-toplevel
-            from grass.script.setup import ensure_runtime_env
-
-            env = os.environ.copy()
-            ensure_runtime_env(env=env)
-            # Even g.proj and g.message need GISRC to be present.
-            # The specific names used don't really matter here.
-            tmp_gisrc, env = create_environment(
-                mapset_path.directory, mapset_path.location, mapset_path.mapset, env=env
-            )
-        return env
+    dbase_dir.mkdir(exist_ok=True)
 
     # check if a project with the same name already exists
-    if Path(mapset_path.directory, mapset_path.location).exists():
-        if not overwrite:
-            msg = f"Project <{mapset_path.location}> already exists"
-            raise ScriptError(msg)
-        shutil.rmtree(os.path.join(mapset_path.directory, mapset_path.location))
+    if (target_project.exists() or target_project.is_symlink()) and not overwrite:
+        msg = f"Project <{mapset_path.location}> already exists"
+        raise ScriptError(msg)
 
     # translate crs to specific case
     srid = None
@@ -2041,103 +2074,143 @@ def create_project(
     if datum_trans:
         kwargs["datum_trans"] = datum_trans
 
-    ps = None
-    if epsg:
-        ps = pipe_command(
-            "g.proj",
-            quiet=True,
-            flags="t",
-            epsg=epsg,
-            project=mapset_path.location,
-            stderr=PIPE,
-            env=local_env(),
-            **kwargs,
-        )
-    elif srid:
-        ps = pipe_command(
-            "g.proj",
-            quiet=True,
-            flags="t",
-            srid=srid,
-            project=mapset_path.location,
-            stderr=PIPE,
-            env=local_env(),
-            **kwargs,
-        )
-    elif proj4:
-        ps = pipe_command(
-            "g.proj",
-            quiet=True,
-            flags="t",
-            proj4=proj4,
-            project=mapset_path.location,
-            stderr=PIPE,
-            env=local_env(),
-            **kwargs,
-        )
-    elif filename:
-        ps = pipe_command(
-            "g.proj",
-            quiet=True,
-            georef=filename,
-            project=mapset_path.location,
-            stderr=PIPE,
-            env=local_env(),
-        )
-    elif wkt:
-        if Path(wkt).is_file():
-            ps = pipe_command(
-                "g.proj",
-                quiet=True,
-                wkt=wkt,
-                project=mapset_path.location,
-                stderr=PIPE,
-                env=local_env(),
-            )
-        else:
-            ps = pipe_command(
-                "g.proj",
-                quiet=True,
-                wkt="-",
-                project=mapset_path.location,
-                stderr=PIPE,
-                stdin=PIPE,
-                env=local_env(),
-            )
-            stdin = wkt
-    elif pack:
-        from grass.grassdb.create import create_project_from_pack
+    # Build the new project in a sibling staging directory so failures do not
+    # destroy an existing project or leave partial directories behind.
+    with TemporaryDirectory(
+        dir=dbase_dir, prefix=".tmp_create_project_"
+    ) as staging_dir:
+        stage_dbase = Path(staging_dir) / "stage"
+        stage_dbase.mkdir()
+        staging_project = stage_dbase / mapset_path.location
 
-        create_project_from_pack(
-            Path(mapset_path.directory) / mapset_path.location, pack
-        )
-    else:
-        _create_location_xy(mapset_path.directory, mapset_path.location)
-
-    if ps is not None and (epsg or srid or proj4 or filename or wkt):
-        error = ps.communicate(stdin)[1]
-        try_remove(tmp_gisrc)
+        env = None
         tmp_gisrc = None
 
-        if ps.returncode != 0:
-            raise ScriptError(
-                repr(error)
-                if error
-                else (
-                    f"g.proj failed with return code {ps.returncode}, "
-                    "but no error message was produced"
-                )
-            )
+        def local_env():
+            """Create runtime environment and session"""
+            # Rather than simply caching, we use local variables to have an indicator of
+            # whether the session file has been created or not.
+            nonlocal env, tmp_gisrc
+            if not env:
+                # Lazy-importing to avoid circular dependencies.
+                # pylint: disable=import-outside-toplevel
+                from grass.script.setup import ensure_runtime_env
 
-    # If a session was created for messages, but not used for subprocesses,
-    # we still need to clean it up.
-    if tmp_gisrc:
-        try_remove(tmp_gisrc)
-    if description is not None or desc is not None:
-        _set_location_description(
-            mapset_path.directory,
+                env = os.environ.copy()
+                ensure_runtime_env(env=env)
+                # Even g.proj and g.message need GISRC to be present.
+                # The specific names used don't really matter here.
+                tmp_gisrc, env = create_environment(
+                    os.fspath(stage_dbase),
+                    mapset_path.location,
+                    mapset_path.mapset,
+                    env=env,
+                )
+            return env
+
+        try:
+            ps = None
+            if epsg:
+                ps = pipe_command(
+                    "g.proj",
+                    quiet=True,
+                    flags="t",
+                    epsg=epsg,
+                    project=mapset_path.location,
+                    stderr=PIPE,
+                    env=local_env(),
+                    **kwargs,
+                )
+            elif srid:
+                ps = pipe_command(
+                    "g.proj",
+                    quiet=True,
+                    flags="t",
+                    srid=srid,
+                    project=mapset_path.location,
+                    stderr=PIPE,
+                    env=local_env(),
+                    **kwargs,
+                )
+            elif proj4:
+                ps = pipe_command(
+                    "g.proj",
+                    quiet=True,
+                    flags="t",
+                    proj4=proj4,
+                    project=mapset_path.location,
+                    stderr=PIPE,
+                    env=local_env(),
+                    **kwargs,
+                )
+            elif filename:
+                ps = pipe_command(
+                    "g.proj",
+                    quiet=True,
+                    georef=filename,
+                    project=mapset_path.location,
+                    stderr=PIPE,
+                    env=local_env(),
+                )
+            elif wkt:
+                if Path(wkt).is_file():
+                    ps = pipe_command(
+                        "g.proj",
+                        quiet=True,
+                        wkt=wkt,
+                        project=mapset_path.location,
+                        stderr=PIPE,
+                        env=local_env(),
+                    )
+                else:
+                    ps = pipe_command(
+                        "g.proj",
+                        quiet=True,
+                        wkt="-",
+                        project=mapset_path.location,
+                        stderr=PIPE,
+                        stdin=PIPE,
+                        env=local_env(),
+                    )
+                    stdin = wkt
+            elif pack:
+                from grass.grassdb.create import create_project_from_pack
+
+                create_project_from_pack(staging_project, pack)
+            else:
+                _create_location_xy(stage_dbase, mapset_path.location)
+
+            if ps is not None and (epsg or srid or proj4 or filename or wkt):
+                error = ps.communicate(stdin)[1]
+                try_remove(tmp_gisrc)
+                tmp_gisrc = None
+
+                if ps.returncode != 0:
+                    raise ScriptError(
+                        repr(error)
+                        if error
+                        else (
+                            f"g.proj failed with return code {ps.returncode}, "
+                            "but no error message was produced"
+                        )
+                    )
+
+            if description is not None or desc is not None:
+                _set_location_description(
+                    stage_dbase,
+                    mapset_path.location,
+                    description if description is not None else desc,
+                )
+        finally:
+            # Always clean up the temporary GISRC even if project creation fails.
+            if tmp_gisrc:
+                try_remove(tmp_gisrc)
+
+        _install_staged_project(
+            staging_project,
+            target_project,
             mapset_path.location,
-            description if description is not None else desc,
+            overwrite=bool(overwrite),
         )
 
 
