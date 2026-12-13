@@ -587,17 +587,17 @@ Add release to history page:
 
 - If release candidate (just a short invitation to test it):
   - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
-  - <grass-user@lists.osgeo.org>
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 
 If final release, send out an announcement (press release)
 which is a shortened version of release description and website news item.
 Note: Do not use relative links.
 
-- Our main mailing lists and forums:
+- Our main mailing list and forums:
   - <https://lists.osgeo.org/mailman/listinfo/grass-announce> | <grass-announce@lists.osgeo.org>
     (ask a development coordinator to be added)
   - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
-  - <https://lists.osgeo.org/mailman/listinfo/grass-user> | <grass-user@lists.osgeo.org>
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 - OSGeo.org: <news_item@osgeo.org>, <info@osgeo.org>
   (send an email, then it will be approved)
 
