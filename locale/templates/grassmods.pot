@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 02:39+0000\n"
+"POT-Creation-Date: 2026-12-13 11:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27660,62 +27660,62 @@ msgstr ""
 msgid "r.slope.aspect does not convert horizontal units to meters in this version, see manual page."
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1089
+#: ../raster/r.slope.aspect/main.c:1094
 #, c-format
 msgid "Elevation products for mapset <%s> in <%s>"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1110
+#: ../raster/r.slope.aspect/main.c:1115
 #, c-format
 msgid "Min computed aspect %.4f, max computed aspect %.4f"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1215
+#: ../raster/r.slope.aspect/main.c:1220
 #, c-format
 msgid "Aspect raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1271
+#: ../raster/r.slope.aspect/main.c:1276
 #, c-format
 msgid "Min computed slope %.4f, max computed slope %.4f"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1325
+#: ../raster/r.slope.aspect/main.c:1330
 #, c-format
 msgid "Slope raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1391
+#: ../raster/r.slope.aspect/main.c:1396
 #, c-format
 msgid "Profile curve raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1418
+#: ../raster/r.slope.aspect/main.c:1423
 #, c-format
 msgid "Tangential curve raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1442
+#: ../raster/r.slope.aspect/main.c:1447
 #, c-format
 msgid "E-W slope raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1466
+#: ../raster/r.slope.aspect/main.c:1471
 #, c-format
 msgid "N-S slope raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1490
+#: ../raster/r.slope.aspect/main.c:1495
 #, c-format
 msgid "Dxx raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1514
+#: ../raster/r.slope.aspect/main.c:1519
 #, c-format
 msgid "Dyy raster map <%s> complete"
 msgstr ""
 
-#: ../raster/r.slope.aspect/main.c:1538
+#: ../raster/r.slope.aspect/main.c:1543
 #, c-format
 msgid "Dxy raster map <%s> complete"
 msgstr ""
