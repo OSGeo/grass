@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 02:39+0000\n"
+"POT-Creation-Date: 2026-12-13 11:51+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3578,7 +3578,7 @@ msgstr ""
 msgid "WARNING"
 msgstr ""
 
-#: ../lib/init/grass.py:147 ../lib/init/grass.py:2440
+#: ../lib/init/grass.py:147 ../lib/init/grass.py:2441
 msgid "Exiting..."
 msgstr ""
 
@@ -3702,7 +3702,7 @@ msgstr ""
 msgid "standard flags"
 msgstr ""
 
-#: ../lib/init/grass.py:348 ../lib/init/grass.py:1922
+#: ../lib/init/grass.py:348 ../lib/init/grass.py:1923
 msgid "deprecated, use --tmp-project instead"
 msgstr ""
 
@@ -3782,77 +3782,77 @@ msgid ""
 "Switching to text based interface mode."
 msgstr ""
 
-#: ../lib/init/grass.py:681 ../python/grass/app/cli.py:90
+#: ../lib/init/grass.py:682 ../python/grass/app/cli.py:90
 msgid "Error creating project: {}"
 msgstr ""
 
-#: ../lib/init/grass.py:708
+#: ../lib/init/grass.py:709
 #, python-brace-format
 msgid "Unable to create new project because the project <{location}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:714
+#: ../lib/init/grass.py:715
 #, python-brace-format
 msgid "Unable to create new project <{location}> because <{path}> is a file."
 msgstr ""
 
-#: ../lib/init/grass.py:718
+#: ../lib/init/grass.py:719
 #, python-brace-format
 msgid "Unable to create new project <{location}> because the directory <{path}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:723
+#: ../lib/init/grass.py:724
 #, python-brace-format
 msgid "Unable to create new project in the directory <{path}> for an unknown reason."
 msgstr ""
 
-#: ../lib/init/grass.py:805
+#: ../lib/init/grass.py:806
 msgid "Mapset <{}> already exists. Unable to create a new temporary mapset of that name."
 msgstr ""
 
-#: ../lib/init/grass.py:810
+#: ../lib/init/grass.py:811
 msgid "Mapset <{}> already exists."
 msgstr ""
 
-#: ../lib/init/grass.py:818
+#: ../lib/init/grass.py:819
 msgid "A new mapset can be created using '-c' flag."
 msgstr ""
 
-#: ../lib/init/grass.py:820
+#: ../lib/init/grass.py:821
 msgid "Maybe you meant a different directory."
 msgstr ""
 
-#: ../lib/init/grass.py:848
+#: ../lib/init/grass.py:849
 msgid "Provide CRS to create a project"
 msgstr ""
 
-#: ../lib/init/grass.py:852
+#: ../lib/init/grass.py:853
 msgid "Creating new GRASS project <{}>..."
 msgstr ""
 
-#: ../lib/init/grass.py:863
+#: ../lib/init/grass.py:864
 #, python-brace-format
 msgid "Unable to create new mapset <{mapset}> because <{path}> is a file."
 msgstr ""
 
-#: ../lib/init/grass.py:872
+#: ../lib/init/grass.py:873
 msgid "The mapset <{}> is missing the WIND file (computational region). It will be fixed now. Note that this warning may become an error in future versions."
 msgstr ""
 
-#: ../lib/init/grass.py:882
+#: ../lib/init/grass.py:883
 #, python-brace-format
 msgid "No CRS is needed for creating mapset <{mapset}>, but <{geofile}> was provided as CRS. Did you mean to create a new project?"
 msgstr ""
 
-#: ../lib/init/grass.py:888
+#: ../lib/init/grass.py:889
 msgid "Creating new GRASS mapset <{}>..."
 msgstr ""
 
-#: ../lib/init/grass.py:912
+#: ../lib/init/grass.py:913
 msgid "GRASS database directory, project and mapset not set properly. Use GUI or command line to set them."
 msgstr ""
 
-#: ../lib/init/grass.py:972
+#: ../lib/init/grass.py:973
 #, python-brace-format
 msgid ""
 "Error reading data path information from g.gisenv.\n"
@@ -3863,168 +3863,168 @@ msgid ""
 "Check the <{file}> file."
 msgstr ""
 
-#: ../lib/init/grass.py:1264
+#: ../lib/init/grass.py:1265
 msgid "Building user fontcap..."
 msgstr ""
 
-#: ../lib/init/grass.py:1330
+#: ../lib/init/grass.py:1331
 msgid "The SHELL variable is not set"
 msgstr ""
 
-#: ../lib/init/grass.py:1347
+#: ../lib/init/grass.py:1348
 #, python-brace-format
 msgid "Unsupported shell <{sh}>: {env_file}"
 msgstr ""
 
-#: ../lib/init/grass.py:1364
+#: ../lib/init/grass.py:1365
 #, python-format
 msgid "Executing <%s> ..."
 msgstr ""
 
-#: ../lib/init/grass.py:1388
+#: ../lib/init/grass.py:1389
 #, python-brace-format
 msgid ""
 "Execution of <{cmd}> failed:\n"
 "{error}"
 msgstr ""
 
-#: ../lib/init/grass.py:1401
+#: ../lib/init/grass.py:1402
 #, python-format
 msgid "Execution of <%s> finished."
 msgstr ""
 
-#: ../lib/init/grass.py:1443
+#: ../lib/init/grass.py:1444
 #, python-brace-format
 msgid "Unable to close GUI. {0}"
 msgstr ""
 
-#: ../lib/init/grass.py:1462
+#: ../lib/init/grass.py:1463
 #, python-format
 msgid "Welcome to GRASS %s"
 msgstr ""
 
-#: ../lib/init/grass.py:1488
+#: ../lib/init/grass.py:1489
 msgid "GRASS homepage:"
 msgstr ""
 
 #. GTC Running through: SHELL NAME
-#: ../lib/init/grass.py:1490
+#: ../lib/init/grass.py:1491
 msgid "This version running through:"
 msgstr ""
 
-#: ../lib/init/grass.py:1493
+#: ../lib/init/grass.py:1494
 msgid "Help is available with the command:"
 msgstr ""
 
-#: ../lib/init/grass.py:1494
+#: ../lib/init/grass.py:1495
 msgid "See the licence terms with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1495
+#: ../lib/init/grass.py:1496
 msgid "See citation options with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1500
+#: ../lib/init/grass.py:1501
 msgid "If required, restart the GUI with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1502
+#: ../lib/init/grass.py:1503
 msgid "Start the GUI with:"
 msgstr ""
 
-#: ../lib/init/grass.py:1504
+#: ../lib/init/grass.py:1505
 msgid "When ready to quit enter:"
 msgstr ""
 
-#: ../lib/init/grass.py:1686
+#: ../lib/init/grass.py:1687
 msgid "2D and 3D raster masks present"
 msgstr ""
 
-#: ../lib/init/grass.py:1687
+#: ../lib/init/grass.py:1688
 msgid "Raster mask present"
 msgstr ""
 
-#: ../lib/init/grass.py:1688
+#: ../lib/init/grass.py:1689
 msgid "3D raster mask present"
 msgstr ""
 
-#: ../lib/init/grass.py:1733
+#: ../lib/init/grass.py:1734
 msgid "Done."
 msgstr ""
 
-#: ../lib/init/grass.py:1735
+#: ../lib/init/grass.py:1736
 msgid "Goodbye from GRASS"
 msgstr ""
 
-#: ../lib/init/grass.py:1796
+#: ../lib/init/grass.py:1797
 msgid "Please install the GRASS development package"
 msgstr ""
 
-#: ../lib/init/grass.py:1842
+#: ../lib/init/grass.py:1843
 #, python-format
 msgid "Parameter <%s> not supported"
 msgstr ""
 
-#: ../lib/init/grass.py:1891
+#: ../lib/init/grass.py:1892
 #, python-format
 msgid "use mapset %(metavar)s"
 msgstr ""
 
-#: ../lib/init/grass.py:1897
+#: ../lib/init/grass.py:1898
 #, python-format
 msgid "use temporary mapset in project %(metavar)s"
 msgstr ""
 
-#: ../lib/init/grass.py:1905
+#: ../lib/init/grass.py:1906
 msgid "path to mapset (or project if creating one)"
 msgstr ""
 
-#: ../lib/init/grass.py:1908
+#: ../lib/init/grass.py:1909
 msgid "use temporary mapset"
 msgstr ""
 
-#: ../lib/init/grass.py:1915
+#: ../lib/init/grass.py:1916
 #, python-format
 msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
 msgstr ""
 
-#: ../lib/init/grass.py:1929 ../python/grass/app/cli.py:120
+#: ../lib/init/grass.py:1930 ../python/grass/app/cli.py:120
 msgid "mapset locking timeout in seconds"
 msgstr ""
 
-#: ../lib/init/grass.py:1935 ../python/grass/app/cli.py:126
+#: ../lib/init/grass.py:1936 ../python/grass/app/cli.py:126
 msgid "remove lock if present"
 msgstr ""
 
-#: ../lib/init/grass.py:1949
+#: ../lib/init/grass.py:1950
 msgid "Option --tmp-location is deprecated, use --tmp-project instead\n"
 msgstr ""
 
-#: ../lib/init/grass.py:1994
+#: ../lib/init/grass.py:1995
 msgid "execute module or script (followed by executable with arguments)"
 msgstr ""
 
-#: ../lib/init/grass.py:2056
+#: ../lib/init/grass.py:2057
 msgid "Flag -e requires also flag -c"
 msgstr ""
 
-#: ../lib/init/grass.py:2058
+#: ../lib/init/grass.py:2059
 msgid "Flag -c requires name of project or mapset"
 msgstr ""
 
-#: ../lib/init/grass.py:2061
+#: ../lib/init/grass.py:2062
 msgid "Either --tmp-project or --tmp-mapset can be used, not both"
 msgstr ""
 
-#: ../lib/init/grass.py:2068
+#: ../lib/init/grass.py:2069
 msgid "Coordinate reference system argument (e.g. EPSG) is needed for --tmp-project"
 msgstr ""
 
-#: ../lib/init/grass.py:2075
+#: ../lib/init/grass.py:2076
 msgid "Only one argument (e.g. EPSG) is needed for --tmp-project, mapset name <{}> provided"
 msgstr ""
 
-#: ../lib/init/grass.py:2295
+#: ../lib/init/grass.py:2296
 #, python-brace-format
 msgid ""
 "Unable to start GRASS. You have the choice to:\n"
@@ -4041,24 +4041,24 @@ msgid ""
 "See also: https://grass.osgeo.org/{cmd_name}/manuals/helptext.html"
 msgstr ""
 
-#: ../lib/init/grass.py:2316
+#: ../lib/init/grass.py:2317
 msgid "Starting GRASS..."
 msgstr ""
 
-#: ../lib/init/grass.py:2365
+#: ../lib/init/grass.py:2366
 msgid "Failed to start GRASS, grassdata directory cannot be found or created."
 msgstr ""
 
-#: ../lib/init/grass.py:2372
+#: ../lib/init/grass.py:2373
 msgid "Failed to start GRASS, no default project to copy in the installation or copying failed."
 msgstr ""
 
-#: ../lib/init/grass.py:2477
+#: ../lib/init/grass.py:2478
 #, python-format
 msgid "Launching <%s> GUI in the background, please wait..."
 msgstr ""
 
-#: ../lib/init/grass.py:2515
+#: ../lib/init/grass.py:2516
 #, python-format
 msgid "Failed to start shell '%s'"
 msgstr ""
