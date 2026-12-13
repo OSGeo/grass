@@ -69,7 +69,9 @@ def start_browser(entry):
             minor,
             entry,
         )
-        if urlopen(url_path).getcode() != 200:
+        with urlopen(url_path) as response:
+            status = response.getcode()
+        if status != 200:
             url_path = "https://grass.osgeo.org/grass%s%s/manuals/addons/%s.html" % (
                 major,
                 minor,
