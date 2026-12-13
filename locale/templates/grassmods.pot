@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-13 06:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -139,6 +139,7 @@ msgstr ""
 #: ../locale/scriptstrings/g.extension_to_translate.c:21
 #: ../locale/scriptstrings/g.extension_to_translate.c:23
 #: ../locale/scriptstrings/r.unpack_to_translate.c:12
+#: ../locale/scriptstrings/t.info_to_translate.c:10
 #: ../locale/scriptstrings/t.rast.colors_to_translate.c:18
 #: ../locale/scriptstrings/v.unpack_to_translate.c:13
 #: ../misc/m.measure/main.c:67 ../raster/r.category/main.c:103
@@ -292,6 +293,7 @@ msgstr ""
 #: ../general/g.region/main.c:146 ../general/g.version/main.c:111
 #: ../imagery/i.group/main.c:110
 #: ../locale/scriptstrings/db.univar_to_translate.c:10
+#: ../locale/scriptstrings/t.info_to_translate.c:11
 #: ../locale/scriptstrings/v.db.univar_to_translate.c:10
 #: ../misc/m.measure/main.c:73 ../raster/r.proj/main.c:233
 #: ../raster/r.regression.line/main.c:80
@@ -375,7 +377,8 @@ msgstr ""
 #: ../raster/r.univar/r3.univar_main.c:173
 #: ../scripts/db.univar/db.univar.py:113
 #: ../scripts/v.db.univar/v.db.univar.py:92 ../temporal/t.connect/main.c:144
-#: ../vector/v.univar/main.c:174 ../vector/v.what/main.c:192
+#: ../temporal/t.info/t.info.py:86 ../vector/v.univar/main.c:174
+#: ../vector/v.what/main.c:192
 msgid "Flag 'g' is deprecated and will be removed in a future release. Please use format=shell instead."
 msgstr ""
 
@@ -1026,7 +1029,7 @@ msgstr ""
 msgid "Table '%s' doesn't exist"
 msgstr ""
 
-#: ../db/drivers/dbf/execute.c:28
+#: ../db/drivers/dbf/execute.c:70
 msgid "Unable to execute statement."
 msgstr ""
 
@@ -2146,7 +2149,7 @@ msgstr ""
 #: ../vector/v.buffer/main.c:214 ../vector/v.build.polylines/main.c:110
 #: ../vector/v.build/main.c:33 ../vector/v.category/main.c:94
 #: ../vector/v.class/main.c:50 ../vector/v.clean/main.c:46
-#: ../vector/v.clean/test/topocheck.c:37 ../vector/v.cluster/main.c:78
+#: ../vector/v.clean/test/topocheck.c:37 ../vector/v.cluster/main.c:80
 #: ../vector/v.colors.out/main.c:45 ../vector/v.colors/main.c:54
 #: ../vector/v.db.connect/main.c:56 ../vector/v.db.select/main.c:98
 #: ../vector/v.decimate/main.c:114 ../vector/v.delaunay/main.c:82
@@ -2182,7 +2185,7 @@ msgstr ""
 #: ../vector/v.out.svg/main.c:73 ../vector/v.out.vtk/main.c:42
 #: ../vector/v.outlier/main.c:64 ../vector/v.overlay/main.c:59
 #: ../vector/v.parallel/main.c:45 ../vector/v.patch/main.c:70
-#: ../vector/v.perturb/main.c:59 ../vector/v.ppa/main.c:65
+#: ../vector/v.perturb/main.c:59 ../vector/v.ppa/main.c:67
 #: ../vector/v.profile/main.c:159 ../vector/v.proj/main.c:68
 #: ../vector/v.qcount/main.c:56 ../vector/v.random/main.c:96
 #: ../vector/v.reclass/main.c:64 ../vector/v.rectify/main.c:64
@@ -2254,7 +2257,7 @@ msgstr ""
 #: ../vector/v.build.polylines/main.c:149 ../vector/v.build/main.c:117
 #: ../vector/v.build/main.c:127 ../vector/v.class/main.c:142
 #: ../vector/v.clean/main.c:287 ../vector/v.clean/test/topocheck.c:62
-#: ../vector/v.clean/test/topocheck.c:82 ../vector/v.cluster/main.c:136
+#: ../vector/v.clean/test/topocheck.c:82 ../vector/v.cluster/main.c:138
 #: ../vector/v.colors.out/make_colors.c:23
 #: ../vector/v.colors.out/scan_cats.c:19 ../vector/v.colors/main.c:273
 #: ../vector/v.db.connect/main.c:214 ../vector/v.db.select/main.c:269
@@ -2294,7 +2297,7 @@ msgstr ""
 #: ../vector/v.patch/main.c:130 ../vector/v.patch/main.c:149
 #: ../vector/v.patch/main.c:185 ../vector/v.patch/main.c:336
 #: ../vector/v.patch/main.c:414 ../vector/v.perturb/main.c:157
-#: ../vector/v.perturb/main.c:187 ../vector/v.ppa/main.c:209
+#: ../vector/v.perturb/main.c:187 ../vector/v.ppa/main.c:211
 #: ../vector/v.profile/main.c:409 ../vector/v.profile/main.c:437
 #: ../vector/v.proj/main.c:281 ../vector/v.qcount/main.c:98
 #: ../vector/v.random/main.c:202 ../vector/v.reclass/main.c:110
@@ -2325,7 +2328,7 @@ msgstr ""
 #: ../scripts/v.what.strds/v.what.strds.py:226 ../vector/v.buffer/main.c:398
 #: ../vector/v.build.polylines/main.c:154 ../vector/v.build/main.c:153
 #: ../vector/v.clean/main.c:292 ../vector/v.clean/main.c:299
-#: ../vector/v.cluster/main.c:196 ../vector/v.decimate/main.c:385
+#: ../vector/v.cluster/main.c:198 ../vector/v.decimate/main.c:385
 #: ../vector/v.delaunay/main.c:123 ../vector/v.distance/main.c:442
 #: ../vector/v.drape/main.c:153 ../vector/v.edit/main.c:104
 #: ../vector/v.edit/main.c:121 ../vector/v.external/main.c:164
@@ -2785,7 +2788,7 @@ msgstr ""
 #: ../vector/v.class/main.c:53 ../vector/v.kcv/main.c:51
 #: ../vector/v.neighbors/main.c:117 ../vector/v.normal/main.c:68
 #: ../vector/v.outlier/main.c:65 ../vector/v.perturb/main.c:61
-#: ../vector/v.ppa/main.c:66 ../vector/v.qcount/main.c:57
+#: ../vector/v.ppa/main.c:68 ../vector/v.qcount/main.c:57
 #: ../vector/v.random/main.c:98 ../vector/v.univar/main.c:92
 msgid "statistics"
 msgstr ""
@@ -4959,7 +4962,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: ../display/d.vect/main.c:72 ../general/g.region/main.c:67
-#: ../raster/r.random/main.c:54 ../vector/v.cluster/main.c:82
+#: ../raster/r.random/main.c:54 ../vector/v.cluster/main.c:84
 #: ../vector/v.decimate/main.c:121 ../vector/v.edit/main.c:59
 #: ../vector/v.external/main.c:51 ../vector/v.in.ascii/main.c:67
 #: ../vector/v.in.dxf/main.c:62 ../vector/v.in.lidar/main.c:133
@@ -5392,7 +5395,7 @@ msgstr ""
 msgid "My first vector module"
 msgstr ""
 
-#: ../doc/examples/vector/v.example/main.c:78 ../vector/v.cluster/main.c:133
+#: ../doc/examples/vector/v.example/main.c:78 ../vector/v.cluster/main.c:135
 #: ../vector/v.profile/main.c:405
 msgid "Unable to set predetermined vector open level"
 msgstr ""
@@ -5989,7 +5992,7 @@ msgstr ""
 
 #: ../general/g.list/main.c:111
 #: ../locale/scriptstrings/d.out.file_to_translate.c:5
-#: ../raster/r.topmodel/main.c:66 ../vector/v.ppa/main.c:89
+#: ../raster/r.topmodel/main.c:66 ../vector/v.ppa/main.c:91
 msgid "Name for output file"
 msgstr ""
 
@@ -6224,7 +6227,8 @@ msgid "Unknown operation '%s'"
 msgstr ""
 
 #: ../general/g.mapsets/main.c:239 ../general/g.mapsets/main.c:274
-#, c-format
+#: ../temporal/t.info/t.info.py:81
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr ""
 
@@ -6656,7 +6660,7 @@ msgstr ""
 msgid "Read of file %s was successful, but it did not contain projection information. 'XY (unprojected)' will be used"
 msgstr ""
 
-#: ../general/g.proj/list_codes.c:44
+#: ../general/g.proj/list_codes.c:59
 #, c-format
 msgid "No codes found for authority %s"
 msgstr ""
@@ -11421,8 +11425,8 @@ msgid "Unable to write to temp file"
 msgstr ""
 
 #: ../imagery/i.segment/cluster.c:395 ../raster/r.clump/clump.c:56
-#: ../vector/v.cluster/main.c:394 ../vector/v.cluster/main.c:604
-#: ../vector/v.cluster/main.c:963
+#: ../vector/v.cluster/main.c:405 ../vector/v.cluster/main.c:615
+#: ../vector/v.cluster/main.c:974
 msgid "Generating renumbering scheme..."
 msgstr ""
 
@@ -13575,7 +13579,6 @@ msgid "multispectral"
 msgstr ""
 
 #: ../locale/scriptstrings/i.oif_to_translate.c:6
-#: ../locale/scriptstrings/t.info_to_translate.c:9
 msgid "Print in shell script style"
 msgstr ""
 
@@ -15107,11 +15110,19 @@ msgstr ""
 msgid "Name of an existing space time dataset or map"
 msgstr ""
 
-#: ../locale/scriptstrings/t.info_to_translate.c:10
-msgid "Print history information in human readable shell style for space time datasets"
+#: ../locale/scriptstrings/t.info_to_translate.c:9
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
 msgstr ""
 
-#: ../locale/scriptstrings/t.info_to_translate.c:11
+#: ../locale/scriptstrings/t.info_to_translate.c:12
+msgid "Print in shell script style (deprecated)"
+msgstr ""
+
+#: ../locale/scriptstrings/t.info_to_translate.c:13
+msgid "Print history information in human readable or shell style for space time datasets"
+msgstr ""
+
+#: ../locale/scriptstrings/t.info_to_translate.c:14
 msgid "Print information about the temporal DBMI interface and exit"
 msgstr ""
 
@@ -15930,7 +15941,7 @@ msgstr ""
 #: ../raster/r.sim/r.sim.water/main.c:116 ../raster/r.slope.aspect/main.c:168
 #: ../raster/r.smooth.edgepreserve/main.c:47 ../raster/r.sun/main.c:220
 #: ../raster/r.texture/main.c:99 ../raster/r.univar/r.univar_main.c:165
-#: ../vector/v.ppa/main.c:68 ../vector/v.surf.rst/main.c:146
+#: ../vector/v.ppa/main.c:70 ../vector/v.surf.rst/main.c:146
 msgid "parallel"
 msgstr ""
 
@@ -25299,7 +25310,7 @@ msgid "%s is not fully inside the current region"
 msgstr ""
 
 #: ../raster/r.profile/main.c:449 ../raster/r.what/main.c:342
-#: ../vector/v.ppa/main.c:245
+#: ../vector/v.ppa/main.c:243
 #, c-format
 msgid "Unable to read vector map <%s>"
 msgstr ""
@@ -26015,26 +26026,26 @@ msgstr ""
 msgid "%f rounded up to %d\n"
 msgstr ""
 
-#: ../raster/r.reclass/reclass.c:52 ../raster/r.reclass/reclass.c:113
+#: ../raster/r.reclass/reclass.c:52 ../raster/r.reclass/reclass.c:118
 msgid "Too many categories"
 msgstr ""
 
-#: ../raster/r.reclass/reclass.c:218
+#: ../raster/r.reclass/reclass.c:223
 #, c-format
 msgid "Cannot read header file of <%s@%s>"
 msgstr ""
 
-#: ../raster/r.reclass/reclass.c:236
+#: ../raster/r.reclass/reclass.c:241
 #, c-format
 msgid "Cannot overwrite existing raster map <%s>"
 msgstr ""
 
-#: ../raster/r.reclass/reclass.c:241
+#: ../raster/r.reclass/reclass.c:246
 #, c-format
 msgid "Cannot create reclass file of <%s>"
 msgstr ""
 
-#: ../raster/r.reclass/reclass.c:249
+#: ../raster/r.reclass/reclass.c:254
 #, c-format
 msgid "Cannot create raster map <%s>"
 msgstr ""
@@ -29756,13 +29767,13 @@ msgid "Number of intermediate images to produce"
 msgstr ""
 
 #: ../raster/r.surf.fractal/main.c:65 ../raster/r.surf.gauss/main.c:66
-#: ../vector/v.ppa/main.c:175
+#: ../vector/v.ppa/main.c:177
 #, c-format
 msgid "Read random seed from %s option: %ld"
 msgstr ""
 
 #: ../raster/r.surf.fractal/main.c:71 ../raster/r.surf.gauss/main.c:72
-#: ../vector/v.ppa/main.c:180
+#: ../vector/v.ppa/main.c:182
 #, c-format
 msgid "Autogenerated random seed set to: %ld"
 msgstr ""
@@ -30506,7 +30517,7 @@ msgid "%s cannot be 0"
 msgstr ""
 
 #: ../raster/r.topmodel/file_io.c:209 ../raster/r.topmodel/topmodel.c:78
-#: ../vector/v.out.pov/main.c:104 ../vector/v.ppa/main.c:290
+#: ../vector/v.out.pov/main.c:104 ../vector/v.ppa/main.c:300
 #, c-format
 msgid "Unable to create output file <%s>"
 msgstr ""
@@ -33586,371 +33597,397 @@ msgstr ""
 msgid "Unable to process extension:%s"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:256
+#: ../scripts/g.extension/g.extension.py:258
 msgid ""
 "Failed to get Git version.\n"
 "{}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:262
+#: ../scripts/g.extension/g.extension.py:264
 msgid "Failed to get Git version."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:292
+#: ../scripts/g.extension/g.extension.py:294
 msgid "Could not find Git. Please install it."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:301
+#: ../scripts/g.extension/g.extension.py:303
 msgid "Cannot write to working directory {}."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:359
+#: ../scripts/g.extension/g.extension.py:361
 #, python-brace-format
 msgid "Branch <{branch}> not found in repository <{url}>"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:385
-#: ../scripts/g.extension/g.extension.py:2916
+#: ../scripts/g.extension/g.extension.py:387
+#: ../scripts/g.extension/g.extension.py:3016
 #, python-brace-format
 msgid ""
 "Failed to get addons files list from the Git repository <{repo_path}>.\n"
 "{error}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:410
+#: ../scripts/g.extension/g.extension.py:412
 msgid "No addon named <{}> found in the repository."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:514
+#: ../scripts/g.extension/g.extension.py:518
+#: ../scripts/g.extension/g.extension.py:522
+#: ../scripts/g.extension/g.extension.py:2855
+#, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr ""
+
+#: ../scripts/g.extension/g.extension.py:542
 #, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:537
+#: ../scripts/g.extension/g.extension.py:565
 msgid "Cannot retrieve organization and repository from URL: <{}>."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:575
+#: ../scripts/g.extension/g.extension.py:603
 #, python-brace-format
 msgid "Download file from <{url}>, failed. File is not on the server or check your internet connection."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:588
+#: ../scripts/g.extension/g.extension.py:619
 #, python-format
 msgid "'%s' required. Please install '%s' first."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:652
+#: ../scripts/g.extension/g.extension.py:683
 msgid "List of installed extensions (toolboxes):"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:654
+#: ../scripts/g.extension/g.extension.py:685
 msgid "List of installed extensions (modules):"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:658
+#: ../scripts/g.extension/g.extension.py:689
 msgid "No extension (toolbox) installed"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:660
+#: ../scripts/g.extension/g.extension.py:691
 msgid "No extension (module) installed"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:735
+#: ../scripts/g.extension/g.extension.py:766
 msgid "List of available extensions (toolboxes):"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:750
+#: ../scripts/g.extension/g.extension.py:781
 msgid "List of available extensions (modules):"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:776
-#: ../scripts/g.extension/g.extension.py:806
+#: ../scripts/g.extension/g.extension.py:807
+#: ../scripts/g.extension/g.extension.py:837
 msgid "Unable to fetch addons metadata file"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:881
+#: ../scripts/g.extension/g.extension.py:912
 #, python-brace-format
 msgid "Unable to parse '{url}'. Trying to scan Git repository (may take some time)..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:929
+#: ../scripts/g.extension/g.extension.py:960
 msgid "Fetching list of extensions from GRASS-Addons SVN repository (be patient)..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:936
+#: ../scripts/g.extension/g.extension.py:967
 msgid "Flag 'c' ignored, addons metadata file not available"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:938
+#: ../scripts/g.extension/g.extension.py:969
 msgid "Flag 'g' ignored, addons metadata file not available"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:943
-#: ../scripts/g.extension/g.extension.py:978
+#: ../scripts/g.extension/g.extension.py:974
+#: ../scripts/g.extension/g.extension.py:1009
 #, python-format
 msgid "Checking for '%s' modules..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:951
-#: ../scripts/g.extension/g.extension.py:985
+#: ../scripts/g.extension/g.extension.py:982
+#: ../scripts/g.extension/g.extension.py:1016
 #, python-format
 msgid "Unable to fetch '%s'"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1153
+#: ../scripts/g.extension/g.extension.py:1184
 msgid "$GISBASE not defined"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1157
+#: ../scripts/g.extension/g.extension.py:1188
 #, python-format
 msgid "Extension <%s> already installed. Re-installing..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1168
+#: ../scripts/g.extension/g.extension.py:1199
 #, python-format
 msgid "Installing toolbox <%s>..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1178
+#: ../scripts/g.extension/g.extension.py:1209
 msgid "Nothing to install"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1213
+#: ../scripts/g.extension/g.extension.py:1244
 msgid "Installation failed, sorry. Please check above error messages."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1216
+#: ../scripts/g.extension/g.extension.py:1247
 msgid "Updating extensions metadata file..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1220
+#: ../scripts/g.extension/g.extension.py:1251
 msgid "Updating extension modules metadata file..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1227
+#: ../scripts/g.extension/g.extension.py:1258
 #, python-format
 msgid "Installation of <%s> successfully finished"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1233
+#: ../scripts/g.extension/g.extension.py:1264
 msgid "This add-on module will not function until you set the GRASS_ADDON_BASE environment variable (see \"g.manual variables\")"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1268
+#: ../scripts/g.extension/g.extension.py:1299
 msgid "Unable to read addons metadata file from the remote server"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1278
+#: ../scripts/g.extension/g.extension.py:1309
 msgid "No addons metadata available"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1281
+#: ../scripts/g.extension/g.extension.py:1312
 #, python-format
 msgid "No addons metadata available for <%s>"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1338
+#: ../scripts/g.extension/g.extension.py:1369
 #, python-brace-format
 msgid "Unable to read addons metadata file from the remote server: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1344
+#: ../scripts/g.extension/g.extension.py:1375
 #, python-format, python-brace-format
 msgid "Unable to parse '%s': {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1529
+#: ../scripts/g.extension/g.extension.py:1560
 #, python-brace-format
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1630
+#: ../scripts/g.extension/g.extension.py:1651
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+#: ../scripts/g.extension/g.extension.py:1658
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+#: ../scripts/g.extension/g.extension.py:1709
+msgid "Using addon server directory <{}>"
+msgstr ""
+
+#: ../scripts/g.extension/g.extension.py:1714
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
+#: ../scripts/g.extension/g.extension.py:1723
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1638
+#: ../scripts/g.extension/g.extension.py:1731
 msgid "On MS-Windows, the 'url' option must point to a ZIP file (URL ending in '.zip'). To use a different addon server, set the ADDONS_BASE_URL gisenv variable or the GRASS_ADDONS_BASE_URL environment variable instead."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1732
+#: ../scripts/g.extension/g.extension.py:1824
 msgid "svn not found but needed to fetch AddOns from an SVN repository"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1739
-#: ../scripts/g.extension/g.extension.py:1773
+#: ../scripts/g.extension/g.extension.py:1831
+#: ../scripts/g.extension/g.extension.py:1865
 #, python-format
 msgid "GRASS Addons <%s> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1862
+#: ../scripts/g.extension/g.extension.py:1954
 #, python-brace-format
 msgid "ZIP file is unreadable: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1885
+#: ../scripts/g.extension/g.extension.py:1977
 #: ../scripts/r.unpack/r.unpack.py:110 ../scripts/v.unpack/v.unpack.py:122
 msgid "Extracting may be unsafe; upgrade Python to 3.11.4 or newer"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1891
+#: ../scripts/g.extension/g.extension.py:1983
 #, python-brace-format
 msgid "Archive file is unreadable: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1908
+#: ../scripts/g.extension/g.extension.py:2000
 #, python-brace-format
 msgid "Type of source identified as '{source}'."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1911
-#: ../scripts/g.extension/g.extension.py:1920
-#: ../scripts/g.extension/g.extension.py:1927
+#: ../scripts/g.extension/g.extension.py:2003
+#: ../scripts/g.extension/g.extension.py:2012
+#: ../scripts/g.extension/g.extension.py:2019
 #, python-brace-format
 msgid "Fetching <{name}> from <{url}> (be patient)..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1942
+#: ../scripts/g.extension/g.extension.py:2034
 #, python-brace-format
 msgid "Expected default branch not found. Trying again from <{url}>..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1950
+#: ../scripts/g.extension/g.extension.py:2042
 #, python-brace-format
 msgid "Extension <{name}> not found. Please check 'url' and 'branch' options"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1955
+#: ../scripts/g.extension/g.extension.py:2047
 msgid "Extension <{}> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1983
+#: ../scripts/g.extension/g.extension.py:2075
 #, python-brace-format
 msgid "Unknown extension (addon) source type '{0}'. Please report this to the grass-user mailing list."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2012
+#: ../scripts/g.extension/g.extension.py:2104
 msgid "Path to the source code:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2034
+#: ../scripts/g.extension/g.extension.py:2126
 msgid "Module name not found. Check module Makefile syntax (PGM variable)."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2186
+#: ../scripts/g.extension/g.extension.py:2278
 msgid "To compile run:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2188
+#: ../scripts/g.extension/g.extension.py:2280
 msgid "To install run:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2196
+#: ../scripts/g.extension/g.extension.py:2288
 msgid "Compiling..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2198
+#: ../scripts/g.extension/g.extension.py:2290
 msgid "Please install GRASS development package"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2201
-#: ../scripts/g.extension/g.extension.py:2204
+#: ../scripts/g.extension/g.extension.py:2293
+#: ../scripts/g.extension/g.extension.py:2296
 msgid "Compilation failed, sorry. Please check above error messages."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2218
+#: ../scripts/g.extension/g.extension.py:2310
 msgid "Installing..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2309
+#: ../scripts/g.extension/g.extension.py:2401
 msgid "List of removed files:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2311
+#: ../scripts/g.extension/g.extension.py:2403
 msgid "Files to be removed:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2317
+#: ../scripts/g.extension/g.extension.py:2409
 msgid "Updating addons metadata file..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2321
+#: ../scripts/g.extension/g.extension.py:2413
 #, python-format
 msgid "Extension <%s> successfully uninstalled."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2324
+#: ../scripts/g.extension/g.extension.py:2416
 #, python-format
 msgid "Toolbox <%s> not removed. Re-run '%s' with '-f' flag to force removal"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2329
+#: ../scripts/g.extension/g.extension.py:2421
 #, python-format
 msgid "Extension <%s> not removed. Re-run '%s' with '-f' flag to force removal"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2378
+#: ../scripts/g.extension/g.extension.py:2470
 #, python-format
 msgid "Extension <%s> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2483
+#: ../scripts/g.extension/g.extension.py:2575
 #, python-brace-format
 msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2502
+#: ../scripts/g.extension/g.extension.py:2594
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2531
+#: ../scripts/g.extension/g.extension.py:2623
 #, python-format
 msgid "Manual page for <%s> updated"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2538
+#: ../scripts/g.extension/g.extension.py:2630
 #, python-format
 msgid "Unable to read manual page: %s"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2585
+#: ../scripts/g.extension/g.extension.py:2677
 #, python-format
 msgid "Unable for write manual page: %s"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2605
+#: ../scripts/g.extension/g.extension.py:2697
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2612
+#: ../scripts/g.extension/g.extension.py:2704
 #, python-brace-format
 msgid "You don't have permission to install extension to <{0}>. Try to run {1} with administrator rights (su or sudo)."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2712
+#: ../scripts/g.extension/g.extension.py:2802
 #, python-brace-format
 msgid "Identified {0} as known hosting service"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2717
+#: ../scripts/g.extension/g.extension.py:2807
 #, python-brace-format
 msgid "Not using {service} as known hosting service because the URL ends with '{suffix}'"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2734
+#: ../scripts/g.extension/g.extension.py:2824
 #, python-brace-format
 msgid "Will use the following URL for download: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2765
+#: ../scripts/g.extension/g.extension.py:2944
 #, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2971
+#: ../scripts/g.extension/g.extension.py:3074
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
 msgstr ""
 
@@ -36187,14 +36224,32 @@ msgstr ""
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr ""
 
-#: ../temporal/t.info/t.info.py:95
-#, python-format
-msgid "Please specify %s="
+#: ../temporal/t.info/t.info.py:94
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
 msgstr ""
 
-#: ../temporal/t.info/t.info.py:102
+#: ../temporal/t.info/t.info.py:105
+msgid "No temporal database found in available mapsets."
+msgstr ""
+
+#: ../temporal/t.info/t.info.py:107
+#, python-format
+msgid "No temporal database found in requested mapset <%s>."
+msgstr ""
+
+#: ../temporal/t.info/t.info.py:152
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#: ../temporal/t.info/t.info.py:168
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#: ../temporal/t.info/t.info.py:179
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 #: ../temporal/t.list/t.list.py:127 ../temporal/t.rast.list/t.rast.list.py:165
@@ -37105,7 +37160,7 @@ msgstr ""
 msgid "print only layer numbers"
 msgstr ""
 
-#: ../vector/v.category/main.c:162 ../vector/v.ppa/main.c:95
+#: ../vector/v.category/main.c:162 ../vector/v.ppa/main.c:97
 msgid "plain;Human readable text output;csv;CSV (Comma Separated Values);json;JSON (JavaScript Object Notation);"
 msgstr ""
 
@@ -37563,160 +37618,160 @@ msgstr ""
 msgid "Line splits: %d"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:79
+#: ../vector/v.cluster/main.c:81
 msgid "point cloud"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:80
+#: ../vector/v.cluster/main.c:82
 msgid "cluster"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:81
+#: ../vector/v.cluster/main.c:83
 msgid "clump"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:84
+#: ../vector/v.cluster/main.c:86
 msgid "Performs cluster identification."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:92
+#: ../vector/v.cluster/main.c:94
 msgid "Layer number or name for cluster ids"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:99
+#: ../vector/v.cluster/main.c:101
 msgid "Maximum distance to neighbors"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:105
+#: ../vector/v.cluster/main.c:107
 msgid "Minimum number of points to create a cluster"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:113
+#: ../vector/v.cluster/main.c:115
 msgid "Clustering method"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:117
+#: ../vector/v.cluster/main.c:119
 msgid "Force 2D clustering"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:154
+#: ../vector/v.cluster/main.c:156
 msgid "Minimum number of points must be at least 2"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:162 ../vector/v.to.points/main.c:111
+#: ../vector/v.cluster/main.c:164 ../vector/v.to.points/main.c:111
 #, c-format
 msgid "Option %s must be positive"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:175
+#: ../vector/v.cluster/main.c:177
 msgid "Counting input points ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:181
+#: ../vector/v.cluster/main.c:183
 #, c-format
 msgid "Layer %d is not empty, choose another layer"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:188
+#: ../vector/v.cluster/main.c:190
 msgid "Not enough points in input, nothing to do"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:205
+#: ../vector/v.cluster/main.c:207
 msgid "Creating search index ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:240 ../vector/v.cluster/main.c:446
-#: ../vector/v.cluster/main.c:695
+#: ../vector/v.cluster/main.c:251 ../vector/v.cluster/main.c:457
+#: ../vector/v.cluster/main.c:706
 #, c-format
 msgid "Option %s must be a positive number"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:250 ../vector/v.cluster/main.c:456
+#: ../vector/v.cluster/main.c:261 ../vector/v.cluster/main.c:467
 msgid "Estimating maximum distance ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:281 ../vector/v.cluster/main.c:487
+#: ../vector/v.cluster/main.c:292 ../vector/v.cluster/main.c:498
 msgid "No neighbors found"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:290 ../vector/v.cluster/main.c:496
+#: ../vector/v.cluster/main.c:301 ../vector/v.cluster/main.c:507
 #, c-format
 msgid "Distance to the %d nearest neighbor:"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:291 ../vector/v.cluster/main.c:497
+#: ../vector/v.cluster/main.c:302 ../vector/v.cluster/main.c:508
 #, c-format
 msgid "Min: %g, max: %g"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:292 ../vector/v.cluster/main.c:498
+#: ../vector/v.cluster/main.c:303 ../vector/v.cluster/main.c:509
 #, c-format
 msgid "Mean: %g"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:293 ../vector/v.cluster/main.c:499
+#: ../vector/v.cluster/main.c:304 ../vector/v.cluster/main.c:510
 #, c-format
 msgid "Standard deviation: %g"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:295 ../vector/v.cluster/main.c:501
+#: ../vector/v.cluster/main.c:306 ../vector/v.cluster/main.c:512
 #, c-format
 msgid "Estimated maximum distance: %g"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:299 ../vector/v.cluster/main.c:505
-#: ../vector/v.cluster/main.c:921 ../vector/v.cluster/main.c:1079
+#: ../vector/v.cluster/main.c:310 ../vector/v.cluster/main.c:516
+#: ../vector/v.cluster/main.c:932 ../vector/v.cluster/main.c:1090
 msgid "Building clusters ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:341 ../vector/v.cluster/main.c:550
+#: ../vector/v.cluster/main.c:352 ../vector/v.cluster/main.c:561
 #, c-format
 msgid "nlines: %d, nclusters: %d"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:386 ../vector/v.cluster/main.c:596
+#: ../vector/v.cluster/main.c:397 ../vector/v.cluster/main.c:607
 #, c-format
 msgid "No clusters found, adjust option %s"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:422 ../vector/v.cluster/main.c:638
-#: ../vector/v.cluster/main.c:818 ../vector/v.cluster/main.c:991
-#: ../vector/v.cluster/main.c:1144
+#: ../vector/v.cluster/main.c:433 ../vector/v.cluster/main.c:649
+#: ../vector/v.cluster/main.c:829 ../vector/v.cluster/main.c:1002
+#: ../vector/v.cluster/main.c:1155
 msgid "Write out cluster ids ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:700
+#: ../vector/v.cluster/main.c:711
 msgid "Loading points ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:724 ../vector/v.cluster/main.c:870
+#: ../vector/v.cluster/main.c:735 ../vector/v.cluster/main.c:881
 msgid "Reachability network ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:736 ../vector/v.cluster/main.c:770
-#: ../vector/v.cluster/main.c:880 ../vector/v.cluster/main.c:1057
-#: ../vector/v.cluster/main.c:1090 ../vector/v.cluster/main.c:1128
+#: ../vector/v.cluster/main.c:747 ../vector/v.cluster/main.c:781
+#: ../vector/v.cluster/main.c:891 ../vector/v.cluster/main.c:1068
+#: ../vector/v.cluster/main.c:1101 ../vector/v.cluster/main.c:1139
 msgid "Not enough points found"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:799
+#: ../vector/v.cluster/main.c:810
 msgid "Set cluster ids ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:902
+#: ../vector/v.cluster/main.c:913
 msgid "Neighbor point's core dist is -1"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:1045
+#: ../vector/v.cluster/main.c:1056
 msgid "Core density ..."
 msgstr ""
 
-#: ../vector/v.cluster/main.c:1170
+#: ../vector/v.cluster/main.c:1181
 #, c-format
 msgid "%d clusters found"
 msgstr ""
 
-#: ../vector/v.cluster/main.c:1171
+#: ../vector/v.cluster/main.c:1182
 #, c-format
 msgid "%d outliers found"
 msgstr ""
@@ -43842,7 +43897,7 @@ msgstr ""
 msgid "No record for cat %d"
 msgstr ""
 
-#: ../vector/v.normal/main.c:187 ../vector/v.ppa/main.c:263
+#: ../vector/v.normal/main.c:187 ../vector/v.ppa/main.c:273
 #, c-format
 msgid "Number of points: %d"
 msgstr ""
@@ -45441,99 +45496,99 @@ msgstr ""
 msgid "Computing K function..."
 msgstr ""
 
-#: ../vector/v.ppa/main.c:67
+#: ../vector/v.ppa/main.c:69
 msgid "point pattern analysis"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:70
+#: ../vector/v.ppa/main.c:72
 msgid "Point pattern analysis using the G, F, K, and L summary functions."
 msgstr ""
 
-#: ../vector/v.ppa/main.c:80
+#: ../vector/v.ppa/main.c:82
 msgid "Summary function to compute"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:82
+#: ../vector/v.ppa/main.c:84
 msgid "g;Nearest neighbor distance distribution function;f;Empty space function;k;Ripley's K function;l;L function (variance stabilized K function)"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:91
+#: ../vector/v.ppa/main.c:93
 msgid "If omitted or '-', the results are printed to standard output"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:104
+#: ../vector/v.ppa/main.c:106
 msgid "Number of distances"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:106
+#: ../vector/v.ppa/main.c:108
 msgid "Number of equally spaced distances at which the function is estimated"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:114
+#: ../vector/v.ppa/main.c:116
 msgid "Number of random points for the F function"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:116
+#: ../vector/v.ppa/main.c:118
 msgid "Empty space distances are sampled at this many uniformly random locations"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:123
+#: ../vector/v.ppa/main.c:125
 msgid "Maximum distance for the K and L functions"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:125
+#: ../vector/v.ppa/main.c:127
 msgid "Default is one quarter of the shorter side of the computational region"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:134
+#: ../vector/v.ppa/main.c:136
 msgid "Edge correction for the K and L functions"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:136
+#: ../vector/v.ppa/main.c:138
 msgid "isotropic;Ripley's isotropic edge correction;none;No edge correction"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:141
+#: ../vector/v.ppa/main.c:143
 msgid "Used for the random locations of the F function"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:165 ../vector/v.ppa/main.c:169
-#: ../vector/v.ppa/main.c:199
+#: ../vector/v.ppa/main.c:167 ../vector/v.ppa/main.c:171
+#: ../vector/v.ppa/main.c:201
 #, c-format
 msgid "Option <%s> must be positive"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:202
+#: ../vector/v.ppa/main.c:204
 #, c-format
 msgid "Option <%s> is larger than half of the shorter side of the computational region; the estimate becomes unreliable at large distances"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:251
+#: ../vector/v.ppa/main.c:249
 #, c-format
 msgid "One point outside of the computational region was ignored"
 msgid_plural "%d points outside of the computational region were ignored"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../vector/v.ppa/main.c:258
+#: ../vector/v.ppa/main.c:256
 msgid "No points found in the computational region"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:260
+#: ../vector/v.ppa/main.c:258
 #, c-format
 msgid "At least 2 points are required, %d found"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:264
+#: ../vector/v.ppa/main.c:274
 #, c-format
 msgid "Estimated intensity: %g"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:338 ../vector/v.ppa/main.c:361
+#: ../vector/v.ppa/main.c:348 ../vector/v.ppa/main.c:371
 msgid "Unable to initialize JSON output"
 msgstr ""
 
-#: ../vector/v.ppa/main.c:372
+#: ../vector/v.ppa/main.c:382
 msgid "Unable to serialize JSON output"
 msgstr ""
 
