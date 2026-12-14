@@ -34,6 +34,7 @@ theme:
     - navigation.footer
     - navigation.instant
     - navigation.instant.progress
+    - navigation.prune
     - navigation.tabs
     - navigation.tabs.sticky
     - navigation.top
@@ -98,6 +99,7 @@ plugins:
       tags_slugify_format: "{slug}"
       listings_directive: topic_keyword
   - social:
+      enabled: !ENV [GRASS_DOCS_SOCIAL_CARDS, false]
       cards_layout_options:
         background_color: rgb(76, 176, 91)
         background_image: null
