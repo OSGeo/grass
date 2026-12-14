@@ -60,8 +60,29 @@ Use GitHub web interface to create a new branch:
 5. Modify the name.
 6. Click _Create branch_.
 
-As an alternative to creation in GitHub, you can
-[create a new branch using command line](#create-in-command-line).
+As an alternative to creation in GitHub, create the branch in command line.
+Get the latest main branch:
+
+```bash
+git switch main
+git fetch upstream
+git rebase upstream/main
+```
+
+Create the branch named after the current version on the main branch:
+
+```bash
+eval $(./utils/update_version.py status --bash)
+BRANCH=releasebranch_${MAJOR}_${MINOR}
+echo "$BRANCH"
+git switch -c $BRANCH
+```
+
+Push the branch to the upstream repo:
+
+```bash
+git push upstream $BRANCH
+```
 
 Now remove the bypass in _Settings_ and _Save_.
 
@@ -318,27 +339,3 @@ git push
 ```
 
 (You can directly push to release branches.)
-
-### Create in Command Line
-
-Get the latest main branch:
-
-```bash
-git switch main
-git fetch upstream
-git rebase upstream/main
-```
-
-Create the branch named after the current version on the main branch:
-
-```bash
-eval $(./utils/update_version.py status --bash)
-BRANCH=releasebranch_${MAJOR}_${MINOR}
-echo "$BRANCH"
-git switch -c $BRANCH
-```
-
-Push the version to the upstream repo:
-
-```bash
-git push upstream
