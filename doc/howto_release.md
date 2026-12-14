@@ -2,7 +2,8 @@
 
 ## Assumptions
 
-- You have communicated with other developers, e.g., through grass-dev mailing list.
+- You have communicated with other developers, e.g., through the
+  [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61).
 - You have communicated with a development coordinator.
 - You have evaluated status of issues and PRs associated with the relevant milestone.
 - You have already cloned the repo with Git.
@@ -585,18 +586,18 @@ Add release to history page:
 ## Tell others about release
 
 - If release candidate (just a short invitation to test it):
-  - <grass-dev@lists.osgeo.org>
-  - <grass-user@lists.osgeo.org>
+  - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 
 If final release, send out an announcement (press release)
 which is a shortened version of release description and website news item.
 Note: Do not use relative links.
 
-- Our main mailing lists:
+- Our main mailing list and forums:
   - <https://lists.osgeo.org/mailman/listinfo/grass-announce> | <grass-announce@lists.osgeo.org>
     (ask a development coordinator to be added)
-  - <https://lists.osgeo.org/mailman/listinfo/grass-dev> | <grass-dev@lists.osgeo.org>
-  - <https://lists.osgeo.org/mailman/listinfo/grass-user> | <grass-user@lists.osgeo.org>
+  - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 - OSGeo.org: <news_item@osgeo.org>, <info@osgeo.org>
   (send an email, then it will be approved)
 
