@@ -8,31 +8,21 @@ before RC1 of a new release series, please see assumptions in the
 
 ## Before You Start
 
-The first release candidate is created right after the branch, so that
-nothing is backported to the new branch in between. Prepare the main branch
-in the days before:
+In the days before branching:
 
-1. Create the milestones for the version which comes after the release
-   and for the first micro release (e.g., 8.5.0 and 8.4.1 when creating
-   `releasebranch_8_4`) at <https://github.com/OSGeo/grass/milestones>.
-   Merged PRs without a milestone are assigned to the milestone of
-   the version on their branch (`.github/workflows/milestones.yml`).
-2. Announce a soft freeze of the main branch in the release topic at
-   <https://discourse.osgeo.org> and in a pinned GitHub issue. Until the
-   branch is created, only documentation, tests, CI changes, and safe bug
-   fixes are merged.
-3. Go through the open PRs and issues in the milestone of the release.
-   Merge what is ready and move the rest, bug fixes to the micro release,
-   and drafts and everything else to the next version. After the branch is
-   created, changes get to it only as backports.
-4. If a workaround for a problem in a dependency is merged, open an issue
-   for its removal which links the PR.
+1. Create the milestones for the next version and for the first micro
+   release (e.g., 8.5.0 and 8.4.1 for `releasebranch_8_4`).
+2. Announce a soft freeze of the main branch in the release topic on
+   Discourse and in a pinned issue: only documentation, tests, CI, and safe
+   bug fixes are merged.
+3. Triage the release milestone: merge what is ready, move bug fixes to
+   the micro release and the rest to the next version.
+4. For a merged workaround of a problem in a dependency, open an issue
+   to remove it.
 
-The release branch starts from the latest commit on the main branch, so
-right before creating it, check that the CI checks pass for that commit,
-e.g., at [GitHub Branches](https://github.com/OSGeo/grass/branches).
-Then create the branch and increase the version on the main branch in one go
-because until then, both branches carry the same version.
+Right before branching, check that CI passes for the latest commit on main
+(see [GitHub Branches](https://github.com/OSGeo/grass/branches)). Then create
+the branch and increase the version on main in one go.
 
 ## Create a New Branch
 
