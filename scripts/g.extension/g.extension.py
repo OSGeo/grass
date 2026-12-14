@@ -1661,11 +1661,13 @@ def get_addons_base_url_override():
 
 
 def in_conda_environment():
-    """Return True when the running Python is in a conda environment
+    """Return True when GRASS is installed in a conda environment
 
-    GRASS from a conda package runs with the Python of its environment.
+    The running Python does not tell, because GRASS from another
+    distribution can be started from the Python of a conda environment.
     """
-    return Path(sys.prefix, "conda-meta").is_dir()
+    gisbase = Path(RuntimePaths().gisbase).resolve()
+    return any((path / "conda-meta").is_dir() for path in (gisbase, *gisbase.parents))
 
 
 def windows_addons_platform():
