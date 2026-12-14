@@ -155,7 +155,7 @@ import xml.etree.ElementTree as ET
 from functools import cache, partial
 from http.client import HTTPException
 from pathlib import Path
-from subprocess import PIPE
+from subprocess import DEVNULL, PIPE
 from urllib import request as urlrequest
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlparse
@@ -1742,7 +1742,7 @@ def install_extension_win(name, url=None):
     source, url = resolve_source_code(url=zip_url)
 
     # to hide non-error messages from subprocesses
-    outdev = open(os.devnull, "w") if gs.verbosity() <= 2 else sys.stdout
+    outdev = DEVNULL if gs.verbosity() <= 2 else sys.stdout
 
     # download Addons ZIP file
     os.chdir(TMPDIR)  # this is just to not leave something behind
@@ -1915,8 +1915,9 @@ def fix_newlines(directory):
     for root, unused, files in os.walk(directory):
         for name in files:
             filename = os.path.join(root, name)
-            if is_binary_string(open(filename, "rb").read(1024)):
-                continue  # ignore binary files
+            with open(filename, "rb") as file:
+                if is_binary_string(file.read(1024)):
+                    continue  # ignore binary files
 
             # read content of text file
             data = Path(filename).read_bytes()
@@ -1938,16 +1939,16 @@ def extract_zip(name, directory, tmpdir):
         3,
     )
     try:
-        zip_file = zipfile.ZipFile(name, mode="r")
-        file_list = zip_file.namelist()
-        # we suppose we can write to parent of the given dir
-        # (supposing a tmp dir)
-        extract_dir = os.path.join(tmpdir, "extract_dir")
-        Path(extract_dir).mkdir()
-        for subfile in file_list:
-            if "__pycache__" in subfile:
-                continue
-            zip_file.extract(subfile, extract_dir)
+        with zipfile.ZipFile(name, mode="r") as zip_file:
+            file_list = zip_file.namelist()
+            # we suppose we can write to parent of the given dir
+            # (supposing a tmp dir)
+            extract_dir = os.path.join(tmpdir, "extract_dir")
+            Path(extract_dir).mkdir()
+            for subfile in file_list:
+                if "__pycache__" in subfile:
+                    continue
+                zip_file.extract(subfile, extract_dir)
         files = os.listdir(extract_dir)
         move_extracted_files(extract_dir=extract_dir, target_dir=directory, files=files)
     except zipfile.BadZipfile as error:
@@ -1966,7 +1967,6 @@ def extract_tar(name, directory, tmpdir):
     import tarfile
 
     try:
-        tar = tarfile.open(name)
         extract_dir = os.path.join(tmpdir, "extract_dir")
         Path(extract_dir).mkdir()
 
@@ -1975,7 +1975,8 @@ def extract_tar(name, directory, tmpdir):
         # than extracting unsafely.
         if not hasattr(tarfile, "data_filter"):
             gs.fatal(_("Extracting may be unsafe; upgrade Python to 3.11.4 or newer"))
-        tar.extractall(path=extract_dir, filter="data")
+        with tarfile.open(name) as tar:
+            tar.extractall(path=extract_dir, filter="data")
 
         files = os.listdir(extract_dir)
         move_extracted_files(extract_dir=extract_dir, target_dir=directory, files=files)
@@ -2106,7 +2107,7 @@ def install_extension_std_platforms(name, source, url, branch):
     is_cmake = runtime_paths.is_cmake_build
 
     # to hide non-error messages from subprocesses
-    outdev = open(os.devnull, "w") if gs.verbosity() <= 2 else sys.stdout
+    outdev = DEVNULL if gs.verbosity() <= 2 else sys.stdout
 
     os.chdir(TMPDIR)  # this is just to not leave something behind
     srcdir = os.path.join(TMPDIR, name)
