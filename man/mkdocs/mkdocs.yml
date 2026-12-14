@@ -207,6 +207,8 @@ not_in_nav: |
   test.*
   topic_*
   *_graphical.md
+  graphical_index.md
+  manual_gallery.md
   *driver.md
   grass-dbf.md
   grass-ogr.md
