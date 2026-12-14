@@ -434,15 +434,12 @@ Load the new configuration:
 sudo systemctl reload apache2
 ```
 
-For new branches: Update `grass-devel` using the steps above.
-
 ## Update winGRASS related files
 
 Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scripts>:
 
-- On major or minor version change (on release branch creation) update
-  [dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv)
 - On release (including RC) update
+
   [releases.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/releases.csv)
   and
   [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/fffcd91fb3d1c99854e6e64d1c0361622c7eb83b/grass_packager_release.bat#L12)
@@ -451,12 +448,8 @@ Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-sc
 
 ## Update binary and addon builders
 
-Add the new version to repos which build or test addons:
-
-- <https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci.yml>
-  (currently, for new branches only)
-
 ### Addons for Windows
+
 
 On Windows, _g.extension_ downloads addons compiled for exactly the GRASS
 version in use, so a release has no addons on Windows until the CI of the

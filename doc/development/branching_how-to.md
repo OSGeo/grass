@@ -234,9 +234,17 @@ switched to the new branch (see below).
 
 ### Other Server Updates
 
-Update the `grass-devel` redirect and the winGRASS development packages
-as described for new branches in `howto_release.md`
-(_Update redirects_ and _Update winGRASS related files_).
+Update the `grass-devel` redirect to the new version on the main branch
+at `osgeo10-grass` and load the new configuration:
+
+```bash
+sudo vim /etc/apache2/sites-enabled/000-default.conf
+sudo systemctl reload apache2
+```
+
+Update the version of the development packages for Windows in
+[dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv).
+
 
 The cronjobs on the server have the versions written in the scripts.
 The scripts are in the grass-addons repo in
