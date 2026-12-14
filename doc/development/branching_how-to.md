@@ -6,35 +6,6 @@ Given the creation of a new release branch will typically happen right
 before RC1 of a new release series, please see assumptions in the
 `howto_release.md` document.
 
-The text uses 8.6 as an example for the new release branch
-(`releasebranch_8_6`), which makes 8.7 the new version on the main branch.
-The commands take the versions from Git and from the source code and keep
-them in Bash variables, so run them in one terminal. If you continue in
-a new terminal, set them again by hand (e.g., `BRANCH=releasebranch_8_6`,
-`BRANCH_VERSION=8.6`, and `MAIN_VERSION=8.7`).
-
-## Overview
-
-Creating a release branch consists of the following steps.
-Prepare the main branch in the days before. Then do the check of its state
-and steps two and three in one go. Until the version is increased,
-the main branch and the release branch carry the same version.
-
-1. [Prepare the main branch, then check its state](#before-you-start).
-2. [Create the branch](#create-a-new-branch) (needs a temporary change of
-   the repository settings).
-3. [Increase the version on the main branch](#increase-version-on-the-main-branch)
-   (a PR, the milestone for the new version needs to exist before it is merged).
-4. [Put the manual for the new version online](#manual-for-the-new-version)
-   right after the version is increased (done by a development coordinator,
-   needs the new directories on the server).
-5. [Update the GitHub repository](#github-repository-updates):
-   Renovate configuration, backport label, and milestones.
-6. [Update the rest of the server](#server-updates)
-   (done by a development coordinator).
-7. [Update the grass-addons repo](#updates-of-grass-addon-repo).
-8. [Update the website](#website-updates).
-
 ## Before You Start
 
 The first release candidate is created right after the branch, so that
@@ -93,7 +64,8 @@ Now remove the bypass in _Settings_ and _Save_.
 
 Get the new branch and check that it contains what you expect.
 The following picks the newest release branch, so the name printed should be
-the one you just created:
+the one you just created. The commands below use this and other Bash
+variables, so set them again if you continue in a new terminal.
 
 ```bash
 git fetch --prune upstream
