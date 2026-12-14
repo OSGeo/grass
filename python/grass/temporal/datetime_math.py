@@ -10,6 +10,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 from __future__ import annotations
 
 import copy
+from calendar import monthrange
 from datetime import datetime, timedelta
 from typing import TypedDict
 
@@ -284,6 +285,10 @@ def modify_datetime(
     tdelta_months = timedelta(0)
     tdelta_years = timedelta(0)
 
+    def replace_with_clamped_day(year: int, month: int) -> datetime:
+        day = min(mydate.day, monthrange(year, month)[1])
+        return mydate.replace(year=year, month=month, day=day)
+
     if months > 0:
         # Compute the actual number of days in the month to add as timedelta
         year = mydate.year
@@ -293,14 +298,11 @@ def modify_datetime(
         years_to_add = int(all_months / 12.001)
         residual_months = all_months - (years_to_add * 12)
 
-        # Make a deep copy of the datetime object
-        dt1 = copy.copy(mydate)
-
         # Make sure the month starts with a 1
         if residual_months == 0:
             residual_months = 1
 
-        dt1 = dt1.replace(year=year + years_to_add, month=residual_months)
+        dt1 = replace_with_clamped_day(year + years_to_add, residual_months)
 
         tdelta_months = dt1 - mydate
     elif months < 0:
@@ -317,22 +319,17 @@ def modify_datetime(
         else:
             residual_months = all_months
 
-        # Make a deep copy of the datetime object
-        dt1 = copy.copy(mydate)
-
         # Correct the months
         if residual_months <= 0:
             residual_months += 12
 
-        dt1 = dt1.replace(year=year - years_to_remove, month=residual_months)
+        dt1 = replace_with_clamped_day(year - years_to_remove, residual_months)
 
         tdelta_months = dt1 - mydate
 
     if years != 0:
-        # Make a deep copy of the datetime object
-        dt1 = copy.copy(mydate)
-        # Compute the number of days
-        dt1 = dt1.replace(year=mydate.year + int(years))
+        target_year = mydate.year + int(years)
+        dt1 = replace_with_clamped_day(target_year, mydate.month)
         tdelta_years = dt1 - mydate
 
     return (

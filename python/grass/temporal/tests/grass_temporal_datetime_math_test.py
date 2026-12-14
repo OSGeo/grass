@@ -11,6 +11,7 @@ import pytest
 from grass.temporal.datetime_math import (
     adjust_datetime_to_granularity,
     increment_datetime_by_string,
+    modify_datetime,
 )
 
 
@@ -29,10 +30,17 @@ from grass.temporal.datetime_math import (
         # More than twelve months has to roll the year over.
         (datetime(2001, 11, 1), "13 months", datetime(2002, 12, 1)),
         (datetime(2001, 1, 1), "72 months", datetime(2007, 1, 1)),
+        (datetime(2001, 1, 31), "1 months", datetime(2001, 2, 28)),
+        (datetime(2004, 1, 31), "1 months", datetime(2004, 2, 29)),
+        (datetime(2004, 2, 29), "1 years", datetime(2005, 2, 28)),
     ],
 )
 def test_increment_datetime_by_string(start, increment, expected) -> None:
     assert increment_datetime_by_string(start, increment) == expected
+
+
+def test_modify_datetime_clamps_to_target_month_end() -> None:
+    assert modify_datetime(datetime(2001, 3, 31), months=-1) == datetime(2001, 2, 28)
 
 
 @pytest.mark.parametrize(
