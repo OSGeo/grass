@@ -81,9 +81,8 @@ git switch $BRANCH
 git log --max-count=5
 ```
 
-The version on the release branch does not change at this point.
-It stays a development version (e.g., 8.6.0dev) until the first release
-candidate is created (see `howto_release.md`). Check it and store
+The version on the release branch does not change at this point, so it is
+the same development version as on the main branch. Check it and store
 the version of the new branch for the later steps:
 
 ```bash
@@ -91,15 +90,6 @@ the version of the new branch for the later steps:
 eval $(./utils/update_version.py status --bash)
 BRANCH_VERSION=$MAJOR.$MINOR
 echo "$BRANCH_VERSION"
-```
-
-Note down the commit hash where the branch was created to record it in the
-[release history overview](https://grass.osgeo.org/about/history/releases/).
-The instructions for updating the website come later in the procedure.
-The following gives that commit even after the first backports:
-
-```bash
-git merge-base upstream/main upstream/$BRANCH
 ```
 
 ## Increase Version on the main Branch
@@ -291,9 +281,16 @@ released versions, which are added during the release procedure.
 Submit the changes to the [website repo](https://github.com/OSGeo/grass-website)
 in a single PR:
 
-- Add the branch creation to the release history (use the commit hash you
-  saved earlier) in
+- Add the branch creation with the commit hash where the branch was created
+  to the release history in
   [`content/about/history/releases.md`](https://github.com/OSGeo/grass-website/blob/main/content/about/history/releases.md).
+  The following gives that commit even after the first backports:
+
+  ```bash
+  git merge-base upstream/main upstream/$BRANCH
+  ```
+
+
 - Update the `preview_version` variables in
   [`data/grass.json`](https://github.com/OSGeo/grass-website/blob/main/data/grass.json)
   to the new version on the main branch, so that they match the preview
