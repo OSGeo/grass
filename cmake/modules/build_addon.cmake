@@ -44,18 +44,26 @@ Build GRASS Addon
 
 set(CMAKE_DISABLE_IN_SOURCE_BUILD ON)
 
+set(env_pythonpath "$ENV{PYTHONPATH}")
 if(WIN32)
     set(null_device nul)
     set(search_command findstr /r /v)
     set(html_search_str "\"</body> </html> </div>.<!--.end.container.-->\"")
-    set(sep "\;")
-    string(REPLACE ";" "${sep}" env_path "${env_path}")
+    # On Windows, the separator is a generator expression. A literal
+    # semicolon, also an escaped one, would split PYTHONPATH into list items
+    # when it is passed to the sub-addons.
+    set(sep "$<SEMICOLON>")
+    string(REPLACE ";" "${sep}" env_pythonpath "${env_pythonpath}")
 else()
     set(null_device /dev/null)
     set(search_command grep -v)
     set(html_search_str "'</body>\|</html>\|</div>.<!--.end.container.-->'")
     set(sep ":")
 endif()
+
+# Set environment variables through CMake, so that the commands do not depend
+# on the shell.
+set(env_command ${CMAKE_COMMAND} -E env)
 
 set(GRASSAddon_BinDIR bin)
 set(GRASSAddon_DocDIR docs/html)
@@ -117,7 +125,7 @@ function(build_addon name)
 
     if(G_ADDONS)
         set(_pythonpath
-            "PYTHONPATH=${OUTDIR}/${GRASSAddon_ETCDIR}/${G_NAME}:$ENV{PYTHONPATH}"
+            "PYTHONPATH=${OUTDIR}/${GRASSAddon_ETCDIR}/${G_NAME}${sep}${env_pythonpath}"
         )
 
         if(NOT G_NO_DOCS)
@@ -128,25 +136,24 @@ function(build_addon name)
             add_custom_command(
                 OUTPUT ${_out_html_file}
                 COMMAND
-                    ${_pythonpath} ${CMAKE_COMMAND} -E copy
-                    ${_src_dir}/${G_NAME}.html
+                    ${CMAKE_COMMAND} -E copy ${_src_dir}/${G_NAME}.html
                     ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
                 COMMAND
-                    ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
+                    ${env_command} ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
                     ${Python3_EXECUTABLE} ${MKHTML_PY} ${G_NAME} >
                     ${_out_html_file}
                 COMMAND
-                    ${_pythonpath} ${CMAKE_COMMAND} -E copy
-                    ${_src_dir}/${G_NAME}.md
+                    ${CMAKE_COMMAND} -E copy ${_src_dir}/${G_NAME}.md
                     ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
                 COMMAND
-                    ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
+                    ${env_command} ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
                     SOURCE_URL=${SOURCE_URL}
                     VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
                     ${MKMARKDOWN_PY} ${G_NAME} > ${_out_md_file}
                 COMMAND
-                    VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
-                    ${MD2MAN_PY} ${_out_md_file} ${_out_man_file}
+                    ${env_command} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                    ${Python3_EXECUTABLE} ${MD2MAN_PY} ${_out_md_file}
+                    ${_out_man_file}
                 COMMAND
                     ${CMAKE_COMMAND} -E remove ${_tmp_html_file}
                     ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
@@ -245,6 +252,13 @@ function(_build_addon)
         target_sources(${G_NAME} PRIVATE ${G_SRC_DIR}/${G_NAME}.py)
 
         if(WIN32)
+            # On Windows, the script is started by a batch file. The path is
+            # relative to the batch file, because addons are not installed in
+            # GISBASE.
+            file(
+                WRITE ${OUTDIR}/${GRASSAddon_ScriptDIR}/${G_NAME}.bat
+                "@echo off\n\"%GRASS_PYTHON%\" \"%~dp0${G_NAME}.py\" %*\n"
+            )
             install(
                 PROGRAMS ${OUTDIR}/${GRASSAddon_ScriptDIR}/${G_NAME}.bat
                 DESTINATION ${GRASSAddon_ScriptDIR}
@@ -352,32 +366,34 @@ function(_build_addon)
                 ${CMAKE_COMMAND} -E copy ${G_SRC_DIR}/${G_NAME}.html
                 ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
             COMMAND
-                ${G_PYTHONPATH} GISBASE=$ENV{GISBASE} GISRC=$ENV{GISRC}
-                VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${env_command} ${G_PYTHONPATH} GISBASE=$ENV{GISBASE}
+                GISRC=$ENV{GISRC} VERSION_NUMBER=${GRASS_VERSION_STRING}
                 VERSION_DATE=${GRASS_VERSION_DATE} ${_execute}
                 ${OUTDIR}/${install_dest}/${G_NAME}${SCRIPT_EXT}
                 --html-description < ${null_device} | ${search_command}
                 ${html_search_str} > ${_tmp_html_file}
             COMMAND
-                MODULE_TOPDIR=$ENV{GISBASE} SOURCE_URL=${SOURCE_URL}
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
-                ${MKHTML_PY} ${G_NAME} > ${_out_html_file}
+                ${env_command} MODULE_TOPDIR=$ENV{GISBASE}
+                SOURCE_URL=${SOURCE_URL} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${Python3_EXECUTABLE} ${MKHTML_PY} ${G_NAME} > ${_out_html_file}
             COMMAND
                 ${CMAKE_COMMAND} -E copy ${G_SRC_DIR}/${G_NAME}.md
                 ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
             COMMAND
-                ${G_PYTHONPATH} GISBASE=$ENV{GISBASE} GISRC=$ENV{GISRC}
-                VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${env_command} ${G_PYTHONPATH} GISBASE=$ENV{GISBASE}
+                GISRC=$ENV{GISRC} VERSION_NUMBER=${GRASS_VERSION_STRING}
                 VERSION_DATE=${GRASS_VERSION_DATE} ${_execute}
                 ${OUTDIR}/${install_dest}/${G_NAME}${SCRIPT_EXT}
                 --md-description < ${null_device} > ${_tmp_md_file}
             COMMAND
-                MODULE_TOPDIR=$ENV{GISBASE} SOURCE_URL=${SOURCE_URL}
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
-                ${MKMARKDOWN_PY} ${G_NAME} > ${_out_md_file}
+                ${env_command} MODULE_TOPDIR=$ENV{GISBASE}
+                SOURCE_URL=${SOURCE_URL} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${Python3_EXECUTABLE} ${MKMARKDOWN_PY} ${G_NAME} >
+                ${_out_md_file}
             COMMAND
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
-                ${MD2MAN_PY} ${_out_md_file} ${_out_man_file}
+                ${env_command} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${Python3_EXECUTABLE} ${MD2MAN_PY} ${_out_md_file}
+                ${_out_man_file}
             COMMAND ${copy_images_command}
             COMMAND ${copy_images_command_md}
             COMMAND
