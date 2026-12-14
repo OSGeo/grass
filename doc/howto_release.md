@@ -450,7 +450,6 @@ Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-sc
 
 ### Addons for Windows
 
-
 On Windows, _g.extension_ downloads addons compiled for exactly the GRASS
 version in use, so a release has no addons on Windows until the CI of the
 addons repo builds them for its tag. Do the following for each release which
