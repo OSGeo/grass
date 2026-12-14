@@ -209,3 +209,49 @@ def test_legalize_vector_name_keywords(name):
 def test_legalize_vector_name_valid(name):
     """Preserve valid names, including names containing SQL keywords."""
     assert gs.legalize_vector_name(name) == name
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (None, {}),
+        ("", {}),
+        (b"", {}),
+        ("a=1\nb=2\n", {"a": "1", "b": "2"}),
+        (b"a=1\nb=2\n", {"a": "1", "b": "2"}),
+        (b"name=" + gs.encode("S\u00fcdtirol") + b"\n", {"name": "S\u00fcdtirol"}),
+    ],
+)
+def test_parse_key_val_basic(text, expected):
+    """Parse str and bytes key-value outputs."""
+    assert gs.parse_key_val(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "a=1;b=2;\n",
+        b"a=1;b=2;\n",
+        "a=1;b=2;\r\n",
+        b"a=1;b=2;\r\n",
+        "a=1;\n;b=2;\n",
+        b"a=1;\n;b=2;\n",
+        "a=1;;b=2;",
+        b"a=1;;b=2;",
+    ],
+)
+def test_parse_key_val_vsep_ignores_empty_and_newlines(text):
+    """Do not emit empty keys from trailing or repeated separators and newlines."""
+    assert gs.parse_key_val(text, vsep=";") == {"a": "1", "b": "2"}
+
+
+def test_parse_key_val_vsep_space_and_val_type():
+    """Handle space-separated bytes output with type conversion."""
+    result = gs.parse_key_val(b"n=10  s=5 \n", vsep=" ", val_type=int)
+    assert result == {"n": 10, "s": 5}
+
+
+def test_parse_key_val_vsep_with_dflt():
+    """Apply default value to keys without separator while skipping newline tokens."""
+    result = gs.parse_key_val(b"flag;a=1;\n", vsep=";", dflt="yes")
+    assert result == {"flag": "yes", "a": "1"}
