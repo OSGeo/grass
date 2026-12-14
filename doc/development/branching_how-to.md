@@ -117,7 +117,7 @@ the now outdated generated version numbers.
 (You don't need to build GRASS if you have a fresh clone.)
 
 The version is also written in other files, mostly as a part of a directory
-or executable name (e.g., `grass86`). Currently, these are the Dockerfiles
+or executable name (e.g., `grass84`). Currently, these are the Dockerfiles
 (`Dockerfile` and `docker/*/Dockerfile`), `.github/workflows/osgeo4w.yml`,
 and links to the manual in `doc/python_intro.md`. Replace the version there:
 
@@ -138,7 +138,7 @@ git grep -n -I -E "(^|[^0-9.])${BRANCH_VERSION/./[._]}([^0-9]|$)" \
 ```
 
 Not all matches are to be changed. Statements about when a feature was
-introduced (e.g., "since 8.6") stay as they are, and so do examples which
+introduced (e.g., "since 8.4") stay as they are, and so do examples which
 are not tied to the current version. The search skips translations and
 this directory.
 
@@ -166,8 +166,8 @@ in a PR to the main branch, for example:
 ```text
 "baseBranchPatterns" : [
   "$default",
-  "releasebranch_8_5",
-  "releasebranch_8_6",
+  "releasebranch_8_3",
+  "releasebranch_8_4",
 ],
 ```
 
@@ -192,11 +192,12 @@ This part requires access to the server and needs to be done by one of the
 development coordinators.
 
 On grass.osgeo.org (grasslxd), new version directories need to be created
-for the new version on the main branch (set `VER` by hand, here for 8.7):
+for the new version on the main branch (set `VER` by hand, e.g., `grass85`
+after `releasebranch_8_4` is created):
 
 ```bash
 cd /var/www/code_and_data/
-VER=grass87
+VER=grass85
 mkdir -p ${VER}/manuals \
                 ${VER}/source/snapshot \
                 ${VER}/binary/mswindows/native \
@@ -213,20 +214,21 @@ online, these links lead to a missing page in builds of the main branch.
 The manual is published by `fetch_unpack_manual_GHA.sh` (see the cronjobs
 below), which takes the manual built for the main branch on GitHub and
 unpacks it to the directory given by `GRASSSDEVEL`. Set `GRASSSDEVEL` to
-the new version (e.g., 87) and run the script, or wait for its next
+the new version (e.g., 85) and run the script, or wait for its next
 scheduled run (every six hours). Change the versions in the other _preview_
 jobs only after the manual is online because the preview build copies
 the manual of its version to `grass-devel`.
 
 The directory created above needs to exist. Otherwise, the script does not
 publish the manual and does not report it. Check that the manual is online,
-i.e., that the response is 200 and not 404 (here for 8.7):
+i.e., that the response is 200 and not 404:
 
 ```bash
-curl -I "https://grass.osgeo.org/grass87/manuals/index.html"
+curl -I "https://grass.osgeo.org/grass${MAIN_VERSION/./}/manuals/index.html"
 ```
 
-The manual of the release branch version (e.g., grass86) stays online as it
+The manual of the release branch version (e.g., grass84) stays
+ online as it
 was last published from the main branch until the _current stable_ jobs are
 switched to the new branch (see below).
 
