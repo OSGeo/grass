@@ -101,6 +101,8 @@
 # % required: no
 # %end
 
+import traceback
+
 import grass.script as gs
 
 
@@ -118,7 +120,7 @@ def main():
     try:
         from tplot.frame import TplotFrame
     except ImportError as e:
-        gs.fatal("\n".join([str(e), *getattr(e, "__notes__", [])]))
+        gs.fatal("".join(traceback.format_exception_only(e)))
     rasters = None
     if options["strds"]:
         rasters = options["strds"].strip().split(",")
