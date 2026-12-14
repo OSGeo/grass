@@ -439,7 +439,6 @@ sudo systemctl reload apache2
 Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scripts>:
 
 - On release (including RC) update
-
   [releases.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/releases.csv)
   and
   [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/fffcd91fb3d1c99854e6e64d1c0361622c7eb83b/grass_packager_release.bat#L12)
@@ -475,11 +474,6 @@ release candidate if there is one. Remove everything else, e.g., when adding
 Each version in the list adds a Windows build to every pull request in the
 addons repo. Addons of a removed version stay on the server, but are no longer
 updated.
-
-Nothing needs to be done for a new release branch: `main` is always built and
-its addons are published under the new development version (e.g., 8.7.0dev).
-On a major version change, review the workflow, which publishes only from the
-`grass8` branch.
 
 ## Improve release description
 

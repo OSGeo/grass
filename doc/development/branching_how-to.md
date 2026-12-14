@@ -15,10 +15,8 @@ in the days before:
 1. Create the milestones for the version which comes after the release
    and for the first micro release (e.g., 8.5.0 and 8.4.1 when creating
    `releasebranch_8_4`) at <https://github.com/OSGeo/grass/milestones>.
-   A PR without a milestone gets one when it is merged according to
-   the version on the branch (see `.github/workflows/milestones.yml`),
-   so the milestone for the next version is needed as soon as the version
-   on the main branch is increased.
+   Merged PRs without a milestone are assigned to the milestone of
+   the version on their branch (`.github/workflows/milestones.yml`).
 2. Announce a soft freeze of the main branch in the release topic at
    <https://discourse.osgeo.org> and in a pinned GitHub issue. Until the
    branch is created, only documentation, tests, CI changes, and safe bug
@@ -27,9 +25,6 @@ in the days before:
    Merge what is ready and move the rest, bug fixes to the micro release,
    and drafts and everything else to the next version. After the branch is
    created, changes get to it only as backports.
-   Assign open PRs without a milestone to the next version, too. When such
-   a PR is merged before the branch is created, change its milestone to the
-   release (a milestone which is already set is kept on merge).
 4. If a workaround for a problem in a dependency is merged, open an issue
    for its removal which links the PR.
 
@@ -90,8 +85,9 @@ Now remove the bypass in _Settings_ and _Save_.
 
 Get the new branch and check that it contains what you expect.
 The following picks the newest release branch, so the name printed should be
-the one you just created. The commands below use this and other Bash
-variables, so set them again if you continue in a new terminal.
+the one you just created. The later commands use this and other Bash
+variables. In a new terminal, set them by hand (e.g.,
+`BRANCH=releasebranch_8_4`, `BRANCH_VERSION=8.4`, and `MAIN_VERSION=8.5`).
 
 ```bash
 git fetch --prune upstream
@@ -176,6 +172,93 @@ git push --set-upstream origin update-version
 Create a PR and review and merge it as soon as possible to avoid having
 the wrong version on the branch in case other PRs need to be merged.
 
+## Server Updates
+
+Most of this part requires access to the server and needs to be done by one of the
+development coordinators.
+
+On grass.osgeo.org (grasslxd), new version directories need to be created
+for the new version on the main branch (set `VER` by hand, e.g., `grass85`
+after `releasebranch_8_4` is created):
+
+```bash
+cd /var/www/code_and_data/
+VER=grass85
+mkdir -p ${VER}/manuals \
+                ${VER}/source/snapshot \
+                ${VER}/binary/mswindows/native \
+                ${VER}/binary/linux/snapshot
+```
+
+### Manual for the New Version
+
+The manual for the new version on the main branch needs to be online right
+after the version is increased. _g.manual_ and the GUI link to the online
+manual of the running version (`grassXY/manuals`), so until the manual is
+online, these links lead to a missing page in builds of the main branch.
+
+The manual is published by `fetch_unpack_manual_GHA.sh` (see the cronjobs
+below), which takes the manual built for the main branch on GitHub and
+unpacks it to the directory given by `GRASSSDEVEL`. Set `GRASSSDEVEL` to
+the new version (e.g., 85) and run the script, or wait for its next
+scheduled run. Change the versions in the other _preview_
+jobs only after the manual is online because the preview build copies
+the manual of its version to `grass-devel`.
+
+The directory created above needs to exist. Otherwise, the script does not
+publish the manual and still ends without an error. Check that the manual is online,
+i.e., that the response is 200 and not 404:
+
+```bash
+curl -I "https://grass.osgeo.org/${VER:?}/manuals/index.html"
+```
+
+The manual of the release branch version (e.g., grass84) stays online as it
+was last published from the main branch until the _current stable_ jobs are
+switched to the new branch (see below).
+
+### Other Server Updates
+
+Update the `grass-devel` redirect to the new version on the main branch
+at `osgeo10-grass` and load the new configuration:
+
+```bash
+sudo vim /etc/apache2/sites-enabled/000-default.conf
+sudo systemctl reload apache2
+```
+
+Update the version of the development packages for Windows in
+[dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv).
+
+The cronjobs on the server have the versions written in the scripts.
+The scripts are in the grass-addons repo in
+[`utils/cronjobs_osgeo_lxd`](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd)
+and their copies on the server need to be updated together with the repo.
+
+The _preview_ jobs follow the main branch, so they need the new version
+once the version on the main branch is increased (see the order above):
+
+- `GMINOR` (and `GMAJOR` for a major version) in
+  `cron_grass_preview_build_binaries.sh` and
+  `cron_grass_preview_src_snapshot.sh`
+- `GRASSSDEVEL` in `fetch_unpack_manual_GHA.sh`
+- the version directory in the log file path in `cron_job_list_grass`
+
+The _current stable_ jobs follow one release branch. Switch them to the new
+branch when it should replace the previous one on the server
+(a decision of the development coordinator):
+
+- `GMINOR` (and `GMAJOR`) in `cron_grass_current_stable_build_binaries.sh`
+  and `cron_grass_current_stable_src_snapshot.sh`
+- `GRASSSTABLE` and the branch name passed to `fetch_and_unpack`
+  in `fetch_unpack_manual_GHA.sh`
+- the version directory in the log file path in `cron_job_list_grass`
+- `GMINOR` in `cron_grass_old_build_binaries.sh` and
+  `cron_grass_old_src_snapshot.sh` and their entries in
+  `cron_job_list_grass`, if the previous branch should still be built
+- a clone of the new branch in the source code directory on the server
+  (see `README.md` in the directory with the scripts)
+
 ## GitHub Repository Updates
 
 ### Renovate
@@ -207,94 +290,6 @@ gh label create "backport to ${BRANCH_VERSION:?}" --repo OSGeo/grass \
     --description "PR needs to be backported to release branch $BRANCH_VERSION"
 ```
 
-## Server Updates
-
-This part requires access to the server and needs to be done by one of the
-development coordinators.
-
-On grass.osgeo.org (grasslxd), new version directories need to be created
-for the new version on the main branch (set `VER` by hand, e.g., `grass85`
-after `releasebranch_8_4` is created):
-
-```bash
-cd /var/www/code_and_data/
-VER=grass85
-mkdir -p ${VER}/manuals \
-                ${VER}/source/snapshot \
-                ${VER}/binary/mswindows/native \
-                ${VER}/binary/linux/snapshot
-```
-
-### Manual for the New Version
-
-The manual for the new version on the main branch needs to be online right
-after the version is increased. _g.manual_ and the GUI link to the online
-manual of the running version (`grassXY/manuals`), so until the manual is
-online, these links lead to a missing page in builds of the main branch.
-
-The manual is published by `fetch_unpack_manual_GHA.sh` (see the cronjobs
-below), which takes the manual built for the main branch on GitHub and
-unpacks it to the directory given by `GRASSSDEVEL`. Set `GRASSSDEVEL` to
-the new version (e.g., 85) and run the script, or wait for its next
-scheduled run (every six hours). Change the versions in the other _preview_
-jobs only after the manual is online because the preview build copies
-the manual of its version to `grass-devel`.
-
-The directory created above needs to exist. Otherwise, the script does not
-publish the manual and does not report it. Check that the manual is online,
-i.e., that the response is 200 and not 404:
-
-```bash
-curl -I "https://grass.osgeo.org/grass${MAIN_VERSION/./}/manuals/index.html"
-```
-
-The manual of the release branch version (e.g., grass84) stays
- online as it
-was last published from the main branch until the _current stable_ jobs are
-switched to the new branch (see below).
-
-### Other Server Updates
-
-Update the `grass-devel` redirect to the new version on the main branch
-at `osgeo10-grass` and load the new configuration:
-
-```bash
-sudo vim /etc/apache2/sites-enabled/000-default.conf
-sudo systemctl reload apache2
-```
-
-Update the version of the development packages for Windows in
-[dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv).
-
-The cronjobs on the server have the versions written in the scripts.
-The scripts are in the grass-addons repo in
-[`utils/cronjobs_osgeo_lxd`](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd)
-and their copies on the server need to be updated together with the repo.
-
-The _preview_ jobs follow the main branch, so they need the new version
-right after the version on the main branch is increased:
-
-- `GMINOR` (and `GMAJOR` for a major version) in
-  `cron_grass_preview_build_binaries.sh` and
-  `cron_grass_preview_src_snapshot.sh`
-- `GRASSSDEVEL` in `fetch_unpack_manual_GHA.sh`
-- the version directory in the log file path in `cron_job_list_grass`
-
-The _current stable_ jobs follow one release branch. Switch them to the new
-branch when it should replace the previous one on the server
-(a decision of the development coordinator):
-
-- `GMINOR` (and `GMAJOR`) in `cron_grass_current_stable_build_binaries.sh`
-  and `cron_grass_current_stable_src_snapshot.sh`
-- `GRASSSTABLE` and the branch name passed to `fetch_and_unpack`
-  in `fetch_unpack_manual_GHA.sh`
-- the version directory in the log file path in `cron_job_list_grass`
-- `GMINOR` in `cron_grass_old_build_binaries.sh` and
-  `cron_grass_old_src_snapshot.sh` and their entries in
-  `cron_job_list_grass`, if the previous branch should still be built
-- a clone of the new branch in the source code directory on the server
-  (see `README.md` in the directory with the scripts)
-
 ## Updates of grass-addon Repo
 
 Add the new branch into the build matrix (`grass-version`) in
@@ -305,6 +300,8 @@ The workflow building addons for Windows
 ([`ci-windows.yml`](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml))
 needs no change for a new branch. It builds for the main branch and for
 released versions, which are added during the release procedure.
+On a major version change, review the workflow, which publishes only from
+the `grass8` branch.
 
 ## Website Updates
 
