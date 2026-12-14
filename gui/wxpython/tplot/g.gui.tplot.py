@@ -118,7 +118,7 @@ def main():
     try:
         from tplot.frame import TplotFrame
     except ImportError as e:
-        gs.fatal(e.message)
+        gs.fatal("\n".join([str(e), *getattr(e, "__notes__", [])]))
     rasters = None
     if options["strds"]:
         rasters = options["strds"].strip().split(",")

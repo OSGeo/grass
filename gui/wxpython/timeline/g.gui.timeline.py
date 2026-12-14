@@ -44,7 +44,7 @@ def main():
         # TODO: why do we need this special check here, the reason of error
         # is wrong installation or something, no need to report this to the
         # user in a nice way
-        gs.fatal(str(e))
+        gs.fatal("\n".join([str(e), *getattr(e, "__notes__", [])]))
 
     datasets = options["inputs"].strip().split(",")
     datasets = [data for data in datasets if data]
