@@ -12,27 +12,32 @@ The first release candidate is created right after the branch, so that
 nothing is backported to the new branch in between. Prepare the main branch
 in the days before:
 
-1. Create the [milestones](#milestones) for the version which comes after
-   the release (e.g., 8.7.0) and for the first micro release (e.g., 8.6.1),
-   if they do not exist.
+1. Create the milestones for the version which comes after the release
+   and for the first micro release (e.g., 8.5.0 and 8.4.1 when creating
+   `releasebranch_8_4`) at <https://github.com/OSGeo/grass/milestones>.
+   A PR without a milestone gets one when it is merged according to
+   the version on the branch (see `.github/workflows/milestones.yml`),
+   so the milestone for the next version is needed as soon as the version
+   on the main branch is increased.
 2. Announce a soft freeze of the main branch in the release topic at
    <https://discourse.osgeo.org> and in a pinned GitHub issue. Until the
    branch is created, only documentation, tests, CI changes, and safe bug
    fixes are merged.
-3. Go through the open PRs and issues in the milestone of the release
-   (e.g., 8.6.0). Merge what is ready and move the rest, bug fixes to the
-   micro release, and drafts and everything else to the next version.
+3. Go through the open PRs and issues in the milestone of the release.
+   Merge what is ready and move the rest, bug fixes to the micro release,
+   and drafts and everything else to the next version. After the branch is
+   created, changes get to it only as backports.
    Assign open PRs without a milestone to the next version, too. When such
    a PR is merged before the branch is created, change its milestone to the
    release (a milestone which is already set is kept on merge).
 4. If a workaround for a problem in a dependency is merged, open an issue
    for its removal which links the PR.
 
-The release branch starts from the latest commit on the main branch, so check
-that the CI checks pass for that commit, e.g., at
-[GitHub Branches](https://github.com/OSGeo/grass/branches), and that no PR
-which should be in the new branch from the beginning is about to be merged.
-After the branch is created, changes get to it only as backports.
+The release branch starts from the latest commit on the main branch, so
+right before creating it, check that the CI checks pass for that commit,
+e.g., at [GitHub Branches](https://github.com/OSGeo/grass/branches).
+Then create the branch and increase the version on the main branch in one go
+because until then, both branches carry the same version.
 
 ## Create a New Branch
 
@@ -159,9 +164,6 @@ git push --set-upstream origin update-version
 
 Create a PR and review and merge it as soon as possible to avoid having
 the wrong version on the branch in case other PRs need to be merged.
-The milestone for the new version needs to exist before the PR is merged
-(see [Milestones](#milestones) below) because merged PRs are assigned
-to a milestone according to the version on the main branch.
 
 ## GitHub Repository Updates
 
@@ -192,22 +194,6 @@ in the web interface or with GitHub CLI:
 gh label create "backport to ${BRANCH_VERSION:?}" --repo OSGeo/grass \
     --color fcbaed \
     --description "PR needs to be backported to release branch $BRANCH_VERSION"
-```
-
-### Milestones
-
-A PR without a milestone gets one automatically when it is merged.
-The milestone is determined from the version on the branch the PR was merged
-to (see `.github/workflows/milestones.yml`), so a milestone needs to exist
-for the new version on the main branch (8.7.0). The milestone for the first
-release from the new branch (8.6.0) exists already because PRs merged
-to the main branch were assigned to it.
-If the milestone for the new version was not created
-[before branching](#before-you-start), create it at
-<https://github.com/OSGeo/grass/milestones> or with GitHub CLI:
-
-```bash
-gh api repos/OSGeo/grass/milestones -f title="${MAIN_VERSION:?}.0"
 ```
 
 ## Server Updates
