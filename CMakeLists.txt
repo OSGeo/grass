@@ -18,8 +18,10 @@ if(DEFINED ENV{VCPKG_DEFAULT_TRIPLET} AND NOT DEFINED VCPKG_TARGET_TRIPLET)
 set(VCPKG_TARGET_TRIPLET "$ENV{VCPKG_DEFAULT_TRIPLET}" CACHE STRING "")
 endif()
 ]]
-set(CMAKE_MODULE_PATH
-    "${CMAKE_SOURCE_DIR}/cmake/find_scripts;${CMAKE_SOURCE_DIR}/cmake/modules;${CMAKE_MODULE_PATH}"
+list(
+    PREPEND CMAKE_MODULE_PATH
+    "${CMAKE_SOURCE_DIR}/cmake/find_scripts"
+    "${CMAKE_SOURCE_DIR}/cmake/modules"
 )
 
 include(get_versions)
@@ -166,6 +168,11 @@ option(
     ${lfs_default_option_enabled}
 )
 option(WITH_DOCS "Build documentation" ON)
+option(
+    WITH_DOCS_SITE
+    "Build the documentation site if zensical is available"
+    ON
+)
 option(WITH_GUI "Build GUI" ON)
 option(WITH_FHS "Install with FHS" OFF)
 
@@ -200,9 +207,6 @@ elseif(NOT CMAKE_ARCHIVE_OUTPUT_DIRECTORY)
 endif()
 
 if(APPLE)
-    if(POLICY CMP0042)
-        cmake_policy(SET CMP0042 NEW)
-    endif()
     set(CMAKE_MACOSX_RPATH TRUE)
 endif()
 
@@ -249,79 +253,56 @@ set(MKMARKDOWN_PY ${CMAKE_BINARY_DIR}/utils/mkmarkdown.py)
 set(THUMBNAILS_PY ${CMAKE_BINARY_DIR}/utils/thumbnails.py)
 set(MD2MAN ${CMAKE_BINARY_DIR}/utils/g.md2man.py)
 
+set(sep ":")
 set(env_path "$ENV{PATH}")
-
+set(env_pythonpath "$ENV{PYTHONPATH}")
 if(WIN32)
     set(sep "\\\;")
     string(REPLACE ";" "${sep}" env_path "${env_path}")
-    set(env_pythonpath "$ENV{PYTHONPATH}")
     string(REPLACE ";" "${sep}" env_pythonpath "${env_pythonpath}")
-    set(grass_env_command
-        ${CMAKE_COMMAND}
-        -E
-        env
-        "PATH=${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}${sep}${LIB_DIR}"
-        "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}${env_pythonpath}"
-        "GRASS_PYTHON=${PYTHON_EXECUTABLE}"
-        "GISBASE=${RUN_GISBASE_NATIVE}"
-        "GISRC=${GISRC}"
-        "LC_ALL=C"
-        "LANG=C"
-        "GRASS_COLORSDIR=${RUNTIME_GRASS_COLORSDIR}"
-        "GRASS_DOCDIR=${RUNTIME_GRASS_DOCDIR}"
-        "GRASS_ETCDIR=${RUNTIME_GRASS_ETCDIR}"
-        "GRASS_FONTSDIR=${RUNTIME_GRASS_FONTSDIR}"
-        "GRASS_GRAPHICSDIR=${RUNTIME_GRASS_GRAPHICSDIR}"
-        "GRASS_GUIRESDIR=${RUNTIME_GRASS_GUIRESDIR}"
-        "GRASS_GUISCRIPTDIR=${RUNTIME_GRASS_GUISCRIPTDIR}"
-        "GRASS_GUIWXDIR=${GUI_WXPYTHON_DIR}"
-        "GRASS_LOCALEDIR=${RUNTIME_GRASS_LOCALEDIR}"
-        "GRASS_MISCDIR=${RUNTIME_GRASS_MISCDIR}"
-        "GRASS_MKDOCSDIR=${RUNTIME_GRASS_MKDOCSDIR}"
-        "ARCH=${BUILD_ARCH}"
-        "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
-        "LANGUAGE=C"
-        "MODULE_TOPDIR=${MODULE_TOPDIR}"
-        "HTMLDIR=${DOC_DIR}"
-        "LC_ALL=C"
-        "LANG=C"
-        "LANGUAGE=C"
-        "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
-        "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
+    set(path_env
+        "${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}${sep}${LIB_DIR}"
     )
+    set(platform_env "GRASS_PYTHON=${Python3_EXECUTABLE}")
 else()
-    set(sep ":")
-    set(grass_env_command
-        ${CMAKE_COMMAND}
-        -E
-        env
-        "PATH=${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}"
-        "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}$ENV{PYTHONPATH}"
+    set(path_env
+        "${BIN_DIR}/$<CONFIG>${sep}${BIN_DIR}${sep}${SCRIPTS_DIR}${sep}${env_path}"
+    )
+    set(platform_env
         "LD_LIBRARY_PATH=${LIB_DIR}/$<CONFIG>${sep}${LIB_DIR}${sep}$ENV{LD_LIBRARY_PATH}"
-        "GISBASE=${RUN_GISBASE_NATIVE}"
-        "GISRC=${GISRC}"
-        "LC_ALL=C"
-        "LANG=C"
-        "GRASS_COLORSDIR=${RUNTIME_GRASS_COLORSDIR}"
-        "GRASS_DOCDIR=${RUNTIME_GRASS_DOCDIR}"
-        "GRASS_ETCDIR=${RUNTIME_GRASS_ETCDIR}"
-        "GRASS_FONTSDIR=${RUNTIME_GRASS_FONTSDIR}"
-        "GRASS_GRAPHICSDIR=${RUNTIME_GRASS_GRAPHICSDIR}"
-        "GRASS_GUIRESDIR=${RUNTIME_GRASS_GUIRESDIR}"
-        "GRASS_GUISCRIPTDIR=${RUNTIME_GRASS_GUISCRIPTDIR}"
-        "GRASS_GUIWXDIR=${GUI_WXPYTHON_DIR}"
-        "GRASS_LOCALEDIR=${RUNTIME_GRASS_LOCALEDIR}"
-        "GRASS_MISCDIR=${RUNTIME_GRASS_MISCDIR}"
-        "GRASS_MKDOCSDIR=${RUNTIME_GRASS_MKDOCSDIR}"
-        "ARCH=${BUILD_ARCH}"
-        "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
-        "LANGUAGE=C"
-        "MODULE_TOPDIR=${MODULE_TOPDIR}"
-        "HTMLDIR=${DOC_DIR}"
-        "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
-        "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
     )
 endif()
+
+set(grass_env_command
+    ${CMAKE_COMMAND}
+    -E
+    env
+    "PATH=${path_env}"
+    ${platform_env}
+    "PYTHONPATH=${ETC_PYTHON_DIR}${sep}${GUI_WXPYTHON_DIR}${sep}${env_pythonpath}"
+    "GISBASE=${RUN_GISBASE_NATIVE}"
+    "GISRC=${GISRC}"
+    "LC_ALL=C"
+    "LANG=C"
+    "GRASS_COLORSDIR=${RUNTIME_GRASS_COLORSDIR}"
+    "GRASS_DOCDIR=${RUNTIME_GRASS_DOCDIR}"
+    "GRASS_ETCDIR=${RUNTIME_GRASS_ETCDIR}"
+    "GRASS_FONTSDIR=${RUNTIME_GRASS_FONTSDIR}"
+    "GRASS_GRAPHICSDIR=${RUNTIME_GRASS_GRAPHICSDIR}"
+    "GRASS_GUIRESDIR=${RUNTIME_GRASS_GUIRESDIR}"
+    "GRASS_GUISCRIPTDIR=${RUNTIME_GRASS_GUISCRIPTDIR}"
+    "GRASS_GUIWXDIR=${GUI_WXPYTHON_DIR}"
+    "GRASS_LOCALEDIR=${RUNTIME_GRASS_LOCALEDIR}"
+    "GRASS_MISCDIR=${RUNTIME_GRASS_MISCDIR}"
+    "GRASS_MKDOCSDIR=${RUNTIME_GRASS_MKDOCSDIR}"
+    "ARCH=${BUILD_ARCH}"
+    "ARCH_DISTDIR=${RUN_GISBASE_NATIVE}"
+    "LANGUAGE=C"
+    "MODULE_TOPDIR=${MODULE_TOPDIR}"
+    "HTMLDIR=${DOC_DIR}"
+    "VERSION_NUMBER=\"${GRASS_VERSION_NUMBER}\""
+    "VERSION_DATE=\"${GRASS_VERSION_DATE}\""
+)
 
 set(NO_HTML_DESCR_TARGETS "g.parser;ximgview;test.raster3d.lib")
 
@@ -383,6 +364,9 @@ if(WITH_DOCS)
     )
 endif()
 
+# The thumbnails in GRASS_GRAPHICSDIR are used by the GUI at runtime (the
+# color table selection widget), so they are generated regardless of
+# WITH_DOCS; the documentation trees get their own copies.
 add_custom_target(
     r_colors_thumbnails
     ALL
@@ -390,12 +374,8 @@ add_custom_target(
         ${CMAKE_COMMAND} -E make_directory
         ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMAND
-        ${grass_env_command} ${PYTHON_EXECUTABLE} ${THUMBNAILS_PY}
+        ${grass_env_command} ${Python3_EXECUTABLE} ${THUMBNAILS_PY}
         ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-    COMMAND
-        ${CMAKE_COMMAND} -E copy_directory
-        ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-        ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
     BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMENT "Creating thumbnails"
     DEPENDS ALL_MODULES generate_fontcap
@@ -405,10 +385,19 @@ install(
     DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
 )
-if(WITH_FHS AND WITH_DOCS)
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
+if(WITH_DOCS)
+    add_custom_command(
+        TARGET r_colors_thumbnails
+        POST_BUILD
+        COMMAND
+            ${CMAKE_COMMAND} -E copy_directory
+            ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+            ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/colortables
+        COMMAND
+            ${CMAKE_COMMAND} -E copy_directory
+            ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
+            ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/colortables
+        COMMENT "Copying thumbnails to the documentation trees"
     )
 endif()
 

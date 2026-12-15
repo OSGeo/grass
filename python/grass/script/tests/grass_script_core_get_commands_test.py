@@ -1,8 +1,9 @@
 """Test grass.script.core.get_commands function"""
 
 import os
-import sys
 import stat
+import sys
+
 import pytest
 
 import grass.script as gs

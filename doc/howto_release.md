@@ -2,7 +2,8 @@
 
 ## Assumptions
 
-- You have communicated with other developers, e.g., through grass-dev mailing list.
+- You have communicated with other developers, e.g., through the
+  [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61).
 - You have communicated with a development coordinator.
 - You have evaluated status of issues and PRs associated with the relevant milestone.
 - You have already cloned the repo with Git.
@@ -16,10 +17,24 @@ _Note: Some later steps in this text are to be done by the development coordinat
 
 ## Prepare the local repo
 
-Update your remotes and switch to branch:
+Update your remotes and store the name of the release branch as a Bash
+variable. The following picks the newest release branch:
 
 ```bash
-git fetch --prune upstream && git checkout releasebranch_8_4
+git fetch --prune upstream
+BRANCH=$(git branch -r --list "upstream/releasebranch_*" \
+    --sort=-v:refname --format="%(refname:lstrip=3)" | head -n 1)
+echo "$BRANCH"
+```
+
+The commands below use the variable, so set it again if you continue
+in a new terminal. To release from an older branch, set it by hand instead
+(e.g., `BRANCH=releasebranch_8_4`).
+
+Switch to the branch:
+
+```bash
+git switch $BRANCH
 ```
 
 Confirm that you are on the right branch and have no local changes
@@ -32,7 +47,7 @@ git status
 git diff
 git diff --staged
 # Should give no output:
-git log upstream/releasebranch_8_4..HEAD
+git log upstream/$BRANCH..HEAD
 # There should be no commits which are not visible on GitHub:
 git log --max-count=5
 ```
@@ -42,15 +57,15 @@ Above, you confirmed you have no local commits, so this should happen
 without rebasing any local commits, i.e., it should just add the new commits:
 
 ```bash
-git rebase upstream/releasebranch_8_4
+git rebase upstream/$BRANCH
 ```
 
 Verify the result:
 
 ```bash
 # Should give no output:
-git log upstream/releasebranch_8_4..HEAD
-git log HEAD..upstream/releasebranch_8_4
+git log upstream/$BRANCH..HEAD
+git log HEAD..upstream/$BRANCH
 # Should give exactly the same as last commits visible on GitHub:
 git log --max-count=5
 ```
@@ -66,11 +81,15 @@ git show
 
 ## Update VERSION file to release version number
 
-For RCs, modify the VERSION file use the dedicated script. E.g., for RC1:
+For RCs, modify the VERSION file using the dedicated script. The script needs
+the number of the RC (e.g., `rc 1` for RC1). The following takes the number
+from the existing RC tags of the version, so it gives 1 when there are none:
 
 ```bash
-./utils/update_version.py status
-./utils/update_version.py rc 1
+eval $(./utils/update_version.py status --bash)
+RC=$(( $(git tag --list "$MAJOR.$MINOR.${MICRO%dev}RC*" | wc -l) + 1 ))
+echo "$RC"
+./utils/update_version.py rc $RC
 ```
 
 For a release, change the version after the RC cycle to an official release:
@@ -82,15 +101,26 @@ For a release, change the version after the RC cycle to an official release:
 The script will compute the correct version string and print a message
 containing it into the terminal (e.g., "version: GRASS 3.5.0RC1").
 
+## Create variables
+
+For convenience, create Bash variables with the version update script:
+
+```bash
+# Get VERSION and TAG as variables.
+eval $(./utils/update_version.py status --bash)
+```
+
+If in doubt, run the script without `eval $(...)` to see all the variables created.
+
+## Return to the work
+
 Commit with a commit message suggested by the script, e.g.:
 
 ```bash
 git diff
+./utils/update_version.py suggest
 git commit include/VERSION -m "..."
 ```
-
-If you lost the script output with the suggested message use
-`./utils/update_version.py suggest` to get it.
 
 Check that there is exactly one commit on your local branch and that it is the
 version change:
@@ -106,24 +136,6 @@ Push the commit to the upstream repo:
 git push upstream
 ```
 
-## Create variables
-
-For convenience, create Bash variables with the version update script:
-
-```bash
-# Get VERSION and TAG as variables.
-eval $(./utils/update_version.py status --bash)
-```
-
-Version and tag are the same for all releases:
-
-```bash
-echo "$VERSION"
-echo "$TAG"
-```
-
-If in doubt, run the script without `eval $(...)` to see all the variables created.
-
 ## Create release tag
 
 The tag is created locally, while the release draft is created automatically by
@@ -134,11 +146,7 @@ see: <https://help.github.com/en/articles/creating-releases>.
 
 Before creating the tag, it is a good idea to see if the CI jobs are not failing.
 Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
-or use GitHub CLI:
-
-```bash
-gh run list --branch releasebranch_8_4
-```
+or [GitHub Branches](https://github.com/OSGeo/grass/branches).
 
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
@@ -179,36 +187,57 @@ Generate a draft of release notes using a script. The script needs to be
 run from the top directory and will expect its configuration files
 to be in the _utils_ directory.
 
+The script needs the branch, the previous version (a tag) to compare against,
+and the new version. The examples below take the branch from the `$BRANCH`
+variable and the new version from the `$VERSION` variable created above.
+The previous version is determined from the existing tags and differs for
+each case, so check it before generating the notes:
+
+```bash
+echo "$PREVIOUS"
+```
+
 #### First RC of a major and minor releases
 
 For a first RC of a major (X.y.z) and minor (x.Y.z) release, the GitHub API gives
 good results for the first release candidate because it contains contributor handles
-and can identify new contributors, so use with the _api_ backend, e.g.:
+and can identify new contributors, so use the _api_ backend. The notes are
+relative to the first release of the previous series (e.g., 8.3.0 for 8.4.0RC1),
+which is the latest x.y.0 tag at this point:
 
 ```bash
-python ./utils/generate_release_notes.py api releasebranch_8_4 8.3.0 $VERSION
+PREVIOUS=$(git tag --list --sort=-v:refname "[0-9]*.[0-9]*.0" | head -n 1)
+python ./utils/generate_release_notes.py api $BRANCH $PREVIOUS $VERSION
 ```
+
+Note that new contributors are the unknown authors, so update the authors,
+but also manually create a new contributors section from the original
+output of the script.
 
 #### Micro releases
 
 For micro releases (x.y.Z), GitHub API does not give good results because it uses
-PRs while the backports are usually direct commits without PRs.
-The _git log_ command operates on commits, so use the _log_ backend:
+PRs while the backports are usually direct commits without PRs (cherry-picks).
+The _git log_ command operates on commits, so use the _log_ backend. The notes
+are relative to the previous final release on the branch (e.g., 8.4.1 for 8.4.2):
 
 ```bash
-python ./utils/generate_release_notes.py log releasebranch_8_4 8.4.0 $VERSION
+PREVIOUS=$(git describe --tags --abbrev=0 --exclude "*RC*" "$TAG^")
+python ./utils/generate_release_notes.py log $BRANCH $PREVIOUS $VERSION
 ```
 
 #### Between RCs and from last RC to final release
 
 In between RCs and between last RC and final release, the _log_ backend is useful
-for showing updates since the last RC:
+for showing updates since the last RC, which is the previous tag on the branch
+(e.g., 8.4.0RC1 for 8.4.0RC2):
 
 ```bash
-python ./utils/generate_release_notes.py log releasebranch_8_4 8.4.0RC1 $VERSION
+PREVIOUS=$(git describe --tags --abbrev=0 "$TAG^")
+python ./utils/generate_release_notes.py log $BRANCH $PREVIOUS $VERSION
 ```
 
-#### Finalizing the release notes
+#### Edit the release notes
 
 For the final release, the changes accumulated since the first RC need to be
 added manually to the result from the _api_ backend.
@@ -218,7 +247,8 @@ However, these notes need to be manually edited to collapse related items into
 one. Additionally, a _Highlights_ section needs to be added on top with manually
 identified new major features for major and minor releases. For all releases, a
 _Major_ section may need to be added showing critical fixes or breaking changes
-if there are any.
+if there are any. Similarly, an _Errata_ section should be added when
+numerical results changed due to a fix of a computational issue.
 
 ### Modify the release draft
 
@@ -266,30 +296,35 @@ Use `--help` for details about the options.
 Eventually, commit with the suggested commit message and push, e.g.:
 
 ```bash
-git show
+git diff
 eval $(./utils/update_version.py status --bash)
-git commit include/VERSION -m "version: Back to $VERSION"
+./utils/update_version.py suggest
+git commit include/VERSION -m "..."
+git show
 git push upstream
 ```
 
-The message was suggested by the script, but if you lost that output,
-you can get the same or similar message again using the script
-(the message provided this way is not precise after RCs):
+A precise message was suggested by the script when switching the version,
+but if you lost that output, the _suggest_ subcommand can get the same or
+similar message again, although the message provided this way is not
+precise after RCs (the script lacks the context about the change unless
+it is doing it).
 
-```bash
-./utils/update_version.py suggest
-```
+## Publish the release on GitHub
 
-## Publishing a final release
+To finish the GitHub-part of the release, find the draft at
+<https://github.com/OSGeo/grass/releases>.
+Edit the draft of the release again,
+reviewing the section about editing the release notes above.
+To publish it, use the "Publish release" button.
 
-The published RC releases have the initial release notes (based on locally
-auto-generated notes) which need to be refined further:
+## Close milestone
 
-- add highlights
-- verify that the subsections are well sorted
-
-For the final release, edit this draft release again in order to publish it
-using the "Publish release" button.
+For a final release (not release candidate), close the related milestone at
+<https://github.com/OSGeo/grass/milestones>.
+If there are any open issues or PRs, move them to another milestone
+in the milestone view (all can be moved at once by selecting the open
+issues and PRs and reassigning the next milestone).
 
 ## Upload to OSGeo servers
 
@@ -305,10 +340,11 @@ First, update the repo to get the tag locally:
 git fetch upstream
 ```
 
-Get the tagged source code, e.g. (modify the tag as needed):
+Get the tagged source code. With the `$BRANCH` variable set as at the
+beginning of the procedure, the following gives the latest tag on the branch:
 
 ```bash
-git checkout 8.4.0RC1
+git checkout $(git describe --tags --abbrev=0 upstream/$BRANCH)
 ```
 
 Create the Bash variables for version numbers:
@@ -419,23 +455,39 @@ Add the new version to repos which build or test addons:
 
 - <https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci.yml>
   (currently, for new branches only)
-- <https://github.com/landam/wingrass-maintenance-scripts/blob/master/grass_addons.sh>
-  (add new release related line for new branches and final releases)
 
-## Close milestone
+### Addons for Windows
 
-For a final release (not release candidate), close the related milestone at
-<https://github.com/OSGeo/grass/milestones>.
-If there are any open issues or PRs, move them to another milestone
-in the milestone view (all can be moved at once by selecting the open
-issues and PRs and reassigning the next milestone).
+On Windows, _g.extension_ downloads addons compiled for exactly the GRASS
+version in use, so a release has no addons on Windows until the CI of the
+addons repo builds them for its tag. Do the following for each release which
+has binaries for Windows (for a release candidate only if its binaries are
+distributed):
 
-## Publish the release
+1. After the tag is created, add it to the `grass-ref` list in
+   [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
+   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`.
+2. After that change is merged, start the _Build and test on Windows_ workflow
+   manually on the `grass8` branch, or wait for the nightly build. Only these
+   two publish the addons, builds for pushes and pull requests do not.
+3. Check that the addons are on the server. The cronjob there takes a new
+   build within a few hours:
 
-When the above is done and the release notes are ready, publish the release at
-<https://github.com/OSGeo/grass/releases>.
+   ```bash
+   curl -I "https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/$VERSION/build-info.txt"
+   ```
 
-Release is done.
+Keep the latest final release and its predecessor in the list, plus the current
+release candidate if there is one. Remove everything else, e.g., when adding
+8.5.2, remove 8.5.0, and when adding 8.6.0, remove 8.6.0RC2 and keep 8.5.2.
+Each version in the list adds a Windows build to every pull request in the
+addons repo. Addons of a removed version stay on the server, but are no longer
+updated.
+
+Nothing needs to be done for a new release branch: `main` is always built and
+its addons are published under the new development version (e.g., 8.7.0dev).
+On a major version change, review the workflow, which publishes only from the
+`grass8` branch.
 
 ## Improve release description
 
@@ -507,17 +559,7 @@ For new branches and final releases (see additional instructions in the repo):
      set PATCH=0RC1
 ```
 
-- Update addons (grass_addons.sh) rules, eg.
-
-```bash
-     compile $GIT_PATH/grass8 $GISBASE_PATH/grass840RC1  $ADDON_PATH/grass840RC1/addons
-```
-
-- Modify grass_copy_wwwroot.sh accordingly, eg.
-
-```bash
-     copy_addon 840RC1 8.4.0RC1
-```
+Addons for Windows are no longer built there, see _Addons for Windows_ above.
 
 ### Update grass.osgeo.org
 
@@ -544,18 +586,18 @@ Add release to history page:
 ## Tell others about release
 
 - If release candidate (just a short invitation to test it):
-  - <grass-dev@lists.osgeo.org>
-  - <grass-user@lists.osgeo.org>
+  - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 
 If final release, send out an announcement (press release)
 which is a shortened version of release description and website news item.
 Note: Do not use relative links.
 
-- Our main mailing lists:
+- Our main mailing list and forums:
   - <https://lists.osgeo.org/mailman/listinfo/grass-announce> | <grass-announce@lists.osgeo.org>
     (ask a development coordinator to be added)
-  - <https://lists.osgeo.org/mailman/listinfo/grass-dev> | <grass-dev@lists.osgeo.org>
-  - <https://lists.osgeo.org/mailman/listinfo/grass-user> | <grass-user@lists.osgeo.org>
+  - [GRASS developer community on Discourse](https://discourse.osgeo.org/c/grass/developer/61)
+  - [GRASS user community on Discourse](https://discourse.osgeo.org/c/grass/grass-user/70)
 - OSGeo.org: <news_item@osgeo.org>, <info@osgeo.org>
   (send an email, then it will be approved)
 

@@ -45,7 +45,6 @@ theme:
     repo: fontawesome/brands/github
     edit: material/pencil
     view: material/eye
-    logo: material/library
 
 # Customization
 extra:
@@ -56,8 +55,6 @@ extra:
   # an unquoted boolean and test it as truthy in overrides/main.html.
   noindex: !ENV [GRASS_DOCS_NOINDEX, false]
   social:
-    - icon: simple/opencollective
-      link: https://opencollective.com/grass
     - icon: fontawesome/brands/gitter
       link: https://gitter.im/grassgis/community
     - icon: fontawesome/brands/mastodon
@@ -140,7 +137,7 @@ nav:
       - Command line:
           - Command line introduction: command_line_intro.md
           - The grass command: grass.md
-          - Environmental variables: variables.md
+          - Environment variables: variables.md
       - Python: python_intro.md
       - Jupyter notebooks: jupyter_intro.md
       - Graphical user interface:
@@ -176,6 +173,7 @@ nav:
       - Temporal overview: temporalintro.md
       - Display drivers: displaydrivers.md
       - Projections and transformations: projectionintro.md
+      - Performance and large data: performance_large_data.md
 
   - Tools:
       - Tools: full_index.md
@@ -207,6 +205,8 @@ not_in_nav: |
   test.*
   topic_*
   *_graphical.md
+  graphical_index.md
+  manual_gallery.md
   *driver.md
   grass-dbf.md
   grass-ogr.md
