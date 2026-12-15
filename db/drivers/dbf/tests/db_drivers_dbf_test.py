@@ -77,11 +77,19 @@ def test_integer_column_is_integer(tools):
     }
 
 
-def test_integer_limits(tools):
-    """The smallest and largest 32-bit values are read back unchanged"""
-    tools.db_execute(sql="CREATE TABLE limits (i integer)")
-    tools.db_execute(sql="INSERT INTO limits (i) VALUES (-2147483648)")
-    tools.db_execute(sql="INSERT INTO limits (i) VALUES (2147483647)")
+def test_integer_limits(session, tools):
+    """The smallest and largest 32-bit values are read back unchanged
+
+    The file is written directly, with the width the driver uses for integer
+    columns, because the SQL parser cannot take -2147483648 as a literal on
+    all platforms.
+    """
+    write_dbf(
+        session,
+        "limits",
+        fields=[("i", 11, 0)],
+        records=[(-2147483648,), (2147483647,)],
+    )
     result = tools.db_select(sql="SELECT i FROM limits", format="json").json
     assert result["info"]["columns"][0]["sql_type"] == "INTEGER"
     assert [record["i"] for record in result["records"]] == [
