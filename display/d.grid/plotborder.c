@@ -3,7 +3,8 @@
 #include <grass/display.h>
 #include "local_proto.h"
 
-int plot_border(double grid_size, double east, double north, int direction)
+int plot_border(double ew_size, double ns_size, double east, double north,
+                int direction)
 {
     double x, y;
     struct Cell_head window;
@@ -19,8 +20,8 @@ int plot_border(double grid_size, double east, double north, int direction)
        window.east -= colm_dist;
      */
 
-    steps = grid_size / 10.; /* tick marks number */
-    shortmark = 180.;        /* tick marks length */
+    steps = ew_size / 10.; /* tick marks number */
+    shortmark = 180.;      /* tick marks length */
     middlemark = 90.;
     longmark = 45.;
 
@@ -36,15 +37,15 @@ int plot_border(double grid_size, double east, double north, int direction)
 
     /* Draw ticks along top and bottom borders */
     if (window.west < east)
-        x = floor((window.west - east) / grid_size) * grid_size + east;
+        x = floor((window.west - east) / ew_size) * ew_size + east;
     else
-        x = east - ceil((east - window.west) / grid_size) * grid_size;
+        x = east - ceil((east - window.west) / ew_size) * ew_size;
 
     if (direction != DIRN_LAT) {
         while (x <= window.east) {
             loop = 0;
 
-            for (i = 0; i <= grid_size; i = i + steps) {
+            for (i = 0; i <= ew_size; i = i + steps) {
                 if (x + i < window.west || x + i > window.east) {
                     loop++;
                     continue;
@@ -79,21 +80,22 @@ int plot_border(double grid_size, double east, double north, int direction)
                 }
                 loop++;
             }
-            x += grid_size;
+            x += ew_size;
         }
     }
 
     /* Draw ticks along left & right borders */
+    steps = ns_size / 10.;
     if (window.south > north)
-        y = floor((window.south - north) / grid_size) * grid_size + north;
+        y = floor((window.south - north) / ns_size) * ns_size + north;
     else
-        y = north - ceil((north - window.south) / grid_size) * grid_size;
+        y = north - ceil((north - window.south) / ns_size) * ns_size;
 
     if (direction != DIRN_LON) {
         while (y <= window.north) {
             loop = 0;
 
-            for (i = 0; i <= grid_size; i = i + steps) {
+            for (i = 0; i <= ns_size; i = i + steps) {
                 if (y + i < window.south || y + i > window.north) {
                     loop++;
                     continue;
@@ -128,7 +130,7 @@ int plot_border(double grid_size, double east, double north, int direction)
                 }
                 loop++;
             }
-            y += grid_size;
+            y += ns_size;
         }
     }
 

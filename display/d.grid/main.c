@@ -29,7 +29,7 @@ int main(int argc, char **argv)
     int colorb = 0;
     int colort = 0;
     int colorbg = 0;
-    double size = 0., gsize = 0.; /* initialize to zero */
+    double ew_size = 0., ns_size = 0., gsize = 0.; /* initialize to zero */
     double east, north;
     int do_text, fontsize, mark_type, line_width, dirn;
     struct GModule *module;
@@ -58,7 +58,7 @@ int main(int argc, char **argv)
     opt2->type = TYPE_STRING;
     opt2->required = YES;
     opt2->label = _("Size of grid to be drawn (in map units)");
-    opt2->description = _("0 for north-south resolution of the current region. "
+    opt2->description = _("0 for the resolution of the current region. "
                           "In map units or DDD:MM:SS format. "
                           "Example: \"1000\" or \"0:10\"");
 
@@ -217,8 +217,10 @@ int main(int argc, char **argv)
     if (strcmp(opt2->answer, "0") == 0) {
         if (geogrid->answer)
             gsize = wind.ns_res;
-        else
-            size = wind.ns_res;
+        else {
+            ns_size = wind.ns_res;
+            ew_size = wind.ew_res;
+        }
     }
     else {
         /* get grid size */
@@ -228,9 +230,10 @@ int main(int argc, char **argv)
                 G_fatal_error(_("Invalid geo-grid size <%s>"), opt2->answer);
         }
         else {
-            if (!G_scan_resolution(opt2->answer, &size, G_projection()) ||
-                size <= 0.0)
+            if (!G_scan_resolution(opt2->answer, &ns_size, G_projection()) ||
+                ns_size <= 0.0)
                 G_fatal_error(_("Invalid grid size <%s>"), opt2->answer);
+            ew_size = ns_size;
         }
     }
 
@@ -283,8 +286,8 @@ int main(int argc, char **argv)
         }
         else {
             /* Do the grid plotting */
-            plot_grid(size, east, north, do_text, colorg, colort, colorbg,
-                      fontsize, mark_type, line_width, dirn);
+            plot_grid(ew_size, ns_size, east, north, do_text, colorg, colort,
+                      colorbg, fontsize, mark_type, line_width, dirn);
         }
     }
 
@@ -294,7 +297,7 @@ int main(int argc, char **argv)
         D_use_color(colorb);
 
         /* Do the border plotting */
-        plot_border(size, east, north, dirn);
+        plot_border(ew_size, ns_size, east, north, dirn);
     }
 
     D_save_command(G_recreate_command());
