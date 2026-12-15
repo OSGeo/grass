@@ -421,6 +421,9 @@ endfunction()
 
 # Set Third-party API include paths exposed by GRASS API
 macro(_set_thirdparty_include_paths)
+    # Find the same dependencies as GRASS in its installation prefix, after
+    # the paths given by the user.
+    list(APPEND CMAKE_PREFIX_PATH "${GRASS_INSTALL_PREFIX}")
     if(NOT TARGET GDAL::GDAL)
         find_package(GDAL)
         if(NOT GDAL_FOUND)
