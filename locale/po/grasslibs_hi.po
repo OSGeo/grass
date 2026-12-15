@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2026-10-31 18:56+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Hindi <https://weblate.osgeo.org/projects/grass-gis/grasslibs/hi/>\n"
@@ -915,6 +915,11 @@ msgstr "सिस्टम प्रारंभ नहीं हुआ. प्�
 msgid "Unable to determine user's home directory"
 msgstr "उपयोगकर्ता की होम निर्देशिका निर्धारित करने में असमर्थ"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "उपयोगकर्ता की होम निर्देशिका निर्धारित करने में असमर्थ"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "निर्देशिका बनाने में विफल [%s]"
@@ -1084,6 +1089,10 @@ msgstr "विकल्प शून्य है।"
 
 msgid "Option key is NULL."
 msgstr "विकल्प कुंजी शून्य है।"
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
+msgstr ""
 
 #, c-format
 msgid "One thread is set up for parallel computing."
@@ -3221,8 +3230,9 @@ msgstr "मैपसेट का पथ (या यदि कोई प्र�
 msgid "use temporary mapset"
 msgstr "अस्थायी मैपसेट का उपयोग करें"
 
-#, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+#, fuzzy, python-format
+#| msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "%(metavar)s (EPSG, भू-संदर्भित फ़ाइल, ...) के साथ अस्थायी प्रोजेक्ट का उपयोग करें"
 
 msgid "mapset locking timeout in seconds"

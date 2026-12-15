@@ -69,9 +69,11 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip # zizmor: ignore[cache-poisoning] Not creating release artifacts, less of a concern here
       - name: Upgrade pip
+        timeout-minutes: 5
         run: python -m pip install --break-system-packages --upgrade pip
 
       - name: Install Ruff
+        timeout-minutes: 5
         run: pip install --break-system-packages "ruff==${RUFF_VERSION}"
       - name: Run Ruff (output annotations on fixable errors)
         run: ruff check --output-format=github . --unsafe-fixes
@@ -98,6 +100,7 @@ jobs:
           extra-upload-changes: pyproject.toml
 
       - name: Install non-Python dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils
@@ -107,6 +110,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends --no-install-suggests
 
       - name: Install Python dependencies
+        timeout-minutes: 10
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
           pip install --break-system-packages -r .github/workflows/optional_requirements.txt
