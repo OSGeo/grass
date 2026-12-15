@@ -1,5 +1,7 @@
 """Test g.extension"""
 
+import sys
+
 import pytest
 
 
