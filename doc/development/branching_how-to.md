@@ -217,9 +217,6 @@ sudo vim /etc/apache2/sites-enabled/000-default.conf
 sudo systemctl reload apache2
 ```
 
-Update the version of the development packages for Windows in
-[dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv).
-
 The cronjobs on the server have the versions written in the scripts.
 The scripts are in the grass-addons repo in
 [`utils/cronjobs_osgeo_lxd`](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd)
