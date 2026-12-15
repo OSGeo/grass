@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_ro\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2025-08-23 20:18+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Romanian <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ro/>\n"
@@ -902,6 +902,10 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Nu s-a putut crea tabelul <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1072,6 +1076,10 @@ msgid "Option is NULL."
 msgstr "Opțiuni"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3145,7 +3153,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy

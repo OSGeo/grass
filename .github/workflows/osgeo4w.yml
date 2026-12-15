@@ -40,6 +40,7 @@ jobs:
             with:
               persist-credentials: false
           - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+            timeout-minutes: 30
             id: msys2
             with:
               path-type: inherit
@@ -73,6 +74,7 @@ jobs:
                 zlib
 
           - name: Setup OSGeo4W environment
+            timeout-minutes: 30
             uses: echoix/setup-OSGeo4W@1e711832882e03603e9013181a87885b10af8a98 # v0.3.0
             id: osgeo4w
             with:
@@ -127,6 +129,7 @@ jobs:
         run: .github/workflows/test_simple.sh
 
       - name: Install additional python packages
+        timeout-minutes: 10
         run: |
           python -m pip install ^
             pytest ^

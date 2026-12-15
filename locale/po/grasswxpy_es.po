@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_es\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2026-10-31 16:26+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Spanish <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/es/>\n"
@@ -1323,6 +1323,11 @@ msgstr "g.remove ha finalizado"
 
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr "La reproyección no ha sido implementada aun para mapas ráster 3D"
+
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "No se puede crear el mapa vectorial <%s>."
 
 msgid "g.remove completed"
 msgstr "g.remove ha finalizado"

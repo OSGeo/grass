@@ -249,7 +249,7 @@ ogr2ogr -t_srs "`g.proj -wf`" polbnda_italy_GB_ovest.shp polbnda_italy_LL.shp
 ### Further reading
 
 - [ASPRS Grids and
-  Datum](https://www.asprs.org/asprs-publications/grids-and-datums)
+  Datum](https://my.asprs.org/PERS/PERS/Special-Articles/Grids-and-Datums.aspx)
 - [MapRef - The Collection of Map Projections and Reference Systems for
   Europe](https://mapref.org)
 - [Projections Transform List](http://geotiff.maptools.org/proj_list/)
