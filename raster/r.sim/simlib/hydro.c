@@ -103,7 +103,7 @@ void main_loop(const Setup *setup, const Geometry *geometry,
 
         for (k = 0; k < geometry->my; k++) {
             for (l = 0; l < geometry->mx; l++) { /* run thru the whole area */
-                if (grids->zz[k][l] != UNDEF) {
+                if (grids->zz[k][l] != UNDEF && setup->sisum > 0) {
 
                     double x = geometry->xp0 + geometry->stepx * (double)(l);
                     double y = geometry->yp0 + geometry->stepy * (double)(k);

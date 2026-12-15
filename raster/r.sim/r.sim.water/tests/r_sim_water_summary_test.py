@@ -144,6 +144,22 @@ def test_json_summary_stopped_early(session_tools):
     assert summary["iterations_completed"] < summary["iterations_planned"]
 
 
+def test_json_summary_no_rain(session_tools):
+    """Without rain no walkers are generated and the depth is zero"""
+    summary = session_tools.r_sim_water(
+        elevation=ELEVATION,
+        depth="depth",
+        rain_value=0,
+        duration=1,
+        seed=1,
+        flags="p",
+        format="json",
+    ).json
+    assert summary["walkers_generated"] == 0
+    stats = session_tools.r_univar(map="depth", format="json")
+    assert (stats["n"], stats["min"], stats["max"]) == (30, 0, 0)
+
+
 def test_json_summary_walkers_output(session_tools):
     """Walker vector output is reported by name"""
     summary = session_tools.r_sim_water(
