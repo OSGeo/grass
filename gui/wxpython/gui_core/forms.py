@@ -3480,15 +3480,12 @@ class GUI:
             i = 0
             cmd_validated = [cmd[0]]
             for option in cmd[1:]:
-                if option[0] == "-":  # flag
+                if option.startswith("-"):  # flag
                     if len(option) == 1:  # catch typo like 'g.proj - w'
                         raise gcmd.GException(
                             _("Unable to parse command '%s'") % " ".join(cmd)
                         )
-                    if option[1] == "-":
-                        self.grass_task.set_flag(option[2:], True)
-                    else:
-                        self.grass_task.set_flag(option[1], True)
+                    self.grass_task.set_options([option])
                     cmd_validated.append(option)
                     continue
 
