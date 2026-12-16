@@ -44,11 +44,9 @@ git fetch upstream
 git rebase upstream/main
 ```
 
-Update the version in the source code (use `minor` or `major`). Main has
-the version of the release, so switch to a development version first:
+Update the version in the source code (use `minor` or `major`):
 
 ```bash
-./utils/update_version.py dev
 ./utils/update_version.py minor
 ```
 

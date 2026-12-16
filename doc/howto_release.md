@@ -327,14 +327,8 @@ Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
 After a major or minor release tagged on main, the new release branch gets the
-next micro version (e.g., 8.6.1dev). For main, the script does not increase
-the minor or major version from a final version, so switch to a development
-version first (e.g., 8.6.0, then 8.6.1dev, then 8.7.0dev):
-
-```bash
-./utils/update_version.py dev
-./utils/update_version.py minor
-```
+next micro version (e.g., 8.6.1dev) and main the next minor or major version
+(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
