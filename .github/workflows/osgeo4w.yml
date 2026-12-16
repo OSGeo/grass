@@ -68,7 +68,6 @@ jobs:
                 libtre
                 libwinpthread-git
                 openblas
-                pcre
                 pkgconf
                 toolchain
                 zlib
