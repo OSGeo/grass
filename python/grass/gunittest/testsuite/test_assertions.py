@@ -271,6 +271,79 @@ class TestRasterMapAssertions(TestCase):
         )
 
 
+class TestRasterNullDifferenceAssertions(TestCase):
+    """Test that a NULL cell in only one of the rasters is a difference"""
+
+    constant = "raster_null_difference_constant"
+    with_null = "raster_null_difference_with_null"
+    with_other_null = "raster_null_difference_with_other_null"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.use_temp_region()
+        cls.runModule("g.region", n=1, s=0, e=3, w=0, res=1)
+        cls.runModule("r.mapcalc", expression=f"{cls.constant} = 5")
+        cls.runModule(
+            "r.mapcalc", expression=f"{cls.with_null} = if(col() == 2, null(), 5)"
+        )
+        cls.runModule(
+            "r.mapcalc",
+            expression=f"{cls.with_other_null} = if(col() == 3, null(), 5)",
+        )
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.del_temp_region()
+        cls.runModule(
+            "g.remove",
+            flags="f",
+            type="raster",
+            name=f"{cls.constant},{cls.with_null},{cls.with_other_null}",
+        )
+
+    def test_same_nulls_have_no_difference(self):
+        self.assertRastersNoDifference(
+            actual=self.with_null, reference=self.with_null, precision=0
+        )
+
+    def test_null_only_in_actual(self):
+        self.assertRaises(
+            self.failureException,
+            self.assertRastersNoDifference,
+            actual=self.with_null,
+            reference=self.constant,
+            precision=0,
+        )
+
+    def test_null_only_in_reference(self):
+        self.assertRaises(
+            self.failureException,
+            self.assertRastersNoDifference,
+            actual=self.constant,
+            reference=self.with_null,
+            precision=0,
+        )
+
+    def test_nulls_in_different_cells(self):
+        self.assertRaises(
+            self.failureException,
+            self.assertRastersNoDifference,
+            actual=self.with_null,
+            reference=self.with_other_null,
+            precision=0,
+        )
+
+    def test_null_only_in_one_with_statistics(self):
+        self.assertRaises(
+            self.failureException,
+            self.assertRastersNoDifference,
+            actual=self.with_null,
+            reference=self.constant,
+            precision=0,
+            statistics={"mean": 0},
+        )
+
+
 class TestMapExistsAssertions(TestCase):
     # pylint: disable=R0904
 

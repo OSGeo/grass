@@ -787,6 +787,29 @@ class TestCase(unittest.TestCase):
         )
         return diff
 
+    def _assert_same_null_cells(self, actual, reference, raster3d=False, msg=None):
+        """Test that `actual` raster has NULL in the same cells as `reference`
+
+        A difference of two rasters is NULL where either of them is NULL
+        and statistics of the difference skip NULL cells, so a cell which is
+        NULL in only one of the rasters needs to be checked separately.
+        """
+        prefix, map_type = ("r3", "raster_3d") if raster3d else ("r", "raster")
+        mismatch = self._get_unique_name("null_mismatch_" + reference + "_" + actual)
+        expression = f'"{mismatch}" = isnull("{reference}") != isnull("{actual}")'
+        call_module(f"{prefix}.mapcalc", stdin=expression.encode("utf-8"))
+        try:
+            stdout = call_module(f"{prefix}.univar", map=mismatch, flags="g")
+        finally:
+            call_module("g.remove", flags="f", type=map_type, name=mismatch)
+        count = int(text_to_keyvalue(stdout, sep="=")["sum"])
+        if count:
+            standard_msg = (
+                "Number of cells which are NULL in only one of rasters"
+                " <{actual}> and <{reference}>: {count}"
+            ).format(actual=actual, reference=reference, count=count)
+            self.fail(self._formatMessage(msg, standard_msg))
+
     def _map_different_raster_cells(self, first, second, name_part, precision=0):
         """Marks cells with different values with 1, equal with 0
 
@@ -897,12 +920,14 @@ class TestCase(unittest.TestCase):
         but works on difference ``reference - actual``.
         If statistics is not given ``dict(min=-precision, max=precision)``
         is used.
+        A cell which is NULL in only one of the rasters is a difference.
 
         Beware - comparison is performed on overall statistics and thus
         differences in individual cell values not changing overall
         statistics might go unnoticed. Use `assertRastersEqual()`
         for cell to cell equivalence testing.
         """
+        self._assert_same_null_cells(actual, reference, msg=msg)
         if statistics is None or sorted(statistics.keys()) == ["max", "min"]:
             if statistics is None:
                 statistics = {"min": -precision, "max": precision}
@@ -969,7 +994,9 @@ class TestCase(unittest.TestCase):
         but works on difference ``reference - actual``.
         If statistics is not given ``dict(min=-precision, max=precision)``
         is used.
+        A cell which is NULL in only one of the rasters is a difference.
         """
+        self._assert_same_null_cells(actual, reference, raster3d=True, msg=msg)
         if statistics is None or sorted(statistics.keys()) == ["max", "min"]:
             if statistics is None:
                 statistics = {"min": -precision, "max": precision}
