@@ -1660,6 +1660,33 @@ def get_addons_base_url_override():
     return value.rstrip("/")
 
 
+def in_conda_environment():
+    """Return True when GRASS is installed in a conda environment
+
+    The running Python does not tell, because GRASS from another
+    distribution can be started from the Python of a conda environment.
+    """
+    gisbase = Path(RuntimePaths().gisbase).resolve()
+    return any((path / "conda-meta").is_dir() for path in (gisbase, *gisbase.parents))
+
+
+def windows_addons_platform():
+    """Return name of the platform the precompiled addons are taken for
+
+    For GRASS in a conda environment, the name is ``conda-`` followed by the
+    name conda uses for the platform (``win-64``, ``win-arm64``). Otherwise,
+    it is ``osgeo4w-`` followed by the first part of the build platform
+    (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
+    """
+    cpu = BUILD_PLATFORM.split("-")[0]
+    if in_conda_environment():
+        # The build platform of MSVC builds starts with amd64, which conda
+        # calls 64.
+        conda_cpu = {"amd64": "64"}.get(cpu, cpu)
+        return f"conda-win-{conda_cpu}"
+    return f"osgeo4w-{cpu}"
+
+
 def windows_addons_directory():
     """Return URL of the directory with precompiled addons for MS-Windows.
 
@@ -1676,9 +1703,7 @@ def windows_addons_directory():
     The result has no trailing slash, so a file name is appended with a single
     separator (e.g. ``f"{url}/{name}.zip"``).
     """
-    # The platform directory is named by the first part of the build platform
-    # (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
-    platform = f"osgeo4w-{BUILD_PLATFORM.split('-')[0]}"
+    platform = windows_addons_platform()
     version = f"{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
     base = get_addons_base_url_override()
     if not base:
