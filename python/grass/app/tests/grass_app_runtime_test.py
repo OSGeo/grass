@@ -225,6 +225,22 @@ def test_executable_paths_added_once(tmp_path):
     assert env["PATH"] == after_first
 
 
+def test_executable_paths_without_path_variable(tmp_path):
+    """An environment without PATH gets the paths, and a second call keeps them
+
+    On main, set_executable_paths() raised TypeError when PATH was not set.
+    """
+    env = {}
+    set_executable_paths(str(tmp_path), str(tmp_path / "config"), env=env)
+    after_first = env["PATH"]
+    entries = after_first.split(os.pathsep)
+    assert os.path.join(str(tmp_path), "bin") in entries
+    assert "" not in entries
+
+    set_executable_paths(str(tmp_path), str(tmp_path / "config"), env=env)
+    assert env["PATH"] == after_first
+
+
 def test_executable_paths_of_previous_installation_are_moved_to_front(tmp_path):
     """Switching back to an installation puts its paths first again"""
     env = {"PATH": "/usr/bin"}
