@@ -513,6 +513,8 @@ distributed):
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
+   For a major or minor release, start it after main has the next version,
+   so that one run covers both versions.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
