@@ -168,6 +168,14 @@ Before creating the tag, it is a good idea to see if the CI jobs are not failing
 Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
 or [GitHub Branches](https://github.com/OSGeo/grass/branches).
 
+Also check that [Binder](https://mybinder.org) can build and start the branch,
+because its configuration can't be fixed for the release after the tag is created.
+Open the following link in a web browser:
+
+```bash
+echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
+```
+
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
 
