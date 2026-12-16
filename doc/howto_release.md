@@ -154,10 +154,6 @@ git reset --hard upstream/$BRANCH
 git show
 ```
 
-On Windows, _g.extension_ finds no addons for the new version until they are
-built for its tag (see _Addons for Windows_ below), so the OSGeo4W check fails
-in the _g.extension_ test from the version change until then.
-
 ## Create release tag
 
 The tag is created locally, while the release draft is created automatically by
