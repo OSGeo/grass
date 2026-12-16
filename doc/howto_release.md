@@ -12,11 +12,13 @@
 - You don't have any local un-pushed or un-committed changes.
 - You are using Bash or a similar shell.
 - For a release from main, merges to main are stopped from the version
-  change until the tag is pushed (e.g., CI limited to selected developers).
+  change to the release until the change to the next version (e.g., CI limited
+  to selected developers).
 
 A major or minor release (x.Y.0, e.g., 8.6.0) is tagged on the main branch.
-Right after the tag is pushed, the release branch (e.g., `releasebranch_8_6`)
-is created from the tag, see `doc/development/branching_how-to.md`.
+Immediately after the tag is pushed, the release branch (e.g.,
+`releasebranch_8_6`) is created from the tag and main gets the next version
+(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
 Micro releases (x.y.Z) are tagged on the release branch.
 
 _Note: Some later steps in this text are to be done by the development coordinator
@@ -199,6 +201,13 @@ git push upstream $TAG
 If any of the tag-related jobs fails, open an issue and see what you can do manually
 so that you can continue in the release process.
 
+### Create release branch and update main
+
+For a major or minor release, immediately create the release branch from the
+tag and increase the version on main, as described in
+`doc/development/branching_how-to.md`. The addon and server steps below use
+the branch and the new version on main.
+
 ### Create release notes
 
 Generate a draft of release notes using a script. The script needs to be
@@ -296,12 +305,6 @@ If RC, mark it as a pre-release, check:
 
 Save the modified draft, but do not publish the release yet.
 
-## Create release branch
-
-For a major or minor release, create the release branch from the tag right
-after the tag is pushed, as described in `doc/development/branching_how-to.md`.
-The addon and server steps below use the branch.
-
 ## Update include/VERSION file
 
 Use the dedicated `update_version.py` script to edit the VERSION file.
@@ -322,9 +325,8 @@ or major (X.y.y) version. E.g., for micro version, use:
 Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
-After a major or minor release tagged on main, the new release branch gets the
-next micro version (e.g., 8.6.1dev) and main the next minor or major version
-(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
+After a major or minor release, update the new release branch to the next micro
+version (e.g., 8.6.1dev). Main already has the next minor or major version.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
@@ -503,8 +505,6 @@ distributed):
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
-   For a major or minor release, start it after main has the next version,
-   so that one run covers both versions.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
@@ -541,9 +541,10 @@ if there are any which show well specific features added or updated in the relea
 For major and minor releases, switch the
 [cronjobs](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd/)
 on grass.osgeo.org: the stable jobs to the new release branch and the preview
-jobs to the next version. Prepare the change as a PR in the addons repo and
-deploy it right after main gets the next version, otherwise the manual of main
-is published as the manual of the release:
+jobs to the next version. Prepare the change as a PR in the addons repo before
+the tag is created, because main gets the next version immediately after the
+tag. Until the change is deployed, the manual of main is published as
+the manual of the release:
 
 1. Wait for a successful documentation workflow run for the new release
    branch and for main with the next version. The manual script takes the

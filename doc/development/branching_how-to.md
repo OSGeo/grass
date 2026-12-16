@@ -34,9 +34,9 @@ it gets the next micro version (e.g., 8.5.1dev), see `howto_release.md`.
 
 ## Increase Version on the main Branch
 
-The version number needs to be increased on the main branch after the release
-is published. Merge it right before the cronjobs on the server are switched
-(see `howto_release.md`).
+The version number needs to be increased on the main branch immediately after
+the release branch is created. Merges to main can continue after that. Then
+switch the cronjobs on the server (see `howto_release.md`).
 
 ```bash
 git switch main
