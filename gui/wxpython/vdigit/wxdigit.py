@@ -1102,6 +1102,8 @@ class IVDigit:
                     old_bboxs=old_bboxs,
                 )
 
+            return Vect_get_num_lines(self.poMapInfo)
+
         return moved
 
     def AddVertex(self, coords):
@@ -1133,6 +1135,7 @@ class IVDigit:
 
         if deleted > 0:
             self.toolbar.EnableUndo()
+            return Vect_get_num_lines(self.poMapInfo)
 
         return deleted
 
@@ -2098,7 +2101,7 @@ class IVDigit:
         :param add: True to add, False to remove
         :type add: bool
 
-        :return: 1 on success
+        :return: number of added or removed vertices
         :return: 0 nothing changed
         :return: -1 error
         """
@@ -2159,7 +2162,7 @@ class IVDigit:
                     new_areas_cats=new_areas_cats,
                 )
 
-        return 1
+        return ret
 
     def GetLineCats(self, line):
         """Get list of layer/category(ies) for selected feature.
