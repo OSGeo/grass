@@ -64,7 +64,7 @@
 /* LZ4_FORCE_MEMORY_ACCESS
  * By default, access to unaligned memory is controlled by `memcpy()`, which is
  * safe and portable. Unfortunately, on some target/compiler combinations, the
- * generated assembly is sub-optimal. The below switch allows selecting different
+ * generated assembly is sub-optimal. The below switch allow to select different
  * access method for improved performance. Method 0 (default) : use `memcpy()`.
  * Safe and portable. Method 1 : `__packed` statement. It depends on compiler
  * extension (ie, not portable). This method is safe if your compiler supports
