@@ -333,8 +333,9 @@ or major (X.y.y) version. E.g., for micro version, use:
 Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
-After a major or minor release, update the new release branch to the next micro
-version (e.g., 8.6.1dev). Main already has the next minor or major version.
+After a major or minor release, switch to the new release branch and update it to
+the next micro version (e.g., 8.6.1dev). Main already has the next minor or major
+version.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
@@ -360,6 +361,9 @@ To finish the GitHub-part of the release, find the draft at
 Edit the draft of the release again,
 reviewing the section about editing the release notes above.
 To publish it, use the "Publish release" button.
+
+Do not replace the files of a published release. Packages, e.g., the one on
+conda-forge, download the source code from there and check its checksum.
 
 ## Close milestone
 
@@ -462,35 +466,12 @@ ssh $USER@$SERVER1 "cd $SERVER1DIR ; ln -s grass-$VERSION.md5sum grass-$MAJOR.$M
 echo "https://grass.osgeo.org/grass$MAJOR$MINOR/source/"
 ```
 
-### Update redirects
+## Update OSGeo4W package
 
-For final minor and major releases (not release candidates and micro releases),
-update `grass-stable` redirect at `osgeo10-grass`:
-
-```bash
-sudo vim /etc/apache2/sites-enabled/000-default.conf
-```
-
-Load the new configuration:
-
-```bash
-sudo systemctl reload apache2
-```
-
-For new branches: Update `grass-devel` using the steps above.
-
-## Update winGRASS related files
-
-Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scripts>:
-
-- On major or minor version change (on release branch creation) update
-  [dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv)
-- On release (including RC) update
-  [releases.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/releases.csv)
-  and
-  [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/fffcd91fb3d1c99854e6e64d1c0361622c7eb83b/grass_packager_release.bat#L12)
-
-Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-scripts/commit/c47b0f30051108bd2e8b52d183e97930c24dfafd)
+For final releases, open a PR for
+[the grass package in OSGeo4W](https://github.com/jef-n/OSGeo4W/tree/master/src/grass/osgeo4w)
+with the new version in `package.sh`. If there is a `patch` file, remove
+the changes which are already in the release, otherwise the package does not build.
 
 ## Update binary and addon builders
 
@@ -509,10 +490,14 @@ distributed):
 
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
-   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`.
+   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
+   also set it in the `grass-version` list for the conda package.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
+   Do not merge other changes of workflow files until the build is finished,
+   otherwise publishing can fail. Addons for the conda package are built only
+   after the release is on conda-forge.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
@@ -558,9 +543,9 @@ the manual of the release:
    branch and for main with the next version. The manual script takes the
    latest successful run for a branch name, so check the commit of the run.
 2. On the server, clone the new release branch into `~/src/`.
-3. Merge the PR and copy the scripts to `~/cronjobs/`.
+3. Merge the PR and copy all the scripts to `~/cronjobs/`.
 4. Run `fetch_unpack_manual_GHA.sh` and check the manuals of both versions
-   and the `grass-stable` and `grass-devel` redirects, e.g.:
+   and in `grass-stable` and `grass-devel`, e.g.:
 
    ```bash
    curl -I "https://grass.osgeo.org/grass86/manuals/index.html"
@@ -568,8 +553,9 @@ the manual of the release:
 
 5. Load the job list with `crontab cron_job_list_grass`.
 
-Do steps 3 and 4 together. The preview jobs publish into the directory of the
-next version, which is empty until the manual script runs.
+Do steps 3 and 4 together. The daily build jobs copy the manuals of the two
+versions to `grass-stable` and `grass-devel`, so until the manual script runs,
+they publish a wrong or an empty manual there.
 
 ### Update Hugo web site
 
@@ -608,37 +594,6 @@ For major and minor releases:
 
 - Add trac Wiki Macro definitions for manual pages G8X:modulename
   - Edit: <https://trac.osgeo.org/grass/wiki/InterMapTxt>
-
-## WinGRASS notes
-
-For new branches and final releases (see additional instructions in the repo):
-
-- Go to <https://github.com/landam/wingrass-maintenance-scripts/>
-- Update grass_packager_release.bat, eg.
-
-```bash
-     set MAJOR=8
-     set MINOR=4
-     set PATCH=0RC1
-```
-
-Addons for Windows are no longer built there, see _Addons for Windows_ above.
-
-### Update grass.osgeo.org
-
-These updates are for final releases only.
-
-Update version:
-
-- <https://github.com/OSGeo/grass-website/blob/master/data/grass.json>
-
-Add release article to news section:
-
-- <https://github.com/OSGeo/grass-website/tree/master/content/news>
-
-Add release to history page:
-
-- <https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md>
 
 ### Other notes
 
