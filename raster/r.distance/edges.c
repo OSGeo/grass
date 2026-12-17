@@ -67,7 +67,7 @@ void find_edge_cells(struct Map *map, int null)
         Rast_get_c_row(fd, &buf1[1], row);
 
         for (col = 1; col <= ncols; col++) {
-            if ((buf1[col]                      /* is a valid category */
+            if ((buf1[col] /* is a valid category */
                  && (buf1[col - 1] != buf1[col] /* 4 neighbors not the same? */
                      || buf1[col + 1] != buf1[col] || buf0[col] != buf1[col] ||
                      buf2[col] != buf1[col])) &&

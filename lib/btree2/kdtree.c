@@ -32,16 +32,16 @@ static int rcallsmax = 0;
 typedef enum {
     KD_CMP_KEY = 0, /* all coordinates, then the uid if dc is set */
     KD_CMP_DIM = 1, /* coordinate of one dimension, then the uid */
-    KD_CMP_IDX = 2  /* index of the point */
+    KD_CMP_IDX = 2 /* index of the point */
 } kd_cmp_mode;
 
 /* context for building a tree from an array of points */
 struct kdbuild {
     const double
-        *coords;     /* coordinates of the points, ndims values per point */
+        *coords; /* coordinates of the points, ndims values per point */
     const int *uids; /* unique ids of the points */
-    int ndims;       /* number of dimensions */
-    bool dc;         /* dc set: allow duplicate coordinates */
+    int ndims; /* number of dimensions */
+    bool dc; /* dc set: allow duplicate coordinates */
 };
 
 /* forward declarations of the internal functions */

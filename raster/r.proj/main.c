@@ -80,28 +80,28 @@ static char *make_ipol_desc(void);
 int main(int argc, char **argv)
 {
     char *mapname, /* ptr to name of output layer  */
-        *setname,  /* ptr to name of input mapset  */
+        *setname, /* ptr to name of input mapset  */
         *ipolname; /* name of interpolation method */
 
-    int fdi,                       /* input map file descriptor    */
-        fdo,                       /* output map file descriptor   */
-        method,                    /* position of method in table  */
-        permissions,               /* mapset permissions           */
-        cell_type,                 /* output celltype              */
-        cell_size,                 /* size of a cell in bytes      */
-        row, col,                  /* counters                     */
-        irows, icols,              /* original rows, cols          */
+    int fdi, /* input map file descriptor    */
+        fdo, /* output map file descriptor   */
+        method, /* position of method in table  */
+        permissions, /* mapset permissions           */
+        cell_type, /* output celltype              */
+        cell_size, /* size of a cell in bytes      */
+        row, col, /* counters                     */
+        irows, icols, /* original rows, cols          */
         orows, ocols, have_colors, /* Input map has a colour table */
-        overwrite,                 /* Overwrite                    */
-        curr_proj;                 /* output projection (see gis.h) */
+        overwrite, /* Overwrite                    */
+        curr_proj; /* output projection (see gis.h) */
 
     void *obuffer; /* buffer that holds one output row     */
 
     struct cache *ibuffer; /* buffer that holds the input map      */
-    func interpolate;      /* interpolation routine        */
+    func interpolate; /* interpolation routine        */
 
-    double xcoord2,     /* temporary x coordinates      */
-        ycoord2,        /* temporary y coordinates      */
+    double xcoord2, /* temporary x coordinates      */
+        ycoord2, /* temporary y coordinates      */
         onorth, osouth, /* save original border coords  */
         oeast, owest, inorth, isouth, ieast, iwest;
     char north_str[30], south_str[30], east_str[30], west_str[30];
@@ -110,33 +110,33 @@ int main(int argc, char **argv)
     struct History history;
 
     struct pj_info iproj, /* input map proj parameters    */
-        oproj,            /* output map proj parameters   */
-        tproj;            /* transformation parameters   */
+        oproj, /* output map proj parameters   */
+        tproj; /* transformation parameters   */
 
     struct Key_Value *in_proj_info, /* projection information of    */
-        *in_unit_info,              /* input and output mapsets     */
+        *in_unit_info, /* input and output mapsets     */
         *out_proj_info, *out_unit_info;
 
     struct GModule *module;
 
-    struct Flag *list,  /* list files in source location */
-        *nocrop,        /* don't crop output map        */
-        *print_bounds,  /* print output bounds and exit */
+    struct Flag *list, /* list files in source location */
+        *nocrop, /* don't crop output map        */
+        *print_bounds, /* print output bounds and exit */
         *gprint_bounds; /* same but print shell style   */
 
     struct Option *imapset, /* name of input mapset         */
-        *inmap,             /* name of input layer          */
-        *inlocation,        /* name of input location       */
-        *outmap,            /* name of output layer         */
-        *indbase,           /* name of input database       */
-        *interpol,          /* interpolation method         */
-        *memory,            /* amount of memory for cache   */
-        *res,               /* resolution of target map     */
-        *format;            /* output format                */
+        *inmap, /* name of input layer          */
+        *inlocation, /* name of input location       */
+        *outmap, /* name of output layer         */
+        *indbase, /* name of input database       */
+        *interpol, /* interpolation method         */
+        *memory, /* amount of memory for cache   */
+        *res, /* resolution of target map     */
+        *format; /* output format                */
 
-    struct Option *pipeline;   /* name of custom PROJ pipeline */
+    struct Option *pipeline; /* name of custom PROJ pipeline */
     struct Cell_head incellhd, /* cell header of input map     */
-        outcellhd;             /* and output map               */
+        outcellhd; /* and output map               */
 
     enum OutputFormat outputFormat;
 

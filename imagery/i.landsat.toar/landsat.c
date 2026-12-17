@@ -6,7 +6,7 @@
 
 #include "landsat.h"
 
-#define PI  M_PI
+#define PI M_PI
 #define R2D 180. / M_PI
 #define D2R M_PI / 180.
 

@@ -21,7 +21,7 @@
 int main(int argc, char *argv[])
 {
     struct Map_info in, out, vis;
-    struct GModule *module;        /* GRASS module for parsing arguments */
+    struct GModule *module; /* GRASS module for parsing arguments */
     struct Option *input, *output; /* The input map */
     struct Option *coor, *ovis;
 

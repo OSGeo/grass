@@ -56,14 +56,14 @@ extern "C" {
 #include "statusstructure.h"
 #include "grass.h"
 
-#define DISTRIBDEBUG     if (0)
-#define SOLVEINMEMDEBUG  if (0)
-#define DEBUGINIT        if (0)
-#define PRINTWARNING     if (0)
-#define BND_DEBUG        if (0)
+#define DISTRIBDEBUG if (0)
+#define SOLVEINMEMDEBUG if (0)
+#define DEBUGINIT if (0)
+#define PRINTWARNING if (0)
+#define BND_DEBUG if (0)
 
-#define ANGLE_FACTOR     1
-#define EPSILON          GRASS_EPSILON
+#define ANGLE_FACTOR 1
+#define EPSILON GRASS_EPSILON
 #define PRINT_DISTRIBUTE if (0)
 
 ////////////////////////////////////////////////////////////////////////

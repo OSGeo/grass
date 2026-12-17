@@ -20,7 +20,7 @@
 #include <grass/gmath.h>
 #include <grass/glocale.h>
 
-#define TINY       1.0e-20
+#define TINY 1.0e-20
 #define COMP_PIVOT 100
 
 /*!

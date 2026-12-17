@@ -37,13 +37,13 @@ extern "C" {
 #define SHAPELIB_MAKE_VERSION_NUMBER(major, minor, micro) \
     ((major) * 10000 + (minor) * 100 + (micro))
 
-#define SHAPELIB_VERSION_NUMBER                          \
+#define SHAPELIB_VERSION_NUMBER \
     SHAPELIB_MAKE_VERSION_NUMBER(SHAPELIB_VERSION_MAJOR, \
                                  SHAPELIB_VERSION_MINOR, \
                                  SHAPELIB_VERSION_MICRO)
 
 #define SHAPELIB_AT_LEAST(major, minor, micro) \
-    (SHAPELIB_VERSION_NUMBER >=                \
+    (SHAPELIB_VERSION_NUMBER >= \
      SHAPELIB_MAKE_VERSION_NUMBER(major, minor, micro))
 
 /************************************************************************/
@@ -93,13 +93,13 @@ extern "C" {
 /* -------------------------------------------------------------------- */
 
 #ifdef SHAPELIB_DLLEXPORT
-#define SHPAPI_CALL     __declspec(dllexport)
+#define SHPAPI_CALL __declspec(dllexport)
 #define SHPAPI_CALL1(x) __declspec(dllexport) x
 #endif
 
 #ifndef SHPAPI_CALL
 #if defined(USE_GCC_VISIBILITY_FLAG)
-#define SHPAPI_CALL     __attribute__((visibility("default")))
+#define SHPAPI_CALL __attribute__((visibility("default")))
 #define SHPAPI_CALL1(x) __attribute__((visibility("default"))) x
 #else
 #define SHPAPI_CALL
@@ -198,32 +198,32 @@ typedef struct {
 /* -------------------------------------------------------------------- */
 /*      Shape types (nSHPType)                                          */
 /* -------------------------------------------------------------------- */
-#define SHPT_NULL        0
-#define SHPT_POINT       1
-#define SHPT_ARC         3
-#define SHPT_POLYGON     5
-#define SHPT_MULTIPOINT  8
-#define SHPT_POINTZ      11
-#define SHPT_ARCZ        13
-#define SHPT_POLYGONZ    15
+#define SHPT_NULL 0
+#define SHPT_POINT 1
+#define SHPT_ARC 3
+#define SHPT_POLYGON 5
+#define SHPT_MULTIPOINT 8
+#define SHPT_POINTZ 11
+#define SHPT_ARCZ 13
+#define SHPT_POLYGONZ 15
 #define SHPT_MULTIPOINTZ 18
-#define SHPT_POINTM      21
-#define SHPT_ARCM        23
-#define SHPT_POLYGONM    25
+#define SHPT_POINTM 21
+#define SHPT_ARCM 23
+#define SHPT_POLYGONM 25
 #define SHPT_MULTIPOINTM 28
-#define SHPT_MULTIPATCH  31
+#define SHPT_MULTIPATCH 31
 
 /* -------------------------------------------------------------------- */
 /*      Part types - everything but SHPT_MULTIPATCH just uses           */
 /*      SHPP_RING.                                                      */
 /* -------------------------------------------------------------------- */
 
-#define SHPP_TRISTRIP    0
-#define SHPP_TRIFAN      1
-#define SHPP_OUTERRING   2
-#define SHPP_INNERRING   3
-#define SHPP_FIRSTRING   4
-#define SHPP_RING        5
+#define SHPP_TRISTRIP 0
+#define SHPP_TRIFAN 1
+#define SHPP_OUTERRING 2
+#define SHPP_INNERRING 3
+#define SHPP_FIRSTRING 4
+#define SHPP_RING 5
 
 /* -------------------------------------------------------------------- */
 /*      SHPObject - represents one shape (without attributes) read      */
@@ -318,7 +318,7 @@ const char SHPAPI_CALL1(*) SHPPartTypeName(int nPartType);
 /* -------------------------------------------------------------------- */
 
 /* this can be two or four for binary or quad tree */
-#define MAX_SUBNODE            4
+#define MAX_SUBNODE 4
 
 /* upper limit of tree levels for automatic estimation */
 #define MAX_DEFAULT_TREE_DEPTH 12
@@ -446,8 +446,8 @@ typedef struct DBFInfo {
     char *pszCodePage;
 
     int nUpdateYearSince1900; /* 0-255 */
-    int nUpdateMonth;         /* 1-12 */
-    int nUpdateDay;           /* 1-31 */
+    int nUpdateMonth; /* 1-12 */
+    int nUpdateDay; /* 1-31 */
 
     int bWriteEndOfFileChar; /* defaults to TRUE */
 
@@ -466,13 +466,13 @@ typedef enum {
 } DBFFieldType;
 
 /* Field descriptor/header size */
-#define XBASE_FLDHDR_SZ         32
+#define XBASE_FLDHDR_SZ 32
 /* Shapelib read up to 11 characters, even if only 10 should normally be used */
-#define XBASE_FLDNAME_LEN_READ  11
+#define XBASE_FLDNAME_LEN_READ 11
 /* On writing, we limit to 10 characters */
 #define XBASE_FLDNAME_LEN_WRITE 10
 /* Normally only 254 characters should be used. We tolerate 255 historically */
-#define XBASE_FLD_MAX_WIDTH     255
+#define XBASE_FLD_MAX_WIDTH 255
 
 DBFHandle SHPAPI_CALL DBFOpen(const char *pszDBFFile, const char *pszAccess);
 DBFHandle SHPAPI_CALL DBFOpenLL(const char *pszDBFFile, const char *pszAccess,

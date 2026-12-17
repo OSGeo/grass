@@ -19,7 +19,7 @@ typedef struct {
 /* the equal value struct */
 typedef struct {
     double val; /* the equal value */
-    int count;  /* the appearance count */
+    int count; /* the appearance count */
 } equal_val;
 
 /* an array of groups with equal values */

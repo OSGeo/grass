@@ -10,10 +10,10 @@
 #include "colortable.h"
 #include "local_proto.h"
 
-#define LEFT   0
-#define RIGHT  1
-#define LOWER  0
-#define UPPER  1
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
 #define CENTER 2
 
 #define NSTEPS 3
@@ -27,11 +27,11 @@ int PS_fcolortable(void)
     DCELL dmin, dmax, val;
     double t, l; /* legend top, left */
     double x1, x2, y1, y2, x, y, dy, xu, yu;
-    double width;  /* width of legend in map units */
+    double width; /* width of legend in map units */
     double height; /* width of legend in map units */
     double cwidth; /* width of one color line */
     double lwidth; /* line width - frame, ... */
-    double step;   /* step between two values */
+    double step; /* step between two values */
     int ncols, cur_step, ddig;
     double nice_steps[NNSTEP] = {1.0, 2.0, 2.5, 5.0}; /* nice steps */
     struct Colors colors;
@@ -258,7 +258,7 @@ int PS_fcolortable(void)
      * digits */
     if (step > 100) { /* nice steps do not have > 2 digits, important separate,
                          otherwise */
-        ddig = 0;     /* we can get something like 1000000.00000000765239 */
+        ddig = 0; /* we can get something like 1000000.00000000765239 */
     }
     else {
         snprintf(buf, sizeof(buf), "%.10f", step);

@@ -224,7 +224,7 @@ int Vedit_add_vertex(struct Map_info *Map, struct ilist *List,
 
             seg = Vect_line_distance(Points, east, north, 0.0, /* standpoint */
                                      WITHOUT_Z, &px, &py,
-                                     NULL,  /* point on line */
+                                     NULL, /* point on line */
                                      &dist, /* distance to line */
                                      NULL, NULL);
 

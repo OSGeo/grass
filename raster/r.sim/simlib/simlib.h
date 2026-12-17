@@ -10,7 +10,7 @@
 
 #include <grass/gis.h>
 
-#define EPS   1.e-7
+#define EPS 1.e-7
 #define UNDEF -9999
 
 #if defined(_OPENMP)
@@ -22,46 +22,46 @@
 #endif
 
 typedef struct {
-    int mx, my;                    // Number of columns and rows
+    int mx, my; // Number of columns and rows
     double xmin, xmax, ymin, ymax; // 0, stepx * mx, 0, stepy * my
-    double miyy, mixx;             // south * conv, west * conv
-    double step, stepx, stepy;     // Size of cell in meters
-    double conv;                   // Units to meters factor
-    double xp0, yp0;               // stepx / 2, stepy / 2;
+    double miyy, mixx; // south * conv, west * conv
+    double step, stepx, stepy; // Size of cell in meters
+    double conv; // Units to meters factor
+    double xp0, yp0; // stepx / 2, stepy / 2;
 } Geometry;
 
 typedef struct {
-    double halpha;      // Diffusion increase constant
-    double hbeta;       // Weighting factor for water flow velocity vector
-    double hhmax;       // Threshold water depth [m]
-    double frac;        // Water diffusion constant
-    int iterout;        // Time interval for creating output maps [seconds]
-    int timesec;        // Time how long the simulation runs [seconds]
-    bool ts;            // Time series output
+    double halpha; // Diffusion increase constant
+    double hbeta; // Weighting factor for water flow velocity vector
+    double hhmax; // Threshold water depth [m]
+    double frac; // Water diffusion constant
+    int iterout; // Time interval for creating output maps [seconds]
+    int timesec; // Time how long the simulation runs [seconds]
+    bool ts; // Time series output
     double mintimestep; // Minimum time step for the simulation [seconds]
-    int64_t seed;       // Seed of the walkers' random numbers
+    int64_t seed; // Seed of the walkers' random numbers
 } Settings;
 
 typedef struct {
-    int miter;      // Total number of iterations
-    double chmean;  // Mean Manning's n
-    double si0;     // Mean rainfall excess (or sediment concentration?)
-    double sisum;   // Sum of rainfall excess (or sediment concentration?)
-    double vmean;   // Mean velocity
-    double vmax;    // Maximum velocity
+    int miter; // Total number of iterations
+    double chmean; // Mean Manning's n
+    double si0; // Mean rainfall excess (or sediment concentration?)
+    double sisum; // Sum of rainfall excess (or sediment concentration?)
+    double vmean; // Mean velocity
+    double vmax; // Maximum velocity
     double infmean; // Mean infiltration
-    double timec;   // Time coefficient
-    double deltap;  // Time step for water
-    double deltaw;  // Time step for sediment (sediment only)
-    double sigmax;  // Maximum first order reaction coefficient (sediment only)
+    double timec; // Time coefficient
+    double deltap; // Time step for water
+    double deltaw; // Time step for sediment (sediment only)
+    double sigmax; // Maximum first order reaction coefficient (sediment only)
 } Setup;
 
 typedef struct {
-    int nwalk;             // Number of initial walkers in a single block
-    int nwalka;            // Remaining walkers in an iteration
-    int nstack;            // Number of output walkers
+    int nwalk; // Number of initial walkers in a single block
+    int nwalka; // Remaining walkers in an iteration
+    int nstack; // Number of output walkers
     struct point3D *stack; // Output 3D walkers
-    int maxwa;             // Number of total walkers
+    int maxwa; // Number of total walkers
     double rwalk; // Number of input walkers per block as double precision
     struct walker *w;
     struct point2D *vavg; // Average velocity of walkers
@@ -69,62 +69,62 @@ typedef struct {
 } Simulation;
 
 typedef struct {
-    double *x;         // x coor for each point
-    double *y;         // y coor for each point
-    int *cats;         // Category for each point
-    int npoints;       // Number of observation points
+    double *x; // x coor for each point
+    double *y; // y coor for each point
+    int *cats; // Category for each point
+    int npoints; // Number of observation points
     int npoints_alloc; // Number of allocated points
-    FILE *output;      // Output file descriptor
-    int is_open;       // Set to 1 if open, 0 if closed
-    char *logfile;     // Log file name
+    FILE *output; // Output file descriptor
+    int is_open; // Set to 1 if open, 0 if closed
+    char *logfile; // Log file name
     char *observation; // Observation file name
 } ObservationPoints;
 
 typedef struct {
-    char *rain;       // Rainfall excess raster name (water flow only)
-    double rain_val;  // Rainfall excess value (water flow only)
-    char *manin;      // Manning's n raster name
+    char *rain; // Rainfall excess raster name (water flow only)
+    double rain_val; // Rainfall excess value (water flow only)
+    char *manin; // Manning's n raster name
     double manin_val; // Manning's n value
-    char *infil;      // Infiltration raster name (water flow only)
+    char *infil; // Infiltration raster name (water flow only)
     double infil_val; // Infiltration value (water flow only)
-    char *elevin;     // Elevation raster name
-    char *dxin;       // Name of x-derivatives raster map
-    char *dyin;       // Name of y-derivatives raster map
-    char *traps;      // Traps raster name (water flow only)
-    char *wdepth;     // Water depth raster name (sediment only)
-    char *detin;      // Detachment coefficient raster name (sediment only)
+    char *elevin; // Elevation raster name
+    char *dxin; // Name of x-derivatives raster map
+    char *dyin; // Name of y-derivatives raster map
+    char *traps; // Traps raster name (water flow only)
+    char *wdepth; // Water depth raster name (sediment only)
+    char *detin; // Detachment coefficient raster name (sediment only)
     char *tranin; // Transport capacity coefficient raster name (sediment only)
-    char *tauin;  // Critical shear stress raster name (sediment only)
+    char *tauin; // Critical shear stress raster name (sediment only)
 } Inputs;
 
 typedef struct {
-    char *depth;   // Water depth raster name (water flow only)
-    char *disch;   // Discharge raster name (water flow only)
-    char *err;     // Error raster name (water flow only)
+    char *depth; // Water depth raster name (water flow only)
+    char *disch; // Discharge raster name (water flow only)
+    char *err; // Error raster name (water flow only)
     char *outwalk; // Output walker map name
-    char *tc;      // Transport capacity raster name (sediment only)
-    char *et;   // Transport limited erosion/deposition map name (sediment only)
+    char *tc; // Transport capacity raster name (sediment only)
+    char *et; // Transport limited erosion/deposition map name (sediment only)
     char *conc; // Sediment concentration raster name (sediment only)
     char *flux; // Sediment flux raster name (sediment only)
     char *erdep; // Erosion/deposition raster name (sediment only)
 } Outputs;
 
 typedef struct {
-    float **zz;      // Elevation [input]
-    float **cchez;   // 1/mannings [input]
-    double **v1;     // Velocity in x direction [input]
-    double **v2;     // Velocity in y direction [input]
-    double **slope;  // velocity gradient [input]
-    double **gama;   // Walker weights [output]
+    float **zz; // Elevation [input]
+    float **cchez; // 1/mannings [input]
+    double **v1; // Velocity in x direction [input]
+    double **v2; // Velocity in y direction [input]
+    double **slope; // velocity gradient [input]
+    double **gama; // Walker weights [output]
     double **gammas; // Sum of gamas over blocks [output]
-    double **si;     // Rainfall excess for water flow [input]
-    double **inf;    // Infiltration rate for water flow  [input]
-    double **sigma;  // [internal]
-    float **dc;      // Detachment coefficient [input]
-    float **tau;     // Critical shear stress [input]
-    float **er;      // Erosion [output]
-    float **ct;      // Transport capacity coefficient [input]
-    float **trap;    // Traps [input]
+    double **si; // Rainfall excess for water flow [input]
+    double **inf; // Infiltration rate for water flow  [input]
+    double **sigma; // [internal]
+    float **dc; // Detachment coefficient [input]
+    float **tau; // Critical shear stress [input]
+    float **er; // Erosion [output]
+    float **ct; // Transport capacity coefficient [input]
+    float **trap; // Traps [input]
 } Grids;
 
 // Maps written by one call of output_data and the state of the simulation at
@@ -132,24 +132,24 @@ typedef struct {
 typedef struct {
     double simulated_time; // Simulated time when the maps were written [s]
     int walkers_remaining; // Walkers still in the domain at that time
-    char *timestamp;       // Timestamp written to the maps, e.g. "10 minutes"
-    char *depth;           // Water depth raster name (water flow only)
-    char *disch;           // Discharge raster name (water flow only)
-    char *err;             // Error raster name (water flow only)
-    char *outwalk;         // Output walker vector map name
-    char *conc;            // Sediment concentration raster name (sediment only)
-    char *flux;            // Sediment flux raster name (sediment only)
-    char *erdep;           // Erosion/deposition raster name (sediment only)
+    char *timestamp; // Timestamp written to the maps, e.g. "10 minutes"
+    char *depth; // Water depth raster name (water flow only)
+    char *disch; // Discharge raster name (water flow only)
+    char *err; // Error raster name (water flow only)
+    char *outwalk; // Output walker vector map name
+    char *conc; // Sediment concentration raster name (sediment only)
+    char *flux; // Sediment flux raster name (sediment only)
+    char *erdep; // Erosion/deposition raster name (sediment only)
 } OutputStep;
 
 // Run summary collected by main_loop and output_data for the -p flag
 typedef struct {
-    int threads;              // Threads used for the computation
+    int threads; // Threads used for the computation
     int iterations_completed; // Iterations run before the loop ended
-    bool stopped_early;       // All walkers left the domain before duration
-    int nsteps;               // Number of recorded output steps
-    int nsteps_alloc;         // Allocated output steps
-    OutputStep *steps;        // One record per call of output_data
+    bool stopped_early; // All walkers left the domain before duration
+    int nsteps; // Number of recorded output steps
+    int nsteps_alloc; // Allocated output steps
+    OutputStep *steps; // One record per call of output_data
 } Summary;
 
 typedef enum { SUMMARY_NONE, SUMMARY_PLAIN, SUMMARY_JSON } SummaryFormat;

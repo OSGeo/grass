@@ -84,7 +84,7 @@ static void calc_cube_info(float *data[], int z1)
     int x2, y2;
     int xloop, yloop;
     int y1dist, y2dist;
-    int c_ndx;     /*index into cell table */
+    int c_ndx; /*index into cell table */
     int t_ndx = 0; /*index into array of thresholds */
     int a = 0; /*keeps track of how many thresholds are contained in a cell */
     cmndln_info *linefax;
@@ -109,7 +109,7 @@ static void calc_cube_info(float *data[], int z1)
         /* loop across in x */
         /* loop for each threshold for each cube */
         for (x1 = 0; x1 < xloop - 1; x1++) { /* dpg */
-            a = 0;                           /* set to zero for each cell */
+            a = 0; /* set to zero for each cell */
             for (t_ndx = 0; t_ndx < (linefax->nthres); t_ndx++) {
                 x2 = x1 + 1;
 

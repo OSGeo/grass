@@ -1,5 +1,5 @@
-#include <time.h>   /*  For time()  */
-#include <stdio.h>  /*  For NULL */
+#include <time.h> /*  For time()  */
+#include <stdio.h> /*  For NULL */
 #include <stdlib.h> /*  For rand() and srand() */
 
 #include <grass/gis.h>
@@ -7,7 +7,7 @@
 #include <grass/glocale.h>
 
 #define MAX_COLORS 1024
-#define DEVIATION  128
+#define DEVIATION 128
 
 /*!
  * \brief make random colors

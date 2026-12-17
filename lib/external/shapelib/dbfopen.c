@@ -47,22 +47,22 @@
 #endif
 #endif
 
-#define CPLsprintf  sprintf
+#define CPLsprintf sprintf
 #define CPLsnprintf snprintf
 #endif
 
 #ifndef FALSE
 #define FALSE 0
-#define TRUE  1
+#define TRUE 1
 #endif
 
 /* File header size */
-#define XBASE_FILEHDR_SZ         32
+#define XBASE_FILEHDR_SZ 32
 
 #define HEADER_RECORD_TERMINATOR 0x0D
 
 /* See http://www.manmrk.net/tutorials/database/xbase/dbf.html */
-#define END_OF_FILE_CHARACTER    0x1A
+#define END_OF_FILE_CHARACTER 0x1A
 
 #ifdef USE_CPL
 CPL_INLINE static void CPL_IGNORE_RET_VAL_INT(CPL_UNUSED int unused)

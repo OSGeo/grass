@@ -26,10 +26,10 @@
 #include "local_proto.h"
 
 #define printline(x) fprintf(out, " | %-74.74s |\n", x)
-#define divider(x)           \
-    fprintf(out, " %c", x);  \
+#define divider(x) \
+    fprintf(out, " %c", x); \
     for (i = 0; i < 76; i++) \
-        fprintf(out, "-");   \
+        fprintf(out, "-"); \
     fprintf(out, "%c\n", x)
 #define TMPBUF_SZ 100
 

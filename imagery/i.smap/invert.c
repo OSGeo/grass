@@ -5,7 +5,7 @@
 int invert(
     /* inverts a matrix of arbitrary size input as a 2D array. */
     double **a, /* input/output matrix */
-    int n       /* dimension */
+    int n /* dimension */
 )
 {
     int status;

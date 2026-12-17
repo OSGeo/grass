@@ -75,11 +75,11 @@ int dig_prune(struct line_pnts *points, double thresh)
     int o_num;
     int n_num; /* points left */
     int at_num;
-    int ij = 0,                      /* position of farthest point */
+    int ij = 0, /* position of farthest point */
         ja, jd, i, j, k, n, inu, it; /* indicateur de parcours du segment */
 
-    double sqdist;  /* square of distance */
-    double fpdist;  /* square of distance from chord to farthest point */
+    double sqdist; /* square of distance */
+    double fpdist; /* square of distance from chord to farthest point */
     double t, beta; /* as explained in commented algorithm  */
 
     double dx, dy; /* temporary variables */
@@ -151,10 +151,10 @@ int dig_prune(struct line_pnts *points, double thresh)
     nu[1] = 0;
     inu = 2;
 
-    while (at_num < o_num) {     /* Position of last point to be    */
+    while (at_num < o_num) { /* Position of last point to be    */
         if (o_num - at_num > 14) /* processed in a segment.         */
-            n = at_num + 9;      /* There must be at least 6 points */
-        else                     /* in the current segment.         */
+            n = at_num + 9; /* There must be at least 6 points */
+        else /* in the current segment.         */
             n = o_num;
         sx[0] = sx[nu[1]]; /* Last point written becomes      */
         sy[0] = sy[nu[1]]; /* first of new segment.           */
@@ -164,12 +164,12 @@ int dig_prune(struct line_pnts *points, double thresh)
             sy[1] = sy[k]; /* becomes second of the new one.  */
             k = 1;
         }
-        else {              /* No point keeped : farthest point  */
+        else { /* No point keeped : farthest point  */
             sx[1] = sx[ij]; /* is loaded in second position    */
             sy[1] = sy[ij]; /* to avoid cutting lines with     */
-            sx[2] = sx[k];  /* small cuvature.                 */
-            sy[2] = sy[k];  /* First point of previous segment */
-            k = 2;          /* becomes the third one.          */
+            sx[2] = sx[k]; /* small cuvature.                 */
+            sy[2] = sy[k]; /* First point of previous segment */
+            k = 2; /* becomes the third one.          */
         }
         /* Loading remaining points         */
         for (j = at_num; j < n; j++) {

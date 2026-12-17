@@ -44,7 +44,7 @@
 #if (0)
 #include "option.H"
 #define MY_LOG_DEBUG_ID(x) \
-    if (GETOPT("debug"))   \
+    if (GETOPT("debug")) \
         cerr << __FILE__ << ":" << __LINE__ << " " << x << endl;
 #endif
 
@@ -353,13 +353,13 @@ template <class T, class Key>
 em_pqueue<T, Key>::em_pqueue(MinMaxHeap<T> *im, AMI_STREAM<T> *amis)
 {
     AMI_err ae;
-    int pqcapacity;             /* amount of memory we can use for each of new
-                                                       minmaxheap, and em-buffer */
+    int pqcapacity; /* amount of memory we can use for each of new
+                                           minmaxheap, and em-buffer */
     unsigned int pqcurrentsize; /* number of elements currently in im */
     assert(im && amis);
 
     pqcapacity = im->get_maxsize() / 2; // we think this memory is now available
-    pqsize = pqcapacity + 1;            // truncate errors
+    pqsize = pqcapacity + 1; // truncate errors
     pqcurrentsize = im->size();
     // assert( pqcurrentsize <= pqsize);
     if (!(pqcurrentsize <= pqsize)) {

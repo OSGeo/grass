@@ -44,18 +44,18 @@ int main(int argc, char *argv[])
 {
     /* Global variable & function declarations */
 
-    int i, j, k;     /* Loop control variables */
-    int bands;       /* Number of image bands */
-    int nclass;      /* Number of classes */
-    int samptot;     /* Total number of sample points */
-    double **mu;     /* Mean vector for image classes */
-    double **w;      /* Within Class Covariance Matrix */
-    double **p;      /* Between class Covariance Matrix */
-    double **l;      /* Diagonal matrix of eigenvalues */
-    double **q;      /* Transformation matrix */
-    double ***cov;   /* Individual class Covariance Matrix */
-    double *nsamp;   /* Number of samples in a given class */
-    double *eigval;  /* Eigen value vector */
+    int i, j, k; /* Loop control variables */
+    int bands; /* Number of image bands */
+    int nclass; /* Number of classes */
+    int samptot; /* Total number of sample points */
+    double **mu; /* Mean vector for image classes */
+    double **w; /* Within Class Covariance Matrix */
+    double **p; /* Between class Covariance Matrix */
+    double **l; /* Diagonal matrix of eigenvalues */
+    double **q; /* Transformation matrix */
+    double ***cov; /* Individual class Covariance Matrix */
+    double *nsamp; /* Number of samples in a given class */
+    double *eigval; /* Eigen value vector */
     double **eigmat; /* Eigen Matrix */
     char tempname[1024];
 

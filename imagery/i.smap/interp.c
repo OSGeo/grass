@@ -21,11 +21,11 @@ static int up_char(int, int, struct Region *, unsigned char **,
                    unsigned char **);
 
 void seq_MAP(unsigned char ***sf_pym, /* pyramid of segmentations */
-             struct Region *region,   /* specifies image subregion */
-             LIKELIHOOD ****ll_pym,   /* pyramid of class statistics */
-             int M,                   /* number of classes */
+             struct Region *region, /* specifies image subregion */
+             LIKELIHOOD ****ll_pym, /* pyramid of class statistics */
+             int M, /* number of classes */
              double *alpha_dec, /* decimation parameters returned by seq_MAP */
-             float **goodness   /* goodness of fit */
+             float **goodness /* goodness of fit */
 )
 {
     int repeat;
@@ -43,22 +43,22 @@ void seq_MAP(unsigned char ***sf_pym, /* pyramid of segmentations */
 
 static void seq_MAP_routine(
     unsigned char ***sf_pym, /* pyramid of segmentations */
-    struct Region *region,   /* specifies image subregion */
-    LIKELIHOOD ****ll_pym,   /* pyramid of class statistics */
-    int M,                   /* number of classes */
-    double *alpha_dec,       /* decimation parameters returned by seq_MAP */
-    float **goodness         /* goodness of fit */
+    struct Region *region, /* specifies image subregion */
+    LIKELIHOOD ****ll_pym, /* pyramid of class statistics */
+    int M, /* number of classes */
+    double *alpha_dec, /* decimation parameters returned by seq_MAP */
+    float **goodness /* goodness of fit */
 )
 {
-    int j, k;        /* loop index */
-    int wd, ht;      /* width and height at each resolution */
-    int *period;     /* sampling period at each resolution */
-    int D;           /* number of resolutions -1 */
-    double ***N;     /* transition probability statistics; N[2][3][2] */
+    int j, k; /* loop index */
+    int wd, ht; /* width and height at each resolution */
+    int *period; /* sampling period at each resolution */
+    int D; /* number of resolutions -1 */
+    double ***N; /* transition probability statistics; N[2][3][2] */
     double alpha[3]; /* transition probability parameters */
-    double tmp[3];   /* temporary transition probability parameters */
-    double diff1;    /* change in parameter estimates */
-    double diff2;    /* change in log likelihood */
+    double tmp[3]; /* temporary transition probability parameters */
+    double diff1; /* change in parameter estimates */
+    double diff2; /* change in log likelihood */
     struct Region *regionary; /* array of region structures */
 
     /* determine number of resolutions */
@@ -146,7 +146,7 @@ static double alpha_dec_max(double ***N)
 {
     int i, j, k;
     double N_marg[2]; /* Marginal transition rate */
-    double N_sum;     /* total number of transitions counted */
+    double N_sum; /* total number of transitions counted */
 
     for (k = 0; k < 2; k++) {
         N_marg[k] = 0;
@@ -190,31 +190,31 @@ static void print_alpha(
 static void interp(
     /* Estimates finer resolution segmentation from coarser resolution
        segmentation and texture statistics. */
-    unsigned char **sf1,   /* finer resolution segmentation */
+    unsigned char **sf1, /* finer resolution segmentation */
     struct Region *region, /* image region */
-    unsigned char **sf2,   /* coarser resolution segmentation */
-    LIKELIHOOD ***ll,      /* Log likelihood ll[i][j][class] */
-    int M,                 /* number of classes */
-    double *alpha,         /* transition probability parameters; alpha[3] */
-    int period,            /* sampling period of interpolation */
-    double ***N,           /* transition probability statistics; N[2][3][2] */
-    int statflag,          /* compute transition statistics if == 1 */
-    float **goodness       /* cost of best class */
+    unsigned char **sf2, /* coarser resolution segmentation */
+    LIKELIHOOD ***ll, /* Log likelihood ll[i][j][class] */
+    int M, /* number of classes */
+    double *alpha, /* transition probability parameters; alpha[3] */
+    int period, /* sampling period of interpolation */
+    double ***N, /* transition probability statistics; N[2][3][2] */
+    int statflag, /* compute transition statistics if == 1 */
+    float **goodness /* cost of best class */
 )
 {
-    int i, j;              /* pixel index */
-    int m;                 /* class index */
-    int bflag;             /* boundary flag */
-    int nn0, nn1, nn2;     /* transition counts */
-    int *n0, *n1, *n2;     /* transition counts for each possible pixel class */
+    int i, j; /* pixel index */
+    int m; /* class index */
+    int bflag; /* boundary flag */
+    int nn0, nn1, nn2; /* transition counts */
+    int *n0, *n1, *n2; /* transition counts for each possible pixel class */
     unsigned char *nbr[8]; /* pointers to neighbors at courser resolution */
-    double cost, mincost;  /* cost of class selection; minimum cost */
-    int best = 0;          /* class of minimum cost selection */
+    double cost, mincost; /* cost of class selection; minimum cost */
+    int best = 0; /* class of minimum cost selection */
     double Constant, tmp;
     double *pdf; /* probability density function of class selections */
-    double Z;    /* normalizing constant for pdf */
+    double Z; /* normalizing constant for pdf */
     double alpha0, alpha1, alpha2; /* transition probabilities */
-    double log_tbl[2][3][2];       /* log of transition probability */
+    double log_tbl[2][3][2]; /* log of transition probability */
 
     /* allocate memory for pdf */
     pdf = (double *)G_malloc(M * sizeof(double));
@@ -286,12 +286,12 @@ static void interp(
     G_free((char *)n2);
 }
 
-void MLE(                       /* computes maximum likelihood classification */
-         unsigned char **sf,    /* segmentation classes */
-         LIKELIHOOD ***ll,      /* texture statistics */
+void MLE(/* computes maximum likelihood classification */
+         unsigned char **sf, /* segmentation classes */
+         LIKELIHOOD ***ll, /* texture statistics */
          struct Region *region, /* image region */
-         int M,                 /* number of classes */
-         float **goodness       /* goodness of fit */
+         int M, /* number of classes */
+         float **goodness /* goodness of fit */
 )
 {
     int i, j, m, best;
@@ -316,14 +316,14 @@ void MLE(                       /* computes maximum likelihood classification */
 static int up_char(
     /* Computes list of pointers to neighbors at next coarser resolution. *
      * Returns flag when on boundary.                                     */
-    int i, int j,          /* fine resolution pixel location */
+    int i, int j, /* fine resolution pixel location */
     struct Region *region, /* fine resolution image region */
-    unsigned char **img,   /* course resolution image */
-    unsigned char **pt     /* list of pointers */
+    unsigned char **img, /* course resolution image */
+    unsigned char **pt /* list of pointers */
 )
 {
     static int xmax, ymax;
-    static int bflag;  /* =1 when on boundary */
+    static int bflag; /* =1 when on boundary */
     static int i2, j2; /* base indices at coarser level */
     static int di, dj; /* displacements at coarser level */
 

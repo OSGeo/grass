@@ -15,20 +15,20 @@ int xdrLength;
 
 /*---------------------------------------------------------------------------*/
 
-#define RASTER3D_HEADER_TILEX         "TileDimensionX"
-#define RASTER3D_HEADER_TILEY         "TileDimensionY"
-#define RASTER3D_HEADER_TILEZ         "TileDimensionZ"
-#define RASTER3D_HEADER_TYPE          "CellType"
-#define RASTER3D_HEADER_COMPRESSION   "useCompression"
-#define RASTER3D_HEADER_USERLE        "useRle"
-#define RASTER3D_HEADER_USELZW        "useLzw"
-#define RASTER3D_HEADER_PRECISION     "Precision"
-#define RASTER3D_HEADER_DATA_OFFSET   "nofHeaderBytes"
-#define RASTER3D_HEADER_USEXDR        "useXdr"
-#define RASTER3D_HEADER_HASINDEX      "hasIndex"
-#define RASTER3D_HEADER_UNIT          "Units"
+#define RASTER3D_HEADER_TILEX "TileDimensionX"
+#define RASTER3D_HEADER_TILEY "TileDimensionY"
+#define RASTER3D_HEADER_TILEZ "TileDimensionZ"
+#define RASTER3D_HEADER_TYPE "CellType"
+#define RASTER3D_HEADER_COMPRESSION "useCompression"
+#define RASTER3D_HEADER_USERLE "useRle"
+#define RASTER3D_HEADER_USELZW "useLzw"
+#define RASTER3D_HEADER_PRECISION "Precision"
+#define RASTER3D_HEADER_DATA_OFFSET "nofHeaderBytes"
+#define RASTER3D_HEADER_USEXDR "useXdr"
+#define RASTER3D_HEADER_HASINDEX "hasIndex"
+#define RASTER3D_HEADER_UNIT "Units"
 #define RASTER3D_HEADER_VERTICAL_UNIT "VerticalUnits"
-#define RASTER3D_HEADER_VERSION       "Version"
+#define RASTER3D_HEADER_VERSION "Version"
 
 /*---------------------------------------------------------------------------*/
 

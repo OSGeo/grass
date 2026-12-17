@@ -7,7 +7,7 @@
 #include <grass/gmath.h>
 #include "local_proto.h"
 
-#define ZERO              1e-10
+#define ZERO 1e-10
 #define SMALLEST_SUBCLUST 1
 
 static void seed(struct ClassSig *, int);

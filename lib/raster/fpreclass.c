@@ -242,10 +242,10 @@
 
 /*--------------------------------------------------------------------------*/
 
-#define NO_DEFAULT_RULE        (!r->defaultDRuleSet)
-#define NO_LEFT_INFINITE_RULE  (!r->infiniteLeftSet)
+#define NO_DEFAULT_RULE (!r->defaultDRuleSet)
+#define NO_LEFT_INFINITE_RULE (!r->infiniteLeftSet)
 #define NO_RIGHT_INFINITE_RULE (!r->infiniteRightSet)
-#define NO_FINITE_RULE         (r->nofRules <= 0)
+#define NO_FINITE_RULE (r->nofRules <= 0)
 #define NO_EXPLICIT_RULE \
     (NO_FINITE_RULE && NO_LEFT_INFINITE_RULE && NO_RIGHT_INFINITE_RULE)
 

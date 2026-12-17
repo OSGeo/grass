@@ -77,11 +77,11 @@ int write_line(struct COOR *seed)
             }
 
             direction = at_end(begin); /* found both ends now; total length */
-            n += n1;                   /*   is sum of distances to each end */
+            n += n1; /*   is sum of distances to each end */
         }
         else { /* line_type = LOOP by default */
             /* already have correct length */
-            begin = end;         /* end and beginning are the same */
+            begin = end; /* end and beginning are the same */
             direction = FORWARD; /* direction is arbitrary */
         }
     }

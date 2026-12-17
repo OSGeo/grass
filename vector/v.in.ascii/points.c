@@ -58,16 +58,16 @@ int points_analyse(FILE *ascii_in, FILE *ascii, char *fs, char *td,
                    int zcol, int catcol, int region_flag, int ignore_flag)
 {
     int i;
-    int buflen;    /* buffer length */
-    char *buf;     /* buffer */
-    int row = 1;   /* line number, first is 1 */
+    int buflen; /* buffer length */
+    char *buf; /* buffer */
+    int row = 1; /* line number, first is 1 */
     int ncols = 0; /* number of columns */
     int minncols = -1;
-    int *coltype = NULL;     /* column types */
+    int *coltype = NULL; /* column types */
     char **colsample = NULL; /* column samples */
-    int *collen = NULL;      /* column lengths */
+    int *collen = NULL; /* column lengths */
     char **tokens;
-    int ntokens;         /* number of tokens */
+    int ntokens; /* number of tokens */
     int len, rowlen = 0; /* maximum row length */
     struct Cell_head window;
     double northing = .0;
@@ -88,7 +88,7 @@ int points_analyse(FILE *ascii_in, FILE *ascii, char *fs, char *td,
      * for latlon not G_scan_[easting|northing]() */
 
     while (1) {
-        len = 0;      /* not really needed, but what the heck */
+        len = 0; /* not really needed, but what the heck */
         skip = FALSE; /* reset out-of-region check */
         sav_buf = NULL;
 

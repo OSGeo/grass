@@ -25,7 +25,7 @@ int centroids(int fd, /* File descriptor of map layer to process */
               /*   centroids. */
               unsigned long *e,
               unsigned long *n, /* Pointers to arrays at least max+1 long */
-              int method,       /* 0, 1, or 2; see above. */
+              int method, /* 0, 1, or 2; see above. */
               int max)
 { /* Highest positive cat number in map layer */
     CELL *cell_buf, v;

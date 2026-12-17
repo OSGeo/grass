@@ -1,4 +1,4 @@
-#define DEF_WIDTH  640
+#define DEF_WIDTH 640
 #define DEF_HEIGHT 480
 
 #include "driver.h"

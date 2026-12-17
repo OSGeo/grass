@@ -35,9 +35,9 @@ static int write_zeros(struct interp_params *, struct quaddata *, off_t);
 
 int IL_resample_interp_segments_2d(
     struct interp_params *params, struct BM *bitmask, /* bitmask */
-    double zmin, double zmax,       /* min and max input z-values */
+    double zmin, double zmax, /* min and max input z-values */
     double *zminac, double *zmaxac, /* min and max interp. z-values */
-    double *gmin, double *gmax,     /* min and max inperp. slope val. */
+    double *gmin, double *gmax, /* min and max inperp. slope val. */
     double *c1min, double *c1max, double *c2min,
     double *c2max, /* min and max interp. curv. val. */
     double *ertot, /* total interplating func. error */
@@ -56,20 +56,20 @@ int IL_resample_interp_segments_2d(
     double **matrix = NULL, **new_matrix = NULL, *b = NULL;
     int *indx = NULL, *new_indx = NULL;
     static struct fcell_triple *in_points = NULL; /* input points */
-    int out_check_rows, out_check_cols;           /* total output rows/cols */
+    int out_check_rows, out_check_cols; /* total output rows/cols */
     int first_row, last_row; /* first and last input row of segment */
     int first_col, last_col; /* first and last input col of segment */
     int num, prev;
-    int div;                      /* number of divides */
+    int div; /* number of divides */
     int rem_out_row, rem_out_col; /* output rows/cols remainders */
-    int inp_seg_r, inp_seg_c,     /* # of input rows/cols in segment */
-        out_seg_r, out_seg_c;     /* # of output rows/cols in segment */
-    int ngstc, nszc               /* first and last output col of the
-                                   * segment */
+    int inp_seg_r, inp_seg_c, /* # of input rows/cols in segment */
+        out_seg_r, out_seg_c; /* # of output rows/cols in segment */
+    int ngstc, nszc /* first and last output col of the
+                     * segment */
         ,
         ngstr, nszr; /* first and last output row of the
                       * segment */
-    int index;       /* index for input data */
+    int index; /* index for input data */
     int c, r;
     int overlap1;
     int p_size;
@@ -112,8 +112,8 @@ int IL_resample_interp_segments_2d(
     }
     out_seg_r = params->nsizr / div; /* output rows per segment */
     out_seg_c = params->nsizc / div; /* output cols per segment */
-    inp_seg_r = inp_rows / div;      /* input rows per segment */
-    inp_seg_c = inp_cols / div;      /* input rows per segment */
+    inp_seg_r = inp_rows / div; /* input rows per segment */
+    inp_seg_c = inp_cols / div; /* input rows per segment */
     rem_out_col = params->nsizc % div;
     rem_out_row = params->nsizr % div;
     overlap1 = min1(overlap, inp_seg_c - 1);
@@ -217,8 +217,8 @@ int IL_resample_interp_segments_2d(
 
     out_seg_r = params->nsizr / div; /* output rows per segment */
     out_seg_c = params->nsizc / div; /* output cols per segment */
-    inp_seg_r = inp_rows / div;      /* input rows per segment */
-    inp_seg_c = inp_cols / div;      /* input rows per segment */
+    inp_seg_r = inp_rows / div; /* input rows per segment */
+    inp_seg_c = inp_cols / div; /* input rows per segment */
     rem_out_col = params->nsizc % div;
     rem_out_row = params->nsizr % div;
     overlap1 = min1(overlap, inp_seg_c - 1);
@@ -236,8 +236,8 @@ int IL_resample_interp_segments_2d(
             n_rows = out_seg_r + 1;
         /* inp_r = inp_seg_r; */
         out_check_cols = 0;
-        ngstr = out_check_rows + 1;  /* first output row of the segment */
-        nszr = ngstr + n_rows - 1;   /* last output row of the segment */
+        ngstr = out_check_rows + 1; /* first output row of the segment */
+        nszr = ngstr + n_rows - 1; /* last output row of the segment */
         y_or = (ngstr - 1) * ns_res; /* y origin of the segment */
         /*
          * Calculating input starting and ending rows and columns of this
@@ -270,8 +270,8 @@ int IL_resample_interp_segments_2d(
                 n_cols = out_seg_c + 1;
             /* inp_c = inp_seg_c; */
 
-            ngstc = out_check_cols + 1;  /* first output col of the segment */
-            nszc = ngstc + n_cols - 1;   /* last output col of the segment */
+            ngstc = out_check_cols + 1; /* first output col of the segment */
+            nszc = ngstc + n_cols - 1; /* last output col of the segment */
             x_or = (ngstc - 1) * ew_res; /* x origin of the segment */
 
             first_col = (int)(x_or / inp_ew_res) + 1;
@@ -470,9 +470,9 @@ static int input_data(struct interp_params *params, int first_row, int last_row,
                       int inp_rows, int inp_cols, double zmin,
                       double inp_ns_res, double inp_ew_res)
 {
-    double x, y, sm;                 /* input data and smoothing */
-    int m1, m2;                      /* loop counters */
-    static FCELL *cellinp = NULL;    /* cell buffer for input data */
+    double x, y, sm; /* input data and smoothing */
+    int m1, m2; /* loop counters */
+    static FCELL *cellinp = NULL; /* cell buffer for input data */
     static FCELL *cellsmooth = NULL; /* cell buffer for smoothing */
 
     if (!cellinp)
@@ -516,7 +516,7 @@ static int input_data(struct interp_params *params, int first_row, int last_row,
 
 static int write_zeros(struct interp_params *params,
                        struct quaddata *data, /* given segment */
-                       off_t offset1          /* offset for temp file writing */
+                       off_t offset1 /* offset for temp file writing */
 )
 {
 

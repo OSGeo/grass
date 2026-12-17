@@ -39,7 +39,7 @@ double gain_aster(int band_number, int gain_code);
 #define KEXO8 66.41
 #define KEXO9 59.83
 
-#define PI    M_PI
+#define PI M_PI
 
 double rad2ref_aster(double radiance, double doy, double sun_elevation,
                      double k_exo);
@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
     struct Flag *flag3, *flag4, *flag5;
 
     /************************************/
-    char *name;   /*input raster name */
+    char *name; /*input raster name */
     char *result; /*output raster name */
 
     /*Prepare new names for output files */
@@ -83,7 +83,7 @@ int main(int argc, char *argv[])
     DCELL *outrast[MAXFILES];
     RASTER_MAP_TYPE in_data_type[MAXFILES];
     RASTER_MAP_TYPE out_data_type = DCELL_TYPE; /* 0=numbers  1=text */
-    double gain[MAXFILES];                      /* , offset[MAXFILES]; */
+    double gain[MAXFILES]; /* , offset[MAXFILES]; */
     double kexo[MAXFILES];
     double doy, sun_elevation;
 

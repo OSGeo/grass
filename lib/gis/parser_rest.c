@@ -258,8 +258,8 @@ void G__usage_rest(void)
  * \brief Format text for reStructuredText output
  */
 #define do_escape(c, escaped) \
-    case c:                   \
-        fputs(escaped, f);    \
+    case c: \
+        fputs(escaped, f); \
         break
 void print_escaped_for_rest(FILE *f, const char *str)
 {

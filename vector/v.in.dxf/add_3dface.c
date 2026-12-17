@@ -6,13 +6,13 @@ void add_3dface(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
 
     /* int dface_flag = 0; */ /* indicates if a edge is invisible */
-    int xflag = 0;            /* indicates if a x value has been found */
-    int yflag = 0;            /* indicates if a y value has been found */
-    int zflag = 0;            /* indicates if a z value has been found */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
+    int zflag = 0; /* indicates if a z value has been found */
     int arr_size = 0;
 
     handle[0] = 0;

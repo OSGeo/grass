@@ -51,11 +51,11 @@ struct globals {
     char *image_group;
     struct Ref Ref; /* group reference list */
     DCELL *min, *max;
-    int weighted;    /* 0 if false/not selected, so we should scale input.
-                      * 1 if the scaling should be skipped */
-    int nbands;      /* number of rasters in the image group */
+    int weighted; /* 0 if false/not selected, so we should scale input.
+                   * 1 if the scaling should be skipped */
+    int nbands; /* number of rasters in the image group */
     size_t datasize; /* nbands * sizeof(double) */
-    int mb;          /* amount of memory to use in MB */
+    int mb; /* amount of memory to use in MB */
 
     char *seeds, *bounds_map; /* optional segment seeds and polygon
                                  constraints/boundaries */
@@ -65,16 +65,16 @@ struct globals {
     /* output */
     /* region growing */
     char *out_name; /* name of output raster map with regions */
-    char *gof;      /* indicator for segment heterogeneity / goodness of fit */
-    char *bsuf;     /* suffix to be appended to input bands */
+    char *gof; /* indicator for segment heterogeneity / goodness of fit */
+    char *bsuf; /* suffix to be appended to input bands */
 
     /* general segmentation */
-    int method;                         /* Segmentation method code */
+    int method; /* Segmentation method code */
     int (*method_fn)(struct globals *); /* Segmentation method function */
-    int nn;                             /* number of neighbors, 4 or 8 */
-    double max_diff;                    /* max possible difference */
-    double alpha;                       /* similarity threshold */
-    int end_t;                          /* maximum number of iterations */
+    int nn; /* number of neighbors, 4 or 8 */
+    double max_diff; /* max possible difference */
+    double alpha; /* similarity threshold */
+    int end_t; /* maximum number of iterations */
 
     /* region growing */
     int min_segment_size; /* smallest number of pixels/cells allowed in a final
@@ -82,12 +82,12 @@ struct globals {
     int *new_id;
 
     /* inactive options for region growing */
-    double radio_weight;  /* weighing factor radiometric - shape */
+    double radio_weight; /* weighing factor radiometric - shape */
     double smooth_weight; /* weighing factor smoothness - compactness */
 
     /* mean shift */
-    double hs, hr;      /* spectral and range bandwidth */
-    int ms_adaptive;    /* use adaptive bandwidth */
+    double hs, hr; /* spectral and range bandwidth */
+    int ms_adaptive; /* use adaptive bandwidth */
     int ms_progressive; /* use progressive bandwidth */
 
     /* region info */
@@ -97,12 +97,12 @@ struct globals {
 
     /* file processing */
     SEGMENT bands_seg, /* input group with one or more bands */
-        bands_seg2,    /* copy of bands_seg for mean shift */
+        bands_seg2, /* copy of bands_seg for mean shift */
         bounds_seg, rid_seg;
     SEGMENT *bands_in,
         *bands_out; /* pointers to input/output bands_seg, for mean shift */
     DCELL *bands_min, *bands_max;
-    DCELL *bands_val;  /* array to hold all input values for one cell */
+    DCELL *bands_val; /* array to hold all input values for one cell */
     DCELL *second_val; /* array to hold all input values for another cell */
 
     /* maximum used region ID */
@@ -110,7 +110,7 @@ struct globals {
 
     /* region growing internal structure */
     struct RG_TREE *reg_tree; /* search tree with region stats */
-    LARGEINT min_reg_size;    /* minimum region size */
+    LARGEINT min_reg_size; /* minimum region size */
     struct reg_stats rs, rs_i, rs_k;
     struct ngbr_stats ns;
 

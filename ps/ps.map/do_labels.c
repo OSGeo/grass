@@ -16,11 +16,11 @@
 #include "local_proto.h"
 
 #define FIELD(x) strcmp(x, field) == 0
-#define LEFT     0
-#define RIGHT    1
-#define LOWER    0
-#define UPPER    1
-#define CENTER   2
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
+#define CENTER 2
 
 int do_labels(int other)
 {
@@ -97,9 +97,9 @@ int do_label(FILE *fd, int font_override)
     xoffset = 0;
     yoffset = 0;
     width = 1.;
-    set_color(&color, 0, 0, 0);            /* black */
+    set_color(&color, 0, 0, 0); /* black */
     set_color(&background, 255, 255, 255); /* white */
-    set_color(&border, 0, 0, 0);           /* black */
+    set_color(&border, 0, 0, 0); /* black */
     unset_color(&hcolor);
     hwidth = 0.;
     xref = CENTER;

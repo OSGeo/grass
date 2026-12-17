@@ -21,13 +21,13 @@
 
 static int double_comp(const void *, const void *);
 
-#define USE_LOOKUP             1
-#define MAX_LOOKUP_TABLE_SIZE  2048
-#define NO_DATA                (Rast_set_c_null_value(&tmp, 1), (CELL)tmp)
+#define USE_LOOKUP 1
+#define MAX_LOOKUP_TABLE_SIZE 2048
+#define NO_DATA (Rast_set_c_null_value(&tmp, 1), (CELL)tmp)
 
-#define NO_LEFT_INFINITE_RULE  (!q->infiniteLeftSet)
+#define NO_LEFT_INFINITE_RULE (!q->infiniteLeftSet)
 #define NO_RIGHT_INFINITE_RULE (!q->infiniteRightSet)
-#define NO_FINITE_RULE         (q->nofRules <= 0)
+#define NO_FINITE_RULE (q->nofRules <= 0)
 #define NO_EXPLICIT_RULE \
     (NO_FINITE_RULE && NO_LEFT_INFINITE_RULE && NO_RIGHT_INFINITE_RULE)
 

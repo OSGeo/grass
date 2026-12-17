@@ -28,12 +28,12 @@ int main(int argc, char *argv[])
 {
     struct GModule *module;
     struct Option *group_opt, /* group */
-        *camera_opt,          /* name of camera file camera */
-        *cname_opt,           /* camera name */
-        *cid_opt,             /* camera id */
-        *cfl_opt,             /* calibrated focal length */
-        *pp_opt,              /* principal point of symmetry x,y */
-        *fid_opt;             /* coordinates of fiducials */
+        *camera_opt, /* name of camera file camera */
+        *cname_opt, /* camera name */
+        *cid_opt, /* camera id */
+        *cfl_opt, /* calibrated focal length */
+        *pp_opt, /* principal point of symmetry x,y */
+        *fid_opt; /* coordinates of fiducials */
 
     /* flag to print camera info */
     /* flag to print camera info in shell script style */

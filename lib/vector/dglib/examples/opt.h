@@ -115,8 +115,8 @@ extern "C" {
  * @descr:      one more useful (?) true/false definition
  *
  *--------------------------------------------------------------------*/
-#define True           1
-#define False          0
+#define True 1
+#define False 0
 
 /***********************************************************************
  *                                STRUCTS/UNIONS/TYPES/FUNCDEFS
@@ -165,15 +165,15 @@ typedef int Boolean;
  *--------------------------------------------------------------------*/
 
 typedef struct GnoOption {
-    int iArg;         /* returned argv option index */
-    int nFlg;         /* flags describing the option */
-    Boolean fDef;     /* default returned value for a boolean option */
-    char *pszDef;     /* default returned value for a parametric option */
-    char *pszShort;   /* short-option recogniser */
-    char *pszLong;    /* long-option recogniser */
+    int iArg; /* returned argv option index */
+    int nFlg; /* flags describing the option */
+    Boolean fDef; /* default returned value for a boolean option */
+    char *pszDef; /* default returned value for a parametric option */
+    char *pszShort; /* short-option recogniser */
+    char *pszLong; /* long-option recogniser */
     Boolean *pfValue; /* address to return a boolean option */
     char **ppszValue; /* address to return a parametric option */
-    char *pszDescr;   /* a brief option description */
+    char *pszDescr; /* a brief option description */
 
 } GnoOption_s;
 
@@ -240,11 +240,11 @@ typedef struct GnoOption {
  * @descr:      Terminate an option array declaration
  *
  *--------------------------------------------------------------------*/
-#define GNO_END                                     \
-    {                                               \
+#define GNO_END \
+    { \
         0, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL \
-    }                                               \
-    }                                               \
+    } \
+    } \
     ;
 
 /*@*--------------------------------------------------------------------
@@ -266,7 +266,7 @@ typedef struct GnoOption {
  *
  *
  *--------------------------------------------------------------------*/
-#define GNO_FREE()        GnoFree(_aopt)
+#define GNO_FREE() GnoFree(_aopt)
 
 /***********************************************************************
  *                                FUNCTION PROTOTYPES

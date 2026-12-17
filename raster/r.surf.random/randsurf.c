@@ -17,7 +17,7 @@ int randsurf(char *out, double min, double max, int int_map,
     int nrows, ncols; /* Number of cell rows and columns      */
 
     DCELL *row_out_D; /* Buffer just large enough to hold one */
-    CELL *row_out_C;  /* row of the raster map layer.         */
+    CELL *row_out_C; /* row of the raster map layer.         */
 
     int fd_out; /* File descriptor - used to identify   */
 

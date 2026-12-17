@@ -9,7 +9,7 @@ extern "C" {
 #ifdef WIN32
 #pragma warning(disable : 4305) /* disable warning about initialization of a \
                                    double by a double */
-#endif                          /* WIN32 */
+#endif /* WIN32 */
 
 /* (background desert model...) */
 void AerosolModel::bdm()

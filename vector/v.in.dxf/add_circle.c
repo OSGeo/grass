@@ -6,15 +6,15 @@ void add_circle(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
-    int xflag = 0;             /* indicates if a x value has been found */
-    int yflag = 0;             /* indicates if a y value has been found */
-    int rflag = 0;             /* indicates if a radius has been found */
-    double centerx = 0;        /* read in from dxf file */
-    double centery = 0;        /* read in from dxf file */
-    double radius = 0;         /* read in from dxf file */
-    double zcoor = 0;          /* read in from dxf file */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
+    int rflag = 0; /* indicates if a radius has been found */
+    double centerx = 0; /* read in from dxf file */
+    double centery = 0; /* read in from dxf file */
+    double radius = 0; /* read in from dxf file */
+    double zcoor = 0; /* read in from dxf file */
     int arr_size = 0;
 
     handle[0] = 0;

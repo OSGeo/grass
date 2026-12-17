@@ -69,16 +69,16 @@
  *   D2 ((ax2-ax1)*(by1-ay1) - (ay2-ay1)*(bx1-ax1))
  ***********************************************************************/
 
-#define D  ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
+#define D ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
 #define D1 ((bx1 - ax1) * (by1 - by2) - (by1 - ay1) * (bx1 - bx2))
 #define D2 ((ax2 - ax1) * (by1 - ay1) - (ay2 - ay1) * (bx1 - ax1))
 
 #define SWAP(x, y) \
-    {              \
-        double t;  \
-        t = x;     \
-        x = y;     \
-        y = t;     \
+    { \
+        double t; \
+        t = x; \
+        x = y; \
+        y = t; \
     }
 
 int G_intersect_line_segments(double ax1, double ay1, double ax2, double ay2,

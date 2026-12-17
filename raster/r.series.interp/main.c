@@ -201,7 +201,7 @@ struct map_store *get_parameter_input(const char *type, char **map_names,
         max_maps = 0;
 
         for (;;) {
-            char buf[GNAME_MAX + 50];     /* Name and position */
+            char buf[GNAME_MAX + 50]; /* Name and position */
             char tok_buf[GNAME_MAX + 50]; /* Name and position */
             char *name;
             int ntokens;

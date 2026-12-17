@@ -20,10 +20,10 @@
 /* internal definitions and functions */
 
 /* PGSIZE is normally the natural page size of the machine */
-#define PGSIZE          512
+#define PGSIZE 512
 
 /* R*-tree: number of branches to be force-reinserted when adding a branch */
-#define FORCECARD       3
+#define FORCECARD 3
 
 #define NODETYPE(l, fd) ((l) == 0 ? 0 : ((fd) < 0 ? 1 : 2))
 

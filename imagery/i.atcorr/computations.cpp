@@ -327,9 +327,9 @@ void kernel(const int is, double (&xpl)[2 * mu + 1],
     }
 }
 
-#define accu  1e-20
+#define accu 1e-20
 #define accu2 1e-3
-#define mum1  (mu - 1)
+#define mum1 (mu - 1)
 
 void os(const double tamoy, const double trmoy, const double pizmoy,
         const double tamoyp, const double trmoyp, double (&xl)[2 * mu + 1][np],

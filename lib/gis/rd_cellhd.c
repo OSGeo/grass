@@ -20,30 +20,30 @@ static int scan_item(const char *, char *, char *);
 static int scan_int(const char *, int *);
 static double scan_double(const char *, double *);
 
-#define F_PROJ   1
-#define F_ZONE   2
-#define F_NORTH  3
-#define F_SOUTH  4
-#define F_EAST   5
-#define F_WEST   6
-#define F_EWRES  7
-#define F_NSRES  8
+#define F_PROJ 1
+#define F_ZONE 2
+#define F_NORTH 3
+#define F_SOUTH 4
+#define F_EAST 5
+#define F_WEST 6
+#define F_EWRES 7
+#define F_NSRES 8
 #define F_FORMAT 9
-#define F_COMP   10
-#define F_COLS   11
-#define F_ROWS   12
+#define F_COMP 10
+#define F_COLS 11
+#define F_ROWS 12
 
 #define F_EWRES3 13
 #define F_NSRES3 14
-#define F_COLS3  15
-#define F_ROWS3  16
-#define F_TOP    17
+#define F_COLS3 15
+#define F_ROWS3 16
+#define F_TOP 17
 #define F_BOTTOM 18
-#define F_TBRES  19
+#define F_TBRES 19
 #define F_DEPTHS 20
 
-#define SET(x)   flags |= (1 << x)
-#define TEST(x)  (flags & (1 << x))
+#define SET(x) flags |= (1 << x)
+#define TEST(x) (flags & (1 << x))
 
 /*!
    \brief Read cell header (for internal use only)

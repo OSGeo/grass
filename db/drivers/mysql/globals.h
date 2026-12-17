@@ -6,7 +6,7 @@ typedef struct _cursor {
     int nrows; /* number of rows in query result */
     MYSQL_ROW row;
     dbToken token;
-    int type;  /* type of cursor: SELECT, UPDATE, INSERT */
+    int type; /* type of cursor: SELECT, UPDATE, INSERT */
     int *cols; /* indexes of known (type) columns */
     int ncols; /* number of known columns */
 } cursor;

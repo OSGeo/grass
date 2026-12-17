@@ -1,7 +1,7 @@
 #include <math.h>
 #include "global.h"
 
-#define RSTEP      5.0
+#define RSTEP 5.0
 #define DEG_TO_RAD (M_PI / 180.0)
 
 int make_arc(int offset, /* offset into array of points */
@@ -42,7 +42,7 @@ int make_arc(int offset, /* offset into array of points */
     }
     else {
         theta = start_angle;
-        while (theta < finish_angle) {  /* draw arc counterclockwise */
+        while (theta < finish_angle) { /* draw arc counterclockwise */
             alpha = theta * DEG_TO_RAD; /* converting to radians */
             xpnts[arr_size] = radius * cos(alpha) + centerx;
             ypnts[arr_size] = radius * sin(alpha) + centery;

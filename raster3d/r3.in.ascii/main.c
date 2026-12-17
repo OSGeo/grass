@@ -21,8 +21,8 @@
 #include <grass/raster3d.h>
 #include <grass/glocale.h>
 
-#define ROW_ORDER_NORTH_TO_SOUTH  1
-#define ROW_ORDER_SOUTH_TO_NORTH  2
+#define ROW_ORDER_NORTH_TO_SOUTH 1
+#define ROW_ORDER_SOUTH_TO_NORTH 2
 #define DEPTH_ORDER_BOTTOM_TO_TOP 3
 #define DEPTH_ORDER_TOP_TO_BOTTOM 4
 

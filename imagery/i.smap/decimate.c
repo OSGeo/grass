@@ -9,8 +9,8 @@ static void up_ll(LIKELIHOOD *, int, double, LIKELIHOOD *);
 void make_pyramid(LIKELIHOOD ****ll_pym, /* log likelihood pyramid,
                                             ll_pym[scale][i][j][class] */
                   struct Region *region, /* specifies image subregion */
-                  int M,                 /* number of classes */
-                  double *alpha          /* decimation parameters */
+                  int M, /* number of classes */
+                  double *alpha /* decimation parameters */
 )
 {
     int D;
@@ -37,19 +37,19 @@ void make_pyramid(LIKELIHOOD ****ll_pym, /* log likelihood pyramid,
 
 static void decimate(
     /* decimate statistics ll1 to form ll2 */
-    LIKELIHOOD ***ll1,      /* log likelihood ll1[i][j][class],
-                             at fine resolution */
+    LIKELIHOOD ***ll1, /* log likelihood ll1[i][j][class],
+                        at fine resolution */
     struct Region *region1, /* specifies image subregion */
-    int M,                  /* number of classes */
-    LIKELIHOOD ***ll2,      /* loglikelihood ll1[i][j][class], at
-                             coarse resolution */
-    double alpha            /* transition parameter */
+    int M, /* number of classes */
+    LIKELIHOOD ***ll2, /* loglikelihood ll1[i][j][class], at
+                        coarse resolution */
+    double alpha /* transition parameter */
 )
 {
     struct Region *region2, reg_spc; /* coarse resolution region */
-    int wflag, hflag;                /* flags indicate odd number of pixels */
+    int wflag, hflag; /* flags indicate odd number of pixels */
     int i, j, m;
-    LIKELIHOOD *node;                  /* coarse resolution point */
+    LIKELIHOOD *node; /* coarse resolution point */
     LIKELIHOOD *pt1, *pt2, *pt3, *pt4; /* fine resolution neighbors */
 
     region2 = &reg_spc;

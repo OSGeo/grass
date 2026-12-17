@@ -49,10 +49,10 @@
 #include "rom_proto.h"
 
 #define MAXIMAGES 400
-#define DEF_MAX   500
-#define DEF_MIN   200
-#define MAXVIEWS  4
-#define BORDER_W  2
+#define DEF_MAX 500
+#define DEF_MIN 200
+#define MAXVIEWS 4
+#define BORDER_W 2
 
 /* global variables */
 int nrows, ncols, numviews, quality;

@@ -64,10 +64,10 @@ int main(int argc, char *argv[])
     struct Cell_head window;
     DCELL *cell_real, *cell_imag;
     int rows, cols; /* number of rows & columns */
-    long totsize;   /* Total number of data points */
+    long totsize; /* Total number of data points */
     double (
         *data)[2]; /* Data structure containing real & complex values of FFT */
-    int i, j;      /* Loop control variables */
+    int i, j; /* Loop control variables */
 
     G_gisinit(argv[0]);
 
@@ -148,15 +148,15 @@ int main(int argc, char *argv[])
     realfd = Rast_open_fp_new(Cellmap_real);
     imagfd = Rast_open_fp_new(Cellmap_imag);
 
-#define SWAP1(a, b)        \
-    do {                   \
+#define SWAP1(a, b) \
+    do { \
         double temp = (a); \
-        (a) = (b);         \
-        (b) = temp;        \
+        (a) = (b); \
+        (b) = temp; \
     } while (0)
 
-#define SWAP2(a, b)                        \
-    do {                                   \
+#define SWAP2(a, b) \
+    do { \
         SWAP1(data[(a)][0], data[(b)][0]); \
         SWAP1(data[(a)][1], data[(b)][1]); \
     } while (0)

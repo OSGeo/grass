@@ -141,9 +141,9 @@ int main(int argc, char *argv[])
     FLAG *visited;
 
     void *ptr2;
-    RASTER_MAP_TYPE data_type,         /* input cost type */
-        cum_data_type = DCELL_TYPE,    /* output cumulative cost type */
-        dir_data_type = FCELL_TYPE,    /* output direction type */
+    RASTER_MAP_TYPE data_type, /* input cost type */
+        cum_data_type = DCELL_TYPE, /* output cumulative cost type */
+        dir_data_type = FCELL_TYPE, /* output direction type */
         nearest_data_type = CELL_TYPE; /* output nearest type */
     struct History history;
     double peak = 0.0;

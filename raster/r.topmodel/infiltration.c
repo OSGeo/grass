@@ -3,12 +3,12 @@
 #include <grass/glocale.h>
 #include "global.h"
 
-#define TOLERANCE       0.00001
-#define MAX_ITER        20
-#define NUM_TERMS       10
-#define PONDING_NO      0
+#define TOLERANCE 0.00001
+#define MAX_ITER 20
+#define NUM_TERMS 10
+#define PONDING_NO 0
 #define PONDING_STARTED 1
-#define PONDING_YES     2
+#define PONDING_YES 2
 
 /* Calculates the infiltrate rate (m/hr) for the given time step. For variable
  * names and equation numbers in comments, refer to Beven (1984).

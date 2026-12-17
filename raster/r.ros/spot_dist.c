@@ -35,7 +35,7 @@
 #include <grass/raster.h>
 
 #define DATA(map, r, c) (map)[(r) * ncols + (c)]
-#define DEG2RAD         M_D2R
+#define DEG2RAD M_D2R
 /*#define DEBUG */
 
 /* Ovendry loading for all sizes (lb/ft^2) */
@@ -74,9 +74,9 @@ int spot_dist(int fuel, float maxros, int speed, float angle, int row0,
 {
     /* variables in Chase (1984) (use h0 for z0 which for e0 + h0) */
     double h0; /* initial firebrand height (m) */
-    double E;  /* thermal strength (Btu/ft) */
-    double I;  /* mean fire intensity (Btu/ft/s) */
-    double U;  /* mean windspeed at 6 meter (km/h) */
+    double E; /* thermal strength (Btu/ft) */
+    double I; /* mean fire intensity (Btu/ft/s) */
+    double U; /* mean windspeed at 6 meter (km/h) */
 
     /* variables in Rothermel (1991) */
     float R; /* forward rate of spread (ROS) (ft/s) */
@@ -85,14 +85,14 @@ int spot_dist(int fuel, float maxros, int speed, float angle, int row0,
     extern CELL *map_elev; /* elevation map array */
     extern int nrows, ncols;
     extern struct Cell_head window;
-    double z0;             /* initial firebrand elevation (m) */
-    double z;              /* firebrand height (m) */
-    int row, col;          /* a cell under a spotting trajatory */
-    int S;                 /* spotting distance on an terrain (m) */
-    double sqrd;           /* distance from cell0 to cell */
-    double sin_a, cos_a;   /* of the wind angle */
+    double z0; /* initial firebrand elevation (m) */
+    double z; /* firebrand height (m) */
+    int row, col; /* a cell under a spotting trajatory */
+    int S; /* spotting distance on an terrain (m) */
+    double sqrd; /* distance from cell0 to cell */
+    double sin_a, cos_a; /* of the wind angle */
     double sqr_ns, sqr_ew; /* square resolutions for speed */
-    int i;                 /* for advance a step */
+    int i; /* for advance a step */
 
     if (fuel == 8) /* no spotting from closed timber litter */
         return (0);

@@ -38,7 +38,7 @@
 #include <grass/glocale.h>
 #include <grass/rowio.h>
 
-#define PAD     2
+#define PAD 2
 #define MAX_ROW 7
 
 static int n_rows, n_cols;

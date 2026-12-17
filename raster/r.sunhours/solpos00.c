@@ -259,27 +259,27 @@ long S_solpos(struct posdata *pdat)
  *----------------------------------------------------------------------------*/
 void S_init(struct posdata *pdat)
 {
-    pdat->day = -99;          /* Day of month (May 27 = 27, etc.) */
-    pdat->daynum = -999;      /* Day number (day of year; Feb 1 = 32 ) */
-    pdat->hour = -99;         /* Hour of day, 0 - 23 */
-    pdat->minute = -99;       /* Minute of hour, 0 - 59 */
-    pdat->month = -99;        /* Month number (Jan = 1, Feb = 2, etc.) */
-    pdat->second = -99;       /* Second of minute, 0 - 59 */
-    pdat->year = -99;         /* 4-digit year */
-    pdat->interval = 0;       /* instantaneous measurement interval */
-    pdat->aspect = 180.0;     /* Azimuth of panel surface (direction it
-                                 faces) N=0, E=90, S=180, W=270 */
-    pdat->latitude = -99.0;   /* Latitude, degrees north (south negative) */
+    pdat->day = -99; /* Day of month (May 27 = 27, etc.) */
+    pdat->daynum = -999; /* Day number (day of year; Feb 1 = 32 ) */
+    pdat->hour = -99; /* Hour of day, 0 - 23 */
+    pdat->minute = -99; /* Minute of hour, 0 - 59 */
+    pdat->month = -99; /* Month number (Jan = 1, Feb = 2, etc.) */
+    pdat->second = -99; /* Second of minute, 0 - 59 */
+    pdat->year = -99; /* 4-digit year */
+    pdat->interval = 0; /* instantaneous measurement interval */
+    pdat->aspect = 180.0; /* Azimuth of panel surface (direction it
+                             faces) N=0, E=90, S=180, W=270 */
+    pdat->latitude = -99.0; /* Latitude, degrees north (south negative) */
     pdat->longitude = -999.0; /* Longitude, degrees east (west negative) */
-    pdat->press = 1013.0;     /* Surface pressure, millibars */
-    pdat->solcon = 1367.0;    /* Solar constant, 1367 W/sq m */
-    pdat->temp = 15.0;        /* Ambient dry-bulb temperature, degrees C */
-    pdat->tilt = 0.0;         /* Degrees tilt from horizontal of panel */
-    pdat->timezone = -99.0;   /* Time zone, east (west negative). */
-    pdat->sbwid = 7.6;        /* Eppley shadow band width */
-    pdat->sbrad = 31.7;       /* Eppley shadow band radius */
-    pdat->sbsky = 0.04;       /* Drummond factor for partly cloudy skies */
-    pdat->function = S_ALL;   /* compute all parameters */
+    pdat->press = 1013.0; /* Surface pressure, millibars */
+    pdat->solcon = 1367.0; /* Solar constant, 1367 W/sq m */
+    pdat->temp = 15.0; /* Ambient dry-bulb temperature, degrees C */
+    pdat->tilt = 0.0; /* Degrees tilt from horizontal of panel */
+    pdat->timezone = -99.0; /* Time zone, east (west negative). */
+    pdat->sbwid = 7.6; /* Eppley shadow band width */
+    pdat->sbrad = 31.7; /* Eppley shadow band radius */
+    pdat->sbsky = 0.04; /* Drummond factor for partly cloudy skies */
+    pdat->function = S_ALL; /* compute all parameters */
 
     pdat->time_updated = 0;
     pdat->longitude_updated = 0;
@@ -440,14 +440,14 @@ static void doy2dom(struct posdata *pdat)
 static void geometry(struct posdata *pdat)
 {
     float bottom; /* denominator (bottom) of the fraction */
-    float c2;     /* cosine of d2 */
-    float cd;     /* cosine of the day angle or delination */
-    float d2;     /* pdat->dayang times two */
-    float delta;  /* difference between current year and 1949 */
-    float s2;     /* sine of d2 */
-    float sd;     /* sine of the day angle */
-    float top;    /* numerator (top) of the fraction */
-    int leap;     /* leap year counter */
+    float c2; /* cosine of d2 */
+    float cd; /* cosine of the day angle or delination */
+    float d2; /* pdat->dayang times two */
+    float delta; /* difference between current year and 1949 */
+    float s2; /* sine of d2 */
+    float sd; /* sine of the day angle */
+    float top; /* numerator (top) of the fraction */
+    int leap; /* leap year counter */
 
     /** time-dependent variables **/
     if (pdat->time_updated) {
@@ -664,7 +664,7 @@ static void zen_no_ref(struct posdata *pdat, struct trigdata *tdat)
 static void ssha(struct posdata *pdat, struct trigdata *tdat)
 {
     float cssha; /* cosine of the sunset hour angle */
-    float cdcl;  /* ( cd * cl ) */
+    float cdcl; /* ( cd * cl ) */
 
     localtrig(pdat, tdat);
     cdcl = tdat->cd * tdat->cl;
@@ -760,10 +760,10 @@ static void srss(struct posdata *pdat)
  *----------------------------------------------------------------------------*/
 static void sazm(struct posdata *pdat, struct trigdata *tdat)
 {
-    float ca;   /* cosine of the solar azimuth angle */
-    float ce;   /* cosine of the solar elevation */
+    float ca; /* cosine of the solar azimuth angle */
+    float ce; /* cosine of the solar elevation */
     float cecl; /* ( ce * cl ) */
-    float se;   /* sine of the solar elevation */
+    float se; /* sine of the solar elevation */
 
     localtrig(pdat, tdat);
     ce = cos(DEG2RAD * pdat->elevetr);
@@ -796,8 +796,8 @@ static void sazm(struct posdata *pdat, struct trigdata *tdat)
 static void refrac(struct posdata *pdat)
 {
     float prestemp; /* temporary pressure/temperature correction */
-    float refcor;   /* temporary refraction correction */
-    float tanelev;  /* tangent of the solar elevation angle */
+    float refcor; /* temporary refraction correction */
+    float tanelev; /* tangent of the solar elevation angle */
 
     /* If the sun is near zenith, the algorithm bombs; refraction near 0 */
     if (pdat->elevetr > 85.0)
@@ -905,7 +905,7 @@ static void localtrig(struct posdata *pdat, struct trigdata *tdat)
 #define CH_MASK (L_ZENETR)
 
     if (tdat->sd < -900.0) { /* sd was initialized -999 as flag */
-        tdat->sd = 1.0;      /* reflag as having completed calculations */
+        tdat->sd = 1.0; /* reflag as having completed calculations */
         if (pdat->function | CD_MASK)
             tdat->cd = cos(DEG2RAD * pdat->declin);
         if (pdat->function | CH_MASK)

@@ -30,7 +30,7 @@ struct maps_info {
     DCELL *max;
 };
 
-#define RASTER_TYPE   1
+#define RASTER_TYPE 1
 #define RASTER3D_TYPE 2
 
 /* stats.c */

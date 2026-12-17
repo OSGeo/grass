@@ -21,20 +21,20 @@ typedef struct {
     int xref, yref;
 } LATTR;
 
-#define LCENTER    0
-#define LLEFT      1
-#define LRIGHT     2
-#define LBOTTOM    3
-#define LTOP       4
+#define LCENTER 0
+#define LLEFT 1
+#define LRIGHT 2
+#define LBOTTOM 3
+#define LTOP 4
 
 #define DISP_SHAPE 0x01
-#define DISP_CAT   0x02
-#define DISP_TOPO  0x04
-#define DISP_VERT  0x08
-#define DISP_DIR   0x10
+#define DISP_CAT 0x02
+#define DISP_TOPO 0x04
+#define DISP_VERT 0x08
+#define DISP_DIR 0x10
 #define DISP_ZCOOR 0x20
 
-#define RENDER_DP  2
+#define RENDER_DP 2
 #define RENDER_DPC 3
 #define RENDER_DPL 4
 

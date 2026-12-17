@@ -550,11 +550,11 @@ void write_skewness(struct BinIndex *bin_index, void *raster_row,
             head_id = Rast_get_c_value(index_array + n_offset, CELL_TYPE);
             node_id = head_id;
 
-            n = 0;        /* count */
-            sum = 0.0;    /* sum */
-            sumsq = 0.0;  /* sum of squares */
+            n = 0; /* count */
+            sum = 0.0; /* sum */
+            sumsq = 0.0; /* sum of squares */
             sumdev = 0.0; /* sum of (xi - mean)^3 */
-            skew = 0.0;   /* skewness */
+            skew = 0.0; /* skewness */
 
             while (node_id != -1) {
                 z = bin_index->nodes[node_id].z;
@@ -724,8 +724,8 @@ void write_values(struct PointBinning *point_binning,
         }
         break;
 
-    case METHOD_STDDEV:    /*  sqrt(variance)        */
-    case METHOD_VARIANCE:  /*  (sumsq - sum*sum/n)/n */
+    case METHOD_STDDEV: /*  sqrt(variance)        */
+    case METHOD_VARIANCE: /*  (sumsq - sum*sum/n)/n */
     case METHOD_COEFF_VAR: /*  100 * stdev / mean    */
         write_variance(raster_row, point_binning->n_array,
                        point_binning->sum_array, point_binning->sumsq_array,

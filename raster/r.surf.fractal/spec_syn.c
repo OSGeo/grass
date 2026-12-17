@@ -28,16 +28,16 @@
 #include <grass/gmath.h>
 
 int specsyn(double *data[2], /* Array holding complex data to transform. */
-            int nn           /* Size of array in one dimension.          */
+            int nn /* Size of array in one dimension.          */
 )
 {
     /* ---------------------------------------------------------------- */
     /* ---                      Initialise                          --- */
     /* ---------------------------------------------------------------- */
 
-    int row, col,   /* Counts through half the data array.  */
+    int row, col, /* Counts through half the data array.  */
         row0, col0, /* 'other half' of the array.           */
-        coeff;      /* No. of Fourier coeffficents to calc. */
+        coeff; /* No. of Fourier coeffficents to calc. */
 
     double phase, rad, /* polar coordinates of Fourier coeff.  */
         *temp[2];
@@ -144,7 +144,7 @@ int specsyn(double *data[2], /* Array holding complex data to transform. */
                     *(data[1] + (nn - row) * nn + col);
             }
 
-        fft(1, temp, nn * nn, nn, nn);   /* Perform inverse FFT and */
+        fft(1, temp, nn * nn, nn, nn); /* Perform inverse FFT and */
         write_rast(temp, nn, coeff + 1); /* write out raster.       */
     }
 

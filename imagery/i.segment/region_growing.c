@@ -31,8 +31,8 @@ static int merge_regions(struct ngbr_stats *, struct reg_stats *, /* Ri */
                          int, struct globals *);
 static int search_neighbors(struct ngbr_stats *, /* Ri */
                             struct reg_stats *,
-                            struct NB_TREE *,    /* Ri's neighbors */
-                            double *,            /* highest similarity */
+                            struct NB_TREE *, /* Ri's neighbors */
+                            double *, /* highest similarity */
                             struct ngbr_stats *, /* Ri's best neighbor */
                             struct reg_stats *, struct globals *);
 static int set_candidate_flag(struct ngbr_stats *, int, struct globals *);
@@ -157,7 +157,7 @@ static int compare_sim_ngbrs(double simi, double simk, int candi, int candk,
     return (Ri->col > Rk->col);
 }
 
-#if 0  /* unused */
+#if 0 /* unused */
 static int dump_Ri(struct ngbr_stats *Ri, struct reg_stats *Ri_rs,
                    double *Ri_sim, double *Rk_sim, int *Ri_nn, int *Rk_nn,
                    struct globals *globals)

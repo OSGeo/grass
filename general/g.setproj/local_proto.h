@@ -1,13 +1,13 @@
 /* exit codes */
-#define SP_FATAL      1 /* [ G_fatal_error () returns 1 ] */
-#define SP_NOCHANGE   2
-#define SP_UNKNOWN    3
+#define SP_FATAL 1 /* [ G_fatal_error () returns 1 ] */
+#define SP_NOCHANGE 2
+#define SP_UNKNOWN 3
 
 /* $GISBASE-relative locations of parameter files */
 #define STP1927PARAMS "proj/state27"
 #define STP1983PARAMS "proj/state83"
 
-#define RADIUS_DEF    6370997.
+#define RADIUS_DEF 6370997.
 
 struct proj_unit {
     const char *units;

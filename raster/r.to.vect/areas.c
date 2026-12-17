@@ -110,7 +110,7 @@ int extract_areas(void)
     int i;
 
     row = col = top = 0; /* get started for read of first */
-    bottom = 1;          /* line from raster map */
+    bottom = 1; /* line from raster map */
     area_num = 0;
     tl_area = 0;
     n_alloced_ptrs = 0;
@@ -127,14 +127,14 @@ int extract_areas(void)
 
         for (col = 0; col < scan_length - 1; col++) {
             tl = get_raster_value(buffer[top], col); /* top left in window */
-            tr = get_raster_value(buffer[top], col + 1);    /* top right */
-            bl = get_raster_value(buffer[bottom], col);     /* bottom left */
+            tr = get_raster_value(buffer[top], col + 1); /* top right */
+            bl = get_raster_value(buffer[bottom], col); /* bottom left */
             br = get_raster_value(buffer[bottom], col + 1); /* bottom right */
             update_list(nabors());
         }
 
         if (h_ptr != NULPTR) /* if we have a loose end, */
-            end_hline();     /*   tie it down */
+            end_hline(); /*   tie it down */
 
         row++;
     }
@@ -224,13 +224,13 @@ static int update_list(int i)
         tl_area = v_list[col]->left;
         equiv_areas(h_ptr->left, v_list[col]->right);
         equiv_areas(h_ptr->right, v_list[col]->left);
-        v_list[col]->row = row;          /* keep downward-growing point */
+        v_list[col]->row = row; /* keep downward-growing point */
         v_list[col]->fptr = h_ptr->bptr; /*   and join it to predecessor */
         h_ptr->bptr->fptr = v_list[col]; /*   of right-growing point */
-        free_ptr(h_ptr);                 /* right-growing point disappears */
-        h_ptr = NULPTR;                  /* turn loose of pointers */
-        write_boundary(v_list[col]);     /* try to write line */
-        v_list[col] = NULPTR;            /* turn loose of pointers */
+        free_ptr(h_ptr); /* right-growing point disappears */
+        h_ptr = NULPTR; /* turn loose of pointers */
+        write_boundary(v_list[col]); /* try to write line */
+        v_list[col] = NULPTR; /* turn loose of pointers */
         break;
     case 5:
         /* Top right corner - Add point to line already under construction */
@@ -438,8 +438,8 @@ static int nabors(void)
 #define cmp(a, b) \
     (a##_null + b##_null == 1 || (a##_null + b##_null == 0 && a != b))
 
-    if (cmp(tl, tr) != 0) {         /* 0, 4, 5, 6, 8, 9, 10 */
-        if (cmp(tl, bl) != 0) {     /* 4, 6, 8, 10 */
+    if (cmp(tl, tr) != 0) { /* 0, 4, 5, 6, 8, 9, 10 */
+        if (cmp(tl, bl) != 0) { /* 4, 6, 8, 10 */
             if (cmp(bl, br) != 0) { /* 8, 10 */
                 if (cmp(tr, br) != 0)
                     return (10);
@@ -468,7 +468,7 @@ static int nabors(void)
     }
     else { /* 1, 2, 3, 7, 11 */
 
-        if (cmp(tl, bl) != 0) {     /* 2, 3, 7 */
+        if (cmp(tl, bl) != 0) { /* 2, 3, 7 */
             if (cmp(bl, br) != 0) { /* 3, 7 */
                 if (cmp(tr, br) != 0)
                     return (7);
@@ -496,7 +496,7 @@ static int read_next(void)
 {
     int n;
 
-    top = bottom++;      /* switch top and bottom, */
+    top = bottom++; /* switch top and bottom, */
     bottom = 1 & bottom; /*   which are always 0 or 1 */
     n = read_row(buffer[bottom]);
 
@@ -554,7 +554,7 @@ static int equiv_areas(int a1, int a2)
     }
 
     while (large >= n_equiv) /* make sure our equivalence tables */
-        more_equivs();       /*   are large enough */
+        more_equivs(); /*   are large enough */
 
     if ((e_list + large)->mapped) {
         if ((e_list + small)->mapped) { /* small mapped, large mapped */
@@ -621,7 +621,7 @@ static int map_area(int x, int y /* map x to y */
              i++) { /* map everything that is currently */ /*   mapped onto x
                                                               onto y; because */
             (e_list + *p)->where = y; /*   of this reshuffle, only one */
-            add_to_list(*p++, y);     /*   level of mapping is ever needed */
+            add_to_list(*p++, y); /*   level of mapping is ever needed */
         }
     }
 
@@ -637,7 +637,7 @@ static int add_to_list(int x, int y)
 
     e_list_y = e_list + y;
     n = e_list_y->count;
-    if (n == 0) {              /* first time through--start list */
+    if (n == 0) { /* first time through--start list */
         e_list_y->length = 20; /* initial guess at storage needed */
         e_list_y->ptr = (int *)G_malloc(e_list_y->length * sizeof(int));
         *(e_list_y->ptr) = x;

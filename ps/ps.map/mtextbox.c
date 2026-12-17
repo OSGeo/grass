@@ -5,10 +5,10 @@
 
 #include "ps_info.h"
 
-#define LEFT   0
-#define RIGHT  1
-#define LOWER  0
-#define UPPER  1
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
 #define CENTER 2
 
 int multi_text_box_path(double x, double y, int xref, int yref, char *text,

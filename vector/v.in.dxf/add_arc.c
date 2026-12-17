@@ -6,19 +6,19 @@ void add_arc(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
-    int xflag = 0;             /* indicates if a x value has been found */
-    int yflag = 0;             /* indicates if a y value has been found */
-    int rflag = 0;             /* indicates if a radius has been found */
-    int sflag = 0;             /* indicates if a start_angle has been found */
-    int fflag = 0;             /* indicates if a finish_angle has been found */
-    double centerx = 0;        /* read in from dxf file */
-    double centery = 0;        /* read in from dxf file */
-    double radius = 0;         /* read in from dxf file */
-    double zcoor = 0;          /* read in from dxf file */
-    float start_angle = 0;     /* read in from dxf file */
-    float finish_angle = 0;    /* read in from dxf file */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
+    int rflag = 0; /* indicates if a radius has been found */
+    int sflag = 0; /* indicates if a start_angle has been found */
+    int fflag = 0; /* indicates if a finish_angle has been found */
+    double centerx = 0; /* read in from dxf file */
+    double centery = 0; /* read in from dxf file */
+    double radius = 0; /* read in from dxf file */
+    double zcoor = 0; /* read in from dxf file */
+    float start_angle = 0; /* read in from dxf file */
+    float finish_angle = 0; /* read in from dxf file */
     int arr_size = 0;
 
     handle[0] = 0;

@@ -56,13 +56,13 @@ int write_boundary(struct COOR *seed)
             }
             direction =
                 at_end(line_begin); /* found both ends now; total length */
-            n += n1;                /*   is sum of distances to each end */
+            n += n1; /*   is sum of distances to each end */
         }
         else {
             /* line_type = LOOP by default */
             /* already have correct length */
             line_begin = line_end; /* end and beginning are the same */
-            direction = FORWARD;   /* direction is arbitrary */
+            direction = FORWARD; /* direction is arbitrary */
         }
     }
     dir = direction;
@@ -129,7 +129,7 @@ int write_boundary(struct COOR *seed)
 static int
 write_bnd(struct COOR *line_begin,
           struct COOR *line_end G_UNUSED, /* start and end point of line */
-          int n                           /* number of points to write */
+          int n /* number of points to write */
 )
 {
     static struct line_pnts *points = NULL;
@@ -176,7 +176,7 @@ write_bnd(struct COOR *line_begin,
 static int write_smooth_bnd(
     struct COOR *line_begin,
     struct COOR *line_end G_UNUSED, /* start and end point of line */
-    int n                           /* number of points to write */
+    int n /* number of points to write */
 )
 {
     static struct line_pnts *points = NULL;
@@ -247,9 +247,9 @@ static int write_smooth_bnd(
 
 /* write_area - make table of area equivalences and write attribute file */
 int write_area(
-    struct area_table *a_list,  /* list of areas */
+    struct area_table *a_list, /* list of areas */
     struct equiv_table *e_list, /* list of equivalences between areas */
-    int n_areas,                /* lengths of e_list, a_list */
+    int n_areas, /* lengths of e_list, a_list */
     int n_equiv)
 {
     struct line_pnts *points = Vect_new_line_struct();

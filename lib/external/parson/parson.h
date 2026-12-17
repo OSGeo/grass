@@ -33,9 +33,9 @@ extern "C" {
 } /* unconfuse xcode */
 #endif
 
-#define PARSON_VERSION_MAJOR  1
-#define PARSON_VERSION_MINOR  5
-#define PARSON_VERSION_PATCH  3
+#define PARSON_VERSION_MAJOR 1
+#define PARSON_VERSION_MINOR 5
+#define PARSON_VERSION_PATCH 3
 
 #define PARSON_VERSION_STRING "1.5.3"
 

@@ -165,7 +165,7 @@ int matrix_inverse(MATRIX *a, MATRIX *res, int percents)
             G_percent(i, n, 1);
         for (j = i; j < n; j++) {
             if (a->a[j][i] != 0) { /* need to change this row to something */
-                found = 1;         /* more sensible */
+                found = 1; /* more sensible */
                 matrix_swap_rows(i, j, a);
                 matrix_swap_rows(i, j, res);
                 break;

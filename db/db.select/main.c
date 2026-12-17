@@ -567,7 +567,7 @@ int get_stmt(FILE *fd, dbString *stmt)
     len = strlen(buf2);
 
     if (buf2[len - 1] == ';') { /* end of statement */
-        buf2[len - 1] = 0;      /* truncate ';' */
+        buf2[len - 1] = 0; /* truncate ';' */
     }
 
     db_set_string(stmt, buf);

@@ -110,8 +110,8 @@ int calc_pattern(PATTERN *pattern, int row, int cur_row, int col,
             col + j * nextc[i] < 0 || col + j * nextc[i] > ncols - 1)
             continue; /* border: current cell is on the end of DEM */
         if (Rast_is_f_null_value(&rows[cur_row + nextr[i]][col + nextc[i]]))
-            continue;   /* border: next value is null, line-of-sight does not
-                           exists */
+            continue; /* border: next value is null, line-of-sight does not
+                         exists */
         pattern_size++; /* line-of-sight exists, continue calculate visibility
                          */
 

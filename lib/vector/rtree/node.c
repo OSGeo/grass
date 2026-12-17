@@ -23,7 +23,7 @@
 
 /* rectangle distances for forced removal */
 struct dist {
-    int id;            /* branch id */
+    int id; /* branch id */
     RectReal distance; /* distance to node center */
 };
 
@@ -545,8 +545,8 @@ int RTreeAddBranch(struct RTree_Branch *b, struct RTree_Node *n,
 
     maxkids = MAXKIDS((n)->level, t);
 
-    if (n->count < maxkids) {               /* split won't be necessary */
-        if ((n)->level > 0) {               /* internal node */
+    if (n->count < maxkids) { /* split won't be necessary */
+        if ((n)->level > 0) { /* internal node */
             for (i = 0; i < maxkids; i++) { /* find empty branch */
                 if (!t->valid_child(&(n->branch[i].child))) {
                     /* copy branch */
@@ -558,7 +558,7 @@ int RTreeAddBranch(struct RTree_Branch *b, struct RTree_Node *n,
             }
             return 0;
         }
-        else if ((n)->level == 0) {         /* leaf */
+        else if ((n)->level == 0) { /* leaf */
             for (i = 0; i < maxkids; i++) { /* find empty branch */
                 if (n->branch[i].child.id == 0) {
                     /* copy branch */

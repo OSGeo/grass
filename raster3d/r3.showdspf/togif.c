@@ -18,9 +18,9 @@
 #include <stdlib.h>
 #include <grass/gis.h>
 #include "togif.h"
-#define GIFGAMMA  (1.5) /* smaller makes output image darker */
+#define GIFGAMMA (1.5) /* smaller makes output image darker */
 #define MAXCOLORS 256
-#define CBITS     12
+#define CBITS 12
 
 typedef int (*ifunptr)(int x, int y, vgl_GIFWriter *dataPtr);
 
@@ -215,9 +215,9 @@ static void gammawarp(short *sbuf, float gam, int n, vgl_GIFWriter *dataPtr)
 /***************************************************************************
  *          dithering code follows
  */
-#define XSIZE    4
-#define YSIZE    4
-#define TOTAL    (XSIZE * YSIZE)
+#define XSIZE 4
+#define YSIZE 4
+#define TOTAL (XSIZE * YSIZE)
 #define WRAPY(y) ((y) % YSIZE)
 #define WRAPX(x) ((x) % XSIZE)
 
@@ -476,12 +476,12 @@ static void Putword(int w, FILE *fp)
 #include <ctype.h>
 #include <grass/gis.h>
 
-#define ARGVAL()        (*++(*argv) || (--argc && *++argv))
+#define ARGVAL() (*++(*argv) || (--argc && *++argv))
 
 #define MAXCODE(n_bits) (((code_int)1 << (n_bits)) - 1)
 
-#define HashTabOf(i)    dataPtr->htab[i]
-#define CodeTabOf(i)    dataPtr->codetab[i]
+#define HashTabOf(i) dataPtr->htab[i]
+#define CodeTabOf(i) dataPtr->codetab[i]
 
 /*
  * To save much memory, we overlay the table used by compress() with those
@@ -493,7 +493,7 @@ static void Putword(int w, FILE *fp)
  */
 #define tab_prefixof(i) CodeTabOf(i)
 #define tab_suffixof(i) ((char_type *)(dataPtr->htab))[i]
-#define de_stack        ((char_type *)&tab_suffixof((code_int)1 << CBITS))
+#define de_stack ((char_type *)&tab_suffixof((code_int)1 << CBITS))
 
 /************************** compress () ********************************
  * compress stdin to stdout

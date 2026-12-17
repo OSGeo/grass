@@ -20,11 +20,11 @@
 
 #include "dgraph.h"
 
-#define LENGTH(DX, DY)  (sqrt((DX * DX) + (DY * DY)))
-#define PI              M_PI
-#define RIGHT_SIDE      1
-#define LEFT_SIDE       -1
-#define LOOPED_LINE     1
+#define LENGTH(DX, DY) (sqrt((DX * DX) + (DY * DY)))
+#define PI M_PI
+#define RIGHT_SIDE 1
+#define LEFT_SIDE -1
+#define LOOPED_LINE 1
 #define NON_LOOPED_LINE 0
 
 /* norm_vector() calculates normalized vector form two points */
@@ -493,12 +493,12 @@ static void extract_contour(struct planar_graph *pg, struct pg_edge *first,
     int j;
     int v; /* current vertex number */
     int v0;
-    int eside;     /* side of the current edge */
+    int eside; /* side of the current edge */
     double eangle; /* current edge angle with Ox (according to the current
                       direction) */
-    struct pg_vertex *vert;  /* current vertex */
+    struct pg_vertex *vert; /* current vertex */
     struct pg_vertex *vert0; /* last vertex */
-    struct pg_edge *edge;    /* current edge; must be edge of vert */
+    struct pg_edge *edge; /* current edge; must be edge of vert */
 
     /*    int cs; */ /* on which side are we turning along the contour */
     /* we will always turn right and don't need that one */

@@ -24,12 +24,12 @@ static void dummy(void)
 static float RASTER3D_MASKNUMmaskValue;
 
 /* Call to dummy() to match void return type of Rast3d_set_null_value() */
-#define RASTER3D_MASKNUM(map, Xmask, Ymask, Zmask, VALUEmask, TYPEmask)  \
-                                                                         \
-    (RASTER3D_MASKNUMmaskValue =                                         \
-         Rast3d_getMaskFloat(map, Xmask, Ymask, Zmask),                  \
+#define RASTER3D_MASKNUM(map, Xmask, Ymask, Zmask, VALUEmask, TYPEmask) \
+\
+    (RASTER3D_MASKNUMmaskValue = \
+         Rast3d_getMaskFloat(map, Xmask, Ymask, Zmask), \
      ((Rast3d_is_null_value_num(&RASTER3D_MASKNUMmaskValue, FCELL_TYPE)) \
-          ? Rast3d_set_null_value(VALUEmask, 1, TYPEmask)                \
+          ? Rast3d_set_null_value(VALUEmask, 1, TYPEmask) \
           : dummy()))
 
 /*--------------------------------------------------------------------------*/

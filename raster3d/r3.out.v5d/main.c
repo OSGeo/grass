@@ -98,12 +98,12 @@ void getParams(char **input, char **output, int *decim G_UNUSED)
 void convert(char *fileout, int rows, int cols, int depths, int trueCoords)
 {
 
-    int NumTimes = 1;          /* number of time steps */
-    int NumVars = 1;           /* number of variables */
-    int Nl[MAXVARS];           /* size of 3-D grids */
+    int NumTimes = 1; /* number of time steps */
+    int NumVars = 1; /* number of variables */
+    int Nl[MAXVARS]; /* size of 3-D grids */
     char VarName[MAXVARS][10]; /* names of variables */
-    int TimeStamp[MAXTIMES];   /* real times for each time step */
-    int DateStamp[MAXTIMES];   /* real dates for each time step */
+    int TimeStamp[MAXTIMES]; /* real times for each time step */
+    int DateStamp[MAXTIMES]; /* real dates for each time step */
 
 #if 0 /* unused */
     float NorthLat;             /* latitude of north bound of box */
@@ -160,24 +160,24 @@ void convert(char *fileout, int rows, int cols, int depths, int trueCoords)
     TimeStamp[0] = DateStamp[0] = 0;
     CompressMode = 4;
 
-    if (trueCoords) {                /* use map coordinates */
-        Projection = 0;              /*linear, rectangular, generic units */
-        ProjArgs[0] = region.north;  /*North boundary of 3-D box */
-        ProjArgs[1] = region.west;   /*West boundary of 3-D box */
+    if (trueCoords) { /* use map coordinates */
+        Projection = 0; /*linear, rectangular, generic units */
+        ProjArgs[0] = region.north; /*North boundary of 3-D box */
+        ProjArgs[1] = region.west; /*West boundary of 3-D box */
         ProjArgs[2] = region.ns_res; /*Increment between rows */
         ProjArgs[3] = region.ew_res *
                       (-1); /*Increment between columns, reverse direction */
-        Vertical = 0;       /*equally spaced levels in generic units */
+        Vertical = 0; /*equally spaced levels in generic units */
         VertArgs[0] = region.bottom; /*height of bottom level */
         VertArgs[1] = region.tb_res; /*spacing between levels */
     }
-    else {                 /* xyz coordinates */
-        Projection = 0;    /*linear, rectangular, generic units */
+    else { /* xyz coordinates */
+        Projection = 0; /*linear, rectangular, generic units */
         ProjArgs[0] = 0.0; /*North boundary of 3-D box */
         ProjArgs[1] = 0.0; /*West boundary of 3-D box */
         ProjArgs[2] = 1.0; /*Increment between rows */
         ProjArgs[3] = 1.0; /*Increment between columns */
-        Vertical = 0;      /*equally spaced levels in generic units */
+        Vertical = 0; /*equally spaced levels in generic units */
         VertArgs[0] = 0.0; /*height of bottom level */
         VertArgs[1] = 1.0; /*spacing between levels */
     }

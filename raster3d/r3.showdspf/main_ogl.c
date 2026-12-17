@@ -56,7 +56,7 @@ OGLMotifWindowData ColormapWindow;
 GLuint MainDlist;
 XtAppContext App_context;
 
-file_info Headfax;  /* contains info about data itself */
+file_info Headfax; /* contains info about data itself */
 file_info G3header; /* contains info about data itself */
 int G_sign;
 int X_sign;
@@ -230,7 +230,7 @@ int main(int argc, char **argv)
 
         winset_main();
 
-        D_spec.c_flag = 1;           /* reset flag */
+        D_spec.c_flag = 1; /* reset flag */
         Toggle_swapbuffers(&D_spec); /* make sure they sync up */
         Toggle_swapbuffers(&D_spec);
 
@@ -320,7 +320,7 @@ int dispatch_cmd(char *p)
     while (*p) { /* assign valid keyboard entries to D_spec structure */
         cmd = *p++;
         switch (cmd) {
-        case '#':   /* rest of line is a comment */
+        case '#': /* rest of line is a comment */
             *p = 0; /* throw away rest of line */
             break;
         case 'n':

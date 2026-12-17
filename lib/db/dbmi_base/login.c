@@ -126,8 +126,8 @@ static int read_file(LOGIN *login)
             continue;
         }
 
-        add_login(login, tokens[0],           /* driver */
-                  tokens[1],                  /* database */
+        add_login(login, tokens[0], /* driver */
+                  tokens[1], /* database */
                   ret > 2 ? tokens[2] : NULL, /* user */
                   ret > 3 ? tokens[3] : NULL, /* password */
                   ret > 4 ? tokens[4] : NULL, /* host */

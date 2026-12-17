@@ -552,7 +552,7 @@ static int find_best_neighbour(struct globals *globals, int row, int col,
     return best_n_id;
 }
 
-#if 0  /* unused */
+#if 0 /* unused */
 static int check_reg_size(struct globals *globals, int minsize, int row,
                           int col)
 {

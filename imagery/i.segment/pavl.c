@@ -85,9 +85,9 @@ void **pavl_probe(struct pavl_table *tree, void *item)
 {
     struct pavl_node *y; /* Top node to update balance factor, and parent. */
     struct pavl_node *p, *q; /* Iterator, and parent. */
-    struct pavl_node *n;     /* Newly inserted node. */
-    struct pavl_node *w;     /* New root of rebalanced subtree. */
-    int dir;                 /* Direction to descend. */
+    struct pavl_node *n; /* Newly inserted node. */
+    struct pavl_node *w; /* New root of rebalanced subtree. */
+    int dir; /* Direction to descend. */
 
     assert(tree != NULL && item != NULL);
 
@@ -259,8 +259,8 @@ void *pavl_delete(struct pavl_table *tree, const void *item)
 {
     struct pavl_node *p; /* Traverses tree to find node to delete. */
     struct pavl_node *q; /* Parent of |p|. */
-    int dir;             /* Side of |q| on which |p| is linked. */
-    int cmp;             /* Result of comparison between |item| and |p|. */
+    int dir; /* Side of |q| on which |p| is linked. */
+    int cmp; /* Result of comparison between |item| and |p|. */
 
     assert(tree != NULL && item != NULL);
 

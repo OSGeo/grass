@@ -15,8 +15,8 @@
 #include <stdio.h>
 
 #define CUM_COST_LAYER 1
-#define COST_LAYER     2
-#define START_PT       3
+#define COST_LAYER 2
+#define START_PT 3
 #define MOVE_DIR_LAYER 4
 
 struct start_pt {

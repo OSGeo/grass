@@ -37,25 +37,25 @@
 #include "precomp.h"
 
 #define HORIZ 1 /* \            */
-#define VERT  0 /* |            */
-#define EAST  1 /* |            */
-#define WEST  0 /* |_ magic     */
+#define VERT 0 /* |            */
+#define EAST 1 /* |            */
+#define WEST 0 /* |_ magic     */
 #define NORTH 1 /* |  numbers   */
 #define SOUTH 0 /* |            */
-#define ROW   1 /* |            */
-#define COL   0 /* /            */
+#define ROW 1 /* |            */
+#define COL 0 /* /            */
 
 CELL v; /* address for segment retrieval macros */
 
 /* heap memory */
 struct Cell_head region; /* resolution and boundaries            */
-struct Map_info fl;      /* output vector file header            */
-struct BM *bitbar;       /* space-efficient barrier matrix       */
-int lgfd;                /* output length file descriptor        */
-char string[1024];       /* space for strings                    */
-layer el, as, ds;        /* elevation, aspect, density (accumulation) */
-double *ew_dist;         /* east-west distances for rows         */
-double *epsilon[2];      /* quantization errors for rows         */
+struct Map_info fl; /* output vector file header            */
+struct BM *bitbar; /* space-efficient barrier matrix       */
+int lgfd; /* output length file descriptor        */
+char string[1024]; /* space for strings                    */
+layer el, as, ds; /* elevation, aspect, density (accumulation) */
+double *ew_dist; /* east-west distances for rows         */
+double *epsilon[2]; /* quantization errors for rows         */
 
 /* command-line parameters */
 params parm;
@@ -68,13 +68,13 @@ typedef int bbox[2][2]; /* current bounding box         */
 
 typedef struct {
     double x, y, z; /* exact earth coordinates      */
-    double theta;   /* aspect                       */
-    double r, c;    /* cell matrix coordinates      */
+    double theta; /* aspect                       */
+    double r, c; /* cell matrix coordinates      */
 } point;
 
 typedef struct {
     double *px, *py; /* x/y point arrays             */
-    int index;       /* index of next point          */
+    int index; /* index of next point          */
 } flowline;
 
 /***************************** CALCULATION ******************************/
@@ -188,8 +188,8 @@ static double rectify(double delta, double bd[2], double e)
  * globals w:  density
  */
 static int next_point(point *p, /* current/next point               */
-                      addr *a,  /* current/next matrix address      */
-                      bbox b,   /* current/next bounding box        */
+                      addr *a, /* current/next matrix address      */
+                      bbox b, /* current/next bounding box        */
                       double *l /* current/eventual length          */
 )
 {

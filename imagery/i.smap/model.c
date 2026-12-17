@@ -69,20 +69,20 @@ void extract_init(struct SigSet *S)
     G_free_matrix(tmp_mat);
 }
 
-void extract(DCELL ***img,          /* multispectral image, img[band][i][j] */
+void extract(DCELL ***img, /* multispectral image, img[band][i][j] */
              struct Region *region, /* region to extract */
-             LIKELIHOOD ***ll,      /* log likelihood, ll[i][j][class] */
-             struct SigSet *S       /* class signatures */
+             LIKELIHOOD ***ll, /* log likelihood, ll[i][j][class] */
+             struct SigSet *S /* class signatures */
 )
 {
-    int i, j;            /* column and row indexes */
-    int m;               /* class index */
-    int k;               /* subclass index */
-    int b1, b2;          /* spectral index */
-    int no_data;         /* no data flag */
+    int i, j; /* column and row indexes */
+    int m; /* class index */
+    int k; /* subclass index */
+    int b1, b2; /* spectral index */
+    int no_data; /* no data flag */
     int max_nsubclasses; /* maximum number of subclasses */
-    int nbands;          /* number of spectral bands */
-    double *subll;       /* log likelihood of subclasses */
+    int nbands; /* number of spectral bands */
+    double *subll; /* log likelihood of subclasses */
     double *diff;
     double maxlike = 0.0L;
     double subsum;

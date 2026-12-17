@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
     int red, grn, blu;
     float size;
     double vp_height, z_exag; /* calculated viewpoint height, z-exag */
-    int width, height;        /* output image size */
+    int width, height; /* output image size */
     char *output_name;
 
     nv_data data;

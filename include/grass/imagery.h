@@ -10,10 +10,10 @@
 struct Ref_Color {
     unsigned char *table; /* color table for min-max values */
     unsigned char *index; /* data translation index */
-    unsigned char *buf;   /* data buffer for reading color file */
-    int fd;               /* for image i/o */
-    CELL min, max;        /* min,max CELL values */
-    int n;                /* index into Ref_Files */
+    unsigned char *buf; /* data buffer for reading color file */
+    int fd; /* for image i/o */
+    CELL min, max; /* min,max CELL values */
+    int n; /* index into Ref_Files */
 };
 
 struct Ref_Files {
@@ -46,22 +46,22 @@ struct Control_Points {
 
 struct One_Sig {
     char desc[256]; /* name of target class */
-    int npoints;    /* cell count used to determine class parameters */
-    double *mean;   /* one mean for each band */
-    double **var;   /* covariance band-band   */
-    int status;     /* may be used to 'delete' a signature */
-    float r, g, b;  /* color */
+    int npoints; /* cell count used to determine class parameters */
+    double *mean; /* one mean for each band */
+    double **var; /* covariance band-band   */
+    int status; /* may be used to 'delete' a signature */
+    float r, g, b; /* color */
     int have_color;
     int oclass; /* original class value */
 };
 
 struct Signature {
-    int nbands;             /* band (imagery group member) count */
+    int nbands; /* band (imagery group member) count */
     char **semantic_labels; /* list of semantic labels */
-    int nsigs;              /* signature count */
-    int have_oclass;        /* is One_Sig.oclass filled with values? */
-    char title[100];        /* not used? */
-    struct One_Sig *sig;    /* array of one signature per class */
+    int nsigs; /* signature count */
+    int have_oclass; /* is One_Sig.oclass filled with values? */
+    char title[100]; /* not used? */
+    struct One_Sig *sig; /* array of one signature per class */
 };
 
 struct SubSig {
@@ -83,9 +83,9 @@ struct ClassData {
 
 struct ClassSig {
     long classnum; /* c_cat */
-    char *title;   /* from Rast_get_c_cat */
+    char *title; /* from Rast_get_c_cat */
     int used;
-    int type;        /* always is SIGNATURE_TYPE_MIXED ? */
+    int type; /* always is SIGNATURE_TYPE_MIXED ? */
     int nsubclasses; /* SubSig item count */
     struct SubSig *SubSig;
     struct ClassData ClassData; /* used for SubSig calculation only */
@@ -94,7 +94,7 @@ struct ClassSig {
 struct SigSet {
     int nbands;
     char **semantic_labels; /* list of semantic labels [nbands]char* */
-    int nclasses;           /* ClassSig item count */
+    int nclasses; /* ClassSig item count */
     char *title;
     struct ClassSig *ClassSig;
 };
@@ -107,17 +107,17 @@ struct SigSet {
    One class is represented by one category (cat).
  */
 typedef struct {
-    int cat;           /*!< class */
-    const char *name;  /*!< signature description (class name) */
+    int cat; /*!< class */
+    const char *name; /*!< signature description (class name) */
     const char *color; /*!< class color (RRR:GGG:BBB) */
-    int nbands;        /*!< number of bands */
+    int nbands; /*!< number of bands */
 
     int ncells; /*!< number of cells in training areas */
 
-    int *band_min;      /*!< minimum value for each band */
-    int *band_max;      /*!< maximum value for each band */
-    float *band_sum;    /*!< sum of values for each band */
-    float *band_mean;   /*!< mean of values for each band */
+    int *band_min; /*!< minimum value for each band */
+    int *band_max; /*!< maximum value for each band */
+    float *band_sum; /*!< sum of values for each band */
+    float *band_mean; /*!< mean of values for each band */
     float *band_stddev; /*!< standard deviation for each band */
 
     float **
@@ -127,13 +127,13 @@ typedef struct {
 
     int *band_range_min; /*!< min range of values to create raster map */
     int *band_range_max; /*!< max range of values to create raster map */
-    float nstd;          /*!< multiplier of standard deviation */
+    float nstd; /*!< multiplier of standard deviation */
 
 } IClass_statistics;
 
 /* wx.iscatt backend */
 
-#define SC_SCATT_DATA       0
+#define SC_SCATT_DATA 0
 #define SC_SCATT_CONDITIONS 1
 
 /*! Holds list of all categories.
@@ -146,13 +146,13 @@ struct scCats {
 
     int n_cats; /*!< number of allocated categories */
 
-    int n_bands;  /*!< number of analyzed bands */
+    int n_bands; /*!< number of analyzed bands */
     int n_scatts; /*!< number of possible scattter plots, which can be created
                      from bands */
 
-    int n_a_cats;   /*!< number of used/active categories */
-    int *cats_ids;  /*!< (cat_idx->cat_id) array index is internal idx (position
-                       in cats_arr)  and id is saved in it's position */
+    int n_a_cats; /*!< number of used/active categories */
+    int *cats_ids; /*!< (cat_idx->cat_id) array index is internal idx (position
+                      in cats_arr)  and id is saved in it's position */
     int *cats_idxs; /*!< (cat_id->cat_idx) array index is id and internal idx is
                        saved in it's position */
 
@@ -191,7 +191,7 @@ struct scdScattData {
  *  Remember to adjust I_SIGFILE_TYPE_COUNT on a change
  */
 typedef enum {
-    I_SIGFILE_TYPE_SIG,    /*! Signature files used by i.maxlik */
+    I_SIGFILE_TYPE_SIG, /*! Signature files used by i.maxlik */
     I_SIGFILE_TYPE_SIGSET, /*! Signature files used by i.smap */
     I_SIGFILE_TYPE_LIBSVM, /*! Signature files used by i.svm */
 } I_SIGFILE_TYPE;
@@ -200,7 +200,7 @@ typedef enum {
 #define I_SIGFILE_TYPE_COUNT \
     3 /*! Total count of supported signature file types */
 
-#define GROUPFILE    "CURGROUP"
+#define GROUPFILE "CURGROUP"
 #define SUBGROUPFILE "CURSUBGROUP"
 
 #include <grass/defs/imagery.h>

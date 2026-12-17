@@ -63,11 +63,11 @@ int btree_update(BTREE *B, const void *key, int keylen, const void *data,
 
     if (dir > 0) {
         B->node[N].right = -p; /* create thread */
-        B->node[p].left = N;   /* insert left */
+        B->node[p].left = N; /* insert left */
     }
     else {
         B->node[N].right = B->node[p].right; /* copy right link/thread */
-        B->node[p].right = N;                /* add right */
+        B->node[p].right = N; /* add right */
     }
     return 1;
 }

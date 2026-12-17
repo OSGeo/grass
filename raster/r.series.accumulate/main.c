@@ -22,11 +22,11 @@
 #include <grass/raster.h>
 #include <grass/glocale.h>
 
-#define METHOD_GDD     1
-#define METHOD_MEAN    2
+#define METHOD_GDD 1
+#define METHOD_MEAN 2
 #define METHOD_WINKLER 3
-#define METHOD_BEDD    4
-#define METHOD_HUGLIN  5
+#define METHOD_BEDD 4
+#define METHOD_HUGLIN 5
 
 struct map_info {
     const char *name;

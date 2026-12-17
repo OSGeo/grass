@@ -13,11 +13,11 @@
 #include <grass/raster.h>
 #include "r.proj.h"
 
-void p_cubic_f(struct cache *ibuffer,   /* input buffer                  */
-               void *obufptr,           /* ptr in output buffer          */
-               int cell_type,           /* raster map type of obufptr    */
-               double col_idx,          /* column index          */
-               double row_idx,          /* row index                     */
+void p_cubic_f(struct cache *ibuffer, /* input buffer                  */
+               void *obufptr, /* ptr in output buffer          */
+               int cell_type, /* raster map type of obufptr    */
+               double col_idx, /* column index          */
+               double row_idx, /* row index                     */
                struct Cell_head *cellhd /* cell header of input layer    */
 )
 {

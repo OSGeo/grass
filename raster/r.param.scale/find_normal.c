@@ -10,12 +10,12 @@
 
 void find_normal(double **normal, /* Matrix of cross-products.    */
                  double *w)
-{                    /* Weights matrix.                */
+{ /* Weights matrix.                */
     int edge = EDGE; /* Store (wsize-1)/2 to save    */
 
     /* on computation               */
 
-    double x, y,        /* Local coordinates of window. */
+    double x, y, /* Local coordinates of window. */
         x1 = 0, y1 = 0, /* coefficients of X-products.  */
         x2 = 0, y2 = 0, x3 = 0, y3 = 0, x4 = 0, y4 = 0, xy2 = 0, x2y = 0,
         xy3 = 0, x3y = 0, x2y2 = 0, xy = 0, N = 0;
@@ -94,17 +94,17 @@ void find_normal(double **normal, /* Matrix of cross-products.    */
 
 /****************************************************************/
 
-void find_obs(DCELL *z,    /* Local window of elevs.       */
+void find_obs(DCELL *z, /* Local window of elevs.       */
               double *obs, /* Observed column vector.      */
               double *w)
 { /* Weighting matrix.              */
 
-    int row, col,    /* Counts through local window. */
+    int row, col, /* Counts through local window. */
         edge = EDGE, /* EDGE = (wsize-1)/2.          */
-        offset;      /* Array offset for weights & z */
+        offset; /* Array offset for weights & z */
 
     double xv[MAX_WSIZE], /* Precomputed window coordinates,  */
-        yv[MAX_WSIZE];    /* constant for every output cell.  */
+        yv[MAX_WSIZE]; /* constant for every output cell.  */
 
     for (row = 0; row < 6; row++) /* Initialise column vector.        */
         obs[row] = 0.0;
@@ -147,7 +147,7 @@ void find_obs(DCELL *z,    /* Local window of elevs.       */
 void find_weight(double *weight_ptr)
 {
     int edge = EDGE; /* EDGE = (wsize-1)/2.          */
-    int row, col;    /* Counts through the rows and  */
+    int row, col; /* Counts through the rows and  */
 
     /* columns of weights matrix.   */
 

@@ -116,7 +116,7 @@ int PS_vlegend(void)
 
         for (i = h * lc; i < st; i++) {
             G_debug(4, "  row = %d", i);
-            if (nvec[i] > 0) {           /* used position */
+            if (nvec[i] > 0) { /* used position */
                 j = vec[i][nvec[i] - 1]; /* vector with label */
                 if (vector.layer[j].label == NULL)
                     fprintf(PS.fp, "( %s (%s))\n", vector.layer[j].name,
@@ -187,7 +187,7 @@ int PS_vlegend(void)
                     if (vector.layer[i].pat != NULL ||
                         !(color_none(&vector.layer[i].fcolor))) {
 
-                        if (vector.layer[i].pat != NULL) {    /* use pattern */
+                        if (vector.layer[i].pat != NULL) { /* use pattern */
                             sc = 0.5 * vector.layer[i].scale; /* half scale */
 
                             /* load pattern */

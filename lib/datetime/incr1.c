@@ -10,7 +10,7 @@ static int _datetime_add_field(DateTime *, DateTime *, int);
 static int _datetime_subtract_field(DateTime *, DateTime *, int);
 
 /*****************************************************************/
-#if 0  /* unused */
+#if 0 /* unused */
 static double _debug_decimal(DateTime * dt)
 {
     double dtdec = 0.0;
@@ -341,7 +341,7 @@ static int _datetime_subtract_field(DateTime *src, DateTime *incr, int field)
                     src->month = 1;
                     datetime_increment(src, &tinc); /* no sign change */
                 }
-                else {                       /* have to convert to days */
+                else { /* have to convert to days */
                     tinc.day = src->day - 1; /* convert to REL */
                     for (i = src->month - 1; i > 0; i--) {
                         tinc.day +=
@@ -413,7 +413,7 @@ static int _datetime_carry(DateTime *dt, int absolute)
 
         /* normalize yr-mo */
         if (dt->mode == DATETIME_ABSOLUTE) {
-            if (dt->month > 12) {             /* month will never be zero */
+            if (dt->month > 12) { /* month will never be zero */
                 carry = (dt->month - 1) / 12; /* no carry until 13 */
                 dt->year += carry;
                 if (dt->year == 0)

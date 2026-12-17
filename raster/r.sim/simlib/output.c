@@ -271,7 +271,7 @@ int output_data(double tt, double name_time, double conn, const Setup *setup,
                     Rast_set_f_null_value(disch_cell + j, 1);
                 else {
                     a2 = geometry->step * grids->gama[i][j] * conn *
-                         grids->cchez[i][j];   /* cchez incl. sqrt(sinsl) */
+                         grids->cchez[i][j]; /* cchez incl. sqrt(sinsl) */
                     disch_cell[j] = (FCELL)a2; /* add conv? */
                     dismax = amax1(dismax, a2);
                 }

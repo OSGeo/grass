@@ -1,18 +1,18 @@
 #include <grass/gis.h>
 
-#define NODE_NONE                   0
+#define NODE_NONE 0
 /* According Okabe 2009 */
-#define NODE_SIMILAR                1
-#define NODE_EQUAL_SPLIT            2
+#define NODE_SIMILAR 1
+#define NODE_EQUAL_SPLIT 2
 #define NODE_CONTINUOUS_EQUAL_SPLIT 3
 
-#define KERNEL_UNIFORM              0
-#define KERNEL_TRIANGULAR           1
-#define KERNEL_EPANECHNIKOV         2
-#define KERNEL_QUARTIC              3
-#define KERNEL_TRIWEIGHT            4
-#define KERNEL_GAUSSIAN             5
-#define KERNEL_COSINE               6
+#define KERNEL_UNIFORM 0
+#define KERNEL_TRIANGULAR 1
+#define KERNEL_EPANECHNIKOV 2
+#define KERNEL_QUARTIC 3
+#define KERNEL_TRIWEIGHT 4
+#define KERNEL_GAUSSIAN 5
+#define KERNEL_COSINE 6
 
 void setKernelFunction(int function, int dimension, double bandwidth,
                        double *term);

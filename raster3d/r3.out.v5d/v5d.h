@@ -43,18 +43,18 @@
  * Define our own 1 and 2-byte data types.  We use these names to avoid
  * collisions with types defined by the OS include files.
  */
-typedef unsigned char V5Dubyte;   /* Must be 1 byte */
+typedef unsigned char V5Dubyte; /* Must be 1 byte */
 typedef unsigned short V5Dushort; /* Must be 2 byte */
 
-#define MISSING       1.0e35
+#define MISSING 1.0e35
 #define IS_MISSING(X) ((X) >= 1.0e30)
 
 /* Limits on 5-D grid size:  (must match those in v5df.h!!!) */
-#define MAXVARS       30
-#define MAXTIMES      400
-#define MAXROWS       400
-#define MAXCOLUMNS    400
-#define MAXLEVELS     100
+#define MAXVARS 30
+#define MAXTIMES 400
+#define MAXROWS 400
+#define MAXCOLUMNS 400
+#define MAXLEVELS 100
 
 /************************************************************************/
 
@@ -110,24 +110,24 @@ extern int v5dSetUnits(int var, const char *units);
  */
 typedef struct {
     /* PUBLIC (user can freely read, sometimes write, these fields) */
-    int NumTimes;              /* Number of time steps */
-    int NumVars;               /* Number of variables */
-    int Nr;                    /* Number of rows */
-    int Nc;                    /* Number of columns */
-    int Nl[MAXVARS];           /* Number of levels per variable */
-    int LowLev[MAXVARS];       /* Lowest level per variable */
+    int NumTimes; /* Number of time steps */
+    int NumVars; /* Number of variables */
+    int Nr; /* Number of rows */
+    int Nc; /* Number of columns */
+    int Nl[MAXVARS]; /* Number of levels per variable */
+    int LowLev[MAXVARS]; /* Lowest level per variable */
     char VarName[MAXVARS][10]; /* 9-character variable names */
-    char Units[MAXVARS][20];   /* 19-character units for variables */
-    int TimeStamp[MAXTIMES];   /* Time in HHMMSS format */
-    int DateStamp[MAXTIMES];   /* Date in YYDDD format */
-    float MinVal[MAXVARS];     /* Minimum variable data values */
-    float MaxVal[MAXVARS];     /* Maximum variable data values */
+    char Units[MAXVARS][20]; /* 19-character units for variables */
+    int TimeStamp[MAXTIMES]; /* Time in HHMMSS format */
+    int DateStamp[MAXTIMES]; /* Date in YYDDD format */
+    float MinVal[MAXVARS]; /* Minimum variable data values */
+    float MaxVal[MAXVARS]; /* Maximum variable data values */
 
     /* This info is used for external function computation */
     short McFile[MAXTIMES][MAXVARS]; /* McIDAS file number in 1..9999 */
     short McGrid[MAXTIMES][MAXVARS]; /* McIDAS grid number in 1..? */
 
-    int VerticalSystem;          /* Which vertical coordinate system */
+    int VerticalSystem; /* Which vertical coordinate system */
     float VertArgs[MAXVERTARGS]; /* Vert. Coord. Sys. arguments... */
 
     /*
@@ -152,7 +152,7 @@ typedef struct {
        ENDIF
      */
 
-    int Projection;              /* Which map projection */
+    int Projection; /* Which map projection */
     float ProjArgs[MAXPROJARGS]; /* Map projection arguments... */
 
     /*
@@ -201,17 +201,17 @@ typedef struct {
        ENDIF
      */
 
-    int CompressMode;     /* 1, 2 or 4 = # bytes per grid point */
+    int CompressMode; /* 1, 2 or 4 = # bytes per grid point */
     char FileVersion[10]; /* 9-character version number */
 
     /* PRIVATE (not to be touched by user code) */
     unsigned int FileFormat; /* COMP5D file version or 0 if .v5d */
-    int FileDesc;            /* Unix file descriptor */
-    char Mode;               /* 'r' = read, 'w' = write */
-    off_t CurPos;            /* current position of file pointer */
-    off_t FirstGridPos;      /* position of first grid in file */
+    int FileDesc; /* Unix file descriptor */
+    char Mode; /* 'r' = read, 'w' = write */
+    off_t CurPos; /* current position of file pointer */
+    off_t FirstGridPos; /* position of first grid in file */
     off_t GridSize[MAXVARS]; /* size of each grid */
-    off_t SumGridSizes;      /* sum of GridSize[0..NumVars-1] */
+    off_t SumGridSizes; /* sum of GridSize[0..NumVars-1] */
 } v5dstruct;
 
 extern float pressure_to_height(float pressure);

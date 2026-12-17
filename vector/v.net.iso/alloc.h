@@ -1,12 +1,12 @@
 typedef struct {
-    int cat;  /* category number */
+    int cat; /* category number */
     int node; /* node number */
 } CENTER;
 
 typedef struct {
-    int center;  /* nearest center, initially -1 */
+    int center; /* nearest center, initially -1 */
     double cost; /* costs from this center, initially not defined */
-    int edge;    /* edge to follow from this node */
+    int edge; /* edge to follow from this node */
 } NODE;
 
 int alloc_from_centers_loop_tt(struct Map_info *Map, NODE *Nodes,

@@ -231,7 +231,7 @@ int main(int argc, char **argv)
     make_gray_scale(&gray_colors);
 
     /* Now do the work */
-    intensity = 255;  /* default is to not change intensity */
+    intensity = 255; /* default is to not change intensity */
     saturation = 255; /* default is to not change saturation */
 
     for (atrow = 0; atrow < window.rows; atrow++) {

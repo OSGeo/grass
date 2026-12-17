@@ -30,8 +30,8 @@ DCELL feature(double *coeff)
         b = C_B * zscale, c = C_C * zscale, d = C_D * zscale, e = C_E * zscale;
 
     double maxic, minic, /* Minimum and maximum curvature.      */
-        slope,           /* Slope.                               */
-        crosc;           /* Cross-sectional curvature.           */
+        slope, /* Slope.                               */
+        crosc; /* Cross-sectional curvature.           */
 
     minic = (-a - b - sqrt((a - b) * (a - b) + c * c));
     maxic = (-a - b + sqrt((a - b) * (a - b) + c * c));

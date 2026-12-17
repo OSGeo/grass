@@ -10,7 +10,7 @@ static int x, y;
 static double Xlinterp();
 
 #define ANTICLOCKWISE 0
-#define CLOCKWISE     1
+#define CLOCKWISE 1
 
 /**************************************  get_min_max  *************************/
 /* get min and max values from the original data */
@@ -74,8 +74,8 @@ int side;
  ** code */
 
 void split_poly(ta, pnum, t) int pnum; /* index to current polygon */
-int ta;                                /* current threshold array */
-int t;                                 /* current threshold index */
+int ta; /* current threshold array */
+int t; /* current threshold index */
 {
     double minmax[2];
     double zz; /* current threshold */
@@ -304,9 +304,9 @@ struct Cap *XCap;
             Polys[0].data[0] = Polys[0].data[4] =
                 (double)Cap->D_buff[row + xdim + x];
             /*BL*/ Polys[0].data[1] =
-                (double)Cap->D_buff[row + xdim + x + 1];         /* BR */
+                (double)Cap->D_buff[row + xdim + x + 1]; /* BR */
             Polys[0].data[2] = (double)Cap->D_buff[row + x + 1]; /* TR */
-            Polys[0].data[3] = (double)Cap->D_buff[row + x];     /* TL */
+            Polys[0].data[3] = (double)Cap->D_buff[row + x]; /* TL */
 
             /* for each threshold array */
             for (ta = 0; ta < 2 && (tp = &(B_spec->threshes[ta]))->nthres;

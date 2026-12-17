@@ -55,7 +55,7 @@
 #include "cell_funcs.h"
 
 /* Global variables :-) */
-double **WEIGHTS;   /* neighborhood weights */
+double **WEIGHTS; /* neighborhood weights */
 double SUM_WEIGHTS; /* sum of weights in all cells (with or without data) of
                        neighborhood */
 
@@ -74,14 +74,14 @@ FCELL *ERR_OUTPUT = NULL;
 /* holds statistics of cells within the neighborhood */
 typedef struct {
     unsigned long num_values; /* number of cells with values in input raster */
-    double *values;           /* individual values of all cells */
-    double *weights;          /* individual weights of all cells */
-    double result;    /* weighted mean of values in entire neighborhood */
+    double *values; /* individual values of all cells */
+    double *weights; /* individual weights of all cells */
+    double result; /* weighted mean of values in entire neighborhood */
     double certainty; /* certainty measure, always between 0 (lowest) and 1
                          (highest) */
     unsigned long *frequencies; /* frequency count for each value */
-    double *overwrite_value;    /* will be set to non-null to overwrite the
-                                   statistical result with this value */
+    double *overwrite_value; /* will be set to non-null to overwrite the
+                                statistical result with this value */
     int overwrite; /* 1 to overwrite the statistical result with the original
                       value */
 } stats_struct;

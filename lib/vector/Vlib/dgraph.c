@@ -21,7 +21,7 @@
 #include "e_intersect.h"
 
 #define LENGTH(DX, DY) (sqrt((DX * DX) + (DY * DY)))
-#define PI             M_PI
+#define PI M_PI
 
 struct intersection_point {
     double x;
@@ -30,8 +30,8 @@ struct intersection_point {
 };
 
 struct seg_intersection {
-    int with;    /* second segment */
-    int ip;      /* index of the IP */
+    int with; /* second segment */
+    int ip; /* index of the IP */
     double dist; /* distance from first point of first segment to intersection
                     point (IP) */
 };

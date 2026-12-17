@@ -1,7 +1,7 @@
 #define DELETED -2
 
-#define le      0
-#define re      1
+#define le 0
+#define re 1
 
 struct Freenode {
     struct Freenode *nextfree;

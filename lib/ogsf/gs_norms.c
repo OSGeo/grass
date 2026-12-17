@@ -27,26 +27,26 @@
 
 #define NALL 0x00001111
 
-#define NTL  0x00001010
-#define NTR  0x00001001
-#define NBL  0x00000110
-#define NBR  0x00000101
+#define NTL 0x00001010
+#define NTR 0x00001001
+#define NBL 0x00000110
+#define NBR 0x00000101
 
 /*!
    \brief This macro is only used in the function calc_norm()
  */
-#define SET_NORM(i)                                                     \
-    dz1 = z1 - z2;                                                      \
-    dz2 = z3 - z4;                                                      \
-    temp[0] = (float)-dz1 * y_res_z2;                                   \
-    temp[1] = (float)dz2 * x_res_z2;                                    \
-    temp[2] = c_z2;                                                     \
+#define SET_NORM(i) \
+    dz1 = z1 - z2; \
+    dz2 = z3 - z4; \
+    temp[0] = (float)-dz1 * y_res_z2; \
+    temp[1] = (float)dz2 * x_res_z2; \
+    temp[2] = c_z2; \
     normalizer = sqrt(temp[0] * temp[0] + temp[1] * temp[1] + c_z2_sq); \
-    if (!normalizer)                                                    \
-        normalizer = 1.0;                                               \
-    temp[X] /= normalizer;                                              \
-    temp[Y] /= normalizer;                                              \
-    temp[Z] /= normalizer;                                              \
+    if (!normalizer) \
+        normalizer = 1.0; \
+    temp[X] /= normalizer; \
+    temp[Y] /= normalizer; \
+    temp[Z] /= normalizer; \
     PNORM(i, temp);
 
 static long slice;

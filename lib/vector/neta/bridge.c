@@ -35,7 +35,7 @@ int NetA_compute_bridges(dglGraph_s *graph, struct ilist *bridge_list)
     int bridges = 0;
 
     dglEdgesetTraverser_s
-        *current;       /*edge to be processed when the node is visited */
+        *current; /*edge to be processed when the node is visited */
     int *tin, *min_tin; /*time in, and smallest tin over all successors. 0 if
                            not yet visited */
     dglInt32_t *parent; /*edge from parent to the node */

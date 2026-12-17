@@ -142,9 +142,9 @@ int G_zlib_compress(unsigned char *src, int src_sz, unsigned char *dst,
 
     /* Do single pass compression */
     nbytes = buf_sz;
-    err = compress2((Bytef *)buf, &nbytes,      /* destination */
+    err = compress2((Bytef *)buf, &nbytes, /* destination */
                     (const Bytef *)src, src_sz, /* source */
-                    G__.compression_level);     /* level */
+                    G__.compression_level); /* level */
 
     if (err != Z_OK) {
         G_warning(_("ZLIB compression error %d: %s"), (int)err, zError(err));
@@ -205,7 +205,7 @@ int G_zlib_expand(unsigned char *src, int src_sz, unsigned char *dst,
 
     /* Do single pass decompression */
     nbytes = dst_sz;
-    err = uncompress((Bytef *)dst, &nbytes,   /* destination */
+    err = uncompress((Bytef *)dst, &nbytes, /* destination */
                      (const Bytef *)src, ss); /* source */
 
     /* If not Z_OK return error -1 */

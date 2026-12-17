@@ -21,11 +21,11 @@
 #include <grass/glocale.h>
 #include "alloc.h"
 
-typedef struct {     /* iso point along the line */
-    int iso;         /* index of iso line in iso array of costs */
+typedef struct { /* iso point along the line */
+    int iso; /* index of iso line in iso array of costs */
     double distance; /* distance along the line from the beginning for both
                         directions */
-    int center;      /* nearest center */
+    int center; /* nearest center */
 } ISOPOINT;
 
 int main(int argc, char **argv)

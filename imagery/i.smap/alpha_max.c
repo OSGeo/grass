@@ -7,13 +7,13 @@
  * called by a pointer, side inputs must be passed as global    *
  * variables root finding                                       */
 static double ***N_glb; /* N_glb[2][3][2] rate statistics */
-static double *b_glb;   /* line search direction */
-static int M_glb;       /* number of classes */
+static double *b_glb; /* line search direction */
+static int M_glb; /* number of classes */
 
 void alpha_max(double ***N, /* Transition probability statistics; N2[2][3][2] */
-               double *a,   /* Transition probability parameters; a[3] */
-               int M,       /* Number of class types */
-               double eps   /* Precision of convergence */
+               double *a, /* Transition probability parameters; a[3] */
+               int M, /* Number of class types */
+               double eps /* Precision of convergence */
 )
 {
     double b[3];
@@ -32,14 +32,14 @@ void line_search(
     /* line_search determines the maximum value of the log likelihood       *
      * along the direction b, subject to the constraint a[0]+2*a[1]+a[3]<1. */
     double ***N, /* Transition probability statistics; N2[2][3][2] */
-    double *a,   /* Transition probability parameters; a[3] */
-    int M,       /* Number of class types */
-    double *b,   /* direction of search */
-    double eps   /* Precision of convergence */
+    double *a, /* Transition probability parameters; a[3] */
+    int M, /* Number of class types */
+    double *b, /* direction of search */
+    double eps /* Precision of convergence */
 )
 {
-    int code;   /* error code for solve subroutine */
-    double x;   /* distance along line */
+    int code; /* error code for solve subroutine */
+    double x; /* distance along line */
     double max; /* maximum value for x */
 
     normalize(b);
@@ -106,7 +106,7 @@ double log_like(
      * monotonically decreasing.                               */
     double ***N, /* transition statistics */
     double a[3], /* transition parameters */
-    int M        /* number of classes */
+    int M /* number of classes */
 )
 {
     double iM, tmp, sum;
@@ -127,9 +127,9 @@ double log_like(
 void gradient(
     /* computes the gradient of the log likelihood being maximized. */
     double grad[3], /* gradient vector; output */
-    double ***N,    /* transition statistics; input */
-    double a[3],    /* transition parameters; input */
-    int M           /* number of classes */
+    double ***N, /* transition statistics; input */
+    double a[3], /* transition parameters; input */
+    int M /* number of classes */
 )
 {
     double iM, tmp;

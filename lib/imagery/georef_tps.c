@@ -28,14 +28,14 @@ struct MATRIX {
 
 #define M(row, col) m->v[(((row) - 1) * (m->n)) + (col) - 1]
 
-#define MSUCCESS    1  /* SUCCESS */
-#define MNPTERR     0  /* NOT ENOUGH POINTS */
+#define MSUCCESS 1 /* SUCCESS */
+#define MNPTERR 0 /* NOT ENOUGH POINTS */
 #define MUNSOLVABLE -1 /* NOT SOLVABLE */
-#define MMEMERR     -2 /* NOT ENOUGH MEMORY */
-#define MPARMERR    -3 /* PARAMETER ERROR */
-#define MINTERR     -4 /* INTERNAL ERROR */
+#define MMEMERR -2 /* NOT ENOUGH MEMORY */
+#define MPARMERR -3 /* PARAMETER ERROR */
+#define MINTERR -4 /* INTERNAL ERROR */
 
-#define MAXORDER    3 /* HIGHEST SUPPORTED ORDER OF TRANSFORMATION */
+#define MAXORDER 3 /* HIGHEST SUPPORTED ORDER OF TRANSFORMATION */
 
 /***********************************************************************
 
@@ -301,7 +301,7 @@ static int calccoef(struct Control_Points *cp, double **E, double **N)
 
 static int calcls(struct Control_Points *cp, struct MATRIX *m, double a[],
                   double b[], double E[], /* EASTING COEFFICIENTS */
-                  double N[]              /* NORTHING COEFFICIENTS */
+                  double N[] /* NORTHING COEFFICIENTS */
 )
 {
     int i, j, n, o, numactive = 0;

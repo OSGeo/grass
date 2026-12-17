@@ -29,32 +29,32 @@
    \brief Used in the function Gs_update_attrange()
  */
 #define INIT_MINMAX(p, nm, size, min, max, found) \
-    found = 0;                                    \
-    p += (size - 1);                              \
-    while (size--) {                              \
-        if (!BM_GET_BYOFFSET(nm, size)) {         \
-            min = max = *p;                       \
-            found = 1;                            \
-            break;                                \
-        }                                         \
-        p--;                                      \
+    found = 0; \
+    p += (size - 1); \
+    while (size--) { \
+        if (!BM_GET_BYOFFSET(nm, size)) { \
+            min = max = *p; \
+            found = 1; \
+            break; \
+        } \
+        p--; \
     }
 
 /*!
    \brief Used in the function Gs_update_attrange()
  */
 #define SET_MINMAX(p, nm, size, min, max) \
-    p += (size - 1);                      \
-    while (size--) {                      \
+    p += (size - 1); \
+    while (size--) { \
         if (!BM_GET_BYOFFSET(nm, size)) { \
-            if (*p < min) {               \
-                min = *p;                 \
-            }                             \
-            else if (*p > max) {          \
-                max = *p;                 \
-            }                             \
-        }                                 \
-        p--;                              \
+            if (*p < min) { \
+                min = *p; \
+            } \
+            else if (*p > max) { \
+                max = *p; \
+            } \
+        } \
+        p--; \
     }
 
 typedef int FILEDESC;
@@ -871,7 +871,7 @@ int Gs_save_3dview(const char *vname, geoview *gv, geodisplay *gd G_UNUSED,
             }
 
             v.mesh_freq = defsurf->x_modw; /* mesh resolution */
-            v.poly_freq = defsurf->x_mod;  /* poly resolution */
+            v.poly_freq = defsurf->x_mod; /* poly resolution */
             v.dozero = !(defsurf->nz_topo);
             v.colorgrid = (defsurf->draw_mode & DM_COL_WIRE) ? 1 : 0;
             v.shading = (defsurf->draw_mode & DM_GOURAUD) ? 1 : 0;

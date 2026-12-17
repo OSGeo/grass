@@ -28,9 +28,9 @@
 
 /* Useful defines */
 
-#define MAX_POS    1  /* Indicates maximum value         */
-#define MAX_NEG    -1 /* Indicates minimum value         */
-#define MAX_ABS    0  /* Indicates absolute value        */
+#define MAX_POS 1 /* Indicates maximum value         */
+#define MAX_NEG -1 /* Indicates minimum value         */
+#define MAX_ABS 0 /* Indicates absolute value        */
 
 #define DO_COMPACT 0 /* Eliminate unnecessary rows (cols) in matrix  */
 #define NO_COMPACT 1 /* ... or not                                   */
@@ -52,16 +52,16 @@ typedef enum { RVEC, CVEC } vtype;
 
 typedef struct matrix_ {
 
-    mat_spec type;  /* matrix, row vector or column vector? */
-    int v_indx;     /* If a vector, which row(column) is active?
-                     * If a matrix this is ignored. If value is < 0,
-                     * the first row(column) is assumed, ie. index 0.  */
+    mat_spec type; /* matrix, row vector or column vector? */
+    int v_indx; /* If a vector, which row(column) is active?
+                 * If a matrix this is ignored. If value is < 0,
+                 * the first row(column) is assumed, ie. index 0.  */
     int rows, cols; /* Rows and columns of matrix */
-    int ldim;       /* Lead dimension of matrix. How many `rows' are
-                     * alloc'ed? May exceed real number of rows `rows' */
-    double *vals;   /* The values (should be dimensioned to lda * cols */
-    int is_init;    /* Is  matrix initialised: values array
-                     * is allocated and parameters set ?               */
+    int ldim; /* Lead dimension of matrix. How many `rows' are
+               * alloc'ed? May exceed real number of rows `rows' */
+    double *vals; /* The values (should be dimensioned to lda * cols */
+    int is_init; /* Is  matrix initialised: values array
+                  * is allocated and parameters set ?               */
 } mat_struct;
 
 typedef mat_struct vec_struct;

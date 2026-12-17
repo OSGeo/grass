@@ -22,25 +22,25 @@
 #include <grass/spawn.h>
 #include <grass/glocale.h>
 
-#define FUNC_COUNT     1  /* Count                 */
-#define FUNC_SUM       2  /* Sum                   */
-#define FUNC_MIN       3  /* Minimum               */
-#define FUNC_MAX       4  /* Maximum               */
-#define FUNC_RANGE     5  /* Range                 */
-#define FUNC_AVERAGE   6  /* Average (mean)        */
-#define FUNC_ADEV      7  /* Average deviation     */
-#define FUNC_VARIANCE1 8  /* Variance              */
-#define FUNC_STDDEV1   9  /* Standard deviation    */
+#define FUNC_COUNT 1 /* Count                 */
+#define FUNC_SUM 2 /* Sum                   */
+#define FUNC_MIN 3 /* Minimum               */
+#define FUNC_MAX 4 /* Maximum               */
+#define FUNC_RANGE 5 /* Range                 */
+#define FUNC_AVERAGE 6 /* Average (mean)        */
+#define FUNC_ADEV 7 /* Average deviation     */
+#define FUNC_VARIANCE1 8 /* Variance              */
+#define FUNC_STDDEV1 9 /* Standard deviation    */
 #define FUNC_SKEWNESS1 10 /* Skewness              */
 #define FUNC_KURTOSIS1 11 /* Kurtosis              */
 #define FUNC_VARIANCE2 12 /* Variance              */
-#define FUNC_STDDEV2   13 /* Standard deviation    */
+#define FUNC_STDDEV2 13 /* Standard deviation    */
 #define FUNC_SKEWNESS2 14 /* Skewness              */
 #define FUNC_KURTOSIS2 15 /* Kurtosis              */
 
 struct menu {
     const char *name; /* method name */
-    int val;          /* number of function */
+    int val; /* number of function */
     const char *text; /* menu display - full description */
 };
 

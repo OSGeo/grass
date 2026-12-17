@@ -41,8 +41,8 @@
 #include <grass/colors.h>
 #include <grass/glocale.h>
 
-#define RpD    ((2 * M_PI) / 360.) /* radians/degree */
-#define D2R(d) (double)(d * RpD)   /* degrees->radians */
+#define RpD ((2 * M_PI) / 360.) /* radians/degree */
+#define D2R(d) (double)(d * RpD) /* degrees->radians */
 
 static void arrow_mag(double, double);
 static void arrow_360(double);

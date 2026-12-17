@@ -282,7 +282,7 @@ int Rast_command_history(struct History *hist)
 
     if (cmdlen < 70) /* ie if it will fit on a single line */
         Rast_append_history(hist, cmdlin);
-    else {     /* multi-line required */
+    else { /* multi-line required */
         int j; /* j is the current position in the command line string */
 
         for (j = 0; cmdlen - j > 70; j += 68) {

@@ -17,14 +17,14 @@
  * make_gray_scale() generates a gray-scale color lookup table
  ****************************************************************************/
 
-void HIS_to_RGB(int R,     /* red percent. for hue: value 0 - 255 */
-                int G,     /* grn percent. for hue: value 0 - 255 */
-                int B,     /* blu percent. for hue: value 0 - 255 */
-                int I,     /* intensity value: 0 (black) to 255 (white)     */
-                int S,     /* saturation val:  0 (gray) to 255 (full color) */
+void HIS_to_RGB(int R, /* red percent. for hue: value 0 - 255 */
+                int G, /* grn percent. for hue: value 0 - 255 */
+                int B, /* blu percent. for hue: value 0 - 255 */
+                int I, /* intensity value: 0 (black) to 255 (white)     */
+                int S, /* saturation val:  0 (gray) to 255 (full color) */
                 CELL *red, /* resulting red value */
                 CELL *grn, /* resulting green value */
-                CELL *blu  /* resulting blue value */
+                CELL *blu /* resulting blue value */
 )
 {
     /* modify according to intensity */

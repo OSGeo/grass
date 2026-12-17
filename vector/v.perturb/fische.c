@@ -37,7 +37,7 @@ int fische(int n, double *mu, int *p)
             q[i - 1] = 1.0;
         }
 
-        do {                 /* Begin iterative loop on segment of p's */
+        do { /* Begin iterative loop on segment of p's */
             zufall(left, u); /* Get the needed uniforms */
             jj = 0;
 

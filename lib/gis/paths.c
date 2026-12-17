@@ -188,13 +188,13 @@ int G_owner(const char *path)
     PSECURITY_DESCRIPTOR pSD = NULL;
 
     /* Get the handle of the file object. */
-    hFile = CreateFile(TEXT(path),            /* lpFileName */
-                       GENERIC_READ,          /* dwDesiredAccess */
-                       FILE_SHARE_READ,       /* dwShareMode */
-                       NULL,                  /* lpSecurityAttributes */
-                       OPEN_EXISTING,         /* dwCreationDisposition */
+    hFile = CreateFile(TEXT(path), /* lpFileName */
+                       GENERIC_READ, /* dwDesiredAccess */
+                       FILE_SHARE_READ, /* dwShareMode */
+                       NULL, /* lpSecurityAttributes */
+                       OPEN_EXISTING, /* dwCreationDisposition */
                        FILE_ATTRIBUTE_NORMAL, /* dwFlagsAndAttributes */
-                       NULL                   /* hTemplateFile */
+                       NULL /* hTemplateFile */
     );
 
     if (hFile == INVALID_HANDLE_VALUE) {
@@ -202,13 +202,13 @@ int G_owner(const char *path)
     }
 
     /* Get the owner SID of the file. */
-    dwRtnCode = GetSecurityInfo(hFile,                      /* handle */
-                                SE_FILE_OBJECT,             /* ObjectType */
+    dwRtnCode = GetSecurityInfo(hFile, /* handle */
+                                SE_FILE_OBJECT, /* ObjectType */
                                 OWNER_SECURITY_INFORMATION, /* SecurityInfo */
-                                &pSidOwner,                 /* ppsidOwner */
-                                NULL,                       /* ppsidGroup */
-                                NULL,                       /* ppDacl */
-                                NULL,                       /* ppSacl */
+                                &pSidOwner, /* ppsidOwner */
+                                NULL, /* ppsidGroup */
+                                NULL, /* ppDacl */
+                                NULL, /* ppSacl */
                                 &pSD /* ppSecurityDescriptor */
     );
 

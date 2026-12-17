@@ -8,7 +8,7 @@
  */
 
 typedef struct avlID_node {
-    long id;      /*key field */
+    long id; /*key field */
     long counter; /*data */
     struct avlID_node *father;
     struct avlID_node *right_child;

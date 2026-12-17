@@ -17,14 +17,14 @@
 #include <string.h>
 #include <math.h>
 #include "bspline.h"
-#define NDATA_MAX    100
+#define NDATA_MAX 100
 #define PARAM_LAMBDA 6
 #define PARAM_SPLINE 0
-#define SWAP(a, b)    \
-    {                 \
+#define SWAP(a, b) \
+    { \
         double t = a; \
-        a = b;        \
-        b = t;        \
+        a = b; \
+        b = t; \
     }
 
 /*---------------------------------------------------------------------------*/
@@ -54,7 +54,7 @@ int cross_correlation(struct Map_info *Map, double passWE, double passNS)
        0.1, 0.5, 1.0, 5.0, 10.0 }; */
 
     double *TN, *Q, *parVect; /* Interpolation and least-square vectors */
-    double **N, **obsVect;    /* Interpolation and least-square matrix */
+    double **N, **obsVect; /* Interpolation and least-square matrix */
 
     struct Point *observ;
     struct Stats stat_vect;
@@ -93,7 +93,7 @@ int cross_correlation(struct Map_info *Map, double passWE, double passNS)
     else
         G_debug(5, "CrossCorrelation: It shouldn't take too long.");
 
-    if (ndata > 0) {   /* If at least one point is in the region */
+    if (ndata > 0) { /* If at least one point is in the region */
         int i, j, lbd; /* lbd: lambda index */
         int BW;
         double mean_reg, *obs_mean;
@@ -159,11 +159,11 @@ int cross_correlation(struct Map_info *Map, double passWE, double passNS)
         BW = P_get_BandWidth(bilin, nsply);
         /**/
         /*Least Squares system */
-        N = G_alloc_matrix(nparam_spl, BW);   /* Normal matrix */
-        TN = G_alloc_vector(nparam_spl);      /* vector */
+        N = G_alloc_matrix(nparam_spl, BW); /* Normal matrix */
+        TN = G_alloc_vector(nparam_spl); /* vector */
         parVect = G_alloc_vector(nparam_spl); /* Parameters vector */
-        obsVect = G_alloc_matrix(ndata, 3);   /* Observation vector */
-        Q = G_alloc_vector(ndata);            /* "a priori" var-cov matrix */
+        obsVect = G_alloc_matrix(ndata, 3); /* Observation vector */
+        Q = G_alloc_vector(ndata); /* "a priori" var-cov matrix */
 
         obs_mean = G_alloc_vector(ndata);
         stat_vect = alloc_Stats(ndata);
@@ -184,8 +184,8 @@ int cross_correlation(struct Map_info *Map, double passWE, double passNS)
                At the end of the cycle, the last point, that is, the ndata-1
                index, and the point with j index are swapped.
              */
-            for (j = 0; j < ndata; j++) {   /* Cross Correlation will use
-                                               all ndata points */
+            for (j = 0; j < ndata; j++) { /* Cross Correlation will use
+                                             all ndata points */
                 double out_x, out_y, out_z; /* This point is left out */
 
                 for (i = 0; i < ndata; i++) { /* Each time, only the first

@@ -30,17 +30,17 @@ static int cut_tree(struct multtree *, struct multtree **, int *);
  */
 int IL_interp_segments_2d_parallel(
     struct interp_params *params,
-    struct tree_info *info,         /*!< info for the quad tree */
-    struct multtree *tree,          /*!< current leaf of the quad tree */
-    struct BM *bitmask,             /*!< bitmask */
-    double zmin, double zmax,       /*!< min and max input z-values */
+    struct tree_info *info, /*!< info for the quad tree */
+    struct multtree *tree, /*!< current leaf of the quad tree */
+    struct BM *bitmask, /*!< bitmask */
+    double zmin, double zmax, /*!< min and max input z-values */
     double *zminac, double *zmaxac, /*!< min and max interp. z-values */
-    double *gmin, double *gmax,     /*!< min and max inperp. slope val. */
-    double *c1min, double *c1max,   /*!< min and max interp. curv. val. */
-    double *c2min, double *c2max,   /*!< min and max interp. curv. val. */
-    double *ertot,                  /*!< total interplating func. error */
-    int totsegm,                    /*!< total number of segments */
-    off_t offset1,                  /*!< offset for temp file writing */
+    double *gmin, double *gmax, /*!< min and max inperp. slope val. */
+    double *c1min, double *c1max, /*!< min and max interp. curv. val. */
+    double *c2min, double *c2max, /*!< min and max interp. curv. val. */
+    double *ertot, /*!< total interplating func. error */
+    int totsegm, /*!< total number of segments */
+    off_t offset1, /*!< offset for temp file writing */
     double dnorm, int threads)
 {
     int some_thread_failed = 0;
@@ -100,10 +100,10 @@ int IL_interp_segments_2d_parallel(
     cut_tree(tree, all_leafs, &i);
 
     G_message(_("Starting parallel work"));
-#pragma omp parallel firstprivate(                                            \
-        tid, i, j, zmin, zmax, tree, totsegm, offset1, dnorm, smseg, ertot,   \
+#pragma omp parallel firstprivate( \
+        tid, i, j, zmin, zmax, tree, totsegm, offset1, dnorm, smseg, ertot, \
             params, info, all_leafs, bitmask, b, indx, matrix, data_local, A) \
-    shared(cursegm, threads, some_thread_failed, zminac, zmaxac, gmin, gmax,  \
+    shared(cursegm, threads, some_thread_failed, zminac, zmaxac, gmin, gmax, \
                c1min, c1max, c2min, c2max) default(none)
     {
 #pragma omp for schedule(dynamic)
@@ -467,7 +467,7 @@ int IL_interp_segments_2d_parallel(
 }
 
 /* cut given tree into separate leafs */
-int cut_tree(struct multtree *tree,       /* tree we want to cut */
+int cut_tree(struct multtree *tree, /* tree we want to cut */
              struct multtree **cut_leafs, /* array of leafs */
              int *where_to_add /* index of leaf which will be next */)
 {

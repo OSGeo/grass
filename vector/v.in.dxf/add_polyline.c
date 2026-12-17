@@ -8,18 +8,18 @@ void add_polyline(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
-    int polyline_flag = 0;     /* indicates the type of polyline */
-    int warn_flag66 = 1;       /* indicates if error message printed once */
-    int vert_flag;             /* indicates that vertices are following */
-    int xflag = 0;             /* indicates if a x value has been found */
-    int yflag = 0;             /* indicates if a y value has been found */
-    int zflag = 0;             /* indicates if a z value has been found */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
+    int polyline_flag = 0; /* indicates the type of polyline */
+    int warn_flag66 = 1; /* indicates if error message printed once */
+    int vert_flag; /* indicates that vertices are following */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
+    int zflag = 0; /* indicates if a z value has been found */
     int arr_size = 0;
 
     /* variables to create arcs */
-    double bulge = 0.0;      /* for arc curves */
+    double bulge = 0.0; /* for arc curves */
     double prev_bulge = 0.0; /* for arc curves */
 
     /* variables for polyface mesh */

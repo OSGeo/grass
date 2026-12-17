@@ -20,19 +20,19 @@ ASSUMPTION:
 
 void his2rgb(CELL *rowbuffer[3], int columns)
 {
-    long sample;     /* sample indicator                          */
-    double red;      /* the red band output                       */
-    double red255;   /* the red band output                       */
-    double green;    /* the green band output                     */
+    long sample; /* sample indicator                          */
+    double red; /* the red band output                       */
+    double red255; /* the red band output                       */
+    double green; /* the green band output                     */
     double green255; /* the green band output                     */
-    double blue;     /* the blue band output                      */
-    double blue255;  /* the blue band output                      */
-    double m1;       /* value used for determining RGB            */
-    double m2;       /* value used for determining RGB            */
-    double scalei;   /* intensity value                           */
-    double scales;   /* saturation value                          */
-    double hue;      /* hue                                       */
-    double savehue;  /* save the hue for future processing        */
+    double blue; /* the blue band output                      */
+    double blue255; /* the blue band output                      */
+    double m1; /* value used for determining RGB            */
+    double m2; /* value used for determining RGB            */
+    double scalei; /* intensity value                           */
+    double scales; /* saturation value                          */
+    double hue; /* hue                                       */
+    double savehue; /* save the hue for future processing        */
 
     for (sample = 0; sample < columns; sample++) {
         if (Rast_is_c_null_value(&rowbuffer[0][sample]) ||

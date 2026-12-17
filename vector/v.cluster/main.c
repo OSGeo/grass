@@ -20,14 +20,14 @@
 #include <grass/glocale.h>
 #include <grass/kdtree.h>
 
-#define CL_DBSCAN        1
-#define CL_DBSCAN2       2
-#define CL_DENSE         3
-#define CL_OPTICS        4
-#define CL_OPTICS2       5
+#define CL_DBSCAN 1
+#define CL_DBSCAN2 2
+#define CL_DENSE 3
+#define CL_OPTICS 4
+#define CL_OPTICS2 5
 
 #define GET_PARENT(p, c) ((p) = (int)(((c) - 2) / 3 + 1))
-#define GET_CHILD(c, p)  ((c) = (int)(((p) * 3) - 1))
+#define GET_CHILD(c, p) ((c) = (int)(((p) * 3) - 1))
 
 struct cl_pnt {
     int uid;

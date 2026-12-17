@@ -38,31 +38,31 @@
 
 #include <grass/ogsf.h>
 
-#define MAP_OBJ_UNDEFINED  0
-#define MAP_OBJ_SURF       1
-#define MAP_OBJ_VOL        2
-#define MAP_OBJ_VECT       3
-#define MAP_OBJ_SITE       4
+#define MAP_OBJ_UNDEFINED 0
+#define MAP_OBJ_SURF 1
+#define MAP_OBJ_VOL 2
+#define MAP_OBJ_VECT 3
+#define MAP_OBJ_SITE 4
 
-#define DRAW_COARSE        0
-#define DRAW_FINE          1
-#define DRAW_BOTH          2
+#define DRAW_COARSE 0
+#define DRAW_FINE 1
+#define DRAW_BOTH 2
 
 /* quick draw mode */
 #define DRAW_QUICK_SURFACE 0x01
-#define DRAW_QUICK_VLINES  0x02
+#define DRAW_QUICK_VLINES 0x02
 #define DRAW_QUICK_VPOINTS 0x04
-#define DRAW_QUICK_VOLUME  0x08
+#define DRAW_QUICK_VOLUME 0x08
 
-#define RANGE              (5 * GS_UNIT_SIZE)
-#define RANGE_OFFSET       (2 * GS_UNIT_SIZE)
-#define ZRANGE             (3 * GS_UNIT_SIZE)
-#define ZRANGE_OFFSET      (1 * GS_UNIT_SIZE)
+#define RANGE (5 * GS_UNIT_SIZE)
+#define RANGE_OFFSET (2 * GS_UNIT_SIZE)
+#define ZRANGE (3 * GS_UNIT_SIZE)
+#define ZRANGE_OFFSET (1 * GS_UNIT_SIZE)
 
 #define DEFAULT_SURF_COLOR 0x33BBFF
 
-#define FORMAT_PPM         1
-#define FORMAT_TIF         2
+#define FORMAT_PPM 1
+#define FORMAT_TIF 2
 
 /* data structures */
 typedef struct {
@@ -125,7 +125,7 @@ typedef struct {
 
 struct render_window {
 #if defined(OPENGL_X11)
-    Display *displayId;   /* display connection */
+    Display *displayId; /* display connection */
     GLXContext contextId; /* GLX rendering context */
     Pixmap pixmap;
     GLXPixmap windowId;
@@ -138,7 +138,7 @@ struct render_window {
     CGLContextObj contextId;
 #endif
 #elif defined(OPENGL_WINDOWS)
-    HDC displayId;   /* display context */
+    HDC displayId; /* display context */
     HGLRC contextId; /* rendering context */
 #endif
     int width, height;

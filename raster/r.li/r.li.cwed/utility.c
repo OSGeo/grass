@@ -32,10 +32,10 @@ char *concatena(const char *str1, const char *str2)
 /*if occurred an error returns NULL */
 char **split_arg(char *linea, char separatore, long *numerotoken)
 {
-    char **argv;      /* token array */
+    char **argv; /* token array */
     char *copialinea; /* line copy */
 
-    long i;    /* find token number */
+    long i; /* find token number */
     size_t it; /* iterator */
     long num;
 

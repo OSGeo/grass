@@ -15,23 +15,23 @@
 /* program that memory runs out */
 /* #define G_malloc malloc */
 
-#define AR_SIZE              16
-#define AR_INCR              16
-#define NOMASK               1
-#define MIN_SLOPE            .00001
+#define AR_SIZE 16
+#define AR_INCR 16
+#define NOMASK 1
+#define MIN_SLOPE .00001
 #define MIN_GRADIENT_DEGREES 1
-#define DEG_TO_RAD           ((2 * M_PI) / 360.)
-#define METER_TO_FOOT        (1 / 0.3048)
-#define MAX_BYTES            2000000
-#define PAGE_BLOCK           512
-#define RITE                 1
-#define LEFT                 2
-#define NEITHER              0
-#define ABS(x)               (((x) < 0) ? -(x) : (x))
-#define TSTSTR(a)            (fprintf(stderr, "%s\n", a))
-#define TST(a)               (fprintf(stderr, "%e\n", (double)(a)))
+#define DEG_TO_RAD ((2 * M_PI) / 360.)
+#define METER_TO_FOOT (1 / 0.3048)
+#define MAX_BYTES 2000000
+#define PAGE_BLOCK 512
+#define RITE 1
+#define LEFT 2
+#define NEITHER 0
+#define ABS(x) (((x) < 0) ? -(x) : (x))
+#define TSTSTR(a) (fprintf(stderr, "%s\n", a))
+#define TST(a) (fprintf(stderr, "%e\n", (double)(a)))
 
-#define POINT                struct points
+#define POINT struct points
 POINT
 {
     int r, c; /* , downr, downc */

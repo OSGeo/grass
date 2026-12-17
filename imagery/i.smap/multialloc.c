@@ -12,17 +12,17 @@
  * of size s.
  */
 char *multialloc(size_t s, /* individual array element size */
-                 int d,    /* number of dimensions */
+                 int d, /* number of dimensions */
                  ...)
 {
-    va_list ap;          /* varargs list traverser */
-    int max,             /* size of array to be declared */
-        *q;              /* pointer to dimension list */
-    char **r,            /* pointer to beginning of the array of the
-                          * pointers for a dimension */
+    va_list ap; /* varargs list traverser */
+    int max, /* size of array to be declared */
+        *q; /* pointer to dimension list */
+    char **r, /* pointer to beginning of the array of the
+               * pointers for a dimension */
         **s1, *t, *tree; /* base pointer to beginning of first array */
-    int i, j;            /* loop counters */
-    int *d1;             /* dimension list */
+    int i, j; /* loop counters */
+    int *d1; /* dimension list */
 
     va_start(ap, d);
     d1 = (int *)G_malloc(d * sizeof(int));
@@ -49,7 +49,7 @@ char *multialloc(size_t s, /* individual array element size */
      * then down
      */
     r = (char **)tree; /* back to the beginning of list of arrays */
-    q = d1;            /* back to the first dimension */
+    q = d1; /* back to the first dimension */
     max = 1;
     for (i = 0; i < d - 2; i++, q++) { /* we deal with the last
                                         * array of pointers later on */

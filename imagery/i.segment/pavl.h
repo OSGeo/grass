@@ -51,24 +51,24 @@ void pavl_free(void *);
 
 /* Tree data structure. */
 struct pavl_table {
-    struct pavl_node *pavl_root;         /* Tree's root. */
-    pavl_comparison_func *pavl_compare;  /* Comparison function. */
+    struct pavl_node *pavl_root; /* Tree's root. */
+    pavl_comparison_func *pavl_compare; /* Comparison function. */
     struct libavl_allocator *pavl_alloc; /* Memory allocator. */
-    size_t pavl_count;                   /* Number of items in tree. */
+    size_t pavl_count; /* Number of items in tree. */
 };
 
 /* An PAVL tree node. */
 struct pavl_node {
     struct pavl_node *pavl_link[2]; /* Subtrees. */
-    struct pavl_node *pavl_parent;  /* Parent node. */
-    void *pavl_data;                /* Pointer to data. */
-    signed char pavl_balance;       /* Balance factor. */
+    struct pavl_node *pavl_parent; /* Parent node. */
+    void *pavl_data; /* Pointer to data. */
+    signed char pavl_balance; /* Balance factor. */
 };
 
 /* PAVL traverser structure. */
 struct pavl_traverser {
     struct pavl_table *pavl_table; /* Tree being traversed. */
-    struct pavl_node *pavl_node;   /* Current node in tree. */
+    struct pavl_node *pavl_node; /* Current node in tree. */
 };
 
 /* Table functions. */

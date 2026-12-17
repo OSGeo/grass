@@ -49,8 +49,8 @@ struct tVertexStructure {
     double v[3];
     int vnum;
     tEdge duplicate; /* pointer to incident cone edge (or NULL) */
-    bool onhull;     /* T iff point on hull. */
-    bool mark;       /* T iff point already processed. */
+    bool onhull; /* T iff point on hull. */
+    bool mark; /* T iff point already processed. */
     tVertex next, prev;
 };
 
@@ -58,7 +58,7 @@ struct tEdgeStructure {
     tFace adjface[2];
     tVertex endpts[2];
     tFace newface; /* pointer to incident cone face. */
-    bool delete;   /* T iff edge should be delete. */
+    bool delete; /* T iff edge should be delete. */
     tEdge next, prev;
 };
 
@@ -70,9 +70,9 @@ struct tFaceStructure {
 };
 
 /* Define flags */
-#define ONHULL    true
-#define REMOVED   true
-#define VISIBLE   true
+#define ONHULL true
+#define REMOVED true
+#define VISIBLE true
 #define PROCESSED true
 
 /* Global variable definitions */
@@ -111,8 +111,8 @@ void freeMem(void)
     tEdge e; /* Primary index into edge list. */
     tFace f; /* Primary pointer into face list. */
     tVertex v;
-    tEdge te;   /* Temporary edge pointer. */
-    tFace tf;   /* Temporary face pointer. */
+    tEdge te; /* Temporary edge pointer. */
+    tFace tf; /* Temporary face pointer. */
     tVertex tv; /* Temporary vertex pointer. */
 
     e = edges;
@@ -540,8 +540,8 @@ order as in the visible face.  The third vertex is always p.
 void MakeCcw(tFace f, tEdge e, tVertex p)
 {
     tFace fv; /* The visible face adjacent to e */
-    int i;    /* Index of e->endpoint[0] in fv. */
-    tEdge s;  /* Temporary, for swapping */
+    int i; /* Index of e->endpoint[0] in fv. */
+    tEdge s; /* Temporary, for swapping */
 
     if (e->adjface[0]->visible)
         fv = e->adjface[0];

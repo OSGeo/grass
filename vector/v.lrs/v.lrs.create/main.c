@@ -37,48 +37,48 @@
 /* MP is milepost */
 
 /* the same as specified for from_ */
-#define TO_TYPE_FROM     1
+#define TO_TYPE_FROM 1
 /* calculated from map along the line from previous MP */
-#define TO_TYPE_MAP      2
+#define TO_TYPE_MAP 2
 /* defined by user */
-#define TO_TYPE_USER     3
+#define TO_TYPE_USER 3
 
-#define DIR_FORWARD      1
-#define DIR_BACKWARD     2
-#define DIR_UNKNOWN      3
+#define DIR_FORWARD 1
+#define DIR_BACKWARD 2
+#define DIR_UNKNOWN 3
 
-#define ERR_OK           0 /* No error */
+#define ERR_OK 0 /* No error */
 #define ERR_END_GT_START 1 /* MP: end > start */
-#define ERR_THRESHOLD    2 /* MP is outside threshold */
-#define ERR_IDENT        3 /* more MPs with identical distance along the line */
-#define ERR_ORDER        4 /* MP in wrong order (used for points) */
-#define ERR_NO_POINT     5 /* No MP point found for MP DB record */
-#define ERR_NO_MP        6 /* Line without MP */
-#define ERR_ONE_MP       7 /* Line with 1 MP only */
-#define ERR_NO_DIR       8 /* Unknown direction of line */
-#define ERR_LINE_ORDER   9 /* Wrong order of MP along line (used for lines) */
+#define ERR_THRESHOLD 2 /* MP is outside threshold */
+#define ERR_IDENT 3 /* more MPs with identical distance along the line */
+#define ERR_ORDER 4 /* MP in wrong order (used for points) */
+#define ERR_NO_POINT 5 /* No MP point found for MP DB record */
+#define ERR_NO_MP 6 /* Line without MP */
+#define ERR_ONE_MP 7 /* Line with 1 MP only */
+#define ERR_NO_DIR 8 /* Unknown direction of line */
+#define ERR_LINE_ORDER 9 /* Wrong order of MP along line (used for lines) */
 
 typedef struct {
     double x, y;
     int cat;
-    int line_idx;      /* index to line in 'lines' array */
+    int line_idx; /* index to line in 'lines' array */
     double dist_along; /* distance from the beginning of the line */
     double start_mp,
         start_off; /* milepost, offset for the beginning of ref. segment */
     double end_mp, end_off; /* milepost, offset for the end of ref. segment */
-    int to_type;            /* type of the end_mp, end_off */
-    int err;                /* error number */
+    int to_type; /* type of the end_mp, end_off */
+    int err; /* error number */
 } MILEPOST;
 
 typedef struct {
     int line, cat; /* line number in 'In' vector and category of nearest line */
-    int nmposts;   /* number of attached MPs */
+    int nmposts; /* number of attached MPs */
     int first_mpost_idx; /* index of first/last MP in 'mposts' */
-    int direction;       /* direction DIR_FORWARD/DIR_BACKWARD if MPs have
-                            increasing/decreasing */
+    int direction; /* direction DIR_FORWARD/DIR_BACKWARD if MPs have
+                      increasing/decreasing */
     /* values along the line */
     double length; /* line length */
-    int err;       /* error number */
+    int err; /* error number */
 } RLINE;
 
 int cmp_along(const void *pa, const void *pb);

@@ -27,8 +27,8 @@
    - native topo (GRASS)
    - PostGIS Topo
  */
-#define TOPO_NONE    -1
-#define TOPO_NATIVE  1
+#define TOPO_NONE -1
+#define TOPO_NATIVE 1
 #define TOPO_POSTGIS 2
 
 #ifdef HAVE_POSTGRES
@@ -188,7 +188,7 @@ int copy_lines_1(struct Map_info *In, int field, struct Map_info *Out)
             break;
         }
         else if (type == -2) { /* EOF */
-            break;             /* free allocated space and return */
+            break; /* free allocated space and return */
         }
         else if (type == 0) { /* dead line */
             continue;

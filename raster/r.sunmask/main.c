@@ -70,8 +70,8 @@ union RASTER_PTR {
 double raster_value(union RASTER_PTR buf, int data_type, int col);
 #else
 #define raster_value(buf, data_type, col) \
-    ((double)(data_type == CELL_TYPE      \
-                  ? buf.c[col]            \
+    ((double)(data_type == CELL_TYPE \
+                  ? buf.c[col] \
                   : (data_type == FCELL_TYPE ? buf.f[col] : buf.d[col])))
 #endif
 

@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
     struct GModule *module;
     struct Option *productname, *qcname, *input, *input_band, *output;
     struct History history; /*metadata */
-    struct Colors colors;   /*Color rules */
+    struct Colors colors; /*Color rules */
     char *desc_productname, *desc_qcname, *desc_input_band;
 
     char *result; /*output raster name */

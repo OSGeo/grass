@@ -21,18 +21,18 @@
 /*
  * Graph State bitmask - returned by dglGet_State() function
  */
-#define DGL_GS_FLAT                0x1 /* otherwise is TREE */
+#define DGL_GS_FLAT 0x1 /* otherwise is TREE */
 
 /*
  * Graph Family
  */
-#define DGL_GF_COMPLETE            0x1
-#define DGL_GF_BIPARTITE           0x2
-#define DGL_GF_REGULAR             0x4
-#define DGL_GF_BOUQUET             0x8
-#define DGL_GF_DIPOLE              0x10
-#define DGL_GF_PATH                0x20
-#define DGL_GF_CYCLE               0x40
+#define DGL_GF_COMPLETE 0x1
+#define DGL_GF_BIPARTITE 0x2
+#define DGL_GF_REGULAR 0x4
+#define DGL_GF_BOUQUET 0x8
+#define DGL_GF_DIPOLE 0x10
+#define DGL_GF_PATH 0x20
+#define DGL_GF_CYCLE 0x40
 
 /*
  * Graph Options
@@ -44,19 +44,19 @@
 /*
  * Node Status bitmask - returned by dglNodeGet_Status()
  */
-#define DGL_NS_HEAD  0x1 /* node exists as at least one edge's head (static) */
-#define DGL_NS_TAIL  0x2 /* node exists as at least one edge's tail (static) */
+#define DGL_NS_HEAD 0x1 /* node exists as at least one edge's head (static) */
+#define DGL_NS_TAIL 0x2 /* node exists as at least one edge's tail (static) */
 #define DGL_NS_ALONE 0x4 /* node is a component */
 
 /*
  * Edge Status bitmask - returned by dglEdgeGet_Status()
  */
-#define DGL_ES_DIRECTED   0x1 /* force edge to be directed */
+#define DGL_ES_DIRECTED 0x1 /* force edge to be directed */
 
 /*
  * Endianness Values - returned by dglGet_Endianess() function
  */
-#define DGL_ENDIAN_BIG    1
+#define DGL_ENDIAN_BIG 1
 #define DGL_ENDIAN_LITTLE 2
 
 /*
@@ -64,8 +64,8 @@
  */
 /* add-edge/add-node flags */
 #define DGL_STRONGCONNECT 0x1
-#define DGL_ALONE         0x2
-#define DGL_MERGE_EDGE    0x4
+#define DGL_ALONE 0x2
+#define DGL_MERGE_EDGE 0x4
 /* */
 
 /*
@@ -154,10 +154,10 @@ typedef struct _dglGraph {
 
     /* so far statistics are only computed by dglAddEdge() */
 #ifdef DGL_STATS
-    clock_t clkAddEdge;  /* cycles spent during the last addedge execution */
-    int cAddEdge;        /* # of calls to dglAddEdge() */
+    clock_t clkAddEdge; /* cycles spent during the last addedge execution */
+    int cAddEdge; /* # of calls to dglAddEdge() */
     clock_t clkNodeTree; /* cycles spent in accessing the node binary tree */
-    int cNodeTree;       /* # of probes in the node tree */
+    int cNodeTree; /* # of probes in the node tree */
 #endif
 } dglGraph_s;
 
@@ -237,29 +237,29 @@ typedef struct {
 /*
  * Error codes returned by dglError
  */
-#define DGL_ERR_BadVersion            1
-#define DGL_ERR_BadNodeType           2
-#define DGL_ERR_MemoryExhausted       3
-#define DGL_ERR_HeapError             4
-#define DGL_ERR_UndefinedMethod       5
-#define DGL_ERR_Write                 6
-#define DGL_ERR_Read                  7
-#define DGL_ERR_NotSupported          8
-#define DGL_ERR_UnknownByteOrder      9
-#define DGL_ERR_HeadNodeNotFound      10
-#define DGL_ERR_TailNodeNotFound      11
-#define DGL_ERR_BadEdge               12
-#define DGL_ERR_BadOnFlatGraph        13
-#define DGL_ERR_BadOnTreeGraph        14
-#define DGL_ERR_NodeNotFound          15
-#define DGL_ERR_TreeSearchError       16
+#define DGL_ERR_BadVersion 1
+#define DGL_ERR_BadNodeType 2
+#define DGL_ERR_MemoryExhausted 3
+#define DGL_ERR_HeapError 4
+#define DGL_ERR_UndefinedMethod 5
+#define DGL_ERR_Write 6
+#define DGL_ERR_Read 7
+#define DGL_ERR_NotSupported 8
+#define DGL_ERR_UnknownByteOrder 9
+#define DGL_ERR_HeadNodeNotFound 10
+#define DGL_ERR_TailNodeNotFound 11
+#define DGL_ERR_BadEdge 12
+#define DGL_ERR_BadOnFlatGraph 13
+#define DGL_ERR_BadOnTreeGraph 14
+#define DGL_ERR_NodeNotFound 15
+#define DGL_ERR_TreeSearchError 16
 #define DGL_ERR_UnexpectedNullPointer 17
-#define DGL_ERR_VersionNotSupported   18
-#define DGL_ERR_EdgeNotFound          19
-#define DGL_ERR_NodeAlreadyExist      20
-#define DGL_ERR_NodeIsAComponent      21
-#define DGL_ERR_EdgeAlreadyExist      22
-#define DGL_ERR_BadArgument           23
+#define DGL_ERR_VersionNotSupported 18
+#define DGL_ERR_EdgeNotFound 19
+#define DGL_ERR_NodeAlreadyExist 20
+#define DGL_ERR_NodeIsAComponent 21
+#define DGL_ERR_EdgeAlreadyExist 22
+#define DGL_ERR_BadArgument 23
 
 /*
  * graph context management

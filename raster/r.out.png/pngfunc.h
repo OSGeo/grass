@@ -13,7 +13,7 @@ typedef struct _jmpbuf_wrapper {
 #ifndef NONE
 #define NONE 0
 #endif
-#define MAXCOLORS   256
+#define MAXCOLORS 256
 #define MAXCOMMENTS 256
 
 /* function prototypes */

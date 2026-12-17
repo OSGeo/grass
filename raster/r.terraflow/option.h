@@ -25,18 +25,18 @@
 typedef struct {
     char *elev_grid; /* name of input elevation grid */
 
-    char *filled_grid;    /* name of output filled elevation grid */
-    char *dir_grid;       /* name of output direction grid */
+    char *filled_grid; /* name of output filled elevation grid */
+    char *dir_grid; /* name of output direction grid */
     char *watershed_grid; /* name of output watershed grid */
-    char *flowaccu_grid;  /* name of output flow accumulation grid */
+    char *flowaccu_grid; /* name of output flow accumulation grid */
 #ifdef OUTPUT_TCI
     char *tci_grid;
 #endif
 
-    int d8;      /* 1 if d8 flow model, 0 otherwise */
+    int d8; /* 1 if d8 flow model, 0 otherwise */
     float d8cut; /* flow value where flow accu comp switches to D8 */
 
-    int mem;         /* main memory, in MB */
+    int mem; /* main memory, in MB */
     char *streamdir; /* location of temposary STREAMs */
 
     char *stats; /* stats file */

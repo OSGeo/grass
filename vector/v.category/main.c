@@ -18,27 +18,27 @@
 #include <grass/gjson.h>
 #include <grass/vector.h>
 
-#define O_ADD       1
-#define O_DEL       2
-#define O_REP       3
-#define O_PRN       4
-#define O_SUM       5
-#define O_CHFIELD   6
-#define O_TYPE_REP  7 /* report number of features for each type */
-#define O_TRANS     8
-#define O_LYR       9
+#define O_ADD 1
+#define O_DEL 2
+#define O_REP 3
+#define O_PRN 4
+#define O_SUM 5
+#define O_CHFIELD 6
+#define O_TYPE_REP 7 /* report number of features for each type */
+#define O_TRANS 8
+#define O_LYR 9
 
-#define FRTYPES     9 /* number of field report types */
+#define FRTYPES 9 /* number of field report types */
 
-#define FR_POINT    0
-#define FR_LINE     1
+#define FR_POINT 0
+#define FR_LINE 1
 #define FR_BOUNDARY 2
 #define FR_CENTROID 3
-#define FR_AREA     4
-#define FR_FACE     5
-#define FR_KERNEL   6
-#define FR_UNKNOWN  7
-#define FR_ALL      8
+#define FR_AREA 4
+#define FR_FACE 5
+#define FR_KERNEL 6
+#define FR_UNKNOWN 7
+#define FR_ALL 8
 
 typedef struct {
     int field;
@@ -370,7 +370,7 @@ int main(int argc, char *argv[])
     if ((option == O_ADD && (otype & GV_AREA)) ||
         (option == O_REP && (otype & GV_AREA)) ||
         (option == O_TRANS) || /* topo for cidx check */
-        (option == O_LYR))     /* topo for cidx check */
+        (option == O_LYR)) /* topo for cidx check */
         open_level = 2;
     else
         open_level = 1;

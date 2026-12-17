@@ -113,10 +113,10 @@ static void format(char *buf, int d, int m, double s, char h)
         sprintf(buf, "0");
 }
 
-void G_lat_parts(double lat,     /* lat in degrees to be split into parts */
+void G_lat_parts(double lat, /* lat in degrees to be split into parts */
                  int *d, int *m, /* degrees, minutes */
-                 double *s,      /* seconds */
-                 char *h         /* hemisphere */
+                 double *s, /* seconds */
+                 char *h /* hemisphere */
 )
 {
     if (lat < 0) {
@@ -129,10 +129,10 @@ void G_lat_parts(double lat,     /* lat in degrees to be split into parts */
     ll_parts(lat, d, m, s);
 }
 
-void G_lon_parts(double lon,     /* lon in degrees to be split into parts */
+void G_lon_parts(double lon, /* lon in degrees to be split into parts */
                  int *d, int *m, /* degrees, minutes */
-                 double *s,      /* seconds */
-                 char *h         /* hemisphere */
+                 double *s, /* seconds */
+                 char *h /* hemisphere */
 )
 {
 #if 0
@@ -152,9 +152,9 @@ void G_lon_parts(double lon,     /* lon in degrees to be split into parts */
     ll_parts(lon, d, m, s);
 }
 
-static void ll_parts(double ll,      /* ll in degrees to be split into parts */
+static void ll_parts(double ll, /* ll in degrees to be split into parts */
                      int *d, int *m, /* degrees, minutes */
-                     double *s       /* seconds */
+                     double *s /* seconds */
 )
 {
     if (ll == 0.0) {

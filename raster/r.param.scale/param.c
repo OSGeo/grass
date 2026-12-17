@@ -32,7 +32,7 @@ DCELL param(int ptype, /* Type of terrain parameter to calculate */
        z = ax^2 + by^2 + cxy + dx + ey +f                         */
 
     double a = C_A * zscale, /* Rescale coefficients if a      */
-        b = C_B * zscale,    /* Z scaling is required.         */
+        b = C_B * zscale, /* Z scaling is required.         */
         c = C_C * zscale, d = C_D * zscale, e = C_E * zscale,
            f = C_F; /* f does not need rescaling as   */
 

@@ -352,8 +352,8 @@ void write_values(struct PointBinning *point_binning,
         }
         break;
 
-    case METHOD_STDDEV:    /*  sqrt(variance)        */
-    case METHOD_VARIANCE:  /*  (sumsq - sum*sum/n)/n */
+    case METHOD_STDDEV: /*  sqrt(variance)        */
+    case METHOD_VARIANCE: /*  (sumsq - sum*sum/n)/n */
     case METHOD_COEFF_VAR: /*  100 * stdev / mean    */
         write_variance(raster_row, point_binning->n_array,
                        point_binning->mean_array, point_binning->m2_array, row,

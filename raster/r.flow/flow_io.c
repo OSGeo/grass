@@ -33,8 +33,8 @@
 #include "r.flow.h"
 #include "mem.h"
 
-#define OLD  0 /* magic        */
-#define NEW  1 /*              */
+#define OLD 0 /* magic        */
+#define NEW 1 /*              */
 #define TEMP 2 /*      numbers */
 
 /****************************** Annoyances ******************************/

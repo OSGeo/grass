@@ -40,7 +40,7 @@
 /*#define DEBUG */
 
 #define YES 1
-#define NO  0
+#define NO 0
 
 int pie(struct stat_list *dist_stats, /* list of distribution statistics */
         struct Colors *colors)
@@ -49,10 +49,10 @@ int pie(struct stat_list *dist_stats, /* list of distribution statistics */
     double arc, arc_counter;
     int draw = YES;
     long int bar_height; /* height, in pixels, of a histogram bar */
-    long int bar_color;  /* color/category number of a histogram bar */
-    long int max_tics;   /* maximum tics allowed on an axis */
-    long int xoffset;    /* offset for x-axis */
-    long int yoffset;    /* offset for y-axis */
+    long int bar_color; /* color/category number of a histogram bar */
+    long int max_tics; /* maximum tics allowed on an axis */
+    long int xoffset; /* offset for x-axis */
+    long int yoffset; /* offset for y-axis */
     int text_height;
     int text_width;
     long int i, j;

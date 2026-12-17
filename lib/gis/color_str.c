@@ -18,21 +18,21 @@
 
 /* The order in this table is important! It will be indexed by color number */
 static const struct color_rgb standard_colors_rgb[] = {
-    {0, 0, 0},       /* This is a dummy value to make lookup easier */
-    {0, 0, 0},       /* BLACK   */
-    {255, 0, 0},     /* RED     */
-    {0, 255, 0},     /* GREEN   */
-    {0, 0, 255},     /* BLUE    */
-    {255, 255, 0},   /* YELLOW  */
-    {0, 255, 255},   /* CYAN    */
-    {255, 0, 255},   /* MAGENTA */
+    {0, 0, 0}, /* This is a dummy value to make lookup easier */
+    {0, 0, 0}, /* BLACK   */
+    {255, 0, 0}, /* RED     */
+    {0, 255, 0}, /* GREEN   */
+    {0, 0, 255}, /* BLUE    */
+    {255, 255, 0}, /* YELLOW  */
+    {0, 255, 255}, /* CYAN    */
+    {255, 0, 255}, /* MAGENTA */
     {255, 255, 255}, /* WHITE   */
     {128, 128, 128}, /* GRAY    */
-    {255, 128, 0},   /* ORANGE  */
+    {255, 128, 0}, /* ORANGE  */
     {100, 128, 255}, /* AQUA    */
-    {0, 128, 255},   /* INDIGO  */
-    {128, 0, 255},   /* VIOLET  */
-    {180, 77, 25}    /* BROWN   */
+    {0, 128, 255}, /* INDIGO  */
+    {128, 0, 255}, /* VIOLET  */
+    {180, 77, 25} /* BROWN   */
 };
 
 /* The order in this table has no meaning. */

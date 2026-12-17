@@ -1,8 +1,8 @@
 #include <grass/gprojects.h>
 
 #define DIRN_BOTH 0
-#define DIRN_LAT  1
-#define DIRN_LON  2
+#define DIRN_LAT 1
+#define DIRN_LON 2
 
 /* plot.c */
 int plot_grid(double, double, double, int, int, int, int, int, int, double,
@@ -19,10 +19,10 @@ float get_heading(double, double);
 /* plotborder.c */
 int plot_border(double, double, double, int);
 
-#define MARK_GRID     0
-#define MARK_CROSS    1
+#define MARK_GRID 0
+#define MARK_CROSS 1
 #define MARK_FIDUCIAL 2
-#define MARK_DOT      3
+#define MARK_DOT 3
 
 /* fiducial.c */
 void plot_cross(double, double, int, double);

@@ -16,8 +16,8 @@ int vect_to_rast(const char *vector_map, const char *raster_map,
     struct line_pnts *Points;
     int i, j, field;
     struct cat_list *cat_list = NULL;
-    int fd;                            /* for raster map */
-    int nareas, nlines;                /* number of converted features */
+    int fd; /* for raster map */
+    int nareas, nlines; /* number of converted features */
     int /* nareas_all, */ nplines_all; /* number of all areas, points/lines */
     int stat;
     int format;

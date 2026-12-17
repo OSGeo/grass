@@ -2,56 +2,56 @@
 
 /* location of graph origin in terms of % of screen */
 
-#define ORIGIN_X    0.10
-#define ORIGIN_Y    0.20
+#define ORIGIN_X 0.10
+#define ORIGIN_Y 0.20
 
 /* y-coordinate of end of y-axis */
 
-#define YAXIS_END   0.86
+#define YAXIS_END 0.86
 
 /* x-coordinate of end of x-axis */
 
-#define XAXIS_END   0.90
+#define XAXIS_END 0.90
 
 /* minimum distance between numbered tic-marks on x-axis */
 
-#define XTIC_DIST   20
+#define XTIC_DIST 20
 
 /* minimum distance between numbered tic-marks on y-axis */
 
-#define YTIC_DIST   20
+#define YTIC_DIST 20
 
 /* sizes of tic-marks */
 
-#define BIG_TIC     0.025
-#define SMALL_TIC   0.015
+#define BIG_TIC 0.025
+#define SMALL_TIC 0.015
 
 /* y-coordinate of the x axis label */
 
-#define LABEL_1     0.07
+#define LABEL_1 0.07
 
 /* x-coordinate of the y axis label */
 
-#define LABEL_2     0.02
+#define LABEL_2 0.02
 
 /* y-coordinate of x-axis tic-mark numbers */
 
-#define XNUMS_Y     0.14
+#define XNUMS_Y 0.14
 
 /* x-coordinate of y-axis tic-mark numbers */
 
-#define YNUMS_X     0.05
+#define YNUMS_X 0.05
 
 /* text width and height */
 
 #define TEXT_HEIGHT 0.04
-#define TEXT_WIDTH  TEXT_HEIGHT * 0.5
+#define TEXT_WIDTH TEXT_HEIGHT * 0.5
 
 /* structures for determining tic-mark numbering scheme */
 struct units {
     char *name; /* name of unit (text) */
-    int unit;   /* tic-mark interval */
-    int every;  /* tic_mark number interval */
+    int unit; /* tic-mark interval */
+    int every; /* tic_mark number interval */
 };
 
 struct units tics[] = {{"", 1, 2},

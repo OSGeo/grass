@@ -40,17 +40,17 @@
  */
 int IL_interp_segments_2d(
     struct interp_params *params,
-    struct tree_info *info,         /*!< info for the quad tree */
-    struct multtree *tree,          /*!< current leaf of the quad tree */
-    struct BM *bitmask,             /*!< bitmask */
-    double zmin, double zmax,       /*!< min and max input z-values */
+    struct tree_info *info, /*!< info for the quad tree */
+    struct multtree *tree, /*!< current leaf of the quad tree */
+    struct BM *bitmask, /*!< bitmask */
+    double zmin, double zmax, /*!< min and max input z-values */
     double *zminac, double *zmaxac, /*!< min and max interp. z-values */
-    double *gmin, double *gmax,     /*!< min and max inperp. slope val. */
-    double *c1min, double *c1max,   /*!< min and max interp. curv. val. */
-    double *c2min, double *c2max,   /*!< min and max interp. curv. val. */
-    double *ertot,                  /*!< total interplating func. error */
-    int totsegm,                    /*!< total number of segments */
-    off_t offset1,                  /*!< offset for temp file writing */
+    double *gmin, double *gmax, /*!< min and max inperp. slope val. */
+    double *c1min, double *c1max, /*!< min and max interp. curv. val. */
+    double *c2min, double *c2max, /*!< min and max interp. curv. val. */
+    double *ertot, /*!< total interplating func. error */
+    int totsegm, /*!< total number of segments */
+    off_t offset1, /*!< offset for temp file writing */
     double dnorm)
 {
     double xmn, xmx, ymn, ymx, distx, disty, distxp, distyp, temp1, temp2;

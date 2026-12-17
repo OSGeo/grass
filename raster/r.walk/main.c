@@ -181,10 +181,10 @@ int main(int argc, char *argv[])
     struct start_pt *head_start_pt = NULL;
     struct start_pt *next_start_pt;
     struct cc {
-        double dtm;      /* elevation model */
-        double cost_in;  /* friction costs */
+        double dtm; /* elevation model */
+        double cost_in; /* friction costs */
         double cost_out; /* cumulative costs */
-        double nearest;  /* nearest start point */
+        double nearest; /* nearest start point */
     } costs;
     FLAG *visited;
 

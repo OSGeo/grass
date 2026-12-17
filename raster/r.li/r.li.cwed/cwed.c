@@ -23,10 +23,10 @@
 #include "cellWeighted.h"
 #include "utility.h"
 
-#define NMAX  512
-#define _ADD  0
+#define NMAX 512
+#define _ADD 0
 #define _PRES 1
-#define _ERR  -1
+#define _ERR -1
 
 rli_func contrastWeightedEdgeDensity;
 int calculate(int fd, struct area_entry *ad, Coppie *cc, long totCoppie,
@@ -89,14 +89,14 @@ int contrastWeightedEdgeDensity(int fd, char **par, struct area_entry *ad,
     int ris = 0;
     char *file;
     char *strFile;
-    char row[NMAX];     /* to read the file */
-    char **bufRighe;    /* contains every valid file row */
-    char separatore;    /* separator to split a string */
+    char row[NMAX]; /* to read the file */
+    char **bufRighe; /* contains every valid file row */
+    char separatore; /* separator to split a string */
     long totCoppie = 0; /* number of cells pair */
-    long totRow = 0;    /* of the file */
-    long tabSize = 10;  /* array length */
-    Coppie *cc = NULL;  /* here store the pair of cell with the weight. these
-                           information are in the file */
+    long totRow = 0; /* of the file */
+    long tabSize = 10; /* array length */
+    Coppie *cc = NULL; /* here store the pair of cell with the weight. these
+                          information are in the file */
 
     /* try to open file */
     file = par[0];
@@ -387,7 +387,7 @@ int calculate(int fd, struct area_entry *ad, Coppie *cc, long totCoppie,
             double ee = 0, dd = 0;
 
             ee = (double)(cc[i]->e); /*totedge */
-            dd = (cc[i]->d);         /*weight */
+            dd = (cc[i]->d); /*weight */
             somma = somma + (ee * dd);
         }
         indice = somma * 10000 / area;

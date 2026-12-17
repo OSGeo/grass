@@ -101,7 +101,7 @@ int main(int argc, char **argv)
     int meters = 0, extended = 0; /* flags */
     int oneoff;
     int nrows;
-    int brows;  /* rows per output band buffer */
+    int brows; /* rows per output band buffer */
     int memory; /* memory cap in MB from the memory= option */
     int nprocs; /* number of OpenMP threads */
     int search_cells;

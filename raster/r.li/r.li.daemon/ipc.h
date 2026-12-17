@@ -16,11 +16,11 @@
  */
 #include <unistd.h>
 
-#define AREA       1
+#define AREA 1
 #define MASKEDAREA 2
-#define DONE       3
-#define ERROR      4
-#define TERM       5
+#define DONE 3
+#define ERROR 4
+#define TERM 5
 
 /**
  * \brief fields of message AREA

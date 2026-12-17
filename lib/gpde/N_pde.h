@@ -19,38 +19,38 @@
 #ifndef _N_PDE_H_
 #define _N_PDE_H_
 
-#define N_NORMAL_LES        0
-#define N_SPARSE_LES        1
+#define N_NORMAL_LES 0
+#define N_SPARSE_LES 1
 /*!
  * Boundary conditions for cells
  */
-#define N_CELL_INACTIVE     0
-#define N_CELL_ACTIVE       1
-#define N_CELL_DIRICHLET    2
+#define N_CELL_INACTIVE 0
+#define N_CELL_ACTIVE 1
+#define N_CELL_DIRICHLET 2
 #define N_CELL_TRANSMISSION 3
 /*!
  * \brief the maximum number of available cell states (eg: boundary condition,
  * inactiven active)
  * */
-#define N_MAX_CELL_STATE    20
+#define N_MAX_CELL_STATE 20
 
-#define N_5_POINT_STAR      0
-#define N_7_POINT_STAR      1
-#define N_9_POINT_STAR      2
-#define N_27_POINT_STAR     3
+#define N_5_POINT_STAR 0
+#define N_7_POINT_STAR 1
+#define N_9_POINT_STAR 2
+#define N_27_POINT_STAR 3
 
-#define N_MAXIMUM_NORM      0
-#define N_EUKLID_NORM       1
+#define N_MAXIMUM_NORM 0
+#define N_EUKLID_NORM 1
 
-#define N_ARRAY_SUM         0 /* summ two arrays */
-#define N_ARRAY_DIF         1 /* calc the difference between two arrays */
-#define N_ARRAY_MUL         2 /* multiply two arrays */
-#define N_ARRAY_DIV                                          \
+#define N_ARRAY_SUM 0 /* summ two arrays */
+#define N_ARRAY_DIF 1 /* calc the difference between two arrays */
+#define N_ARRAY_MUL 2 /* multiply two arrays */
+#define N_ARRAY_DIV \
     3 /* array division, if div with 0 the NULL value is set \
        */
 
-#define N_UPWIND_FULL   0 /*full upwinding stabilization */
-#define N_UPWIND_EXP    1 /*exponential upwinding stabilization */
+#define N_UPWIND_FULL 0 /*full upwinding stabilization */
+#define N_UPWIND_EXP 1 /*exponential upwinding stabilization */
 #define N_UPWIND_WEIGHT 2 /*weighted upwinding stabilization */
 
 /* *************************************************************** */
@@ -67,14 +67,14 @@
  * and the matrix type are stored in this structure.
  * */
 typedef struct {
-    double *x;             /*the value vector */
-    double *b;             /*the right side of Ax = b */
-    double **A;            /*the normal quadratic matrix */
+    double *x; /*the value vector */
+    double *b; /*the right side of Ax = b */
+    double **A; /*the normal quadratic matrix */
     G_math_spvector **Asp; /*the sparse matrix */
-    int rows;              /*number of rows */
-    int cols;              /*number of cols */
-    int quad;              /*is the matrix quadratic (1-quadratic, 0 not) */
-    int type;              /*the type of the les, normal == 0, sparse == 1 */
+    int rows; /*number of rows */
+    int cols; /*number of cols */
+    int quad; /*is the matrix quadratic (1-quadratic, 0 not) */
+    int type; /*the type of the les, normal == 0, sparse == 1 */
 } N_les;
 
 extern N_les *N_alloc_les_param(int cols, int rows, int type, int param);
@@ -99,9 +99,9 @@ extern void N_free_les(N_les *les);
 typedef struct {
     int planimetric; /*If the projection is not planimetric (0), the array
                         calculation is different for each row */
-    double *area;    /* the vector of area values for non-planimetric projection
-                        for each row */
-    int dim;         /* 2 or 3 */
+    double *area; /* the vector of area values for non-planimetric projection
+                     for each row */
+    int dim; /* 2 or 3 */
 
     double dx;
     double dy;
@@ -131,9 +131,9 @@ typedef struct {
     int type; /* which raster type CELL_TYPE, FCELL_TYPE, DCELL_TYPE */
     int rows, cols;
     int rows_intern, cols_intern;
-    int offset;         /*number of cols/rows offset at each boundary */
-    CELL *cell_array;   /*The data is stored in an one dimensional array
-                           internally */
+    int offset; /*number of cols/rows offset at each boundary */
+    CELL *cell_array; /*The data is stored in an one dimensional array
+                         internally */
     FCELL *fcell_array; /*The data is stored in an one dimensional array
                            internally */
     DCELL *dcell_array; /*The data is stored in an one dimensional array
@@ -174,9 +174,9 @@ typedef struct {
     int type; /* which raster type FCELL_TYPE, DCELL_TYPE */
     int rows, cols, depths;
     int rows_intern, cols_intern, depths_intern;
-    int offset;          /*number of cols/rows/depths offset at each boundary */
-    float *fcell_array;  /*The data is stored in an one dimensional array
-                            internally */
+    int offset; /*number of cols/rows/depths offset at each boundary */
+    float *fcell_array; /*The data is stored in an one dimensional array
+                           internally */
     double *dcell_array; /*The data is stored in an one dimensional array
                             internally */
 } N_array_3d;
@@ -387,16 +387,16 @@ int N_les_integrate_dirichlet_3d(N_les *les, N_geom_data *geom,
 /*! \brief Standard options of the gpde library
  * */
 typedef enum {
-    N_OPT_SOLVER_SYMM,     /*! solver for symmetric, positive definite linear
-                              equation systems */
-    N_OPT_SOLVER_UNSYMM,   /*! solver for unsymmetric linear equation systems */
-    N_OPT_MAX_ITERATIONS,  /*! Maximum number of iteration used to solver the
-                              linear equation system */
+    N_OPT_SOLVER_SYMM, /*! solver for symmetric, positive definite linear
+                          equation systems */
+    N_OPT_SOLVER_UNSYMM, /*! solver for unsymmetric linear equation systems */
+    N_OPT_MAX_ITERATIONS, /*! Maximum number of iteration used to solver the
+                             linear equation system */
     N_OPT_ITERATION_ERROR, /*! Error break criteria for the iterative solver
                               (jacobi, sor, cg or bicgstab) */
     N_OPT_SOR_VALUE, /*! The relaxation parameter used by the jacobi and sor
                         solver for speedup or stabilizing */
-    N_OPT_CALC_TIME  /*! The calculation time in seconds */
+    N_OPT_CALC_TIME /*! The calculation time in seconds */
 } N_STD_OPT;
 
 extern struct Option *N_define_standard_option(int opt);

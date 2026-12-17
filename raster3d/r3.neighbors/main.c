@@ -25,17 +25,17 @@
 #include <grass/raster.h>
 #include <grass/glocale.h>
 
-int nx, ny, nz;             /* Number of cells in x, y and z direction */
+int nx, ny, nz; /* Number of cells in x, y and z direction */
 int x_dist, y_dist, z_dist; /* Distance of cells from the center
                                to the edge of the moving window */
 int x_size, y_size, z_size; /* The size of the moving window in x,
                                y and z direction */
-int size;                   /* The maximum size of the value buffer */
+int size; /* The maximum size of the value buffer */
 
 struct menu {
     stat_func *method; /* routine to compute new value */
-    char *name;        /* method name */
-    char *text;        /* menu display - full description */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 } menu[] = {
     {c_ave, "average", "average value"},
     {c_median, "median", "median value"},

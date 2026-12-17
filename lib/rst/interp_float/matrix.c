@@ -33,8 +33,8 @@
 
 int IL_matrix_create(struct interp_params *params,
                      struct triple *points, /* points for interpolation */
-                     int n_points,          /* number of points */
-                     double **matrix,       /* matrix */
+                     int n_points, /* number of points */
+                     double **matrix, /* matrix */
                      int *indx)
 {
     static double *A = NULL;
@@ -65,8 +65,8 @@ int IL_matrix_create(struct interp_params *params,
  */
 int IL_matrix_create_alloc(struct interp_params *params,
                            struct triple *points, /* points for interpolation */
-                           int n_points,          /* number of points */
-                           double **matrix,       /* matrix */
+                           int n_points, /* number of points */
+                           double **matrix, /* matrix */
                            int *indx, double *A
                            /* temporary matrix unique for all threads */)
 {
@@ -108,7 +108,7 @@ int IL_matrix_create_alloc(struct interp_params *params,
         k1 = k * n1 + 1;
         k2 = k + 1;
         i1 = k1 + k;
-        if (params->rsm < 0.) {        /*indicates variable smoothing */
+        if (params->rsm < 0.) { /*indicates variable smoothing */
             A[i1] = -points[k - 1].sm; /* added by Mitasova nov. 96 */
             /* G_debug(5, "sm[%d]=%f, a=%f", k, points[k-1].sm, A[i1]); */
         }

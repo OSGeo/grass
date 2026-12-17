@@ -7,10 +7,10 @@
 #include "local_proto.h"
 #include "distance.h"
 
-#define LEFT   0
-#define RIGHT  1
-#define LOWER  0
-#define UPPER  1
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
 #define CENTER 2
 
 static char *nice_number(double);

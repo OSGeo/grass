@@ -58,16 +58,16 @@ typedef struct {
         *route_stops; /*list of stops on each route in order (time increases) */
     int **route_times; /*stop arrival times on overy route. Stops are given in
                           the same order as above */
-    int stops;         /*number of stops */
-    int *stop_length;  /*Number of routes stopping at each stop */
+    int stops; /*number of stops */
+    int *stop_length; /*Number of routes stopping at each stop */
     int **stop_routes; /*List of routes for each stop. Routes are in increasing
                           order */
-    int **stop_times;  /*arrival times of routes for each stop. Routes are given
-                          in the same order as above */
-    int *walk_length;  /*number of stops with "walking connection" for each stop
-                        */
-    int **walk_stops;  /*list of stops within walking distance for each stop */
-    int **walk_times;  /*walking times between stops as given above */
+    int **stop_times; /*arrival times of routes for each stop. Routes are given
+                         in the same order as above */
+    int *walk_length; /*number of stops with "walking connection" for each stop
+                       */
+    int **walk_stops; /*list of stops within walking distance for each stop */
+    int **walk_times; /*walking times between stops as given above */
 } neta_timetable;
 
 typedef struct {

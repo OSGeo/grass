@@ -48,10 +48,10 @@
 typedef struct statusnode_ {
     dimensionType row, col; /*position of the cell */
 
-    /* float elev; */   /*elevation of cell */
-    double dist2vp;     /*distance to the viewpoint */
+    /* float elev; */ /*elevation of cell */
+    double dist2vp; /*distance to the viewpoint */
     double gradient[3]; /*ENTER, CENTER, EXIT gradients of the Line of Sight */
-    double angle[3];    /*ENTER, CENTER, EXIT angles of the Line of Sight */
+    double angle[3]; /*ENTER, CENTER, EXIT angles of the Line of Sight */
     /* double gradient_offset; */ /*gradient of the Line of Sight with local
                                      elevation offset */
 } StatusNode;

@@ -53,13 +53,13 @@
 #include "rowcol.h"
 #include "math.h"
 
-#define DONT_INTERSECT   0
-#define DO_INTERSECT     1
-#define COLLINEAR        2
+#define DONT_INTERSECT 0
+#define DO_INTERSECT 1
+#define COLLINEAR 2
 
-#define LERP(a, l, h)    ((l) + (((h) - (l)) * (a)))
-#define EQUAL(a, b)      (fabs((a) - (b)) < EPSILON)
-#define ISNODE(p, res)   (fmod((double)p, (double)res) < EPSILON)
+#define LERP(a, l, h) ((l) + (((h) - (l)) * (a)))
+#define EQUAL(a, b) (fabs((a) - (b)) < EPSILON)
+#define ISNODE(p, res) (fmod((double)p, (double)res) < EPSILON)
 
 #define SAME_SIGNS(a, b) ((a >= 0 && b >= 0) || (a < 0 && b < 0))
 
@@ -1206,8 +1206,8 @@ int get_diag_intersects(geosurf *gs, float *bgn, float *end,
 int segs_intersect(float x1, float y1, float x2, float y2, float x3, float y3,
                    float x4, float y4, float *x, float *y)
 {
-    float a1, a2, b1, b2, c1, c2;   /* Coefficients of line eqns. */
-    float r1, r2, r3, r4;           /* 'Sign' values */
+    float a1, a2, b1, b2, c1, c2; /* Coefficients of line eqns. */
+    float r1, r2, r3, r4; /* 'Sign' values */
     float denom, /* offset, */ num; /* Intermediate values */
 
     /* Compute a1, b1, c1, where line joining points 1 and 2

@@ -274,7 +274,7 @@ int read_line_nat(struct Map_info *Map, struct line_pnts *p,
     if (rhead & 0x02) /* categories exists */
         do_cats =
             1; /* do not return here let file offset moves forward to next */
-    else       /* line */
+    else /* line */
         do_cats = 0;
 
     rhead >>= 2;

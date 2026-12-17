@@ -14,8 +14,8 @@
 #ifndef _N_TEST_GPDE_H_
 #define _N_TEST_PDE_H_
 
-#define TEST_N_NUM_ROWS   10
-#define TEST_N_NUM_COLS   10
+#define TEST_N_NUM_ROWS 10
+#define TEST_N_NUM_COLS 10
 #define TEST_N_NUM_DEPTHS 10
 
 /* Array test functions */

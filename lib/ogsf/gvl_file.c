@@ -21,17 +21,17 @@
 #include <grass/raster3d.h>
 #include <grass/glocale.h>
 
-#define LUCKY        33
+#define LUCKY 33
 
-#define MODE_DIRECT  0
-#define MODE_SLICE   1
-#define MODE_FULL    2
+#define MODE_DIRECT 0
+#define MODE_SLICE 1
+#define MODE_FULL 2
 #define MODE_PRELOAD 3
 
 #define MODE_DEFAULT 0
 
 #define STATUS_READY 0
-#define STATUS_BUSY  1
+#define STATUS_BUSY 1
 
 /*!
    \brief structure for slice mode reading from volume file

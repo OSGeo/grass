@@ -25,33 +25,33 @@ enum OutputFormat { PLAIN, CSV, JSON };
 struct EdgeList /* keep track of edge cells */
 {
     struct CatEdgeList {
-        CELL cat;       /* category number */
+        CELL cat; /* category number */
         int *row, *col; /* arrays of pixels indexes */
-        int ncells;     /* count of edges cells with this cat */
-        int nalloc;     /* length of allocation for row,col */
-    } *catlist;         /* array of cat:edgelists */
-    int ncats;          /* number of cats */
-    int nalloc;         /* length of allocation for catlist */
-    int count;          /* total number of edge cells */
+        int ncells; /* count of edges cells with this cat */
+        int nalloc; /* length of allocation for row,col */
+    } *catlist; /* array of cat:edgelists */
+    int ncats; /* number of cats */
+    int nalloc; /* length of allocation for catlist */
+    int count; /* total number of edge cells */
 };
 
 struct Map {
-    const char *name;         /* raster map name */
-    const char *mapset;       /* raster map mapset */
-    const char *fullname;     /* raster map fully qualified name */
+    const char *name; /* raster map name */
+    const char *mapset; /* raster map mapset */
+    const char *fullname; /* raster map fully qualified name */
     struct Categories labels; /* category labels */
-    struct EdgeList edges;    /* edge cells */
+    struct EdgeList edges; /* edge cells */
 };
 
 struct Parms {
     struct Map map1, map2; /* two raster maps to analyze */
-    int labels;            /* boolean: report includes cat labels */
-    char *fs;              /* report field separator     */
-    int overlap;           /* checking for overlapping, than distance is 0 */
-    int null;              /* report null objects as * */
-    int sort;              /* 0: sort by cat1,cat2 (default)
-                              1: sort by distance in ascending order
-                              2: sort by distance in descending order */
+    int labels; /* boolean: report includes cat labels */
+    char *fs; /* report field separator     */
+    int overlap; /* checking for overlapping, than distance is 0 */
+    int null; /* report null objects as * */
+    int sort; /* 0: sort by cat1,cat2 (default)
+                 1: sort by distance in ascending order
+                 2: sort by distance in descending order */
     enum OutputFormat
         format; /* output format for results: PLAIN, CSV, or JSON */
 };

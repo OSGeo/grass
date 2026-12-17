@@ -35,12 +35,12 @@ paramType param; /*Parameters */
 /*- prototypes --------------------------------------------------------------*/
 void fatal_error(void *map, int *fd, int depths,
                  char *errorMsg); /*Simple Error message */
-void set_params(void);            /*Fill the paramType structure */
+void set_params(void); /*Fill the paramType structure */
 void g3d_to_raster(void *map, RASTER3D_Region region, int *fd, int output_type,
                    int use_coeffs, double coeff_a,
-                   double coeff_b);                  /*Write the raster */
+                   double coeff_b); /*Write the raster */
 int open_output_map(const char *name, int res_type); /*opens the outputmap */
-void close_output_map(int fd);                       /*close the map */
+void close_output_map(int fd); /*close the map */
 
 /* get the output type */
 static int raster_type_option_string_enum(const char *type)
@@ -145,7 +145,7 @@ void g3d_to_raster(void *map, RASTER3D_Region region, int *fd, int output_type,
     int x, y, z;
     int rows, cols, depths, typeIntern, pos = 0;
     void *cell = NULL; /* point to row buffer */
-    void *ptr = NULL;  /* pointer to single cell */
+    void *ptr = NULL; /* pointer to single cell */
     size_t cell_size = 0;
 
     rows = region.rows;

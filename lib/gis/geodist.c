@@ -155,7 +155,7 @@ double G_geodesic_distance_lon_to_lon(double lon1, double lon2)
 
     cd = 1 - 2 * q; /* ill-conditioned subtraction for small q */
     /* mod starts here */
-    sd = 2 * sqrt(q - q * q);  /* sd^2 = 1 - cd^2 */
+    sd = 2 * sqrt(q - q * q); /* sd^2 = 1 - cd^2 */
     if (q != 0.0 && cd == 1.0) /* test for small q */
         t = 1.0;
     else if (sd == 0.0)

@@ -12,7 +12,7 @@ int bar(double cx, double cy, int size, double scale, double *val, int ncols,
     int i;
     double max;
     double x0, y0, x1, y1, dx, dy;
-    double bw;    /* bar width */
+    double bw; /* bar width */
     double pixel; /* pixel size */
     struct line_pnts *Points, *max_Points;
 

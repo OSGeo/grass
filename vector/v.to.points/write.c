@@ -140,7 +140,7 @@ static void write_line_forward(struct Map_info *Out, struct line_pnts *LPoints,
 
         len = Vect_line_length(LPoints);
         n = len / dmax + 1; /* number of segments */
-        dlen = len / n;     /* length of segment */
+        dlen = len / n; /* length of segment */
 
         G_debug(3, "n = %d len = %f dlen = %f", n, len, dlen);
 
@@ -231,7 +231,7 @@ static void write_line_backward(struct Map_info *Out, struct line_pnts *LPoints,
 
         len = Vect_line_length(LPoints);
         n = len / dmax + 1; /* number of segments */
-        dlen = len / n;     /* length of segment */
+        dlen = len / n; /* length of segment */
 
         G_debug(3, "n = %d len = %f dlen = %f", n, len, dlen);
 

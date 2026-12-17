@@ -63,10 +63,10 @@
 #ifdef strcpy
 #undef strcpy
 #endif
-#define strcpy            USE_MEMCPY_INSTEAD_OF_STRCPY
+#define strcpy USE_MEMCPY_INSTEAD_OF_STRCPY
 
 #define STARTING_CAPACITY 16
-#define MAX_NESTING       2048
+#define MAX_NESTING 2048
 
 #ifndef PARSON_DEFAULT_FLOAT_FORMAT
 #define PARSON_DEFAULT_FLOAT_FORMAT \
@@ -74,7 +74,7 @@
 #endif
 
 #ifndef PARSON_NUM_BUF_SIZE
-#define PARSON_NUM_BUF_SIZE                                                 \
+#define PARSON_NUM_BUF_SIZE \
     64 /* double printed with "%1.17g" shouldn't be longer than 25 bytes so \
           let's be paranoid and use 64 */
 #endif
@@ -84,10 +84,10 @@
 #endif
 
 #define SIZEOF_TOKEN(a) (sizeof(a) - 1)
-#define SKIP_CHAR(str)  ((*str)++)
-#define SKIP_WHITESPACES(str)                 \
+#define SKIP_CHAR(str) ((*str)++)
+#define SKIP_WHITESPACES(str) \
     while (isspace((unsigned char)(**str))) { \
-        SKIP_CHAR(str);                       \
+        SKIP_CHAR(str); \
     }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -117,7 +117,7 @@ static JSON_Number_Serialization_Function parson_number_serialization_function =
 
 typedef int parson_bool_t;
 
-#define PARSON_TRUE  1
+#define PARSON_TRUE 1
 #define PARSON_FALSE 0
 
 typedef struct json_string {
@@ -904,13 +904,13 @@ static JSON_Status parse_utf16(const char **unprocessed, char **processed)
     }
     else if (cp < 0x800) {
         processed_ptr[0] = ((cp >> 6) & 0x1F) | 0xC0; /* 110xxxxx */
-        processed_ptr[1] = ((cp) & 0x3F) | 0x80;      /* 10xxxxxx */
+        processed_ptr[1] = ((cp) & 0x3F) | 0x80; /* 10xxxxxx */
         processed_ptr += 1;
     }
     else if (cp < 0xD800 || cp > 0xDFFF) {
         processed_ptr[0] = ((cp >> 12) & 0x0F) | 0xE0; /* 1110xxxx */
-        processed_ptr[1] = ((cp >> 6) & 0x3F) | 0x80;  /* 10xxxxxx */
-        processed_ptr[2] = ((cp) & 0x3F) | 0x80;       /* 10xxxxxx */
+        processed_ptr[1] = ((cp >> 6) & 0x3F) | 0x80; /* 10xxxxxx */
+        processed_ptr[2] = ((cp) & 0x3F) | 0x80; /* 10xxxxxx */
         processed_ptr += 2;
     }
     else if (cp >= 0xD800 &&
@@ -930,8 +930,8 @@ static JSON_Status parse_utf16(const char **unprocessed, char **processed)
              0x010000;
         processed_ptr[0] = (((cp >> 18) & 0x07) | 0xF0); /* 11110xxx */
         processed_ptr[1] = (((cp >> 12) & 0x3F) | 0x80); /* 10xxxxxx */
-        processed_ptr[2] = (((cp >> 6) & 0x3F) | 0x80);  /* 10xxxxxx */
-        processed_ptr[3] = (((cp) & 0x3F) | 0x80);       /* 10xxxxxx */
+        processed_ptr[2] = (((cp >> 6) & 0x3F) | 0x80); /* 10xxxxxx */
+        processed_ptr[3] = (((cp) & 0x3F) | 0x80); /* 10xxxxxx */
         processed_ptr += 3;
     }
     else { /* trail surrogate before lead surrogate */
@@ -1260,23 +1260,23 @@ static JSON_Value *parse_null_value(const char **string)
    state and should eventually be tidied up into a function (same goes for
    APPEND_INDENT)
  */
-#define APPEND_STRING(str)               \
-    do {                                 \
-        written = SIZEOF_TOKEN((str));   \
-        if (buf != NULL) {               \
+#define APPEND_STRING(str) \
+    do { \
+        written = SIZEOF_TOKEN((str)); \
+        if (buf != NULL) { \
             memcpy(buf, (str), written); \
-            buf[written] = '\0';         \
-            buf += written;              \
-        }                                \
-        written_total += written;        \
+            buf[written] = '\0'; \
+            buf += written; \
+        } \
+        written_total += written; \
     } while (0)
 
-#define APPEND_INDENT(level)                              \
-    do {                                                  \
-        int level_i = 0;                                  \
+#define APPEND_INDENT(level) \
+    do { \
+        int level_i = 0; \
         for (level_i = 0; level_i < (level); level_i++) { \
-            APPEND_STRING(PARSON_INDENT_STR);             \
-        }                                                 \
+            APPEND_STRING(PARSON_INDENT_STR); \
+        } \
     } while (0)
 
 static int json_serialize_to_buffer_r(const JSON_Value *value, char *buf,

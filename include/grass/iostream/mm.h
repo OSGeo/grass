@@ -47,7 +47,7 @@
 #define MM_REGISTER_VERSION 2
 
 // The default amount of memory we will allow to be allocated (40MB).
-#define MM_DEFAULT_MM_SIZE  (40 << 20)
+#define MM_DEFAULT_MM_SIZE (40 << 20)
 
 // MM accounting modes
 typedef enum {

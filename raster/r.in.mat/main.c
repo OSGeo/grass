@@ -52,9 +52,9 @@ int main(int argc, char *argv[])
 
     int machine_endianness,
         file_endianness /*, endian_mismatch */; /* 0=little, 1=big */
-    int data_format;  /* 0=double  1=float  2=32bit signed int  5=8bit unsigned
-                         int (ie text) */
-    int data_type;    /* 0=numbers  1=text */
+    int data_format; /* 0=double  1=float  2=32bit signed int  5=8bit unsigned
+                        int (ie text) */
+    int data_type; /* 0=numbers  1=text */
     int format_block; /* combo of endianness, 0, data_format, and type */
     int realflag = 0; /* 0=only real values used */
 
@@ -64,10 +64,10 @@ int main(int argc, char *argv[])
     int name_len;
     int mrows, ncols; /* text/data/map array dimensions */
 
-    int *pval_i;    /* for misc use */
-    float *pval_f;  /* for misc use */
+    int *pval_i; /* for misc use */
+    float *pval_f; /* for misc use */
     double *pval_d; /* for misc use */
-    char c;         /* for misc use */
+    char c; /* for misc use */
 
     char map_name[65], map_title[1024]; /* 65 = 64 + null-terminator */
     double map_name_d[1024]; /* I'm not sure why you'd save char strings as

@@ -12,9 +12,9 @@
 #include <grass/gis.h>
 #include <grass/raster.h>
 
-#define LIMIT(x)      \
-    if (x < 0)        \
-        x = 0;        \
+#define LIMIT(x) \
+    if (x < 0) \
+        x = 0; \
     else if (x > 255) \
         x = 255;
 
@@ -347,7 +347,7 @@ static void add_color_rule(const void *pt1, int r1, int g1, int b1,
         /* prune the rules:
          * remove all rules that are contained by this rule
          */
-        min = rule->low.value;  /* mod 4.1 */
+        min = rule->low.value; /* mod 4.1 */
         max = rule->high.value; /* mod 4.1 */
         cp->n_rules++;
         for (rule = rule->next; rule; rule = next) {

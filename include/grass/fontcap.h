@@ -16,8 +16,8 @@ struct GFONT_CAP {
     char *encoding; /**< Encoding to be used with this font face. */
 };
 
-#define GFONT_STROKE   0
+#define GFONT_STROKE 0
 #define GFONT_FREETYPE 1
-#define GFONT_DRIVER   2
+#define GFONT_DRIVER 2
 
 #endif

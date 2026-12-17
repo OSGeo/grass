@@ -171,15 +171,15 @@ int main(int argc, char **argv)
 
     struct in_file {
         int num_pnts; /* number of lines in file  */
-        int color;    /* color to use for y lines */
+        int color; /* color to use for y lines */
         int r, g, b;
         double width;
-        float max;            /* maximum value in file    */
-        float min;            /* minimum value in file    */
-        float value;          /* current value read in    */
-        char name[1024];      /* name of file      */
+        float max; /* maximum value in file    */
+        float min; /* minimum value in file    */
+        float value; /* current value read in    */
+        char name[1024]; /* name of file      */
         char full_name[1024]; /* path/name of file    */
-        FILE *fp;             /* pointer to file        */
+        FILE *fp; /* pointer to file        */
     };
 
     struct in_file in[12] = {0};
@@ -467,7 +467,7 @@ int main(int argc, char **argv)
     SYMBOL *point_symbol = NULL;
     double symbol_size;
     double symbol_rotation = 0; /* not supported here */
-    int symbol_tolerance = 0;   /* not supported by S_stroke */
+    int symbol_tolerance = 0; /* not supported by S_stroke */
     double symbol_line_width;
 
     if (point_size_opt->answer)

@@ -47,10 +47,10 @@
 /* DEFINE GLOB VAR              */
 
 /********************************/
-#define DIFFC    "0.8"
-#define NITER    "10"
-#define ITEROUT  "2"
-#define DENSITY  "200"
+#define DIFFC "0.8"
+#define NITER "10"
+#define ITEROUT "2"
+#define DENSITY "200"
 #define MANINVAL "0.1"
 
 /********************************/
