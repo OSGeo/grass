@@ -8,6 +8,7 @@ from grass.gunittest.case import TestCase
 from grass.gunittest.main import test
 from grass.gunittest.utils import xfail_windows
 from numpy.random import default_rng
+from grass.pygrass.gis.region import Region
 from grass.pygrass.raster import raster2numpy, numpy2raster, RasterRow
 
 
@@ -54,6 +55,23 @@ class NumpyTestCase(TestCase):
         rng = default_rng()
         numpy2raster(rng.random([40, 60]), "FCELL", self.name, True)
         self.assertTrue(check_raster(self.name))
+
+    @xfail_windows
+    def test_write_with_raster_region(self):
+        """Check that a region set only for the raster library is respected"""
+        output = self.name + "_region"
+        original = Region()
+        region = Region()
+        region.south += 10
+        region.set_raster_region()
+        try:
+            array = raster2numpy(self.name)
+            self.assertEqual(array.shape, (30, 60))
+            numpy2raster(array, "FCELL", output, True)
+            self.assertTrue((raster2numpy(output) == array).all())
+        finally:
+            original.set_raster_region()
+            self.runModule("g.remove", flags="f", type="raster", name=output)
 
 
 if __name__ == "__main__":

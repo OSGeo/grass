@@ -691,10 +691,11 @@ def numpy2raster(array, mtype, rastname, overwrite=False):
     :param str rastname: the name of output map
     :param bool overwrite: True to overwrite existing map
     """
-    reg = Region()
-    if (reg.rows, reg.cols) != array.shape:
+    # The region used for writing, which may differ from the one in the mapset.
+    region_shape = (libraster.Rast_window_rows(), libraster.Rast_window_cols())
+    if region_shape != array.shape:
         msg = "Region and array are different: %r != %r"
-        raise TypeError(msg % ((reg.rows, reg.cols), array.shape))
+        raise TypeError(msg % (region_shape, array.shape))
     with RasterRow(rastname, mode="w", mtype=mtype, overwrite=overwrite) as new:
         newrow = Buffer((array.shape[1],), mtype=mtype)
         for row in array:
