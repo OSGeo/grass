@@ -85,6 +85,46 @@ of cores. When each run uses all cores, the runs compete for them.
 Depending on the tool and the machine, this costs little or makes the
 batch take longer than running the tools one after another.
 
+Tools that write attribute data of vector maps, such as *v.to.db* or
+*v.what.rast*, write to the [SQLite database](grass-sqlite.md) of the
+mapset by default, and SQLite lets only one process write to a database
+at a time. When several processes write to one database at the same
+time, updates can be lost with only a warning. Run such tools in
+parallel in separate mapsets, one per process, or give each vector map
+its own database before creating the maps:
+
+<!-- markdownlint-disable MD046 -->
+=== "Command line"
+
+    ```sh
+    db.connect driver=sqlite database='$GISDBASE/$LOCATION_NAME/$MAPSET/vector/$MAP/sqlite.db'
+    ```
+
+=== "Python (grass.tools)"
+
+    ```python
+    tools = Tools()
+    tools.db_connect(
+        driver="sqlite",
+        database="$GISDBASE/$LOCATION_NAME/$MAPSET/vector/$MAP/sqlite.db",
+    )
+    ```
+
+=== "Python (grass.script)"
+
+    ```python
+    gs.run_command(
+        "db.connect",
+        driver="sqlite",
+        database="$GISDBASE/$LOCATION_NAME/$MAPSET/vector/$MAP/sqlite.db",
+    )
+    ```
+<!-- markdownlint-enable MD046 -->
+
+Then tools that write to different maps can run in parallel in one
+mapset. Maps created before this change keep using the database of the
+mapset.
+
 Some cluster jobs and launchers set `OMP_PROC_BIND` and `OMP_PLACES`.
 Tools that run several processes at once, such as the temporal tools,
 need these variables unset when the processes they start use OpenMP.
