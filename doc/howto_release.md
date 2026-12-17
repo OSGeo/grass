@@ -467,7 +467,7 @@ echo "https://grass.osgeo.org/grass$MAJOR$MINOR/source/"
 For final releases, open a PR for
 [the grass package in OSGeo4W](https://github.com/jef-n/OSGeo4W/tree/master/src/grass/osgeo4w)
 with the new version in `package.sh`. If there is a `patch` file, remove
-the changes which are already in the release, otherwise the package does not build.
+the changes which are already in the release.
 
 ## Update binary and addon builders
 
@@ -486,15 +486,10 @@ distributed):
 
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
-   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
-   also put it in the `grass-version` list, which is for GRASS from conda-forge.
+   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
-   Avoid merging other changes of workflow files until the build is finished,
-   because publishing can then fail. If it does, start the workflow again.
-   The addons for the conda package are built by the first nightly or manually
-   started build after the release is on conda-forge.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
