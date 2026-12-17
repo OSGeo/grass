@@ -1,12 +1,14 @@
 import contextlib
 import os
 import multiprocessing as mltp
+import stat
 import subprocess as sub
 import shutil as sht
 from functools import partial
 from math import ceil
 from pathlib import Path
 from uuid import uuid4
+from weakref import finalize
 
 from grass.script.setup import write_gisrc
 from grass.script import Popen, append_node_pid, legalize_vector_name, resolve_nprocs
@@ -74,6 +76,30 @@ def _create_mapset_dir(path, marker):
     if marker:
         (path / marker).touch(exist_ok=False)
     return True
+
+
+def _release_markers(owner_pid, tile_markers, move_markers):
+    """Release retained markers only in the process which owns the instance."""
+    if os.getpid() != owner_pid:
+        return
+    for marker in tile_markers | move_markers:
+        with contextlib.suppress(OSError):
+            _release_marker(marker)
+
+
+def _release_marker(marker):
+    """Unlink only a regular marker file, leaving its mapset intact."""
+    if hasattr(os, "O_NOFOLLOW") and os.unlink in os.supports_dir_fd:
+        # Pin the mapset so replacing it with a symlink cannot redirect unlink.
+        fd = os.open(marker.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            info = os.stat(marker.name, dir_fd=fd, follow_symlinks=False)
+            if stat.S_ISREG(info.st_mode):
+                os.unlink(marker.name, dir_fd=fd)
+        finally:
+            os.close(fd)
+    elif not marker.parent.is_symlink() and stat.S_ISREG(marker.lstat().st_mode):
+        marker.unlink()
 
 
 def _remove_owned_mapset(path, marker):
@@ -522,12 +548,24 @@ class GridModule:
             self.patch_backend = patch_backend
         self.gisrc_src = os.environ["GISRC"]
         self.n_mset, self.gisrc_dst = None, None
-        self._tile_paths = set()
+        self._tile_markers = set()
+        self._move_markers = set()
+        self._owner_pid = os.getpid()
+        finalize(
+            self,
+            _release_markers,
+            self._owner_pid,
+            self._tile_markers,
+            self._move_markers,
+        )
         self._tile_marker = None
         self.estimate_tile_size()
         if self.move:
-            self._move_marker = f".grid_{uuid4().hex}"
-            self.n_mset = copy_mapset(self.mset, self.move, marker=self._move_marker)
+            marker = f".grid_{uuid4().hex}"
+            self._move_markers.update(
+                Path(self.move, name, marker) for name in {"PERMANENT", self.mset.name}
+            )
+            self.n_mset = copy_mapset(self.mset, self.move, marker=marker)
             self.gisrc_dst = write_gisrc(
                 self.n_mset.gisdbase, self.n_mset.location, self.n_mset.name
             )
@@ -566,6 +604,8 @@ class GridModule:
         self.debug = debug
 
     def __del__(self):
+        if getattr(self, "_owner_pid", None) != os.getpid():
+            return
         if self.gisrc_dst:
             # remove GISRC file
             Path(self.gisrc_dst).unlink()
@@ -576,16 +616,25 @@ class GridModule:
         :param location: a Location instance where we are running the analysis
         :type location: Location object
         """
-        if location is None:
-            if self.n_mset:
-                self.n_mset.current()
-            location = Location()
+        self._clean_location(location)
 
-        project = Path(location.path())
+    def _clean_location(self, location=None, *, run_marker=None):
+        """Limit automatic cleanup to one run and allow explicit cleanup of all runs."""
+        if location is not None:
+            project = Path(location.path())
+        elif self.n_mset:
+            # A later run may have already removed the secondary PERMANENT.
+            project = Path(self.move)
+        else:
+            project = Path(Location().path())
         current = Path(Mapset().path())
-        for path in self._tile_paths:
+        for marker in self._tile_markers.copy():
+            if run_marker is not None and marker.name != run_marker:
+                continue
+            path = marker.parent
             if path.parent == project and path != current:
-                _remove_owned_mapset(path, self._tile_marker)
+                _remove_owned_mapset(path, marker.name)
+                self._tile_markers.remove(marker)
         if self.n_mset and self.n_mset.is_current():
             self.mset.current()
 
@@ -659,7 +708,9 @@ class GridModule:
 
                 new_mset = self.msetstr % (self.start_row + row, self.start_col + col)
                 if self._tile_marker:
-                    self._tile_paths.add(Path(gdst, ldst, new_mset))
+                    self._tile_markers.add(
+                        Path(gdst, ldst, new_mset, self._tile_marker)
+                    )
                 works.append(
                     (
                         bbox,
@@ -689,8 +740,12 @@ class GridModule:
         :param clean: set False if you does not want to remove all the stuff
                       created by GridModule
         :type clean: bool
+
+        With clean=False, clean_location() can remove retained tiles from
+        earlier runs on this instance. Finalization releases their markers
+        and those of the secondary location on a best-effort basis. Abrupt
+        process termination may leave marker files behind.
         """
-        self._tile_paths.clear()
         self._tile_marker = f".grid_{uuid4().hex}"
         with contextlib.ExitStack() as stack:
             if clean:
@@ -752,16 +807,15 @@ class GridModule:
 
     def _clean(self):
         """Cleanup temporary data"""
-        self.clean_location()
+        self._clean_location(run_marker=self._tile_marker)
         self.rm_tiles()
         if self.n_mset:
-            gisdbase, location = os.path.split(self.move)
-            self.clean_location(Location(location, gisdbase))
             # rm temporary gis_rc
             Path(self.gisrc_dst).unlink()
             self.gisrc_dst = None
-            for name in {"PERMANENT", self.mset.name}:
-                _remove_owned_mapset(Path(self.move, name), self._move_marker)
+            for marker in self._move_markers:
+                _remove_owned_mapset(marker.parent, marker.name)
+            self._move_markers.clear()
 
     def patch(self):
         """Patch the final results."""
