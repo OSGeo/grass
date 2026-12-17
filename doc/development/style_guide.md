@@ -90,24 +90,6 @@ If using pre-commit is not an option, for whatever reason, there is a helper
 script [grass_clang_format.sh](https://github.com/OSGeo/grass/blob/main/utils/grass_clang_format.sh),
 which simplifies bulk reformatting.
 
-#### Preprocessor directives
-
-Indent pragmas which apply to the code after them, such as OpenMP pragmas, like
-that code. Start all other preprocessor directives at the first column:
-
-```c
-for (int row = 0; row < rows; row++) {
-    #pragma omp atomic update
-    computed++;
-#ifdef USE_EXTRA
-    extra++;
-#endif
-}
-```
-
-ClangFormat keeps the indentation of directives as written and does not correct
-it.
-
 #### Order of include headers
 
 In general, headers should be included in the order:

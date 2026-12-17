@@ -302,6 +302,9 @@ miss.
   (`grass/gis.h`, etc.), then local headers; groups alphabetically sorted,
   separated by blank lines
 - Snake case for function names (GNU naming convention)
+- Indent pragmas which apply to the code after them, such as OpenMP pragmas,
+  like that code. Start all other preprocessor directives at the first column.
+  ClangFormat does not correct the indentation of directives.
 
 ### Documentation (tool doc files)
 
