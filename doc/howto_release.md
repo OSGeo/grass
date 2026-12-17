@@ -330,7 +330,8 @@ Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
 After a major or minor release, update the new release branch to the next micro
-version (e.g., 8.6.1dev). Main already has the next minor or major version.
+version (e.g., 8.6.1dev). Main already has the next minor or major version,
+see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
