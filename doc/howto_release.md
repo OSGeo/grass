@@ -563,19 +563,18 @@ they publish a wrong or an empty manual there.
 ### Update Hugo web site
 
 Update website only for final releases (not release candidates). Submit the changes
-in a single PR.
+in a single PR:
 
-Software pages:
+- Write the release article in
+  [content/news](https://github.com/OSGeo/grass-website/tree/master/content/news).
+- Update the versions in
+  [data/grass.json](https://github.com/OSGeo/grass-website/blob/master/data/grass.json).
+- Update other files, e.g., the release history in
+  [releases.md](https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md).
 
-- Linux: <https://github.com/OSGeo/grass-website/blob/master/content/download/linux.en.md>
-- Windows: <https://github.com/OSGeo/grass-website/blob/master/content/download/windows.en.md>
-- Mac: <https://github.com/OSGeo/grass-website/blob/master/content/download/mac.en.md>
-- Releases: <https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md>
-- Website variables: <https://github.com/OSGeo/grass-website/blob/master/data/grass.json>
-
-Write announcement and publish it:
-
-- News section: <https://github.com/OSGeo/grass-website/tree/master/content/news>
+Check the PRs with the last two release articles for examples and for other files
+to update (e.g., [8.6.0](https://github.com/OSGeo/grass-website/pull/782) and
+[8.5.0](https://github.com/OSGeo/grass-website/pull/627)).
 
 ### GRASS Wiki
 
