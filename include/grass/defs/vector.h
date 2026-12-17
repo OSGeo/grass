@@ -115,6 +115,7 @@ void Vect_destroy_field_info(struct field_info *);
 /* List of FID (feature ID) (integers) */
 struct ilist *Vect_new_list(void);
 int Vect_list_append(struct ilist *, int);
+int Vect_list_append_array(struct ilist *, const int *, int);
 int Vect_list_append_list(struct ilist *, const struct ilist *);
 int Vect_list_delete(struct ilist *, int);
 int Vect_list_delete_list(struct ilist *, const struct ilist *);
