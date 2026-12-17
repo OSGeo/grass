@@ -1,5 +1,7 @@
 ---
 notes:
+  # General prefixes only repeat the title, so they are left out in the notes.
+  # Small categories keep them because they may be merged into others by hand.
   categories:
     - title: Tools
       # yamllint disable-line rule:line-length
@@ -7,14 +9,17 @@ notes:
       example: "r.slope.aspect:"
 
     - title: Python
+      general_prefixes: [Python, python]
       regexp: '(?:Revert \")?(grass\.[^ ]*|libpython.*|pythonlib.*|ctypesgen|ctypes|[Pp]ython|[Bb]inder): '
       example: "grass.script:"
 
     - title: Graphical User Interface
+      general_prefixes: [wxGUI, gui, GUI]
       regexp: '(?:Revert \")?(wxGUI.*|gui|GUI)(\(\w[\w.-]*\))?: '
       example: "wxGUI:"
 
     - title: Documentation and Messages
+      general_prefixes: [doc, docs]
       regexp: '(?:Revert \")?(docs?|man|manual|manual pages|[Ss]phinx|mkhtml|MkDocs|mkdocs|messages?): '
       example: "doc:"
 
@@ -27,6 +32,7 @@ notes:
       example: "startup:"
 
     - title: Translations, Internationalization, and Localization
+      general_prefixes: [i18n, locale]
       regexp: '(?:Revert \")?(i18n|i18N|L10n|L10N|locale|t9n|translations?): |Translations update from '
       example: "i18n:"
 
@@ -40,6 +46,7 @@ notes:
 
     - title: Packaging, Configuration, Portability, and Compilation
       fold: true
+      general_prefixes: [build, packaging]
       regexp: '(?:Revert \")?(packaging|pkg|rpm|deb|nix|pkg-config|configure|config|[Cc]?[Mm]ake|build|conda): '
       example: "build:"
 
@@ -53,11 +60,13 @@ notes:
 
     - title: Continuous Integration, Infrastructure, Tests and Code Quality
       fold: true
+      general_prefixes: [CI, CI(deps)]
       # yamllint disable-line rule:line-length
       regexp: '(?:Revert \")?(CI|ci|[Tt]ests|[Cc]hecks|style|perf|CQ|[Rr]efactoring|utils|pytest|unittest|chore)(\(\w[\w.-]*\))?: '
       example: "CI:"
 
     - title: Contributing and Management
+      general_prefixes: [contributing]
       regexp: '(?:Revert \")?(contributing|CONTRIBUTING.md|contributors|contributors.csv): '
       example: "contributing:"
 

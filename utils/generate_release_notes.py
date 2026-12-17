@@ -73,18 +73,41 @@ def round_down_to_five(value):
     return value - (value % base)
 
 
+def shorten_prefix(change, general_prefixes):
+    """Remove a general prefix from a change, but keep its specific part
+
+    With wxGUI as a general prefix, "wxGUI: Fix" becomes "Fix" and both
+    "wxGUI/psmap: Fix" and "wxGUI(psmap): Fix" become "psmap: Fix".
+    """
+    if not general_prefixes:
+        return change
+    # With the longest first, CI(deps) is recognized before CI.
+    names = "|".join(
+        re.escape(name) for name in sorted(general_prefixes, key=len, reverse=True)
+    )
+    match = re.match(rf"(?:{names})(?:/([^:]+?)|\(([^)]+)\))? *: ", change)
+    if not match:
+        return change
+    specific = match[1] or match[2]
+    text = change[match.end() :]
+    return f"{specific}: {text}" if specific else text
+
+
 def split_to_categories(changes, categories):
     """Return dictionary of changes divided into categories
 
     *categories* is a list of dictionaries (mappings) with
-    keys title and regexp.
+    keys title and regexp and optionally general_prefixes
+    which are removed from the changes.
     """
     by_category = defaultdict(list)
     for change in changes:
         added = False
         for category in categories:
             if re.match(category["regexp"], change):
-                by_category[category["title"]].append(change)
+                by_category[category["title"]].append(
+                    shorten_prefix(change, category.get("general_prefixes", []))
+                )
                 added = True
                 break
         if not added:

@@ -34,6 +34,29 @@ def test_shorten_pr_links(notes):
     )
 
 
+@pytest.mark.parametrize(
+    ("change", "expected"),
+    [
+        ("CI: Fix", "Fix"),
+        ("CI(deps): Update", "Update"),
+        ("CI(macOS): Fix", "macOS: Fix"),
+        ("CI/docker : Fix", "docker: Fix"),
+        ("CIFS: Fix", "CIFS: Fix"),
+        ("tests: Fix CI: part", "tests: Fix CI: part"),
+    ],
+)
+def test_shorten_prefix(notes, change, expected):
+    """Check that only the general part of a prefix is removed"""
+    assert notes.shorten_prefix(change, ["CI", "CI(deps)"]) == expected
+
+
+def test_changes_without_general_prefixes_kept(notes):
+    """Check that a category without general prefixes keeps its prefixes"""
+    categories = [{"title": "macOS", "regexp": "macOS: "}]
+    changes = ["macOS: Fix"]
+    assert notes.split_to_categories(changes, categories) == {"macOS": changes}
+
+
 def test_category_folded(notes, monkeypatch, capsys):
     """Check that only a category with fold is folded"""
     # The list of bots is read relative to the top directory.
