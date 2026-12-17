@@ -56,11 +56,11 @@ EOT
 
 # The launcher resets PATH with o4w_env.bat, which then calls the scripts in
 # etc/ini. This one adds sh and other tools from MSYS2 for the tests written
-# as shell scripts, and the tools without the extension. MSYS2 goes after
-# OSGeo4W, but before the Windows directories, which have different programs
-# under the same names (find, sort).
+# as shell scripts, the tools without the extension, and the launcher
+# created above. MSYS2 goes after OSGeo4W, but before the Windows directories,
+# which have different programs under the same names (find, sort).
 cat >"${OSGEO4W_ROOT_MSYS}/etc/ini/grass_tests.bat" <<EOT
-set PATH=$(cygpath -w "${OSGEO4W_ROOT_MSYS}/bin");$(cygpath -w /usr/bin);%PATH%;$(cygpath -w "${bash_bin}")
+set PATH=$(cygpath -w "${OSGEO4W_ROOT_MSYS}/bin");$(cygpath -w /usr/bin);%PATH%;$(cygpath -w "${bash_bin}");$(cygpath -w "${test_dir}")
 EOT
 
 # The launcher is a batch file, so the steps which run in the MSYS2 shell
