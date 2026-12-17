@@ -78,15 +78,18 @@ the wrong version on the branch in case other PRs need to be merged.
 
 ## Server Updates
 
-On grass.osgeo.org (grasslxd), new version directories need to be created:
+On grass.osgeo.org (grasslxd), directories need to be created for the next
+version, which is now on main:
 
 ```bash
 cd /var/www/code_and_data/
-VER=grass86
+VER=grass87
 mkdir -p ${VER}/manuals \
                 ${VER}/source/snapshot \
                 ${VER}/binary/mswindows/native \
                 ${VER}/binary/linux/snapshot
+cd /var/www/html/
+ln -s /var/www/code_and_data/${VER} .
 ```
 
 ## Updates of grass-addon Repo
