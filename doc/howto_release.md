@@ -266,6 +266,14 @@ After the automated release job completes, a new release draft will be available
 in the GitHub web interface. You can copy-paste the created release notes to
 GitHub, replacing the notes generated there, and further modify as needed.
 
+Instead of the _api_ backend, the script can also process the notes generated
+in the release draft:
+
+```bash
+gh release view "$TAG" --json body --jq .body | \
+    python ./utils/generate_release_notes.py notes "" "" ""
+```
+
 Older release description may or may not be a good inspiration:
 <https://github.com/OSGeo/grass/releases>.
 
