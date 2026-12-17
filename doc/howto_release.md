@@ -434,8 +434,6 @@ Load the new configuration:
 sudo systemctl reload apache2
 ```
 
-For new branches: Update `grass-devel` using the steps above.
-
 ## Update winGRASS related files
 
 Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scripts>:
@@ -450,11 +448,6 @@ Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scri
 Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-scripts/commit/c47b0f30051108bd2e8b52d183e97930c24dfafd)
 
 ## Update binary and addon builders
-
-Add the new version to repos which build or test addons:
-
-- <https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci.yml>
-  (currently, for new branches only)
 
 ### Addons for Windows
 
@@ -483,11 +476,6 @@ release candidate if there is one. Remove everything else, e.g., when adding
 Each version in the list adds a Windows build to every pull request in the
 addons repo. Addons of a removed version stay on the server, but are no longer
 updated.
-
-Nothing needs to be done for a new release branch: `main` is always built and
-its addons are published under the new development version (e.g., 8.7.0dev).
-On a major version change, review the workflow, which publishes only from the
-`grass8` branch.
 
 ## Improve release description
 
