@@ -39,7 +39,7 @@ is_integer ()
 }
 
 # Required clang-format version
-req_cf_v="18"
+req_cf_v="22"
 
 # No need to continue if the .clang-format file isn't found
 if [ ! -f .clang-format ]; then

@@ -17,6 +17,7 @@ ForEachMacros:
   - BOOST_FOREACH
 IfMacros:
   - SORT_DEBUG
+IndentPPDirectives: Leave
 MacroBlockBegin: GNO_BEGIN
 MacroBlockEnd: GNO_END
 SortIncludes: Never
@@ -38,6 +39,7 @@ ForEachMacros:
   - BOOST_FOREACH
 IfMacros:
   - SORT_DEBUG
+IndentPPDirectives: Leave
 MacroBlockBegin: GNO_BEGIN
 MacroBlockEnd: GNO_END
 SortIncludes: Never

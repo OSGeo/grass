@@ -100,13 +100,14 @@ int IL_interp_segments_2d_parallel(
     cut_tree(tree, all_leafs, &i);
 
     G_message(_("Starting parallel work"));
-#pragma omp parallel firstprivate(                                            \
-        tid, i, j, zmin, zmax, tree, totsegm, offset1, dnorm, smseg, ertot,   \
-            params, info, all_leafs, bitmask, b, indx, matrix, data_local, A) \
-    shared(cursegm, threads, some_thread_failed, zminac, zmaxac, gmin, gmax,  \
-               c1min, c1max, c2min, c2max) default(none)
+    #pragma omp parallel firstprivate(tid, i, j, zmin, zmax, tree, totsegm,    \
+                                          offset1, dnorm, smseg, ertot,        \
+                                          params, info, all_leafs, bitmask, b, \
+                                          indx, matrix, data_local, A)         \
+        shared(cursegm, threads, some_thread_failed, zminac, zmaxac, gmin,     \
+                   gmax, c1min, c1max, c2min, c2max) default(none)
     {
-#pragma omp for schedule(dynamic)
+        #pragma omp for schedule(dynamic)
         for (i_cnt = 0; i_cnt < totsegm; i_cnt++) {
             /* Obtain thread id */
 #if defined(_OPENMP)
@@ -397,7 +398,7 @@ int IL_interp_segments_2d_parallel(
                         ymm <= data_local[tid]->ymax + params->y_orig) {
                         /* vect append, count, vect_write, db_execute will have
                          * conflicts between threads */
-#pragma omp critical
+                        #pragma omp critical
                         {
                             params->check_points(params, NULL, NULL, &err, 0.0,
                                                  0.0, &target_point);
@@ -413,7 +414,7 @@ int IL_interp_segments_2d_parallel(
                         (params->Tmp_fd_xx != NULL) ||
                         (params->Tmp_fd_yy != NULL) ||
                         (params->Tmp_fd_xy != NULL)) {
-#pragma omp critical
+                        #pragma omp critical
                         {
                             if (params->grid_calc(params, data_local[tid],
                                                   bitmask, zmin, zmax, zminac,
@@ -427,7 +428,7 @@ int IL_interp_segments_2d_parallel(
                 }
 
                 /* show after to catch 100% */
-#pragma omp atomic
+                #pragma omp atomic
                 cursegm++;
                 if (totsegm < cursegm) {
                     G_debug(1, "%d %d", totsegm, cursegm);

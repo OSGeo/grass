@@ -554,7 +554,7 @@ int main(int argc, char **argv)
                 for (k = 0; k < strip_rows; ++k)
                     strip_ptr[k] = strip_block + (size_t)k * ncols;
 
-#pragma omp parallel if (nprocs > 1)
+                #pragma omp parallel if (nprocs > 1)
                 {
                     int tid = 0, nth = 1;
                     int ls, le, rs, re, row;
@@ -572,7 +572,7 @@ int main(int argc, char **argv)
 
                     /* Barrier so all strip writes are visible before any thread
                      * reads. */
-#pragma omp barrier
+                    #pragma omp barrier
 
                     /* Split this band's output rows across threads. */
                     rs = band_start + band_count * tid / nth;
@@ -587,7 +587,7 @@ int main(int argc, char **argv)
 
                         if (tid == 0) {
                             int done;
-#pragma omp atomic read
+                            #pragma omp atomic read
                             done = computed;
                             G_percent(done, nrows, 2);
                         }
@@ -706,7 +706,7 @@ int main(int argc, char **argv)
                                         extends(pattern) / area_of_octagon;
                             }
                         } /* end for col */
-#pragma omp atomic update
+                        #pragma omp atomic update
                         computed++;
                     } /* end for row */
                 } /* end parallel */

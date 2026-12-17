@@ -73,7 +73,7 @@ flake8 --ignore=E203,E266,E501 --max-line-length=88 python_file.py
 
 C and C++ code is formatted with
 [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html). Contributions are
-expected to be formatted with `clang-format` (currently with version 18+). The
+expected to be formatted with `clang-format` (currently with version 22+). The
 most convenient method to install clang-format and format files is
 [using pre-commit](#using-pre-commit).
 
@@ -89,6 +89,24 @@ The ClangFormat settings for the repo are defined in
 If using pre-commit is not an option, for whatever reason, there is a helper
 script [grass_clang_format.sh](https://github.com/OSGeo/grass/blob/main/utils/grass_clang_format.sh),
 which simplifies bulk reformatting.
+
+#### Preprocessor directives
+
+Indent pragmas which apply to the code after them, such as OpenMP pragmas, like
+that code. Start all other preprocessor directives at the first column:
+
+```c
+for (int row = 0; row < rows; row++) {
+    #pragma omp atomic update
+    computed++;
+#ifdef USE_EXTRA
+    extra++;
+#endif
+}
+```
+
+ClangFormat keeps the indentation of directives as written and does not correct
+it.
 
 #### Order of include headers
 
