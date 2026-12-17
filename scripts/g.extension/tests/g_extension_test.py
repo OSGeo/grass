@@ -9,6 +9,11 @@ import pytest
 @pytest.mark.parametrize("name", ["r.stream.distance", "r.lake.series"])
 def test_install(tools, name):
     """Test that a tools installs and gives help message"""
+    version = tools.g_version(flags="g").keyval["version"]
+    if sys.platform.startswith("win") and not version.endswith(".0dev"):
+        # Precompiled addons for Windows are published only for main and for
+        # releases, and for a release only after its tag is built.
+        pytest.skip(f"No precompiled addons on Windows for version {version}")
     tools.g_extension(extension=name)
     assert tools.call_cmd([name, "--help"]).stderr
 
