@@ -245,7 +245,10 @@ added manually to the result from the _api_ backend.
 The script sorts them into categories defined in _utils/release.yml_.
 However, these notes need to be manually edited to collapse related items into
 one. The commit messages in the local repository usually say enough about
-a change to do that. Fill in or delete these sections prepared by the script:
+a change to do that. Based on the number and importance of the changes, merge
+small sections into a related one, e.g., _Windows_ and _macOS_ into packaging.
+
+Fill in or delete these sections prepared by the script:
 
 - _Highlights_: The most important new features, or critical fixes for micro
   releases. Merge related items and keep related topics next to each
@@ -253,7 +256,10 @@ a change to do that. Fill in or delete these sections prepared by the script:
   an important feature or break something.
 - _Changes in Behavior_: Changes which users need to know about when updating,
   including breaking changes. Say why the behavior changed.
-- _Errata_: Fixes of computational issues which change numerical results.
+- _Errata_: Fixes of wrongly computed results. Start with the PRs which have the
+  [errata label](https://github.com/OSGeo/grass/pulls?q=is%3Apr+is%3Amerged+label%3Aerrata+sort%3Aupdated-desc)
+  and then look for other such fixes in the list of changes because not all
+  have the label.
 
 ### Modify the release draft
 

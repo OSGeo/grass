@@ -35,20 +35,24 @@ def test_shorten_pr_links(notes):
     )
 
 
-@pytest.mark.parametrize("folded_entry", [0, 1])
-def test_shared_title_listed_once_and_folded(notes, monkeypatch, capsys, folded_entry):
-    """Check that one entry with fold is enough to fold a shared title"""
+def test_category_folded(notes, monkeypatch, capsys):
+    """Check that only a category with fold is folded"""
     # The list of bots is read relative to the top directory.
     monkeypatch.chdir(UTILS.parent)
-    categories = [{"title": "Packaging"}, {"title": "Packaging"}, {"title": "Tools"}]
-    categories[folded_entry]["fold"] = True
-    changes = {"Packaging": ["win: A by @x in 1"], "Tools": ["r.x: B by @x in 2"]}
+    categories = [{"title": "Packaging", "fold": True}, {"title": "Tools"}]
+    changes = {"Packaging": ["build: A by @x in 1"], "Tools": ["r.x: B by @x in 2"]}
     notes.print_by_category(changes, categories)
     packaging, tools = capsys.readouterr().out.split("### Tools")
-    assert packaging.count("### Packaging") == 1
     assert "<summary>Show changes</summary>" in packaging
-    assert "win: A" in packaging
+    assert "build: A" in packaging
     assert "<details>" not in tools
+
+
+@pytest.mark.parametrize(("extra", "warns"), [(0, False), (1, True)])
+def test_warning_for_long_text(notes, capsys, extra, warns):
+    """Check that only a text over the limit of GitHub gives a warning"""
+    notes.check_length("x" * (notes.MAX_TEXT_LENGTH + extra))
+    assert ("WARNING" in capsys.readouterr().err) == warns
 
 
 def test_changes_in_start_tag_removed(notes, monkeypatch, tmp_path):

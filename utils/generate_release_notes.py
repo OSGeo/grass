@@ -6,7 +6,9 @@ Needs PyYAML, Git, and GitHub CLI.
 """
 
 import argparse
+import contextlib
 import csv
+import io
 import itertools
 import json
 import random
@@ -27,6 +29,8 @@ PRETTY_TEMPLATE = (
     "    message: |-%n      %s"
 )
 CONFIG_DIRECTORY = Path("utils")
+# GitHub refuses a release with a longer description.
+MAX_TEXT_LENGTH = 125_000
 
 
 def remove_excluded_changes(changes, exclude):
@@ -46,9 +50,8 @@ def remove_excluded_changes(changes, exclude):
 def remove_changes_in_start_tag(changes, start_tag):
     """Return a list of changes without those already released in the start tag
 
-    When the start tag is on a release branch, the changes backported there
-    before the tag are on the current branch, too. Backports keep the number of
-    the original PR at the end of the commit message title.
+    The start tag can be on a different branch than HEAD. Changes which are on
+    both branches are identified by the PR number at the end of commit titles.
     """
     base = subprocess.run(  # nosec B607: fixed external tool "git" with no portable absolute path
         ["git", "merge-base", start_tag, "HEAD"],
@@ -77,6 +80,17 @@ def shorten_pr_links(text):
     in one text.
     """
     return re.sub(r"https://github\.com/OSGeo/grass/pull/(\d+)", r"[#\1](\g<0>)", text)
+
+
+def check_length(text):
+    """Print a warning when the text is too long for a release on GitHub"""
+    if len(text) > MAX_TEXT_LENGTH:
+        print(
+            f"WARNING: The text has {len(text)} characters, "
+            f"but GitHub accepts at most {MAX_TEXT_LENGTH}. "
+            "Collapse or remove some of the changes.",
+            file=sys.stderr,
+        )
 
 
 def round_down_to_five(value):
@@ -155,13 +169,10 @@ def print_category(category, changes, fold=False, file=None):
 
 def print_by_category(changes, categories, file=None):
     """Print changes by categories from dictionary of changes"""
-    # Several categories can share a title, but each title is printed once.
-    fold_by_title = {}
     for category in categories:
-        title = category["title"]
-        fold_by_title[title] = fold_by_title.get(title) or category.get("fold", False)
-    for title, fold in fold_by_title.items():
-        print_category(title, changes, fold=fold, file=file)
+        print_category(
+            category["title"], changes, fold=category.get("fold", False), file=file
+        )
     print_category("Other Changes", changes, file=file)
 
 
@@ -476,10 +487,15 @@ def main():
                 "Here are some examples:\n"
                 f"{suggestions}"
             )
+    output = io.StringIO()
     try:
-        create_release_notes(args)
+        with contextlib.redirect_stdout(output):
+            create_release_notes(args)
     except subprocess.CalledProcessError as error:
         sys.exit(f"Subprocess '{' '.join(error.cmd)}' failed with: {error.stderr}")
+    text = output.getvalue()
+    print(text, end="")
+    check_length(text)
 
 
 if __name__ == "__main__":

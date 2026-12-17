@@ -30,26 +30,24 @@ notes:
       regexp: '(?:Revert \")?(i18n|i18N|L10n|L10N|locale|t9n|translations?): |Translations update from '
       example: "i18n:"
 
-    # Categories with the same title are listed together
-    # and folded when one of them has fold.
-    - title: Packaging, Configuration, Portability, and Compilation
-      fold: true
+    - title: Windows
       regexp: '(?:Revert \")?(winGRASS|win|[Ww]indows|msvc|MSVC): '
       example: "win:"
 
-    - title: Packaging, Configuration, Portability, and Compilation
+    - title: macOS
       regexp: '(?:Revert \")?(macOS): '
       example: "macOS:"
 
     - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?(packaging|pkg|rpm|deb|nix|pkg-config|configure|config|[Cc]?[Mm]ake|build|conda): '
       example: "build:"
 
-    - title: Packaging, Configuration, Portability, and Compilation
+    - title: Docker
       regexp: '(?:Revert \")?[Dd]ocker(/[^ ]+)?(\(\w[\w.-]*\))?: '
       example: "Docker:"
 
-    - title: Packaging, Configuration, Portability, and Compilation
+    - title: Singularity
       regexp: '(?:Revert \")?[Ss]ingularity(\(\w[\w.-]*\))?: '
       example: "Singularity:"
 
