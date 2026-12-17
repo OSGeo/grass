@@ -44,7 +44,6 @@ jobs:
       - parallel:
           - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
             timeout-minutes: 30
-            id: msys2
             with:
               path-type: inherit
               location: D:\
@@ -109,12 +108,20 @@ jobs:
           echo "MAKEFLAGS=-j$(nproc)" >> "${GITHUB_ENV}"
         shell: msys2 {0}
 
-      - name: Compile GRASS
+      - name: Build the OSGeo4W package
         shell: msys2 {0}
         run: |
           .github/workflows/build_osgeo4w.sh
+
+      - name: Run the postinstall script of the package
+        # The OSGeo4W installer runs this script after unpacking the package.
+        # The variables turn off creating the shortcuts.
+        run: call %OSGEO4W_ROOT%\etc\postinstall\grass.bat
         env:
-          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+          OSGEO4W_MENU_LINKS: "0"
+          OSGEO4W_DESKTOP_LINKS: "0"
+        # Obfuscated usage of GitHub Actions features, Windows CMD shell limits analysis
+        shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
 
       - name: Print installed versions
         if: always()
@@ -122,7 +129,7 @@ jobs:
         run: .github/workflows/print_versions.sh
 
       - name: Test executing of the grass command
-        run: .github/workflows/test_simple.bat '%O4WROOT%\opt\grass\grass87.bat'
+        run: .github/workflows/test_simple.bat '%O4WROOT%\bin\grass87.bat'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
@@ -142,8 +149,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with multiple workers in parallel
         run: |
-          call %OSGEO4W_ROOT%\opt\grass\etc\env.bat
-          set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
+          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
@@ -156,8 +162,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with a single worker (for tests marked with needs_solo_run)
         run: |
-          call %OSGEO4W_ROOT%\opt\grass\etc\env.bat
-          set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
+          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
@@ -168,8 +173,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with a single worker (for gunittest-based tests)
         run: |
-          call %OSGEO4W_ROOT%\opt\grass\etc\env.bat
-          set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
+          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%;%OSGEO4W_ROOT%\opt\grass
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
@@ -180,8 +184,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest for the grass.lib loading tests standalone
         run: |
-          call %OSGEO4W_ROOT%\opt\grass\etc\env.bat
-          set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
+          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
           REM The library directory is deliberately not added to PATH here:
           REM the tests provide their own environment, so this pins what
           REM works without the setup done by the other steps.
@@ -202,7 +205,7 @@ jobs:
           report_type: test_results
 
       - name: Run tests
-        run: .github/workflows/test_thorough.bat '%O4WROOT%\opt\grass\grass87.bat' '%O4WROOT%\bin\python3'
+        run: .github/workflows/test_thorough.bat '%O4WROOT%\bin\grass87.bat' '%O4WROOT%\bin\python3'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
