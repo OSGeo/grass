@@ -245,12 +245,12 @@ added manually to the result from the _api_ backend.
 The script sorts them into categories defined in _utils/release.yml_.
 However, these notes need to be manually edited to collapse related items into
 one. The commit messages in the local repository usually say enough about
-a change to do that. Fill in or delete the sections prepared by the script:
+a change to do that. Fill in or delete these sections prepared by the script:
 
 - _Highlights_: The most important new features, or critical fixes for micro
   releases. Merge related items and keep related topics next to each
-  other. Include new requirements only when they bring an important feature or
-  break something.
+  other. Include new or raised requirements on dependencies only when they bring
+  an important feature or break something.
 - _Changes in Behavior_: Changes which users need to know about when updating,
   including breaking changes. Say why the behavior changed.
 - _Errata_: Fixes of computational issues which change numerical results.
@@ -259,7 +259,7 @@ a change to do that. Fill in or delete the sections prepared by the script:
 
 After the automated release job completes, a new release draft will be available
 in the GitHub web interface. You can copy-paste the created release notes to
-GitHub and further modify as needed.
+GitHub, replacing the notes generated there, and further modify as needed.
 
 Older release description may or may not be a good inspiration:
 <https://github.com/OSGeo/grass/releases>.
@@ -276,10 +276,10 @@ If RC, mark it as a pre-release, check:
 [x] This is a pre-release
 ```
 
-Save the modified draft, but do not publish the release yet.
+Other people may edit the draft on GitHub in the meantime. If you prepare the
+text elsewhere, compare it with the current draft right before you replace it.
 
-Others may edit the text on GitHub, too, so when you edit it outside of GitHub,
-compare it with the current text on GitHub right before you replace it.
+Save the modified draft, but do not publish the release yet.
 
 ## Update include/VERSION file
 

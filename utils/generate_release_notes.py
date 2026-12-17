@@ -73,9 +73,10 @@ def remove_changes_in_start_tag(changes, start_tag):
 def shorten_pr_links(text):
     """Replace full PR URLs by links with the PR number as text
 
-    GitHub does that when showing the text, but only for the first 500 PRs.
+    GitHub does that when showing the text, but only for a limited number of PRs
+    in one text.
     """
-    return re.sub(r"(https://github\.com/OSGeo/grass/pull/(\d+))", r"[#\2](\1)", text)
+    return re.sub(r"https://github\.com/OSGeo/grass/pull/(\d+)", r"[#\1](\g<0>)", text)
 
 
 def round_down_to_five(value):
@@ -143,8 +144,9 @@ def print_category(category, changes, fold=False, file=None):
     for item in visible:
         print(f"* {item}", file=file)
     if hidden or overflow:
-        print("\n<details>")
-        print(" <summary>Show more</summary>\n")
+        print("\n<details>" if visible else "<details>")
+        summary = "Show more" if visible else "Show changes"
+        print(f" <summary>{summary}</summary>\n")
         for item in itertools.chain(overflow, hidden):
             print(f"  * {item}", file=file)
         print("\n</details>")
@@ -154,8 +156,11 @@ def print_category(category, changes, fold=False, file=None):
 def print_by_category(changes, categories, file=None):
     """Print changes by categories from dictionary of changes"""
     # Several categories can share a title, but each title is printed once.
-    folded = {item["title"]: item.get("fold", False) for item in categories}
-    for title, fold in folded.items():
+    fold_by_title = {}
+    for category in categories:
+        title = category["title"]
+        fold_by_title[title] = fold_by_title.get(title) or category.get("fold", False)
+    for title, fold in fold_by_title.items():
         print_category(title, changes, fold=fold, file=file)
     print_category("Other Changes", changes, file=file)
 
@@ -227,12 +232,14 @@ def print_notes(
     print_section_heading_2("Changes in Behavior", file=file)
     print(
         "* _Put here changes which users need to know about when updating "
-        "or delete the section if there are none._\n"
+        "or delete the section if there are none._\n",
+        file=file,
     )
     print_section_heading_2("Errata", file=file)
     print(
         "* _Put here fixes which change results "
-        "or delete the section if there are none._\n"
+        "or delete the section if there are none._\n",
+        file=file,
     )
     print_section_heading_2("New Addon Tools", file=file)
     print(
@@ -280,6 +287,7 @@ def notes_from_gh_api(start_tag, end_tag, branch, categories, exclude):
         else:
             changes.append(change)
     changes = remove_excluded_changes(changes=changes, exclude=exclude)
+    # This needs the PR URLs, so it has to be before shortening them.
     changes = remove_changes_in_start_tag(changes=changes, start_tag=start_tag)
     changes = [shorten_pr_links(change) for change in changes]
     after = adjust_after(lines[end_whats_changed + 1 :])
