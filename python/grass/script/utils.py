@@ -434,46 +434,41 @@ def parse_key_val(
     :return: parsed input (dictionary of keys/values)
     """
 
-    result: (
-        KeyValue[str | T] | KeyValue[T | None] | KeyValue[T] | KeyValue[str | T | None]
-    ) = KeyValue()
+    if s is None:
+        return KeyValue()
 
-    if not s:
-        return result
+    text = decode(s)
+    if not text:
+        return KeyValue()
 
-    if isinstance(s, bytes):
-        sep = encode(sep)
-        vsep = encode(vsep) if vsep else vsep
+    result: KeyValue[str | T | None] = KeyValue()
+    sep_str = decode(sep)
+    vsep_str = decode(vsep) if vsep else vsep
 
-    if vsep:
-        lines: list[bytes] | list[str] = s.split(vsep)
-        try:
-            lines.remove("\n")
-        except ValueError:
-            pass
+    if vsep_str:
+        # Splitting by vsep leaves trailing/consecutive newline or empty tokens
+        # that splitlines() would drop.
+        lines = [line for line in text.split(vsep_str) if line.strip("\r\n")]
     else:
-        lines = s.splitlines()
+        lines = text.splitlines()
+
+    converter = val_type if callable(val_type) else None
+    for line in lines:
+        kv = line.split(sep_str, 1)
+        k = kv[0].strip()
+        if len(kv) > 1:
+            value = kv[1].strip()
+            result[k] = converter(value) if converter is not None else value
+        else:
+            result[k] = dflt
 
     if callable(val_type):
-        result = cast("KeyValue[T | None]", result)
-        for line in lines:
-            kv: list[bytes] | list[str] = line.split(sep, 1)
-            k: str = decode(kv[0].strip())
-            result[k] = val_type(decode(kv[1].strip())) if len(kv) > 1 else dflt
-
         if dflt is not None:
-            result = cast("KeyValue[T]", result)
-        return result
-
-    result = cast("KeyValue[str | T | None]", result)
-    for line in lines:
-        kv = line.split(sep, 1)
-        k = decode(kv[0].strip())
-        result[k] = decode(kv[1].strip()) if len(kv) > 1 else dflt
+            return cast("KeyValue[T]", result)
+        return cast("KeyValue[T | None]", result)
 
     if dflt is not None:
-        result = cast("KeyValue[str | T]", result)
-
+        return cast("KeyValue[str | T]", result)
     return result
 
 
