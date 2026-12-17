@@ -329,9 +329,9 @@ or major (X.y.y) version. E.g., for micro version, use:
 Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
-After a major or minor release, switch to the new release branch and update it to
-the next micro version (e.g., 8.6.1dev). Main already has the next minor or major
-version.
+After a major or minor release, switch to the new release branch and update it
+to the next micro version (e.g., 8.6.1dev). Main already has the next minor or
+major version, see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
