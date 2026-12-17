@@ -147,3 +147,96 @@ def test_allowed_prefix_d_with_underscore():
         assert resolver.r_info
     with pytest.raises(TypeError, match="r_info"):
         assert resolver.get_function("r_info", exception_type=TypeError)
+
+
+def test_prefix():
+    """Check that names are without the prefix and tool names are with it"""
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x, env=os.environ.copy(), prefix="r"
+    )
+    assert resolver.watershed() == "r.watershed"
+    assert "info" in resolver.names()
+    assert "r_info" not in resolver.names()
+    assert "gisenv" not in resolver.names()
+    with pytest.raises(AttributeError, match=r"does_not_exist \(r\.does\.not\.exist\)"):
+        assert resolver.does_not_exist
+    with pytest.raises(AttributeError, match=r"r_info \(r\.r\.info\)"):
+        assert resolver.r_info
+    with pytest.raises(TypeError, match=r"g_region \(r\.g\.region\)"):
+        assert resolver.get_function("g_region", exception_type=TypeError)
+
+
+def test_prefix_with_dot():
+    """Check that a prefix which is more than the first part of the name works"""
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x, env=os.environ.copy(), prefix="r.sim"
+    )
+    assert resolver.water() == "r.sim.water"
+    assert "water" in resolver.names()
+    assert "sim_water" not in resolver.names()
+    assert "slope_aspect" not in resolver.names()
+
+
+def test_prefix_keyword_with_trailing_underscore():
+    """Check that a trailing underscore is ignored when a prefix is used"""
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x, env=os.environ.copy(), prefix="v"
+    )
+    assert resolver.import_() == "v.import"
+    assert resolver.get_tool_name("import", exception_type=CustomException) == (
+        "v.import"
+    )
+
+
+def test_no_prefix_trailing_underscore_is_not_ignored(echoing_resolver):
+    """Check that a trailing underscore is an error when no prefix is used"""
+    with pytest.raises(AttributeError, match="r_info_"):
+        assert echoing_resolver.r_info_
+
+
+def test_prefix_with_underscores_in_tool_name(tmp_path):
+    """Check that underscores which are part of the tool name are kept"""
+    create_executable(tmp_path, "r.example.name_with_underscores")
+    env = {"PATH": str(tmp_path)}
+    resolver = ToolFunctionResolver(run_function=lambda x: x, env=env, prefix="r")
+    assert resolver.example_name_with_underscores() == "r.example.name_with_underscores"
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x, env=env, prefix="r.example"
+    )
+    assert resolver.name_with_underscores() == "r.example.name_with_underscores"
+
+
+def test_prefix_is_not_matched_by_underscore_in_tool_name(tmp_path):
+    """Check that a tool without the whole prefix is not found"""
+    create_executable(tmp_path, "r.example.out_name")
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x, env={"PATH": str(tmp_path)}, prefix="r.example.out"
+    )
+    with pytest.raises(AttributeError, match=r"name \(r\.example\.out\.name\)"):
+        assert resolver.name
+
+
+def test_prefix_with_matching_allowed_prefix():
+    """Check that the allowed prefix is compared with the whole name"""
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x,
+        env=os.environ.copy(),
+        prefix="d",
+        allowed_prefix="d_",
+    )
+    assert resolver.rast() == "d.rast"
+    assert "vect" in resolver.names()
+    assert "d_vect" not in resolver.names()
+
+
+def test_prefix_with_different_allowed_prefix():
+    """Check that no tool is available when the two prefixes exclude each other"""
+    resolver = ToolFunctionResolver(
+        run_function=lambda x: x,
+        env=os.environ.copy(),
+        prefix="r",
+        allowed_prefix="d_",
+    )
+    assert not resolver.names()
+    with pytest.raises(AttributeError, match=r"info \(r\.info\)"):
+        assert resolver.info
