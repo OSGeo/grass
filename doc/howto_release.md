@@ -244,11 +244,16 @@ added manually to the result from the _api_ backend.
 
 The script sorts them into categories defined in _utils/release.yml_.
 However, these notes need to be manually edited to collapse related items into
-one. Additionally, a _Highlights_ section needs to be added on top with manually
-identified new major features for major and minor releases. For all releases, a
-_Major_ section may need to be added showing critical fixes or breaking changes
-if there are any. Similarly, an _Errata_ section should be added when
-numerical results changed due to a fix of a computational issue.
+one. The commit messages in the local repository usually say enough about
+a change to do that. Fill in or delete the sections prepared by the script:
+
+- _Highlights_: The most important new features, or critical fixes for micro
+  releases. Merge related items and keep related topics next to each
+  other. Include new requirements only when they bring an important feature or
+  break something.
+- _Changes in Behavior_: Changes which users need to know about when updating,
+  including breaking changes. Say why the behavior changed.
+- _Errata_: Fixes of computational issues which change numerical results.
 
 ### Modify the release draft
 
@@ -272,6 +277,9 @@ If RC, mark it as a pre-release, check:
 ```
 
 Save the modified draft, but do not publish the release yet.
+
+Others may edit the text on GitHub, too, so when you edit it outside of GitHub,
+compare it with the current text on GitHub right before you replace it.
 
 ## Update include/VERSION file
 

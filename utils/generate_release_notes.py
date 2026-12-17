@@ -43,6 +43,41 @@ def remove_excluded_changes(changes, exclude):
     return result
 
 
+def remove_changes_in_start_tag(changes, start_tag):
+    """Return a list of changes without those already released in the start tag
+
+    When the start tag is on a release branch, the changes backported there
+    before the tag are on the current branch, too. Backports keep the number of
+    the original PR at the end of the commit message title.
+    """
+    base = subprocess.run(  # nosec B607: fixed external tool "git" with no portable absolute path
+        ["git", "merge-base", start_tag, "HEAD"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    titles = subprocess.run(  # nosec B607: fixed external tool "git" with no portable absolute path
+        ["git", "log", "--pretty=format:%s", f"{base}..{start_tag}"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    released = set(re.findall(r"\(#(\d+)\)$", titles, flags=re.MULTILINE))
+    return [
+        change
+        for change in changes
+        if change.rsplit("/", maxsplit=1)[-1] not in released
+    ]
+
+
+def shorten_pr_links(text):
+    """Replace full PR URLs by links with the PR number as text
+
+    GitHub does that when showing the text, but only for the first 500 PRs.
+    """
+    return re.sub(r"(https://github\.com/OSGeo/grass/pull/(\d+))", r"[#\2](\1)", text)
+
+
 def round_down_to_five(value):
     """Round down to the nearest multiple of five"""
     base = 5
@@ -76,10 +111,11 @@ def print_section_heading_3(text, file=None):
     print(f"### {text}\n", file=file)
 
 
-def print_category(category, changes, file=None):
+def print_category(category, changes, fold=False, file=None):
     """Print changes for one category from dictionary of changes
 
     If *changes* don't contain a given category, nothing is printed.
+    With *fold*, all changes are hidden until the user expands them.
     """
     items = changes.get(category, None)
     if not items:
@@ -100,7 +136,7 @@ def print_category(category, changes, file=None):
         author = author.removeprefix("@")
         if author in known_bot_names or author.endswith("[bot]"):
             hidden.append(item)
-        elif len(visible) > max_section_length:
+        elif fold or len(visible) > max_section_length:
             overflow.append(item)
         else:
             visible.append(item)
@@ -117,8 +153,10 @@ def print_category(category, changes, file=None):
 
 def print_by_category(changes, categories, file=None):
     """Print changes by categories from dictionary of changes"""
-    for category in categories:
-        print_category(category["title"], changes, file=file)
+    # Several categories can share a title, but each title is printed once.
+    folded = {item["title"]: item.get("fold", False) for item in categories}
+    for title, fold in folded.items():
+        print_category(title, changes, fold=fold, file=file)
     print_category("Other Changes", changes, file=file)
 
 
@@ -185,7 +223,17 @@ def print_notes(
     if before:
         print(before)
     print_section_heading_2("Highlights", file=file)
-    print("* _Put handcrafted list of 2-15 items here._\n")
+    print("* _Put handcrafted list of 2-10 items here._\n")
+    print_section_heading_2("Changes in Behavior", file=file)
+    print(
+        "* _Put here changes which users need to know about when updating "
+        "or delete the section if there are none._\n"
+    )
+    print_section_heading_2("Errata", file=file)
+    print(
+        "* _Put here fixes which change results "
+        "or delete the section if there are none._\n"
+    )
     print_section_heading_2("New Addon Tools", file=file)
     print(
         "* _Put here a list of new addons since last release "
@@ -232,13 +280,15 @@ def notes_from_gh_api(start_tag, end_tag, branch, categories, exclude):
         else:
             changes.append(change)
     changes = remove_excluded_changes(changes=changes, exclude=exclude)
+    changes = remove_changes_in_start_tag(changes=changes, start_tag=start_tag)
+    changes = [shorten_pr_links(change) for change in changes]
     after = adjust_after(lines[end_whats_changed + 1 :])
     print_notes(
         start_tag=start_tag,
         end_tag=end_tag,
         changes=changes,
         before="\n".join(lines[:start_whats_changed]),
-        after="\n".join(after),
+        after=shorten_pr_links("\n".join(after)),
         categories=categories,
     )
 

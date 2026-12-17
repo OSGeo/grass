@@ -6,13 +6,13 @@ notes:
       regexp: '(?:Revert \")?((d|db|g|i|m|ps|r|r3|t|v)\.[^ ]*)(, (d|db|g|i|m|ps|r|r3|t|v)\.[^ ]*)?: |(display|imagery|misc|modules|ps|raster3d|raster|scripts|temporal|tools|vector|visualization): '
       example: "r.slope.aspect:"
 
-    - title: Graphical User Interface
-      regexp: '(?:Revert \")?(wxGUI.*|gui|GUI)(\(\w[\w.-]*\))?: '
-      example: "wxGUI:"
-
     - title: Python
       regexp: '(?:Revert \")?(grass\.[^ ]*|libpython.*|pythonlib.*|ctypesgen|ctypes|[Pp]ython|[Bb]inder): '
       example: "grass.script:"
+
+    - title: Graphical User Interface
+      regexp: '(?:Revert \")?(wxGUI.*|gui|GUI)(\(\w[\w.-]*\))?: '
+      example: "wxGUI:"
 
     - title: Documentation and Messages
       regexp: '(?:Revert \")?(docs?|man|manual|manual pages|[Ss]phinx|mkhtml|MkDocs|mkdocs|messages?): '
@@ -30,27 +30,34 @@ notes:
       regexp: '(?:Revert \")?(i18n|i18N|L10n|L10N|locale|t9n|translations?): |Translations update from '
       example: "i18n:"
 
-    - title: Windows
+    # Categories with the same title are listed together.
+    - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?(winGRASS|win|[Ww]indows|msvc|MSVC): '
       example: "win:"
 
-    - title: macOS
+    - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?(macOS): '
       example: "macOS:"
 
     - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?(packaging|pkg|rpm|deb|nix|pkg-config|configure|config|[Cc]?[Mm]ake|build|conda): '
       example: "build:"
 
-    - title: Docker
+    - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?[Dd]ocker(/[^ ]+)?(\(\w[\w.-]*\))?: '
       example: "Docker:"
 
-    - title: Singularity
+    - title: Packaging, Configuration, Portability, and Compilation
+      fold: true
       regexp: '(?:Revert \")?[Ss]ingularity(\(\w[\w.-]*\))?: '
       example: "Singularity:"
 
     - title: Continuous Integration, Infrastructure, Tests and Code Quality
+      fold: true
       # yamllint disable-line rule:line-length
       regexp: '(?:Revert \")?(CI|ci|[Tt]ests|[Cc]hecks|style|perf|CQ|[Rr]efactoring|utils|pytest|unittest|chore)(\(\w[\w.-]*\))?: '
       example: "CI:"
