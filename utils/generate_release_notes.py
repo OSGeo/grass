@@ -47,32 +47,6 @@ def remove_excluded_changes(changes, exclude):
     return result
 
 
-def remove_changes_in_start_tag(changes, start_tag):
-    """Return a list of changes without those already released in the start tag
-
-    The start tag can be on a different branch than HEAD. Changes which are on
-    both branches are identified by the PR number at the end of commit titles.
-    """
-    base = subprocess.run(  # nosec B607: fixed external tool "git" with no portable absolute path
-        ["git", "merge-base", start_tag, "HEAD"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.strip()
-    titles = subprocess.run(  # nosec B607: fixed external tool "git" with no portable absolute path
-        ["git", "log", "--pretty=format:%s", f"{base}..{start_tag}"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
-    released = set(re.findall(r"\(#(\d+)\)$", titles, flags=re.MULTILINE))
-    return [
-        change
-        for change in changes
-        if change.rsplit("/", maxsplit=1)[-1] not in released
-    ]
-
-
 def shorten_pr_links(text):
     """Replace full PR URLs by links with the PR number as text
 
@@ -298,8 +272,6 @@ def notes_from_gh_api(start_tag, end_tag, branch, categories, exclude):
         else:
             changes.append(change)
     changes = remove_excluded_changes(changes=changes, exclude=exclude)
-    # This needs the PR URLs, so it has to be before shortening them.
-    changes = remove_changes_in_start_tag(changes=changes, start_tag=start_tag)
     changes = [shorten_pr_links(change) for change in changes]
     after = adjust_after(lines[end_whats_changed + 1 :])
     print_notes(

@@ -4,7 +4,6 @@
 """Tests of the functions for generating release notes"""
 
 import importlib.util
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -53,28 +52,3 @@ def test_warning_for_long_text(notes, capsys, extra, warns):
     """Check that only a text over the limit of GitHub gives a warning"""
     notes.check_length("x" * (notes.MAX_TEXT_LENGTH + extra))
     assert ("WARNING" in capsys.readouterr().err) == warns
-
-
-def test_changes_in_start_tag_removed(notes, monkeypatch, tmp_path):
-    """Check that only changes released in the start tag are removed"""
-    monkeypatch.chdir(tmp_path)
-
-    def git(*args):
-        config = ["-c", "user.name=Test", "-c", "user.email=test@example.com"]
-        subprocess.run(["git", *config, *args], check=True, capture_output=True)
-
-    def commit(title):
-        git("commit", "--allow-empty", "--no-gpg-sign", "-m", title)
-
-    git("init", "--initial-branch=main")
-    commit("Before branching (#1)")
-    git("switch", "-c", "releasebranch")
-    commit("Backported before the release (#2)")
-    git("tag", "1.0.0")
-    commit("Backported after the release (#3)")
-    git("switch", "main")
-    for number in (2, 3, 4):
-        commit(f"Change on main (#{number})")
-
-    changes = [f"Change by @x in {PR_URL}/{number}" for number in (2, 3, 4)]
-    assert notes.remove_changes_in_start_tag(changes, "1.0.0") == changes[1:]
