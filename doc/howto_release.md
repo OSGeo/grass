@@ -539,10 +539,21 @@ the manual of the release:
 1. Wait for a successful documentation workflow run for the new release
    branch and for main with the next version. The manual script takes the
    latest successful run for a branch name, so check the commit of the run.
-2. On the server, clone the new release branch into `~/src/`.
-3. Merge the PR and copy all the scripts to `~/cronjobs/`.
-4. Run `fetch_unpack_manual_GHA.sh` and check the manuals of both versions
-   and the ones in `grass-stable` and `grass-devel`, e.g.:
+   The run can be older than the published release.
+2. On the server, create the directories for the next version (see _Server
+   Updates_ in `doc/development/branching_how-to.md`), clone the new release
+   branch, and install its dependencies:
+
+   ```bash
+   cd ~/src/
+   git clone -b releasebranch_8_6 https://github.com/OSGeo/grass.git releasebranch_8_6
+   cd releasebranch_8_6
+   sudo apt install $(cat .github/workflows/apt.txt)
+   ```
+
+3. Merge the PR and update the scripts in `~/cronjobs/` on the server.
+4. Right after that, run `fetch_unpack_manual_GHA.sh` and check the manuals
+   of both versions and the ones in `grass-stable` and `grass-devel`, e.g.:
 
    ```bash
    curl -I "https://grass.osgeo.org/grass86/manuals/index.html"
