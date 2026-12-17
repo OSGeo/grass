@@ -7,6 +7,9 @@
 # Usage: build_osgeo4w.sh [path]
 #
 # path	Directory with the source code (default: the current directory)
+#
+# GRASS_POSTFIX must be set to the major and minor version without a separator,
+# as the package has them in the names of its directory and launchers.
 
 set -e
 
@@ -32,12 +35,7 @@ fi
 
 bash mswindows/osgeo4w/package.sh
 
-{
-    read -r major
-    read -r minor
-} <include/VERSION
-postfix=${major}${minor}
-gisbase=${OSGEO4W_ROOT_MSYS}/apps/grass/grass${postfix}
+gisbase=${OSGEO4W_ROOT_MSYS}/apps/grass/grass${GRASS_POSTFIX}
 test_dir=${OSGEO4W_ROOT_MSYS}/opt/grass
 bash_bin=${test_dir}/bash_bin
 
@@ -53,7 +51,7 @@ done
 # Tests call grass without the version in the name, while the launcher in
 # the package has it.
 cat >"${test_dir}/grass.bat" <<EOT
-@call "$(cygpath -w "${OSGEO4W_ROOT_MSYS}/bin/grass${postfix}.bat")" %*
+@call "$(cygpath -w "${OSGEO4W_ROOT_MSYS}/bin/grass${GRASS_POSTFIX}.bat")" %*
 EOT
 
 # The launcher resets PATH with o4w_env.bat, which then calls the scripts in
@@ -67,7 +65,7 @@ EOT
 
 # The launcher is a batch file, so the steps which run in the MSYS2 shell
 # use the startup script directly and the profile sets what it needs there.
-cp "${gisbase}/etc/grass${postfix}.py" "${bash_bin}/grass"
+cp "${gisbase}/etc/grass${GRASS_POSTFIX}.py" "${bash_bin}/grass"
 chmod ugo+x "${bash_bin}/grass"
 cat >"${HOME}/.bash_profile" <<EOT
 export PATH="${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:${gisbase}/bin:${bash_bin}"

@@ -108,6 +108,14 @@ jobs:
           echo "MAKEFLAGS=-j$(nproc)" >> "${GITHUB_ENV}"
         shell: msys2 {0}
 
+      - name: Get the version used in the names of the installed files
+        # The package has the major and minor version, without a separator, in
+        # the names of its directory and launchers.
+        run: |
+          { read -r major; read -r minor; } < include/VERSION
+          echo "GRASS_POSTFIX=${major}${minor}" >> "${GITHUB_ENV}"
+        shell: msys2 {0}
+
       - name: Build the OSGeo4W package
         shell: msys2 {0}
         run: |
@@ -129,7 +137,7 @@ jobs:
         run: .github/workflows/print_versions.sh
 
       - name: Test executing of the grass command
-        run: .github/workflows/test_simple.bat '%O4WROOT%\bin\grass87.bat'
+        run: .github/workflows/test_simple.bat '%O4WROOT%\bin\grass%GRASS_POSTFIX%.bat'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
@@ -148,12 +156,18 @@ jobs:
         # Obfuscated usage of GitHub Actions features, Windows CMD shell limits analysis
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with multiple workers in parallel
+        # The deselected test needs the installation directory recorded by
+        # the build to exist. The package records it as an MSYS2 path, which
+        # Python on Windows does not understand, and users install the package
+        # to another directory than it was built for, so GRASS finds its
+        # installation from the location of its Python package instead.
         run: |
-          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
+          call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
             @.github/workflows/pytest_args_parallel.txt ^
+            --deselect=python/grass/app/tests/grass_app_resource_paths_test.py::test_value_is_directory ^
             --junitxml=pytest.xdist.junit.xml ^
             -k "not testsuite"
         env:
@@ -162,7 +176,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with a single worker (for tests marked with needs_solo_run)
         run: |
-          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
+          call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
@@ -173,7 +187,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest with a single worker (for gunittest-based tests)
         run: |
-          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
+          call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%;%OSGEO4W_ROOT%\opt\grass
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
@@ -184,7 +198,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest for the grass.lib loading tests standalone
         run: |
-          call %OSGEO4W_ROOT%\apps\grass\grass87\etc\env.bat
+          call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
           REM The library directory is deliberately not added to PATH here:
           REM the tests provide their own environment, so this pins what
           REM works without the setup done by the other steps.
@@ -205,7 +219,7 @@ jobs:
           report_type: test_results
 
       - name: Run tests
-        run: .github/workflows/test_thorough.bat '%O4WROOT%\bin\grass87.bat' '%O4WROOT%\bin\python3'
+        run: .github/workflows/test_thorough.bat '%O4WROOT%\bin\grass%GRASS_POSTFIX%.bat' '%O4WROOT%\bin\python3'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
