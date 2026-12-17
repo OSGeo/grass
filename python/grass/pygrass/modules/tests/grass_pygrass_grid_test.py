@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import multiprocessing
 import os
+import tempfile
 from typing import TYPE_CHECKING
 
 import pytest
 
 import grass.script as gs
+from grass.grassdb.create import create_mapset
 from grass.pygrass.modules.grid import GridModule
 
 if TYPE_CHECKING:
@@ -196,6 +198,90 @@ def test_cleans(tmp_path, clean, surface):
                     prefixed += int(item.name.startswith(mapset_prefix))
         if not clean:
             assert prefixed, "Not even one prefixed mapset"
+
+
+@pytest.mark.parametrize("debug", [False, True])
+@pytest.mark.parametrize("clean", [True, False])
+def test_mapset_ownership(tmp_path, debug, clean):
+    """Only tiles created by this run are eligible for cleanup."""
+    project = tmp_path / "test"
+    gs.create_project(project)
+    existing = ["grid_unrelated", "grid_000_000"]
+    for name in existing:
+        create_mapset(tmp_path, project.name, name)
+        (project / name / "sentinel").write_text(name)
+
+    with gs.setup.init(project) as session:
+        gs.run_command("g.region", s=0, n=10, w=0, e=20, res=1, env=session.env)
+        run_in_subprocess(
+            "r.surf.fractal",
+            width=10,
+            height=10,
+            processes=2,
+            output="surface",
+            mapset_prefix="grid",
+            debug=debug,
+            run_kwargs={"clean": clean},
+        )
+        assert gs.raster_info("surface", env=session.env)["cols"] == "20"
+
+    for name in existing:
+        assert (project / name / "sentinel").read_text() == name
+    assert (project / "grid_000_001").is_dir() == (not clean)
+
+
+@pytest.mark.parametrize("clean", [True, False])
+def test_worker_setup_failure(tmp_path, monkeypatch, clean):
+    """Track partially initialized tiles even when the worker raises."""
+    project = tmp_path / "test"
+    gs.create_project(project)
+    # An uppercase directory makes the worker try to copy it as a file.
+    (project / "PERMANENT" / "BROKEN").mkdir()
+    # Keep the failed worker's temporary GISRC in the test directory.
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    with gs.setup.init(project):
+        run_in_subprocess(
+            "r.surf.fractal",
+            width=1,
+            height=1,
+            processes=1,
+            output="surface",
+            mapset_prefix="grid",
+            run_kwargs={"patch": False, "clean": clean},
+            succeeds=False,
+        )
+
+    assert (project / "grid_000_000").exists() == (not clean)
+
+
+@pytest.mark.parametrize("existing", [True, False])
+def test_move_cleanup(tmp_path, existing):
+    """Clean temporary mapsets only in the project where they were created."""
+    project = tmp_path / "test"
+    destination = tmp_path / "destination"
+    gs.create_project(project)
+    create_mapset(tmp_path, project.name, "grid_000_000")
+    if existing:
+        gs.create_project(destination)
+        create_mapset(tmp_path, destination.name, "grid_other")
+
+    with gs.setup.init(project):
+        run_in_subprocess(
+            "r.surf.fractal",
+            width=1,
+            height=1,
+            processes=1,
+            output="surface",
+            mapset_prefix="grid",
+            move=str(destination),
+            run_kwargs={"patch": False},
+        )
+
+    assert (project / "grid_000_000" / "WIND").is_file()
+    assert not (destination / "grid_000_000").exists()
+    assert (destination / "PERMANENT").is_dir() == existing
+    assert (destination / "grid_other").is_dir() == existing
 
 
 @pytest.mark.parametrize("patch_backend", [None, "r.patch", "RasterRow"])
