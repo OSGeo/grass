@@ -487,13 +487,14 @@ distributed):
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
    in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
-   also set it in the `grass-version` list for the conda package.
+   also put it in the `grass-version` list, which is for GRASS from conda-forge.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
-   Do not merge other changes of workflow files until the build is finished,
-   otherwise publishing can fail. Addons for the conda package are built only
-   after the release is on conda-forge.
+   Avoid merging other changes of workflow files until the build is finished,
+   because publishing can then fail. If it does, start the workflow again.
+   The addons for the conda package are built by the first nightly or manually
+   started build after the release is on conda-forge.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
@@ -541,7 +542,7 @@ the manual of the release:
 2. On the server, clone the new release branch into `~/src/`.
 3. Merge the PR and copy all the scripts to `~/cronjobs/`.
 4. Run `fetch_unpack_manual_GHA.sh` and check the manuals of both versions
-   and in `grass-stable` and `grass-devel`, e.g.:
+   and the ones in `grass-stable` and `grass-devel`, e.g.:
 
    ```bash
    curl -I "https://grass.osgeo.org/grass86/manuals/index.html"
