@@ -25,6 +25,8 @@ int G_math_complex_mult(double *v1[2], int size1, double *v2[2], int size2,
     int i, n;
 
     n = (size1 < size2 ? size1 : size2); /* get the smaller size */
+
+#pragma omp parallel for simd schedule(static)
     for (i = 0; i < n; i++) {
         *(v3[0] + i) =
             *(v1[0] + i) * *(v2[0] + i) - *(v1[1] + i) * *(v2[1] + i);
@@ -34,6 +36,7 @@ int G_math_complex_mult(double *v1[2], int size1, double *v2[2], int size2,
 
     /* if unequal size, zero out remaining elements of larger vector */
     if (size1 != size2)
+#pragma omp parallel for simd schedule(static)
         for (i = n; i < size3; i++) {
             *(v3[0] + i) = 0.0;
             *(v3[1] + i) = 0.0;

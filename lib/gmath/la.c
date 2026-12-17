@@ -313,6 +313,7 @@ mat_struct *G__matrix_add(mat_struct *mt1, mat_struct *mt2, const double c1,
 
     if (c2 == 0) {
 
+#pragma omp parallel for simd schedule(static) collapse(2)
         for (i = 0; i < mt3->rows; i++) {
             for (j = 0; j < mt3->cols; j++) {
                 mt3->vals[i + mt3->ldim * j] =
@@ -323,6 +324,7 @@ mat_struct *G__matrix_add(mat_struct *mt1, mat_struct *mt2, const double c1,
 
     else {
 
+#pragma omp parallel for simd schedule(static) collapse(2)
         for (i = 0; i < mt3->rows; i++) {
             for (j = 0; j < mt3->cols; j++) {
                 mt3->vals[i + mt3->ldim * j] =

@@ -22,6 +22,13 @@ implement linear algebra and fast Fourier transformation functions,
 like fftw-library, BLAS/LAPACK, ccmath and ATLAS. Parts of the ccmath library are
 integrated in GRASS in lib/external.
 
+Elementwise vector and matrix loops are parallelized with OpenMP and vectorized
+with the OpenMP simd construct where the data dependencies permit it. This
+requires an OpenMP-enabled build (Autotools --with-openmp or CMake WITH_OPENMP).
+Without OpenMP the pragmas are ignored and the routines run sequentially. The
+Gauss-Seidel solvers remain sequential because each update depends on the
+previous one.
+
 There are several tests and benchmarks available for blas level 1, 2 and 3 as well
 as for ccmath and linear equation solver in the lib/gmath/test directory. These
 tests and benchmarks are not compiled by default. In case GRASS has been compiled,

@@ -21,6 +21,13 @@
 #include <grass/glocale.h>
 #include <grass/gmath.h>
 
+/*
+ * Jacobi updates depend only on values from the previous iteration, so the
+ * row loop is distributed across OpenMP threads and the inner product is
+ * vectorized with SIMD. Gauss-Seidel updates depend on values computed
+ * earlier in the same sweep and therefore remain sequential.
+ */
+
 /*!
  * \brief The iterative jacobi solver for sparse matrices
  *
@@ -61,13 +68,16 @@ int G_math_solver_sparse_jacobi(G_math_spvector **Asp, double *x, double *b,
         err = 0;
         {
             if (k == 0) {
+#pragma omp parallel for simd schedule(static)
                 for (j = 0; j < (unsigned int)rows; j++) {
                     Enew[j] = x[j];
                 }
             }
+#pragma omp parallel for schedule(static) private(i, j, E, center)
             for (i = 0; i < (unsigned int)rows; i++) {
                 E = 0;
                 center = 0;
+#pragma omp simd reduction(+ : E) reduction(max : center)
                 for (j = 0; j < Asp[i]->cols; j++) {
                     E += Asp[i]->values[j] * x[Asp[i]->index[j]];
                     if (Asp[i]->index[j] == i)
@@ -75,8 +85,11 @@ int G_math_solver_sparse_jacobi(G_math_spvector **Asp, double *x, double *b,
                 }
                 Enew[i] = x[i] - sor * (E - b[i]) / Asp[i]->values[center];
             }
+#pragma omp parallel for simd schedule(static) reduction(+ : err)
             for (j = 0; j < (unsigned int)rows; j++) {
-                err += (x[j] - Enew[j]) * (x[j] - Enew[j]);
+                double diff = x[j] - Enew[j];
+
+                err += diff * diff;
 
                 x[j] = Enew[j];
             }
@@ -203,21 +216,27 @@ int G_math_solver_jacobi(double **A, double *x, double *b, int rows, int maxit,
 
     Enew = G_alloc_vector(rows);
 
+#pragma omp parallel for simd schedule(static)
     for (j = 0; j < rows; j++) {
         Enew[j] = x[j];
     }
 
     for (k = 0; k < maxit; k++) {
+#pragma omp parallel for schedule(static) private(i, j, E)
         for (i = 0; i < rows; i++) {
             E = 0;
+#pragma omp simd reduction(+ : E)
             for (j = 0; j < rows; j++) {
                 E += A[i][j] * x[j];
             }
             Enew[i] = x[i] - sor * (E - b[i]) / A[i][i];
         }
         err = 0;
+#pragma omp parallel for simd schedule(static) reduction(+ : err)
         for (j = 0; j < rows; j++) {
-            err += (x[j] - Enew[j]) * (x[j] - Enew[j]);
+            double diff = x[j] - Enew[j];
+
+            err += diff * diff;
             x[j] = Enew[j];
         }
         G_message(_("Jacobi -- iteration %5i error %g\n"), k, err);

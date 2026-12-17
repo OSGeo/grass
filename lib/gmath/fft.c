@@ -91,6 +91,7 @@ int fft2(int i_sign, double (*data)[2], int NN, int dimc, int dimr)
     fftwnd_destroy_plan(plan);
 #endif
 
+#pragma omp parallel for simd schedule(static)
     for (i = 0; i < NN; i++) {
         data[i][0] *= norm;
         data[i][1] *= norm;
@@ -124,6 +125,7 @@ int fft(int i_sign, double *DATA[2], int NN, int dimc, int dimr)
 
     data = (fftw_complex *)G_malloc(NN * sizeof(fftw_complex));
 
+#pragma omp parallel for simd schedule(static)
     for (i = 0; i < NN; i++) {
         c_re(data[i]) = DATA[0][i];
         c_im(data[i]) = DATA[1][i];
@@ -131,6 +133,7 @@ int fft(int i_sign, double *DATA[2], int NN, int dimc, int dimr)
 
     fft2(i_sign, data, NN, dimc, dimr);
 
+#pragma omp parallel for simd schedule(static)
     for (i = 0; i < NN; i++) {
         DATA[0][i] = c_re(data[i]);
         DATA[1][i] = c_im(data[i]);
