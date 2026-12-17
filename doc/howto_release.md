@@ -258,8 +258,7 @@ Fill in or delete these sections prepared by the script:
   including breaking changes. Say why the behavior changed.
 - _Errata_: Fixes of wrongly computed results. Start with the PRs which have the
   [errata label](https://github.com/OSGeo/grass/pulls?q=is%3Apr+is%3Amerged+label%3Aerrata+sort%3Aupdated-desc)
-  and then look for other such fixes in the list of changes because not all
-  have the label.
+  and then look for other such fixes in the list of changes.
 
 ### Modify the release draft
 

@@ -88,7 +88,7 @@ def check_length(text):
         print(
             f"WARNING: The text has {len(text)} characters, "
             f"but GitHub accepts at most {MAX_TEXT_LENGTH}. "
-            "Collapse or remove some of the changes.",
+            "Combine related changes into one item or remove some changes.",
             file=sys.stderr,
         )
 
