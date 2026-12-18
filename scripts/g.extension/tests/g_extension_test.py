@@ -4,10 +4,12 @@ import sys
 
 import pytest
 
+import grass.script as gs
+
 
 # This should cover both C and Python tools.
 @pytest.mark.parametrize("name", ["r.stream.distance", "r.lake.series"])
-def test_install(tools, name):
+def test_install(session, tools, name):
     """Test that a tools installs and gives help message"""
     version = tools.g_version(flags="g").keyval["version"]
     if sys.platform.startswith("win") and not version.endswith(".0dev"):
@@ -16,6 +18,10 @@ def test_install(tools, name):
         pytest.skip(f"No precompiled addons on Windows for version {version}")
     tools.g_extension(extension=name)
     assert tools.call_cmd([name, "--help"]).stderr
+    # Check that the installed extension is in the get_commands() list
+    # i.e., GRASS_ADDON_BASE is accessible or not.
+    commands = gs.get_commands(env=session.env)[0]
+    assert name in commands, f"Extension {name} not found in get_commands() list"
 
 
 TOOL_SOURCE = """\
