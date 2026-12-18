@@ -1,0 +1,181 @@
+---
+name: Binder
+
+# Build the Binder image the way mybinder.org does and run the example
+# notebooks in it. Runs for changes of the Binder configuration and on
+# demand, optionally for a pull request and with a build on mybinder.org.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/binder.yml
+      - binder/**
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: >-
+          Number of a pull request to check instead of the selected branch
+        required: false
+        default: ""
+      mybinder:
+        description: >-
+          Also build on mybinder.org (starts a session there when done)
+        type: boolean
+        default: false
+
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.event_name == 'pull_request'
+    && github.head_ref || inputs.pull_request || github.sha }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  source:
+    name: Select the source
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      repo: ${{ steps.select.outputs.repo }}
+      sha: ${{ steps.select.outputs.sha }}
+    steps:
+      - name: Select the repository and commit
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR_INPUT: ${{ inputs.pull_request }}
+          PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${EVENT}" = "pull_request" ]; then
+            repo="${PR_REPO}"
+            sha="${PR_SHA}"
+          elif [ -n "${PR_INPUT}" ]; then
+            if ! [[ "${PR_INPUT}" =~ ^[0-9]+$ ]]; then
+              echo "::error::Not a pull request number: ${PR_INPUT}"
+              exit 1
+            fi
+            repo="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
+              --jq .head.repo.full_name)"
+            sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
+              --jq .head.sha)"
+          else
+            repo="${GITHUB_REPOSITORY}"
+            sha="${GITHUB_SHA}"
+          fi
+          echo "repo=${repo}" >> "${GITHUB_OUTPUT}"
+          echo "sha=${sha}" >> "${GITHUB_OUTPUT}"
+          echo "Checking ${repo} at ${sha}"
+
+  build:
+    name: Build the image and run the notebooks
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.source.outputs.repo }}
+          ref: ${{ needs.source.outputs.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install repo2docker
+        run: pip install jupyter-repo2docker==2026.4.0
+      - name: Build the image
+        run: |
+          repo2docker --no-run --user-id 1000 --user-name jovyan \
+            --image-name grass-binder .
+      - name: Run the example notebooks
+        run: |
+          mkdir executed
+          chmod 777 executed
+          failed=0
+          for notebook in doc/examples/notebooks/*.ipynb; do
+            echo "::group::${notebook}"
+            if ! docker run --rm -v "${PWD}/executed:/home/jovyan/executed" \
+                grass-binder jupyter nbconvert --to notebook --execute \
+                --ExecutePreprocessor.timeout=1200 \
+                --output-dir executed "${notebook}"; then
+              echo "::error::Notebook ${notebook} failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "${failed}"
+      - name: Upload the executed notebooks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: binder-notebooks
+          path: executed
+          retention-days: 7
+
+  mybinder:
+    name: Build on mybinder.org
+    needs: [source, build]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mybinder }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions: {}
+    steps:
+      - name: Build on mybinder.org
+        env:
+          REPO: ${{ needs.source.outputs.repo }}
+          SHA: ${{ needs.source.outputs.sha }}
+        # The build API sends the progress as server-sent events and ends
+        # with the phase "ready" or "failed".
+        run: |
+          curl --silent --show-error --location --no-buffer --max-time 5000 \
+            "https://mybinder.org/build/gh/${REPO}/${SHA}" \
+            | python3 -u -c '
+          import json, sys
+          for line in sys.stdin:
+              if not line.startswith("data:"):
+                  continue
+              event = json.loads(line[5:])
+              message = event.get("message", "").rstrip()
+              if message:
+                  print(message)
+              phase = event.get("phase")
+              if phase == "ready":
+                  sys.exit(0)
+              if phase == "failed":
+                  sys.exit(1)
+          print("The build ended without a result")
+          sys.exit(1)
+          '
+
+  link:
+    name: Binder link
+    needs: [source, build, mybinder]
+    if: ${{ !cancelled() && needs.source.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Write the link to the summary
+        env:
+          REPO: ${{ needs.source.outputs.repo }}
+          SHA: ${{ needs.source.outputs.sha }}
+          BUILD: ${{ needs.build.result }}
+          MYBINDER: ${{ needs.mybinder.result }}
+        run: |
+          notebook="doc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb"
+          url="https://mybinder.org/v2/gh/${REPO}/${SHA}?labpath=${notebook}"
+          {
+            echo "## Binder"
+            echo
+            echo "Image build and notebooks: ${BUILD}"
+            echo "Build on mybinder.org: ${MYBINDER}"
+            echo
+            echo "[Open ${REPO} at ${SHA:0:10} on mybinder.org](${url})"
+          } >> "${GITHUB_STEP_SUMMARY}"
+          echo "${url}"
