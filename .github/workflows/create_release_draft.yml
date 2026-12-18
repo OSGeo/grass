@@ -76,7 +76,7 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
               -f tag_name="${tag}" -f target_commitish="${GITHUB_SHA}" \
               --jq .body |
-            python ./utils/generate_release_notes.py filter "" "" "" \
+            python ./utils/generate_release_notes.py filter --no-names "" "" "" \
               > "${OUT_DIR}/release_notes.md"
           cat "${OUT_DIR}/release_notes.md" >> "${GITHUB_STEP_SUMMARY}"
         env:

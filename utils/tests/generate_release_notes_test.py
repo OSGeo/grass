@@ -154,7 +154,11 @@ def test_notes_from_stdin(notes, monkeypatch, capsys, start_tag, end_tag, expect
     monkeypatch.setattr(notes, "print_support", lambda file=None: None)
     monkeypatch.setattr(sys, "stdin", io.StringIO(GENERATED))
     args = argparse.Namespace(
-        backend="filter", branch="", start_tag=start_tag, end_tag=end_tag
+        backend="filter",
+        branch="",
+        start_tag=start_tag,
+        end_tag=end_tag,
+        no_names=False,
     )
     notes.create_release_notes(args)
     output = capsys.readouterr().out
@@ -174,7 +178,22 @@ def test_notes_from_stdin_without_changes_or_tags(notes, monkeypatch, text):
     """Check that the script ends with a message for unusable input"""
     monkeypatch.chdir(UTILS.parent)
     monkeypatch.setattr(sys, "stdin", io.StringIO(text))
-    args = argparse.Namespace(backend="filter", branch="", start_tag="", end_tag="")
+    args = argparse.Namespace(
+        backend="filter", branch="", start_tag="", end_tag="", no_names=False
+    )
     with pytest.raises(SystemExit) as error:
         notes.create_release_notes(args)
     assert isinstance(error.value.code, str)
+
+
+def test_new_contributors_without_names(notes, monkeypatch):
+    """Check that no names are requested from GitHub without names"""
+    monkeypatch.chdir(UTILS.parent)
+
+    def fail(*args, **kwargs):
+        msg = "No request expected"
+        raise AssertionError(msg)
+
+    monkeypatch.setattr(notes.subprocess, "run", fail)
+    line = f"* @someone made their first contribution in {PR_URL}/1"
+    assert notes.adjust_after([line], names=False) == [line]
