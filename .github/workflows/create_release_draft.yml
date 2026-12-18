@@ -67,8 +67,8 @@ jobs:
                 "${OUT_DIR}/core_modules_with_last_commit.patch"
       - name: Generate release notes
         id: notes
-        # Generating the notes needs write access to the repository, which the
-        # workflow token does not have in pull requests from other repositories.
+        # Skipped in pull requests from other repositories, where the workflow
+        # token is read-only and is not expected to be enough for the notes.
         if: >-
           github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository
