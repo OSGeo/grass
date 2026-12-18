@@ -85,6 +85,16 @@ jobs:
           [[ "$(wc -m < "${OUT_DIR}/release_notes.md")" -le 125000 ]]
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Upload release notes
+        if: ${{ !cancelled() && steps.notes.outcome != 'skipped' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-notes
+          path: |-
+            ${{ env.OUT_DIR }}/generated_notes.md
+            ${{ env.OUT_DIR }}/release_notes.md
+          if-no-files-found: ignore
+          retention-days: 15
       - name: Create tarballs (for tags only)
         if: startsWith(github.ref, 'refs/tags/')
         run: |
