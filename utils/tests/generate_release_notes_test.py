@@ -95,6 +95,10 @@ def test_warning_for_long_text(notes, capsys, extra, warns):
             f"**Full Changelog**: {COMPARE_URL}/v1/rc-1...release/2",
             ("v1/rc-1", "release/2"),
         ),
+        (
+            "**Full Changelog**: https://github.com/someone/grass/compare/1.0...1.1",
+            ("1.0", "1.1"),
+        ),
     ],
 )
 def test_tags_from_full_changelog(notes, text, tags):
@@ -150,7 +154,7 @@ def test_notes_from_stdin(notes, monkeypatch, capsys, start_tag, end_tag, expect
     monkeypatch.setattr(notes, "print_support", lambda file=None: None)
     monkeypatch.setattr(sys, "stdin", io.StringIO(GENERATED))
     args = argparse.Namespace(
-        backend="notes", branch="", start_tag=start_tag, end_tag=end_tag
+        backend="filter", branch="", start_tag=start_tag, end_tag=end_tag
     )
     notes.create_release_notes(args)
     output = capsys.readouterr().out
@@ -170,7 +174,7 @@ def test_notes_from_stdin_without_changes_or_tags(notes, monkeypatch, text):
     """Check that the script ends with a message for unusable input"""
     monkeypatch.chdir(UTILS.parent)
     monkeypatch.setattr(sys, "stdin", io.StringIO(text))
-    args = argparse.Namespace(backend="notes", branch="", start_tag="", end_tag="")
+    args = argparse.Namespace(backend="filter", branch="", start_tag="", end_tag="")
     with pytest.raises(SystemExit) as error:
         notes.create_release_notes(args)
     assert isinstance(error.value.code, str)
