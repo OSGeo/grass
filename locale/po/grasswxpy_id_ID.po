@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_id_ID\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2017-05-23 21:08+0200\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian (Indonesia) (https://www.transifex.com/grass-gis/teams/45198/id_ID/)\n"
@@ -1254,6 +1254,9 @@ msgid "Moving completed"
 msgstr ""
 
 msgid "Reprojection is not implemented for 3D rasters"
+msgstr ""
+
+msgid "Unable to read vector map <{}>, so it was not removed."
 msgstr ""
 
 msgid "g.remove completed"
