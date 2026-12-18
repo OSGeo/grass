@@ -40,6 +40,7 @@ jobs:
             with:
               persist-credentials: false
           - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+            timeout-minutes: 30
             id: msys2
             with:
               path-type: inherit
@@ -67,12 +68,12 @@ jobs:
                 libtre
                 libwinpthread-git
                 openblas
-                pcre
                 pkgconf
                 toolchain
                 zlib
 
           - name: Setup OSGeo4W environment
+            timeout-minutes: 30
             uses: echoix/setup-OSGeo4W@1e711832882e03603e9013181a87885b10af8a98 # v0.3.0
             id: osgeo4w
             with:
@@ -118,7 +119,7 @@ jobs:
         run: .github/workflows/print_versions.sh
 
       - name: Test executing of the grass command
-        run: .github/workflows/test_simple.bat '%O4WROOT%\opt\grass\grass86.bat'
+        run: .github/workflows/test_simple.bat '%O4WROOT%\opt\grass\grass87.bat'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
@@ -127,6 +128,7 @@ jobs:
         run: .github/workflows/test_simple.sh
 
       - name: Install additional python packages
+        timeout-minutes: 10
         run: |
           python -m pip install ^
             pytest ^
@@ -197,7 +199,7 @@ jobs:
           report_type: test_results
 
       - name: Run tests
-        run: .github/workflows/test_thorough.bat '%O4WROOT%\opt\grass\grass86.bat' '%O4WROOT%\bin\python3'
+        run: .github/workflows/test_thorough.bat '%O4WROOT%\opt\grass\grass87.bat' '%O4WROOT%\bin\python3'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 

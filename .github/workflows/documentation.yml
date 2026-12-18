@@ -39,6 +39,7 @@ jobs:
       # dispatch builds) is noindexed so it never competes with stable in search.
       # Replaces the fragile version-micro check (see #5935, #7772).
       GRASS_DOCS_NOINDEX: ${{ !startsWith(github.ref_name, 'releasebranch_') }}
+      GRASS_DOCS_SOCIAL_CARDS: true
 
     steps:
       - name: Checkout core
@@ -51,6 +52,7 @@ jobs:
           persist-credentials: false
 
       - name: Get base dependencies
+        timeout-minutes: 15
         id: apt_base
         background: true
         run: |
@@ -111,6 +113,7 @@ jobs:
       - wait: [apt_base]
 
       - name: Get dependencies listed in the core checkout
+        timeout-minutes: 15
         id: apt_core
         background: true
         run: |
@@ -120,6 +123,7 @@ jobs:
       - wait: [setup_python, checkout_addons]
 
       - name: Install Python dependencies
+        timeout-minutes: 10
         background: true
         # We install both core and addon dependencies, but we don't install any
         # dependencies from the extra list in addons because we don't actually
@@ -273,6 +277,7 @@ jobs:
       # Installed before the documentation builds start, so that pip does not
       # change packages used by a build that is already running.
       - name: Get Zensical and Sphinx
+        timeout-minutes: 10
         run: |
           pip install -r "grass/man/mkdocs/requirements.txt"
           pip install -r "grass/python/grass/docs/requirements.txt"

@@ -56,6 +56,7 @@ jobs:
         with:
           python-version: "3.x"
       - name: Install non-Python dependencies
+        timeout-minutes: 15
         if: ${{ matrix.language == 'c-cpp' }}
         run: |
           sudo apt-get update -y
