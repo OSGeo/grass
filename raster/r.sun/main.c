@@ -1920,11 +1920,16 @@ void calculate(double singleSlope, double singleAspect, double singleAlbedo,
                         sunset_max = AMAX1(sunset_max, sunGeom.sunset_time);
                     }
 
+                    /* Without horizon input horizonarray is NULL, and adding
+                     * an offset to a NULL pointer is undefined behavior. */
+                    unsigned char *horizonpointer =
+                        horizonarray ? horizonarray + shadowoffset : NULL;
+
                     if (incidout != NULL) {
                         com_par(&sunGeom, &sunVarGeom, &gridGeom, latitude,
                                 longitude);
                         lum = lumcline2(&sunGeom, &sunVarGeom, &sunSlopeGeom,
-                                        &gridGeom, horizonarray + shadowoffset);
+                                        &gridGeom, horizonpointer);
                         if (lum > 0.) {
                             lum = rad2deg * asin(lum);
                             lumcl[j][i] = (float)lum;
@@ -1939,10 +1944,10 @@ void calculate(double singleSlope, double singleAspect, double singleAlbedo,
                     double Pinsol_t = 0.;
 
                     if (someRadiation) {
-                        joules2(
-                            &sunGeom, &sunVarGeom, &sunSlopeGeom, &sunRadVar,
-                            &gridGeom, horizonarray + shadowoffset, latitude,
-                            longitude, &Pbeam_e, &Pdiff_e, &Prefl_e, &Pinsol_t);
+                        joules2(&sunGeom, &sunVarGeom, &sunSlopeGeom,
+                                &sunRadVar, &gridGeom, horizonpointer, latitude,
+                                longitude, &Pbeam_e, &Pdiff_e, &Prefl_e,
+                                &Pinsol_t);
                         if (beam_rad != NULL)
                             beam[j][i] = (float)Pbeam_e;
                         if (insol_time != NULL)
