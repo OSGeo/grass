@@ -197,3 +197,27 @@ def test_new_contributors_without_names(notes, monkeypatch):
     monkeypatch.setattr(notes.subprocess, "run", fail)
     line = f"* @someone made their first contribution in {PR_URL}/1"
     assert notes.adjust_after([line], names=False) == [line]
+
+
+def test_notes_from_stdin_without_names(notes, monkeypatch, capsys):
+    """Check that new contributor lines are kept and nothing is requested"""
+    monkeypatch.chdir(UTILS.parent)
+    monkeypatch.setattr(notes, "print_support", lambda file=None: None)
+
+    def fail(*args, **kwargs):
+        msg = "No request expected"
+        raise AssertionError(msg)
+
+    monkeypatch.setattr(notes.subprocess, "run", fail)
+    contributor = f"* @someone made their first contribution in {PR_URL}/1"
+    body = GENERATED.replace(
+        "\r\n**Full", f"\r\n## New Contributors\r\n{contributor}\r\n\r\n**Full"
+    )
+    monkeypatch.setattr(sys, "stdin", io.StringIO(body))
+    args = argparse.Namespace(
+        backend="filter", branch="", start_tag="", end_tag="", no_names=True
+    )
+    notes.create_release_notes(args)
+    assert f"@someone made their first contribution in [#1]({PR_URL}/1)" in (
+        capsys.readouterr().out
+    )
