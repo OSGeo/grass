@@ -78,7 +78,8 @@ int Segment_open(SEGMENT *SEG, char *fname, off_t nrows, off_t ncols, int srows,
     SEG->fname = G_store(fname);
     SEG->fd = -1;
 
-    if (-1 == (SEG->fd = creat(SEG->fname, 0666))) {
+    if (-1 ==
+        (SEG->fd = open(SEG->fname, O_WRONLY | O_CREAT | O_TRUNC, 0666))) {
         G_warning(_("Unable to create segment file"));
         return -1;
     }

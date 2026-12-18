@@ -120,8 +120,7 @@ jobs:
           if [[ "${NOTES_OUTCOME}" == "success" ]]; then
             notes=(--notes-file "${RUNNER_TEMP}/release_notes.md")
           else
-            # The start tag is only for 8.6.0. Remove it before the next release.
-            notes=(--generate-notes --notes-start-tag 8.5.0)
+            notes=(--generate-notes)
           fi
           gh release create "${GITHUB_REF_NAME}" \
             --draft \
