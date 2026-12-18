@@ -22,6 +22,7 @@ import textwrap
 import sys
 
 from pathlib import Path
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 
@@ -270,7 +271,7 @@ class AboutWindow(wx.Frame):
 
     def _pageCopyright(self):
         """Copyright information"""
-        copyfile = os.path.join(os.getenv("GISBASE"), "COPYING")
+        copyfile = os.path.join(os.getenv("GRASS_MISCDIR"), "COPYING")
         if Path(copyfile).exists():
             copytext = Path(copyfile).read_text()
         else:
@@ -297,7 +298,7 @@ class AboutWindow(wx.Frame):
 
     def _pageLicense(self):
         """Licence about"""
-        licfile = os.path.join(os.getenv("GISBASE"), "GPL.TXT")
+        licfile = os.path.join(os.getenv("GRASS_MISCDIR"), "GPL.TXT")
         if Path(licfile).exists():
             with open(licfile) as licenceFile:
                 license = "".join(licenceFile.readlines())
@@ -350,7 +351,7 @@ class AboutWindow(wx.Frame):
     def _pageCredit(self):
         """Credit about"""
         # credits
-        authfile = os.path.join(os.getenv("GISBASE"), "AUTHORS")
+        authfile = os.path.join(os.getenv("GRASS_MISCDIR"), "AUTHORS")
         if Path(authfile).exists():
             with codecs.open(authfile, encoding="utf-8", mode="r") as authorsFile:
                 authors = "".join(authorsFile.readlines())
@@ -375,9 +376,11 @@ class AboutWindow(wx.Frame):
     def _pageContributors(self, extra=False):
         """Contributors info"""
         if extra:
-            contribfile = os.path.join(os.getenv("GISBASE"), "contributors_extra.csv")
+            contribfile = os.path.join(
+                os.getenv("GRASS_MISCDIR"), "contributors_extra.csv"
+            )
         else:
-            contribfile = os.path.join(os.getenv("GISBASE"), "contributors.csv")
+            contribfile = os.path.join(os.getenv("GRASS_MISCDIR"), "contributors.csv")
         if Path(contribfile).exists():
             contribs = []
             errLines = []
@@ -460,7 +463,7 @@ class AboutWindow(wx.Frame):
 
     def _pageTranslators(self):
         """Translators info"""
-        translatorsfile = os.path.join(os.getenv("GISBASE"), "translators.csv")
+        translatorsfile = os.path.join(os.getenv("GRASS_MISCDIR"), "translators.csv")
         if Path(translatorsfile).exists():
             translators = {}
             errLines = []
@@ -640,7 +643,7 @@ class AboutWindow(wx.Frame):
     def _pageStats(self):
         """Translation statistics info"""
         fname = "translation_status.json"
-        statsfile = os.path.join(os.getenv("GISBASE"), fname)
+        statsfile = os.path.join(os.getenv("GRASS_MISCDIR"), fname)
         if Path(statsfile).exists():
             import json
 
@@ -678,20 +681,66 @@ class AboutWindow(wx.Frame):
         self.Close()
 
 
+# Title of the tab with the command line syntax in the pages of tools,
+# as written by lib/gis/parser_md.c.
+CLI_TAB_TITLE = "Command line"
+
+
 def extract_md_content(html_string, base_url):
     """Extract only relevant part of the mkdocs generated html as string.
 
     Relevant content is in a div with class="md-content".
+
+    The window cannot switch content tabs, so all tabs of a set would show
+    one after another under a line with their titles. In the sets which
+    describe a tool in different interfaces, only the command line tab is
+    kept. In other sets, each tab starts with its title.
+
+    The window shows an empty line for each div which forms the tabs or
+    wraps a code block, and for the newline which ends a code block, so
+    these are left out.
     """
 
     class SimpleDivParser(HTMLParser):
         def __init__(self):
             super().__init__()
-            self.recording = False
-            self.depth = 0
             self.extracted_data = []
             self.base_url = base_url
             self.target_class = "md-content"
+            # What each open div of the content is: "tabs" for a set of tabs,
+            # "titles" for its titles, "skipped" for a tab which is left out,
+            # "wrapper" for a div which is replaced by its content, and None
+            # for any other div.
+            self.divs = []
+            # Titles and the number of tabs read so far for each open set.
+            self.tab_sets = []
+            self.in_title = False
+
+        def hidden(self):
+            return "titles" in self.divs or "skipped" in self.divs
+
+        def start_div(self, classes):
+            """Remember what the div is and return a title to show in it"""
+            role = None
+            title = None
+            if "tabbed-set" in classes:
+                self.tab_sets.append({"titles": [], "tabs_read": 0})
+                role = "tabs"
+            elif "tabbed-labels" in classes:
+                role = "titles"
+            elif "tabbed-content" in classes or "highlight" in classes:
+                role = "wrapper"
+            elif "tabbed-block" in classes:
+                role = "wrapper"
+                tabs = self.tab_sets[-1]
+                title = tabs["titles"][tabs["tabs_read"]]
+                tabs["tabs_read"] += 1
+                if CLI_TAB_TITLE in tabs["titles"]:
+                    if title != CLI_TAB_TITLE:
+                        role = "skipped"
+                    title = None
+            self.divs.append(role)
+            return title
 
         def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
             attr_dict = dict(attrs)
@@ -705,28 +754,50 @@ def extract_md_content(html_string, base_url):
                     attr_dict["href"] = urljoin(self.base_url, attr_dict["href"])
 
             attr_str = " ".join(f'{k}="{v}"' for k, v in attr_dict.items())
+            html_tag = f"<{tag} {attr_str}>" if attr_str else f"<{tag}>"
 
-            if tag == "div" and attr_dict.get("class") == self.target_class:
-                self.recording = True
-                self.extracted_data.append(f"<div {attr_str}>")
-                self.depth = 1
-            elif self.recording:
-                self.extracted_data.append(
-                    f"<{tag} {attr_str}>" if attr_str else f"<{tag}>"
-                )
-                if tag == "div":
-                    self.depth += 1
+            if not self.divs:
+                if tag == "div" and attr_dict.get("class") == self.target_class:
+                    self.divs.append(None)
+                    self.extracted_data.append(html_tag)
+                return
+            if tag == "input" and self.divs[-1] == "tabs":
+                # These are the buttons which switch the tabs on the website.
+                return
+            title = None
+            if tag == "div":
+                title = self.start_div((attr_dict.get("class") or "").split())
+            elif tag == "label" and self.divs[-1] == "titles":
+                self.tab_sets[-1]["titles"].append("")
+                self.in_title = True
+            if self.hidden():
+                return
+            if tag != "div" or self.divs[-1] is None:
+                self.extracted_data.append(html_tag)
+            if title:
+                self.extracted_data.append(f"<p><b>{escape(title)}</b></p>")
 
         def handle_endtag(self, tag: str):
-            if self.recording:
+            if not self.divs or (tag == "input" and self.divs[-1] == "tabs"):
+                return
+            if tag == "label":
+                self.in_title = False
+            # The end of a hidden div is hidden as its start is.
+            hidden = self.hidden()
+            role = None
+            if tag == "div":
+                role = self.divs.pop()
+                if role == "tabs":
+                    self.tab_sets.pop()
+            if not hidden and role is None:
+                if tag in {"code", "pre"} and self.extracted_data[-1].endswith("\n"):
+                    self.extracted_data[-1] = self.extracted_data[-1][:-1]
                 self.extracted_data.append(f"</{tag}>")
-                if tag == "div":
-                    self.depth -= 1
-                    if self.depth == 0:
-                        self.recording = False
 
         def handle_data(self, data: str):
-            if self.recording:
+            if self.in_title:
+                self.tab_sets[-1]["titles"][-1] += data
+            elif self.divs and not self.hidden():
                 self.extracted_data.append(data)
 
     parser = SimpleDivParser()
@@ -754,12 +825,8 @@ class HelpWindow(HtmlWindow):
         self.loaded = False
         self.history = []
         self.historyIdx = 0
-        self.markdown = True
-        # check if mkdocs is used (add slash at the end)
-        self.fspath = os.path.join(os.getenv("GISBASE"), "docs", "mkdocs", "site", "")
-        if not Path(self.fspath).exists():
-            self.markdown = False
-            self.fspath = os.path.join(os.getenv("GISBASE"), "docs", "html", "")
+        # The pages are in the documentation site (add slash at the end).
+        self.fspath = os.path.join(os.getenv("GRASS_MKDOCSDIR"), "site", "")
 
         self._setFont()
         self.SetBorders(10)
@@ -800,12 +867,14 @@ class HelpWindow(HtmlWindow):
 
     def OnOpeningURL(self, type, url):
         """A workaround reloading the extracted mkdocs tool page content"""
-        if self.markdown and url.startswith(self.fspath) and url.endswith(".html"):
+        if url.startswith(self.fspath) and url.endswith(".html"):
             wx.CallAfter(self.LoadPage, url)
         return (wx.html.HTML_OPEN, url)
 
     def LoadPage(self, path):
-        if not self.markdown:
+        # A page outside of the site is a web page opened by a link,
+        # which is loaded as it is.
+        if not path.startswith(self.fspath):
             super().LoadPage(path)
             return
         try:
@@ -857,18 +926,14 @@ class HelpPanel(wx.Panel):
         self.content.LoadPage(path)
 
     def GetFile(self):
-        """Get HTML file"""
+        """Get HTML file of the documentation site or None
+
+        The site has no page when it was not built, for an addon, and for
+        a tool compiled after the site was built.
+        """
         fMan = os.path.join(self.content.fspath, self.command + ".html")
         if Path(fMan).is_file():
             return fMan
-
-        # check also addons
-        faMan = os.path.join(
-            os.getenv("GRASS_ADDON_BASE"), "docs", "html", self.command + ".html"
-        )
-        if os.getenv("GRASS_ADDON_BASE") and Path(faMan).is_file():
-            return faMan
-
         return None
 
     def IsLoaded(self):

@@ -44,7 +44,9 @@ class Rect2D(wx.Rect2D):
     """
 
     def __init__(self, x=0, y=0, width=0, height=0):
-        wx.Rect2D.__init__(self, x=x, y=y, w=width, h=height)
+        # By position because the size keywords are w, h in wxPython 4.2 but
+        # width, height in 4.3.
+        wx.Rect2D.__init__(self, x, y, width, height)
 
     def GetX(self):
         return self.x
@@ -310,20 +312,20 @@ def ComputeSetRegion(self, mapDict, env):
         if not hasattr(self, "unitConv"):
             self.unitConv = UnitConversion(self)
 
-        fromM = 1
+        from_meters = 1
         if projInfo()["proj"] != "xy":
-            fromM = float(projInfo()["meters"])
+            from_meters = float(projInfo()["meters"])
         rectHalfInch = (mapDict["rect"].width / 2, mapDict["rect"].height / 2)
         rectHalfMeter = (
             self.unitConv.convert(
                 value=rectHalfInch[0], fromUnit="inch", toUnit="meter"
             )
-            / fromM
+            / from_meters
             / scale,
             self.unitConv.convert(
                 value=rectHalfInch[1], fromUnit="inch", toUnit="meter"
             )
-            / fromM
+            / from_meters
             / scale,
         )
 
