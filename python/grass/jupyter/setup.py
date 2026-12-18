@@ -45,8 +45,9 @@ class _JupyterGlobalSession:
     >>> import grass.jupyter as gj
     >>> session = gj.init(...)
 
-    An object ends the session when it is destroyed or when the *finish* method is
-    called explicitly.
+    The session ends on its own when the object is destroyed (for example, when
+    the Python process or Jupyter kernel stops or restarts). You usually do not
+    need to call *finish* in notebooks unless you want to close the session early.
 
     Notably, only the mapset is closed, but the libraries and GRASS modules
     remain on path.
@@ -114,11 +115,11 @@ class _JupyterGlobalSession:
     def finish(self):
         """Close the session, i.e., close the open mapset.
 
-        Subsequent calls to GRASS modules will fail because there will be
-        no current (open) mapset anymore.
+        You usually do not need to call this in Jupyter Notebooks because the
+        session closes on its own when the kernel stops or restarts. If you do
+        call it, later calls to GRASS modules will fail because there will be
+        no open mapset anymore.
 
-        The finish procedure is done automatically when process finishes or the object
-        is destroyed.
         """
         self._finalizer()
 
@@ -140,10 +141,11 @@ def init(path, location=None, mapset=None, grass_path=None):
     >>> import grass.jupyter as gj
     >>> session = gj.init(...)
 
-    The session is ended when `session.finish` is called or when the object is
-    destroyed when kernel ends or restarts. This function returns a copy of an
-    internally kept reference, so the return value can be safely ignored when not
-    needed.
+    The session ends on its own when the object is destroyed as the kernel ends
+    or restarts, so you usually do not need to call ``session.finish()`` in
+    notebooks. This function returns a copy of an internally kept reference, so the
+    return value can be safely ignored when not needed.
+
 
     The returned object can be used to switch to another mapset:
 
