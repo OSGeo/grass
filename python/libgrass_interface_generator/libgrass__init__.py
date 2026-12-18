@@ -1,4 +1,5 @@
 import os
+import sys
 
 from .ctypes_loader import add_library_search_dirs, load_library
 
@@ -52,6 +53,14 @@ if _lib_path:
     # libraries by absolute path, skipping the expensive
     # ctypes.util.find_library() fallback.
     add_library_search_dirs([_lib_path])
+    if sys.platform == "win32":
+        # The libraries depend on DLLs which a package may have in bin with
+        # the tools, like the OSGeo4W package does. Loading a library does
+        # not search PATH for its dependencies, only registered directories,
+        # and the loader registers bin only when it is on PATH.
+        _bin_path = os.path.join(os.path.dirname(_lib_path), "bin")
+        if os.path.isdir(_bin_path):
+            os.add_dll_directory(_bin_path)
 
 __all__ = [
     'arraystats',
