@@ -12,7 +12,7 @@ and graphical user interface.
 
 ## Command line
 
-The command line, also know as terminal or shell, interface allows you to start
+The command line, also known as terminal or shell, interface allows you to start
 a GRASS session to run GRASS commands, execute scripts, or open the graphical
 user interface.
 
