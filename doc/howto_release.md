@@ -259,6 +259,9 @@ Fill in or delete these sections prepared by the script:
 - _Errata_: Fixes of wrongly computed results. Start with the PRs which have the
   [errata label](https://github.com/OSGeo/grass/pulls?q=is%3Apr+is%3Amerged+label%3Aerrata+sort%3Aupdated-desc)
   and then look for other such fixes in the list of changes.
+- _Support GRASS_: Thank the Partner sponsors by name. According to the
+  [sponsorship tiers](https://grass.osgeo.org/contribute/sponsoring/), they are
+  mentioned in release announcements.
 
 ### Modify the release draft
 
