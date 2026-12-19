@@ -21,7 +21,7 @@ input vector map needs to be prepared with *v.net operation=connect*.
 
 The flag **-t** enables turntable support. This flag requires additional
 parameters, **turn_layer** and **turn_cat_layer**, that are otherwise
-ignored. The turntable allows to model e.g. traffic code, where some
+ignored. The turntable allows modelling e.g. traffic code, where some
 turns may be prohibited. This means that the input layer is expanded by
 turntable with costs of every possible turn on any possible node
 (intersection) in both directions. Turntable can be created by the
