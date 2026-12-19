@@ -46,7 +46,7 @@ jobs:
               path-type: inherit
               location: D:\
               update: true
-              msystem: MINGW64
+              msystem: UCRT64
               install: >-
                 bison
                 diffutils
@@ -68,7 +68,6 @@ jobs:
                 libtre
                 libwinpthread-git
                 openblas
-                pcre
                 pkgconf
                 toolchain
                 zlib
@@ -120,7 +119,7 @@ jobs:
         run: .github/workflows/print_versions.sh
 
       - name: Test executing of the grass command
-        run: .github/workflows/test_simple.bat '%O4WROOT%\opt\grass\grass86.bat'
+        run: .github/workflows/test_simple.bat '%O4WROOT%\opt\grass\grass87.bat'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 
@@ -200,7 +199,7 @@ jobs:
           report_type: test_results
 
       - name: Run tests
-        run: .github/workflows/test_thorough.bat '%O4WROOT%\opt\grass\grass86.bat' '%O4WROOT%\bin\python3'
+        run: .github/workflows/test_thorough.bat '%O4WROOT%\opt\grass\grass87.bat' '%O4WROOT%\bin\python3'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
 

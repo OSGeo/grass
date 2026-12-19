@@ -15,7 +15,8 @@ on:
 
 concurrency:
   group: >-
-    ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+    ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref
+    || format('{0}-{1}', github.ref, github.sha) }}
   cancel-in-progress: true
 
 env:
@@ -80,7 +81,6 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" \
             --draft \
             --verify-tag \
-            --fail-on-no-commits \
             --generate-notes \
             --title "${TITLE}" \
             --prerelease="${PRERELEASE_FLAG}" \

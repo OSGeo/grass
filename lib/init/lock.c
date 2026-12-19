@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
     if (locked)
         exit(2);
 
-    if ((lock = creat(file, 0666)) < 0) {
+    if ((lock = open(file, O_WRONLY | O_CREAT | O_TRUNC, 0666)) < 0) {
         perror(file);
         G_fatal_error("%s: ", argv[0]);
     }
