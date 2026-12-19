@@ -55,12 +55,14 @@ if _lib_path:
     add_library_search_dirs([_lib_path])
     if sys.platform == "win32":
         # The libraries depend on DLLs which a package may have in bin with
-        # the tools, like the OSGeo4W package does. Loading a library does
-        # not search PATH for its dependencies, only registered directories,
-        # and the loader registers bin only when it is on PATH.
+        # the tools, like the OSGeo4W package does. The directory is
+        # registered with Windows, which does not search PATH for the
+        # dependencies of a loaded library, and with the loader, which the
+        # wrapper modules use to load some of these DLLs by name.
         _bin_path = os.path.join(os.path.dirname(_lib_path), "bin")
         if os.path.isdir(_bin_path):
             os.add_dll_directory(_bin_path)
+            add_library_search_dirs([_bin_path])
 
 __all__ = [
     'arraystats',
