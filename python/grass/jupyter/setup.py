@@ -119,7 +119,6 @@ class _JupyterGlobalSession:
         session closes on its own when the kernel stops or restarts. If you do
         call it, later calls to GRASS modules will fail because there will be
         no open mapset anymore.
-
         """
         self._finalizer()
 
@@ -145,8 +144,7 @@ def init(path, location=None, mapset=None, grass_path=None):
     or restarts, so you usually do not need to call ``session.finish()`` in
     notebooks. This function returns a copy of an internally kept reference, so the
     return value can be safely ignored when not needed.
-
-
+    
     The returned object can be used to switch to another mapset:
 
     >>> session.switch_mapset("mapset_name")
