@@ -7,7 +7,7 @@ Author:     Maris Nartiss
 SPDX-FileCopyrightText: 2017, 2022 Maris Nartiss
 SPDX-FileCopyrightText: GRASS Development Team
 SPDX-License-Identifier: GPL-2.0-or-later
-TODO:       Convert to synthetic dataset. It would allow to shorten output sample length.
+TODO:       Convert to synthetic dataset. It would allow shortening output sample length.
             Cover more input/output combinations.
 """
 

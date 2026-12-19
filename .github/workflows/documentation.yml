@@ -39,6 +39,7 @@ jobs:
       # dispatch builds) is noindexed so it never competes with stable in search.
       # Replaces the fragile version-micro check (see #5935, #7772).
       GRASS_DOCS_NOINDEX: ${{ !startsWith(github.ref_name, 'releasebranch_') }}
+      GRASS_DOCS_SOCIAL_CARDS: true
 
     steps:
       - name: Checkout core
