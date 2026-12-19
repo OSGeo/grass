@@ -6,7 +6,9 @@ Needs PyYAML, Git, and GitHub CLI.
 """
 
 import argparse
+import contextlib
 import csv
+import io
 import itertools
 import json
 import random
@@ -27,6 +29,8 @@ PRETTY_TEMPLATE = (
     "    message: |-%n      %s"
 )
 CONFIG_DIRECTORY = Path("utils")
+# GitHub refuses a release with a longer description.
+MAX_TEXT_LENGTH = 125_000
 
 
 def remove_excluded_changes(changes, exclude):
@@ -43,24 +47,67 @@ def remove_excluded_changes(changes, exclude):
     return result
 
 
+def shorten_pr_links(text):
+    """Replace full PR URLs by links with the PR number as text
+
+    GitHub does that when showing the text, but only for a limited number of PRs
+    in one text.
+    """
+    return re.sub(r"https://github\.com/OSGeo/grass/pull/(\d+)", r"[#\1](\g<0>)", text)
+
+
+def check_length(text):
+    """Print a warning when the text is too long for a release on GitHub"""
+    if len(text) > MAX_TEXT_LENGTH:
+        print(
+            f"WARNING: The text has {len(text)} characters, "
+            f"but GitHub accepts at most {MAX_TEXT_LENGTH}. "
+            "Combine related changes into one item.",
+            file=sys.stderr,
+        )
+
+
 def round_down_to_five(value):
     """Round down to the nearest multiple of five"""
     base = 5
     return value - (value % base)
 
 
+def shorten_prefix(change, general_prefixes):
+    """Remove a general prefix from a change, but keep its specific part
+
+    With wxGUI as a general prefix, "wxGUI: Fix" becomes "Fix" and both
+    "wxGUI/psmap: Fix" and "wxGUI(psmap): Fix" become "psmap: Fix".
+    """
+    if not general_prefixes:
+        return change
+    # With the longest first, CI(deps) is recognized before CI.
+    names = "|".join(
+        re.escape(name) for name in sorted(general_prefixes, key=len, reverse=True)
+    )
+    match = re.match(rf"(?:{names})(?:/([^:]+?)|\(([^)]+)\))? *: ", change)
+    if not match:
+        return change
+    specific = match[1] or match[2]
+    text = change[match.end() :]
+    return f"{specific}: {text}" if specific else text
+
+
 def split_to_categories(changes, categories):
     """Return dictionary of changes divided into categories
 
     *categories* is a list of dictionaries (mappings) with
-    keys title and regexp.
+    keys title and regexp and optionally general_prefixes
+    which are removed from the changes.
     """
     by_category = defaultdict(list)
     for change in changes:
         added = False
         for category in categories:
             if re.match(category["regexp"], change):
-                by_category[category["title"]].append(change)
+                by_category[category["title"]].append(
+                    shorten_prefix(change, category.get("general_prefixes", []))
+                )
                 added = True
                 break
         if not added:
@@ -76,10 +123,11 @@ def print_section_heading_3(text, file=None):
     print(f"### {text}\n", file=file)
 
 
-def print_category(category, changes, file=None):
+def print_category(category, changes, fold=False, file=None):
     """Print changes for one category from dictionary of changes
 
     If *changes* don't contain a given category, nothing is printed.
+    With *fold*, all changes are hidden until the user expands them.
     """
     items = changes.get(category, None)
     if not items:
@@ -100,15 +148,16 @@ def print_category(category, changes, file=None):
         author = author.removeprefix("@")
         if author in known_bot_names or author.endswith("[bot]"):
             hidden.append(item)
-        elif len(visible) > max_section_length:
+        elif fold or len(visible) > max_section_length:
             overflow.append(item)
         else:
             visible.append(item)
     for item in visible:
         print(f"* {item}", file=file)
     if hidden or overflow:
-        print("\n<details>")
-        print(" <summary>Show more</summary>\n")
+        print("\n<details>" if visible else "<details>")
+        summary = "Show more" if visible else "Show changes"
+        print(f" <summary>{summary}</summary>\n")
         for item in itertools.chain(overflow, hidden):
             print(f"  * {item}", file=file)
         print("\n</details>")
@@ -118,7 +167,9 @@ def print_category(category, changes, file=None):
 def print_by_category(changes, categories, file=None):
     """Print changes by categories from dictionary of changes"""
     for category in categories:
-        print_category(category["title"], changes, file=file)
+        print_category(
+            category["title"], changes, fold=category.get("fold", False), file=file
+        )
     print_category("Other Changes", changes, file=file)
 
 
@@ -185,7 +236,19 @@ def print_notes(
     if before:
         print(before)
     print_section_heading_2("Highlights", file=file)
-    print("* _Put handcrafted list of 2-15 items here._\n")
+    print("* _Put handcrafted list of 2-10 items here._\n")
+    print_section_heading_2("Changes in Behavior", file=file)
+    print(
+        "* _Put here changes which users need to know about when updating "
+        "or delete the section if there are none._\n",
+        file=file,
+    )
+    print_section_heading_2("Errata", file=file)
+    print(
+        "* _Put here fixes which change results "
+        "or delete the section if there are none._\n",
+        file=file,
+    )
     print_section_heading_2("New Addon Tools", file=file)
     print(
         "* _Put here a list of new addons since last release "
@@ -232,13 +295,14 @@ def notes_from_gh_api(start_tag, end_tag, branch, categories, exclude):
         else:
             changes.append(change)
     changes = remove_excluded_changes(changes=changes, exclude=exclude)
+    changes = [shorten_pr_links(change) for change in changes]
     after = adjust_after(lines[end_whats_changed + 1 :])
     print_notes(
         start_tag=start_tag,
         end_tag=end_tag,
         changes=changes,
         before="\n".join(lines[:start_whats_changed]),
-        after="\n".join(after),
+        after=shorten_pr_links("\n".join(after)),
         categories=categories,
     )
 
@@ -418,10 +482,15 @@ def main():
                 "Here are some examples:\n"
                 f"{suggestions}"
             )
+    output = io.StringIO()
     try:
-        create_release_notes(args)
+        with contextlib.redirect_stdout(output):
+            create_release_notes(args)
     except subprocess.CalledProcessError as error:
         sys.exit(f"Subprocess '{' '.join(error.cmd)}' failed with: {error.stderr}")
+    text = output.getvalue()
+    print(text, end="")
+    check_length(text)
 
 
 if __name__ == "__main__":
