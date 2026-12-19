@@ -87,7 +87,8 @@ jobs:
           gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
               -f tag_name="${tag}" -f target_commitish="${GITHUB_SHA}" \
               --jq .body > "${RUNNER_TEMP}/generated_notes.md"
-          python ./utils/generate_release_notes.py filter --no-names "" "" "" \
+          python ./utils/generate_release_notes.py filter \
+              --no-names --no-placeholders "" "" "" \
               < "${RUNNER_TEMP}/generated_notes.md" > "${RUNNER_TEMP}/release_notes.md"
           # GitHub refuses a release with a longer description.
           [[ "$(wc -m < "${RUNNER_TEMP}/release_notes.md")" -le 125000 ]]

@@ -159,6 +159,7 @@ def test_notes_from_stdin(notes, monkeypatch, capsys, start_tag, end_tag, expect
         start_tag=start_tag,
         end_tag=end_tag,
         no_names=False,
+        no_placeholders=False,
     )
     notes.create_release_notes(args)
     output = capsys.readouterr().out
@@ -179,7 +180,12 @@ def test_notes_from_stdin_without_changes_or_tags(notes, monkeypatch, text):
     monkeypatch.chdir(UTILS.parent)
     monkeypatch.setattr(sys, "stdin", io.StringIO(text))
     args = argparse.Namespace(
-        backend="filter", branch="", start_tag="", end_tag="", no_names=False
+        backend="filter",
+        branch="",
+        start_tag="",
+        end_tag="",
+        no_names=False,
+        no_placeholders=False,
     )
     with pytest.raises(SystemExit) as error:
         notes.create_release_notes(args)
@@ -215,9 +221,35 @@ def test_notes_from_stdin_without_names(notes, monkeypatch, capsys):
     )
     monkeypatch.setattr(sys, "stdin", io.StringIO(body))
     args = argparse.Namespace(
-        backend="filter", branch="", start_tag="", end_tag="", no_names=True
+        backend="filter",
+        branch="",
+        start_tag="",
+        end_tag="",
+        no_names=True,
+        no_placeholders=False,
     )
     notes.create_release_notes(args)
     assert f"@someone made their first contribution in [#1]({PR_URL}/1)" in (
         capsys.readouterr().out
     )
+
+
+@pytest.mark.parametrize("no_placeholders", [False, True])
+def test_notes_without_placeholders(notes, monkeypatch, capsys, no_placeholders):
+    """Check that the sections to be written by hand can be left out"""
+    monkeypatch.chdir(UTILS.parent)
+    monkeypatch.setattr(notes, "print_support", lambda file=None: None)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(GENERATED))
+    args = argparse.Namespace(
+        backend="filter",
+        branch="",
+        start_tag="",
+        end_tag="",
+        no_names=False,
+        no_placeholders=no_placeholders,
+    )
+    notes.create_release_notes(args)
+    output = capsys.readouterr().out
+    for heading in ("Highlights", "Changes in Behavior", "Errata", "New Addon Tools"):
+        assert (f"## {heading}" in output) != no_placeholders
+    assert "### Tools" in output
