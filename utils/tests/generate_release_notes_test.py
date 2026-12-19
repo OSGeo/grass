@@ -83,3 +83,4 @@ def test_support_section(notes, capsys):
     assert output.startswith("## Support GRASS\n")
     assert "Partner sponsors" in output
     assert "https://numfocus.org/donate-to-grass" in output
+    assert "https://grass.osgeo.org/contribute/sponsoring/" in output

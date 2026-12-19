@@ -179,14 +179,11 @@ def binder_badge(tag):
 
 
 def print_support(file=None):
-    """Print the section on financial support with a placeholder for sponsors
-
-    Partner sponsors are mentioned in release announcements, see
-    https://grass.osgeo.org/contribute/sponsoring/.
-    """
+    """Print the section on financial support with a placeholder for sponsors"""
     print_section_heading_2("Support GRASS", file=file)
     print(
-        "* _Thank the Partner sponsors here by name or delete this line._\n",
+        "* _Put here the Partner sponsors to thank "
+        "or delete this line if there are none._\n",
         file=file,
     )
     print(
