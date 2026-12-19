@@ -162,19 +162,69 @@ The tag is created locally, while the release draft is created automatically by
 GitHub Actions and can be later edited on GitHub. For background on GitHub releases,
 see: <https://help.github.com/en/articles/creating-releases>.
 
+### Check before the tag
+
+A pushed tag is not changed, so check the commit to be tagged first: the
+version change on `$BRANCH`. Several parts of the release are built only on
+schedule, by hand, or from the tag, and normal CI does not show their
+problems. Each check below has a command and the expected result.
+
+1. All workflows for the commit finished, not only the required checks:
+
+   ```bash
+   gh run list --repo OSGeo/grass --commit "$(git rev-parse HEAD)" --limit 50 \
+       --json name,status,conclusion --jq '.[] | [.name, .status, .conclusion] | @tsv'
+   ```
+
+   Expected: `completed` and `success` or `skipped` for every workflow.
+
+2. The macOS app builds. Its workflow runs only weekly, by hand, and for
+   tags, so start it for the branch:
+
+   ```bash
+   gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
+   gh run list --repo OSGeo/grass --workflow macos_distribute_app.yml --limit 1
+   ```
+
+   Expected: both the x86_64 and the arm64 job succeed.
+
+3. [Binder](https://mybinder.org) can build and start the branch. Its
+   configuration can't be fixed for the release after the tag is created.
+   Open the following link in a web browser:
+
+   ```bash
+   echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
+   ```
+
+   Expected: JupyterLab opens.
+
+4. The addons for Windows are published. The ones for the new version are
+   built only after the tag (see _Addons for Windows_), so check that the
+   nightly build works:
+
+   ```bash
+   gh release list --repo OSGeo/grass-addons --limit 1
+   ```
+
+   Expected: a `windows-addons-...` pre-release from the last few days.
+
+5. The packages can be built. Tell the packagers which commit will be tagged.
+   The conda-forge recipe can be built from the commit on a fork of
+   [the feedstock](https://github.com/conda-forge/grass-feedstock). For
+   OSGeo4W, the nightly package is built from main, so check that it is
+   recent:
+
+   ```bash
+   curl -s https://download.osgeo.org/osgeo4w/v2/x86_64/setup.ini \
+       | awk '/^@ grass-dev$/ {p = 1} p && /^version:/ {print; exit}'
+   ```
+
+   Expected: a version with a commit of main from the last few days.
+
+6. For a major or minor release, the change of the cron jobs on the server
+   is ready as a PR (see _Cron jobs_).
+
 ### Tag release
-
-Before creating the tag, it is a good idea to see if the CI jobs are not failing.
-Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
-or [GitHub Branches](https://github.com/OSGeo/grass/branches).
-
-Also check that [Binder](https://mybinder.org) can build and start the branch,
-because its configuration can't be fixed for the release after the tag is created.
-Open the following link in a web browser:
-
-```bash
-echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-```
 
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
