@@ -76,48 +76,48 @@ int test_blas_level_2_double(void)
     fill_d_vector_scalar(x, 1, rows);
     fill_d_vector_scalar(y, 0, rows);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_Ax_sparse(sples->Asp, x, sples->b, rows);
     }
     G_math_d_asum_norm(sples->b, &a, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_Ax_sband(bles->A, x, bles->b, rows, rows);
     }
     G_math_d_asum_norm(bles->b, &j, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_Ax(les->A, x, z, rows, rows);
     }
     G_math_d_asum_norm(z, &b, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aAx_by(les->A, x, y, 1.0, 1.0, z, rows, rows);
     }
     G_math_d_asum_norm(z, &c, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aAx_by(les->A, x, y, -1.0, 1.0, z, rows, rows);
     }
     G_math_d_asum_norm(z, &d, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aAx_by(les->A, x, y, 1.0, 0.0, z, rows, rows);
     }
     G_math_d_asum_norm(z, &e, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aAx_by(les->A, x, y, -1.0, -1.0, z, rows, rows);
     }
     G_math_d_asum_norm(z, &f, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_x_dyad_y(x, x, A, rows, rows);
         G_math_d_Ax(A, x, z, rows, rows);
     }
     G_math_d_asum_norm(z, &g, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_x_dyad_y(x, x, C, rows, rows);
         G_math_d_Ax(A, x, z, rows, rows);
@@ -220,38 +220,38 @@ int test_blas_level_2_float(void)
     fill_f_vector_scalar(x, 1, rows);
     fill_f_vector_scalar(y, 0, rows);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_Ax(les->A, x, z, rows, rows);
     }
     G_math_f_asum_norm(z, &b, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aAx_by(les->A, x, y, 1.0, 1.0, z, rows, rows);
     }
     G_math_f_asum_norm(z, &c, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aAx_by(les->A, x, y, -1.0, 1.0, z, rows, rows);
     }
     G_math_f_asum_norm(z, &d, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aAx_by(les->A, x, y, 1.0, 0.0, z, rows, rows);
     }
     G_math_f_asum_norm(z, &e, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aAx_by(les->A, x, y, -1.0, -1.0, z, rows, rows);
     }
     G_math_f_asum_norm(z, &f, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_x_dyad_y(x, x, A, rows, rows);
         G_math_f_Ax(A, x, z, rows, rows);
     }
     G_math_f_asum_norm(z, &g, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_x_dyad_y(x, x, C, rows, rows);
         G_math_f_Ax(A, x, z, rows, rows);

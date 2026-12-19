@@ -84,7 +84,7 @@ int test_les(void)
     sples = N_alloc_les(TEST_N_NUM_ROWS, N_SPARSE_LES);
 
     G_message("\t * testing les creation in parallel\n");
-#pragma omp parallel for private(i, j) shared(les)
+    #pragma omp parallel for private(i, j) shared(les)
     for (i = 0; i < TEST_N_NUM_ROWS; i++) {
         for (j = 0; j < TEST_N_NUM_ROWS; j++) {
             if (i != j)
@@ -95,7 +95,7 @@ int test_les(void)
         les->b[i] = 1e2 - i;
     }
 
-#pragma omp parallel for private(i, j) shared(sples, spvector)
+    #pragma omp parallel for private(i, j) shared(sples, spvector)
     for (i = 0; i < TEST_N_NUM_ROWS; i++) {
         spvector = G_math_alloc_spvector(TEST_N_NUM_ROWS);
 

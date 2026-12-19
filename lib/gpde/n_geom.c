@@ -73,7 +73,7 @@ N_geom_data *N_init_geom_data_3d(RASTER3D_Region *region3d,
     N_geom_data *geom = geodata;
     struct Cell_head region2d;
 
-#pragma omp critical
+    #pragma omp critical
     {
 
         G_debug(2, "N_init_geom_data_3d: initializing the geometry structure");
@@ -121,7 +121,7 @@ N_geom_data *N_init_geom_data_2d(struct Cell_head *region, N_geom_data *geodata)
 
     /*create an openmp lock to assure that only one thread at a time will access
      * this function */
-#pragma omp critical
+    #pragma omp critical
     {
         G_debug(2, "N_init_geom_data_2d: initializing the geometry structure");
 

@@ -104,9 +104,9 @@ int execute_texture(CELL **data, struct dimensions *dim,
     else
         G_message(_("Calculating %s..."), measure_menu[measure_idx[0]].desc);
 
-#pragma omp parallel private(row, col, i, j, measure, trow) default(shared)
+    #pragma omp parallel private(row, col, i, j, measure, trow) default(shared)
     {
-#pragma omp for schedule(static, 1) ordered
+        #pragma omp for schedule(static, 1) ordered
         for (row = first_row; row < last_row; row++) {
             trow = row % threads; /* Obtain thread row id */
             G_percent(row, nrows, 2);
@@ -149,7 +149,7 @@ int execute_texture(CELL **data, struct dimensions *dim,
                     }
                 }
             }
-#pragma omp ordered
+            #pragma omp ordered
             {
                 for (i = 0; i < n_outputs; i++)
                     Rast_put_row(outfd[i], fbuf_threads[trow][i],

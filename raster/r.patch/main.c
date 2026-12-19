@@ -235,7 +235,7 @@ int main(int argc, char *argv[])
         if (end > nrows)
             end = nrows;
 
-#pragma omp parallel private(i) if (nprocs > 1)
+        #pragma omp parallel private(i) if (nprocs > 1)
         {
             int t_id = 0;
 
@@ -246,7 +246,7 @@ int main(int argc, char *argv[])
             void *local_patch = patch[t_id];
             int *local_infd = infd[t_id];
 
-#pragma omp for schedule(static)
+            #pragma omp for schedule(static)
             for (row = start; row < end; row++) {
                 double north_edge, south_edge;
 
@@ -278,7 +278,7 @@ int main(int argc, char *argv[])
                                                       (row - start) * ncols);
                 memcpy(p, local_presult, out_cell_size * ncols);
 
-#pragma omp atomic update
+                #pragma omp atomic update
                 computed++;
             }
 

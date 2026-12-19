@@ -709,7 +709,7 @@ int main(int argc, char **argv)
         /* parallelization does not always work,
          * segfaults in the interpolation functions
          * can happen */
-#pragma omp parallel for schedule(static)
+        #pragma omp parallel for schedule(static)
 #endif
 
         for (col = 0; col < outcellhd.cols; col++) {

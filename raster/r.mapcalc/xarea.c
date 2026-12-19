@@ -33,7 +33,7 @@ int f_area(int argc, const int *argt, void **args)
     // The initialization writes library state which the threads then read
     // without locking, so it must be finished before any thread asks for
     // an area.
-#pragma omp critical(area_initialization)
+    #pragma omp critical(area_initialization)
     if (!initialized) {
         G_begin_cell_area_calculations();
         initialized = true;

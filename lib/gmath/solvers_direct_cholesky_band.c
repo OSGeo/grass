@@ -35,8 +35,8 @@ void G_math_cholesky_sband_decomposition(double **A, double **T, int rows,
             G_fatal_error(_("Decomposition failed at row %i and col %i"), i, 0);
         T[i][0] = sqrt(sum);
 
-#pragma omp parallel for schedule(static) private(j, k, end, sum) \
-    shared(A, T, i, bandwidth)
+        #pragma omp parallel for schedule(static) private(j, k, end, sum) \
+            shared(A, T, i, bandwidth)
         for (j = 1; j < bandwidth; j++) {
             sum = A[i][j];
             end = ((bandwidth - j) < (i + 1) ? (bandwidth - j) : (i + 1));

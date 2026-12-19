@@ -338,7 +338,7 @@ int main(int argc, char *argv[])
                 Rast_get_d_row(inputs[i].fd, inputs[i].buf, row);
         }
 
-#pragma omp for schedule(static) private(col)
+        #pragma omp for schedule(static) private(col)
         for (col = 0; col < ncols; col++) {
             int null = 0, non_null = 0;
             DCELL min, max, avg, value;
