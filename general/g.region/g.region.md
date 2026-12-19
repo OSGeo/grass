@@ -461,7 +461,7 @@ print(f"Region bbox to wgs84 decimal degrees bbox: {bbox}")
 *[g.access](g.access.md), [g.mapsets](g.mapsets.md),
 [g.proj](g.proj.md)  
 Environment variables: [GRASS_REGION and
-WIND_OVERRIDE](variables.md#list-of-selected-internal-grass-environment-variables)*
+WIND_OVERRIDE](variables.md#list-of-selected-internal-and-low-level-environment-variables)*
 
 ## AUTHOR
 

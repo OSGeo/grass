@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_de\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 19:23+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: German <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/de/>\n"
@@ -1318,6 +1318,11 @@ msgstr "Einserkomplement"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Kann die Vektorkarte <%s> nicht erstellen."
+
 msgid "g.remove completed"
 msgstr ""
 
@@ -1381,9 +1386,6 @@ msgstr "Lade Daten..."
 #| msgid "one's complement"
 msgid "t.remove completed"
 msgstr "Einserkomplement"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr ""
 
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""

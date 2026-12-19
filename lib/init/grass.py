@@ -237,7 +237,7 @@ Geographic Resources Analysis Support System (GRASS).
           [-e] [-f] [--text | --gtext | --gui] [--config param]
           [[[GISDBASE/]PROJECT/]MAPSET]
   $CMD_NAME [FLAG]... GISDBASE/PROJECT/MAPSET --exec EXECUTABLE [EPARAM]...
-  $CMD_NAME --tmp-project [geofile | EPSG | XY] --exec EXECUTABLE [EPARAM]...
+  $CMD_NAME --tmp-project [geofile | spatial_reference_id | XY] --exec EXECUTABLE [EPARAM]...
   $CMD_NAME --tmp-mapset GISDBASE/PROJECT/ --exec EXECUTABLE [EPARAM]...
 
 {flags}:
@@ -666,10 +666,11 @@ def create_location(gisdbase, location, geostring) -> None:
     :param geostring: path to a georeferenced file or EPSG code
     """
     import grass.script as gs  # pylint: disable=E0611
+    from grass.exceptions import ScriptError
 
     try:
         gs.create_project(gisdbase, location, crs=geostring)
-    except gs.ScriptError as err:
+    except ScriptError as err:
         fatal(
             _("Error creating project: {}").format(
                 err.value.strip('"').strip("'").replace("\\n", os.linesep)
@@ -1879,7 +1880,7 @@ def add_mapset_arguments(
         metavar="CRS",
         type=str,
         help=_(
-            "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+            "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
         ),
     )
     parser.add_argument(
