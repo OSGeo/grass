@@ -266,8 +266,13 @@ class grassTask:
 
         :param opts list of flags and parameters"""
         for opt in opts:
-            if opt[0] == "-":  # flag
-                self.set_flag(opt.lstrip("-"), True)
+            if opt.startswith("--"):  # long flag
+                self.set_flag(opt[2:], True)
+            elif opt == "-help":
+                self.set_flag("help", True)
+            elif opt.startswith("-"):  # short flag(s)
+                for flag in opt[1:]:
+                    self.set_flag(flag, True)
             else:  # parameter
                 key, value = opt.split("=", 1)
                 self.set_param(key, value)
@@ -654,10 +659,12 @@ def cmdlist_to_tuple(cmd):
             flag = item[2:]
             if flag in {"help", "verbose", "quiet", "overwrite"}:
                 dcmd[str(flag)] = True
-        elif len(item) == 2 and item[0] == "-":  # -> flags
+        elif item == "-help":
+            dcmd["help"] = True
+        elif len(item) > 1 and item[0] == "-":  # -> flags
             if "flags" not in dcmd:
                 dcmd["flags"] = ""
-            dcmd["flags"] += item[1]
+            dcmd["flags"] += item[1:]
         else:  # unnamed parameter
             module = parse_interface(cmd[0])
             dcmd[module.define_first()] = item

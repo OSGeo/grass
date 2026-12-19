@@ -3,7 +3,12 @@ import os
 import pytest
 
 import grass.script as gs
-from grass.script.task import grassTask
+from grass.script.task import (
+    cmdlist_to_tuple,
+    cmdstring_to_tuple,
+    cmdtuple_to_list,
+    grassTask,
+)
 
 
 @pytest.fixture
@@ -52,3 +57,56 @@ def test_v_clip_from_scripts(xy_session_patched_env):
     actual = " ".join(task.get_cmd())
     expected = "v.clip -r input=map_name clip=clip_map_name output=output_map_name"
     assert actual == expected
+
+
+def test_set_options_grouped_short_flags(xy_session_patched_env):
+    """Grouped short flags, long flags, and parameters are applied by set_options."""
+    task = grassTask("g.region")
+    task.set_options(["-pg", "--quiet", "res=10"])
+    assert task.get_flag("p")["value"] is True
+    assert task.get_flag("g")["value"] is True
+    assert task.get_flag("quiet")["value"] is True
+    assert task.get_flag("e")["value"] is False
+    assert task.get_param("res")["value"] == "10"
+
+
+def test_set_options_single_dash_help_flag(xy_session_patched_env):
+    """-help sets the help flag rather than individual h/e/l/p flags."""
+    task = grassTask("g.region")
+    task.set_options(["-help"])
+    assert task.get_flag("help")["value"] is True
+    assert task.get_flag("e")["value"] is False
+    assert task.get_flag("l")["value"] is False
+    assert task.get_flag("p")["value"] is False
+
+
+def test_set_options_grouped_short_flags_with_unlisted_flag(xy_session_patched_env):
+    """Unlisted flags in a group are ignored without losing valid ones."""
+    task = grassTask("v.db.connect")
+    task.set_options(["-po", "map=example"])
+    assert task.get_flag("p")["value"] is True
+    assert task.get_param("map")["value"] == "example"
+
+
+def test_cmdlist_to_tuple_grouped_short_flags(xy_session_patched_env):
+    """cmdlist_to_tuple and cmdstring_to_tuple handle grouped short flags and -help."""
+    assert cmdlist_to_tuple(["g.region", "-pg", "--overwrite", "res=10"]) == (
+        "g.region",
+        {"flags": "pg", "overwrite": True, "res": "10"},
+    )
+    assert cmdstring_to_tuple("r.mask -ir") == ("r.mask", {"flags": "ir"})
+    assert cmdlist_to_tuple(["g.region", "-p", "-gc"]) == (
+        "g.region",
+        {"flags": "pgc"},
+    )
+    assert cmdlist_to_tuple(["g.region", "-help"]) == ("g.region", {"help": True})
+    assert cmdtuple_to_list(cmdlist_to_tuple(["g.region", "-help"])) == [
+        "g.region",
+        "--help",
+    ]
+    assert "flags" not in cmdlist_to_tuple(["r.in.ascii", "-"])[1]
+    assert cmdtuple_to_list(cmdlist_to_tuple(["g.region", "-pg"])) == [
+        "g.region",
+        "-p",
+        "-g",
+    ]
