@@ -32,11 +32,11 @@ jobs:
       # renovate: datasource=pypi depName=flake8
       FLAKE8_VERSION: "7.5.0"
       # renovate: datasource=pypi depName=pylint
-      PYLINT_VERSION: "4.1.5"
+      PYLINT_VERSION: "4.2.0"
       # renovate: datasource=pypi depName=bandit
       BANDIT_VERSION: "1.9.4"
       # renovate: datasource=pypi depName=ruff
-      RUFF_VERSION: "0.17.6"
+      RUFF_VERSION: "0.17.7"
       # pipx 1.19.3 refuses to create venvs in the runner image's shared PIPX_HOME.
       # renovate: datasource=pypi depName=pipx
       PIPX_VERSION: "1.19.2"
