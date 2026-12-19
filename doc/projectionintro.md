@@ -61,7 +61,7 @@ A graphical user interface is provided by [wxGUI](wxGUI.md).
 ## References
 
 - [ASPRS Grids and
-  Datum](https://www.asprs.org/asprs-publications/grids-and-datums)
+  Datum](https://my.asprs.org/PERS/PERS/Special-Articles/Grids-and-Datums.aspx)
 - [Projections Transform List](http://geotiff.maptools.org/proj_list/)
   (PROJ)
 - [Coordinate operations](https://proj.org/operations/index.html) by
