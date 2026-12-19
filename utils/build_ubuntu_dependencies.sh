@@ -111,4 +111,7 @@ cmake --install build
 # Update shared library cache
 ldconfig
 
+# Remove tarball, sources and build tree to keep the layer small.
+rm -rf /src/*"${LIB_VERSION}"*
+
 echo "${LIB_NAME_UPPER} ${LIB_VERSION} has been successfully installed."
