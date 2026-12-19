@@ -244,17 +244,27 @@ added manually to the result from the _api_ backend.
 
 The script sorts them into categories defined in _utils/release.yml_.
 However, these notes need to be manually edited to collapse related items into
-one. Additionally, a _Highlights_ section needs to be added on top with manually
-identified new major features for major and minor releases. For all releases, a
-_Major_ section may need to be added showing critical fixes or breaking changes
-if there are any. Similarly, an _Errata_ section should be added when
-numerical results changed due to a fix of a computational issue.
+one. The commit messages in the local repository usually say enough about
+a change to do that. Based on the number and importance of the changes, merge
+small sections into a related one, e.g., _Windows_ and _macOS_ into packaging.
+
+Fill in or delete these sections prepared by the script:
+
+- _Highlights_: The most important new features, or critical fixes for micro
+  releases. Merge related items and keep related topics next to each
+  other. Include new or raised requirements on dependencies only when they bring
+  an important feature or break something.
+- _Changes in Behavior_: Changes which users need to know about when updating,
+  including breaking changes. Say why the behavior changed.
+- _Errata_: Fixes of wrongly computed results. Start with the PRs which have the
+  [errata label](https://github.com/OSGeo/grass/pulls?q=is%3Apr+is%3Amerged+label%3Aerrata+sort%3Aupdated-desc)
+  and then look for other such fixes in the list of changes.
 
 ### Modify the release draft
 
 After the automated release job completes, a new release draft will be available
 in the GitHub web interface. You can copy-paste the created release notes to
-GitHub and further modify as needed.
+GitHub, replacing the notes generated there, and further modify as needed.
 
 Older release description may or may not be a good inspiration:
 <https://github.com/OSGeo/grass/releases>.
@@ -270,6 +280,9 @@ If RC, mark it as a pre-release, check:
 ```text
 [x] This is a pre-release
 ```
+
+Other people may edit the draft on GitHub in the meantime. If you prepare the
+text elsewhere, compare it with the current draft right before you replace it.
 
 Save the modified draft, but do not publish the release yet.
 
