@@ -121,20 +121,19 @@ void reset_null_vals(CELL *cell, int ncols)
 int update_cell_stats(CELL **cell, int ncols, double area)
 {
     register int i;
-    register int hash;
+    register unsigned int hash;
     register struct Node *q, *p = NULL;
     register int dir = 0;
 
     while (ncols-- > 0) {
         /* copy this cell to an array, compute hash */
 
-        hash = values[0] = cell[0][ncols];
+        /* Unsigned arithmetic wraps around without overflow and keeps the
+           index non-negative. */
+        hash = (unsigned int)(values[0] = cell[0][ncols]);
 
         for (i = 1; i < nfiles; i++)
-            hash = hash * HASHMOD + (values[i] = cell[i][ncols]);
-
-        if (hash < 0)
-            hash = -hash;
+            hash = hash * HASHMOD + (unsigned int)(values[i] = cell[i][ncols]);
 
         hash %= HASHSIZE;
 
