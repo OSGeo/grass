@@ -14,7 +14,7 @@
 #include <geodesic.h>
 #include "pi.h"
 
-#define TWOPI             M_PI + M_PI
+#define TWOPI M_PI + M_PI
 
 #define USE_GEOGRAPHICLIB 1
 

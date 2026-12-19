@@ -25,9 +25,9 @@
 
 extern int errno;
 
-#define NROWS         600
-#define NCOLS         100
-#define FACTOR        10000
+#define NROWS 600
+#define NCOLS 100
+#define FACTOR 10000
 #define BIDIRECTIONAL 1
 
 /*
@@ -138,10 +138,10 @@ int main(int argc, char **argv)
      */
     printf("graph initialize...");
     fflush(stdout);
-    dglInitialize(&graph,               /* graph context to initialize */
+    dglInitialize(&graph, /* graph context to initialize */
                   version, sizeof(xyz), /* node attributes size */
-                  sizeof(direction),    /* edge attributes size */
-                  opaqueset             /* opaque graph parameters */
+                  sizeof(direction), /* edge attributes size */
+                  opaqueset /* opaque graph parameters */
     );
     printf("done.\n");
 

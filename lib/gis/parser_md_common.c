@@ -20,8 +20,8 @@
  * \brief Format text for Markdown output
  */
 #define do_escape(c, escaped) \
-    case c:                   \
-        fputs(escaped, f);    \
+    case c: \
+        fputs(escaped, f); \
         break
 
 void G__md_print_escaped(FILE *f, const char *str, const char *indent)

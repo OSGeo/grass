@@ -17,9 +17,9 @@
 #include <grass/gmath.h>
 #include <grass/gis.h>
 
-#define TEST_NUM_ROWS     10
-#define TEST_NUM_COLS     9
-#define TEST_NUM_DEPTHS   8
+#define TEST_NUM_ROWS 10
+#define TEST_NUM_COLS 9
+#define TEST_NUM_DEPTHS 8
 
 #define G_MATH_NORMAL_LES 0
 #define G_MATH_SPARSE_LES 1
@@ -27,30 +27,30 @@
 struct timeval;
 
 typedef struct {
-    double *x;             /*the value vector */
-    double *b;             /*the right side of Ax = b */
-    double **A;            /*the normal quadratic matrix */
-    double *data;          /*the pointer to the quadratic matrix data */
+    double *x; /*the value vector */
+    double *b; /*the right side of Ax = b */
+    double **A; /*the normal quadratic matrix */
+    double *data; /*the pointer to the quadratic matrix data */
     G_math_spvector **Asp; /*the sparse matrix */
-    int rows;              /*number of rows */
-    int cols;              /*number of cols */
-    int quad;              /*is the matrix quadratic (1-quadratic, 0 not) */
-    int type;              /*the type of the les, normal == 0, sparse == 1 */
+    int rows; /*number of rows */
+    int cols; /*number of cols */
+    int quad; /*is the matrix quadratic (1-quadratic, 0 not) */
+    int type; /*the type of the les, normal == 0, sparse == 1 */
     int bandwidth; /*the bandwidth of the matrix (0 < bandwidth <= cols) */
-    int symm;      /*0 if matrix unsymmetric, 1 if symmetric */
+    int symm; /*0 if matrix unsymmetric, 1 if symmetric */
 } G_math_les;
 
 typedef struct {
-    float *x;      /*the value vector */
-    float *b;      /*the right side of Ax = b */
-    float **A;     /*the normal quadratic matrix */
-    float *data;   /*the pointer to the quadratic matrix data */
-    int rows;      /*number of rows */
-    int cols;      /*number of cols */
-    int quad;      /*is the matrix quadratic (1-quadratic, 0 not) */
-    int type;      /*the type of the les, normal == 0, sparse == 1 */
+    float *x; /*the value vector */
+    float *b; /*the right side of Ax = b */
+    float **A; /*the normal quadratic matrix */
+    float *data; /*the pointer to the quadratic matrix data */
+    int rows; /*number of rows */
+    int cols; /*number of cols */
+    int quad; /*is the matrix quadratic (1-quadratic, 0 not) */
+    int type; /*the type of the les, normal == 0, sparse == 1 */
     int bandwidth; /*the bandwidth of the matrix (0 < bandwidth <= cols) */
-    int symm;      /*0 if matrix unsymmetric, 1 if symmetric */
+    int symm; /*0 if matrix unsymmetric, 1 if symmetric */
 } G_math_f_les;
 
 extern G_math_les *G_math_alloc_nquad_les(int cols, int rows, int type);

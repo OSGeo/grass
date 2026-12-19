@@ -384,19 +384,19 @@ static int norm(int i, int j)
 }
 
 class compressedWaterWindowBaseType : public ijBaseType {
-protected:                /* 4 */
+protected: /* 4 */
     bfs_depth_type depth; /* 4 */
     elevation_type el[9]; /* 18 */
-    direction_type dir;   /* 2 */
+    direction_type dir; /* 2 */
     /* we only need the depth if the elevation is the same. if so, the
      variation is bounded by +/-1. if a cell receives a label from a
      lower elevation (ie the center is lower than the cell), then the
      recipients depth must be 1 (it's on the edge). if the center is
      higher, then we have no interest in the cell. */
     unsigned short depth_delta; /* 2 */
-    packed8bit points;          /* 1 whether neighbor points to me */
-                                /* cells are numbered 0,1,2/3,4,5/6,7,8 */
-                                /* bits are 0,1,2,3,5,6,7,8 (skip 4) */
+    packed8bit points; /* 1 whether neighbor points to me */
+    /* cells are numbered 0,1,2/3,4,5/6,7,8 */
+    /* bits are 0,1,2,3,5,6,7,8 (skip 4) */
 public:
     compressedWaterWindowBaseType() : depth(DEPTH_INITIAL), dir(0)
     {

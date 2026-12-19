@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
 
     int *lineVect;
     double *TN, *Q, *parVect; /* Interpolating and least-square vectors */
-    double **N, **obsVect;    /* Interpolation and least-square matrix */
+    double **N, **obsVect; /* Interpolation and least-square matrix */
 
     /* Structs declarations */
     struct Map_info In, Out, Outlier, Qgis;
@@ -398,7 +398,7 @@ int main(int argc, char *argv[])
                 BW = P_get_BandWidth(P_BILINEAR,
                                      nsply); /* Bilinear interpolation */
                 N = G_alloc_matrix(nparameters, BW); /* Normal matrix */
-                TN = G_alloc_vector(nparameters);    /* vector */
+                TN = G_alloc_vector(nparameters); /* vector */
                 parVect =
                     G_alloc_vector(nparameters); /* Bicubic parameters vector */
                 obsVect = G_alloc_matrix(npoints, 3); /* Observation vector */

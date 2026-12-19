@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
     struct GParams params;
     struct Map_info Map;
     struct Map_info **BgMap; /* background vector maps */
-    int nbgmaps;             /* number of registered background maps */
+    int nbgmaps; /* number of registered background maps */
     enum mode action_mode;
     FILE *ascii;
 
@@ -129,7 +129,7 @@ int main(int argc, char *argv[])
             action_mode = MODE_ADD;
         }
     }
-    else {                           /* open selected vector file */
+    else { /* open selected vector file */
         if (action_mode == MODE_ADD) /* write */
             ret = Vect_open_update2(&Map, params.map->answer, G_mapset(),
                                     params.fld->answer);

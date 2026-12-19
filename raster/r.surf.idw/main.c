@@ -143,7 +143,7 @@ int main(int argc, char **argv)
     /*  allocate buffers for row i/o                                */
     cell = Rast_allocate_c_buf();
     if ((maskfd = Rast_maskfd()) >= 0 ||
-        error_flag) {   /* apply mask to output */
+        error_flag) { /* apply mask to output */
         if (error_flag) /* use input as mask when -e option chosen */
             maskfd = Rast_open_old(input, "");
         mask = Rast_allocate_c_buf();
@@ -236,7 +236,7 @@ int interpolate(MELEMENT rowlist[], int nrows, int ncols, int datarows,
 
     MELEMENT *Rptr;
     EW *search, *ewptr, *current_row, /* start row for north/south search */
-        *lastrow;                     /* last element in search array */
+        *lastrow; /* last element in search array */
     int row, col;
     NEIGHBOR *nbr_head, *Nptr;
     double sum1, sum2;
@@ -328,7 +328,7 @@ int make_neighbors_list(
 {
     extern CELL *cell;
 
-    int neighbors = 0,            /* number of neighbors in current list */
+    int neighbors = 0, /* number of neighbors in current list */
         nsearch = 1, ssearch = 1; /* expand search north and south */
     EW *north, *south;
 
@@ -480,7 +480,7 @@ int completed_row(EW *ewptr)
 }
 
 EW *next_row(EW *ewptr,
-             EW *boundary,       /* row boundary of map in search direction */
+             EW *boundary, /* row boundary of map in search direction */
              int *new, int south /* search proceeds southward if == 1 */
 )
 {
@@ -525,7 +525,7 @@ int first_west(EW *ewptr, int col)
 int find_neighbors(EW *ewptr, NEIGHBOR *nbr_head, int row, int col, int npoints,
                    int *neighbors)
 {
-    MELEMENT **Mptr;  /* double indirection !! */
+    MELEMENT **Mptr; /* double indirection !! */
     int westward = 1; /* 1 if west of interpolation point */
     double distance;
 
@@ -600,7 +600,7 @@ int add_neighbor(MELEMENT **Mptr, /* double-indirection!! */
 
     new = nptr + neighbors; /* offset from base of neighbors array */
     new->distance = distance;
-    new->Mptr = *Mptr;     /* points to row_list element */
+    new->Mptr = *Mptr; /* points to row_list element */
     new->searchptr = Mptr; /* points to east or west field of an EW */
 
     while (nptr->next && nptr->next->distance > distance)
@@ -622,7 +622,7 @@ int replace_neighbor(MELEMENT **Mptr, /* double-indirection!! */
             *(furthest->searchptr) = NULL;
 
         furthest->distance = distance;
-        furthest->Mptr = *Mptr;     /* points to row_list element */
+        furthest->Mptr = *Mptr; /* points to row_list element */
         furthest->searchptr = Mptr; /* points to east or west field of an EW */
 
         /* keep neighbors list in descending order of distance */
@@ -672,16 +672,16 @@ MELEMENT *row_lists(
     /* Search and make array-indexed doubly-linked lists of original data points
      */
     int rows, int cols, /* total rows and columns in window */
-    int *datarows,      /* number of rows with non-zero input data */
-    int *npts,          /* number of data points available */
-    int fd,             /* file descriptor, input */
-    CELL *cell          /* array of data for a single row */
+    int *datarows, /* number of rows with non-zero input data */
+    int *npts, /* number of data points available */
+    int fd, /* file descriptor, input */
+    CELL *cell /* array of data for a single row */
 )
 {
-    int row, col;        /* row and column indices */
-    MELEMENT *rowlist,   /* root of rowlist data structure index array */
+    int row, col; /* row and column indices */
+    MELEMENT *rowlist, /* root of rowlist data structure index array */
         *endlist, *Mptr, /* pointer to a rowlist element */
-        *Rptr;           /* pointer to a row list dummy */
+        *Rptr; /* pointer to a row list dummy */
 
     /* initialize row array (allocated memory set to zero),
      * each dummy points to itself as last element entered in matrix */

@@ -19,7 +19,7 @@
 #include "test_gmath_lib.h"
 
 #define EPSILON_DIRECT 1.0E-10
-#define EPSILON_ITER   1.0E-4
+#define EPSILON_ITER 1.0E-4
 
 /* prototypes */
 static int test_ccmath_wrapper(void);

@@ -29,7 +29,7 @@ int overwrite;
 
 /* size of text compared to screen=1 */
 #define TEXT_SIZE .003
-#define CENTERED  4
+#define CENTERED 4
 
 static double do_limits(struct Map_info *);
 static int make_layername(void);

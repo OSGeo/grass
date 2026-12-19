@@ -14,28 +14,28 @@
 
 #if defined(USE_THREADED_AVL)
 #include "tavl.h"
-#define avl_table         tavl_table
-#define avl_traverser     tavl_traverser
-#define avl_create        tavl_create
-#define avl_copy          tavl_copy
-#define avl_destroy       tavl_destroy
-#define avl_probe         tavl_probe
-#define avl_insert        tavl_insert
-#define avl_replace       tavl_replace
-#define avl_delete        tavl_delete
-#define avl_find          tavl_find
+#define avl_table tavl_table
+#define avl_traverser tavl_traverser
+#define avl_create tavl_create
+#define avl_copy tavl_copy
+#define avl_destroy tavl_destroy
+#define avl_probe tavl_probe
+#define avl_insert tavl_insert
+#define avl_replace tavl_replace
+#define avl_delete tavl_delete
+#define avl_find tavl_find
 #define avl_assert_insert tavl_assert_insert
 #define avl_assert_delete tavl_assert_delete
-#define avl_t_init        tavl_t_init
-#define avl_t_first       tavl_t_first
-#define avl_t_last        tavl_t_last
-#define avl_t_find        tavl_t_find
-#define avl_t_insert      tavl_t_insert
-#define avl_t_copy        tavl_t_copy
-#define avl_t_next        tavl_t_next
-#define avl_t_prev        tavl_t_prev
-#define avl_t_cur         tavl_t_cur
-#define avl_t_replace     tavl_t_replace
+#define avl_t_init tavl_t_init
+#define avl_t_first tavl_t_first
+#define avl_t_last tavl_t_last
+#define avl_t_find tavl_t_find
+#define avl_t_insert tavl_t_insert
+#define avl_t_copy tavl_t_copy
+#define avl_t_next tavl_t_next
+#define avl_t_prev tavl_t_prev
+#define avl_t_cur tavl_t_cur
+#define avl_t_replace tavl_t_replace
 #else
 #include "avl.h"
 #endif

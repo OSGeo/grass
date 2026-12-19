@@ -27,14 +27,14 @@ typedef struct {
 } COST;
 
 int ncities; /* number of cities */
-int nnodes;  /* number of nodes */
+int nnodes; /* number of nodes */
 int *cities; /* array of cities */
-int *cused;  /* city is in cycle */
+int *cused; /* city is in cycle */
 /* pointer to array of pointers to arrays of sorted forward costs */
 COST **costs;
 /* pointer to array of pointers to arrays of sorted backward costs */
 COST **bcosts;
-int *cycle;   /* path */
+int *cycle; /* path */
 int ncyc = 0; /* number of cities in cycle */
 int debug_level;
 
@@ -104,7 +104,7 @@ int main(int argc, char **argv)
     struct Map_info Map, Out;
     struct ilist *TList; /* list of terminal nodes */
     struct ilist *List;
-    struct ilist *StArcs;  /* list of arcs on Steiner tree */
+    struct ilist *StArcs; /* list of arcs on Steiner tree */
     struct ilist *StNodes; /* list of nodes on Steiner tree */
     double cost, tmpcost, tcost;
     struct cat_list *Clist;

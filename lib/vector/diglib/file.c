@@ -124,7 +124,7 @@ size_t dig_fread(void *ptr, size_t size, size_t nmemb, struct gvfile *file)
     long tot;
     size_t cnt;
 
-    if (file->loaded) {                   /* using memory */
+    if (file->loaded) { /* using memory */
         if (file->current >= file->end) { /* EOF */
             return 0;
         }
@@ -234,7 +234,7 @@ int dig_file_load(struct gvfile *file)
 
         G_fseek(file->file, 0L, 0);
         ret = fread(file->start, size, 1,
-                    file->file);    /* Better to read in smaller portions? */
+                    file->file); /* Better to read in smaller portions? */
         G_fseek(file->file, 0L, 0); /* reset to the beginning */
 
         if (ret <= 0) {

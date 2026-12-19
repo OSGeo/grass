@@ -30,10 +30,10 @@ static void DatumNameMassage(char **);
 
 /* from proj-5.0.0/src/pj_units.c */
 struct gpj_units {
-    char *id;       /* units keyword */
+    char *id; /* units keyword */
     char *to_meter; /* multiply by value to get meters */
-    char *name;     /* comments */
-    double factor;  /* to_meter factor in actual numbers */
+    char *name; /* comments */
+    double factor; /* to_meter factor in actual numbers */
 };
 
 struct gpj_units gpj_units[] = {

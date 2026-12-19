@@ -39,8 +39,8 @@ static void P_matrix_copy(float (*from)[4], float (*to)[4], int size);
 
 /* global variables */
 static float c_stack[MAX_STACK][4][4]; /* matrix stack */
-static int stack_ptr = -1;             /* index of curr matrix depth */
-static float d[4][4];                  /* tmp matrix */
+static int stack_ptr = -1; /* index of curr matrix depth */
+static float d[4][4]; /* tmp matrix */
 
 #define NPI M_PI
 

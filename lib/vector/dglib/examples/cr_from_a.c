@@ -78,11 +78,11 @@ reread_first_line:
     /*
      * initialize the graph
      */
-    dglInitialize(&graph,      /* graph context to initialize */
-                  version,     /* version */
+    dglInitialize(&graph, /* graph context to initialize */
+                  version, /* version */
                   sizeof(xyz), /* node attributes size */
-                  0,           /* edge attributes size */
-                  opaqueset    /* opaque graph parameters */
+                  0, /* edge attributes size */
+                  opaqueset /* opaque graph parameters */
     );
 
     /*

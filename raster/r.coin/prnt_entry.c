@@ -14,12 +14,12 @@
 
 #include "coin.h"
 
-#define F_CTOK(C)    ((double)(C)) / 1000000.0
+#define F_CTOK(C) ((double)(C)) / 1000000.0
 /* sq km -> sq miles = 1000^2 / (0.0254 * 12 * 5280)^2 */
-#define F_CTOM(C)    F_CTOK(C) * 0.386102158542446
+#define F_CTOM(C) F_CTOK(C) * 0.386102158542446
 /* sq km -> acres = sq miles * 640 */
-#define F_CTOA(C)    F_CTOK(C) * 247.105381467165
-#define F_CTOH(C)    F_CTOK(C) * 100.0000
+#define F_CTOA(C) F_CTOK(C) * 247.105381467165
+#define F_CTOH(C) F_CTOK(C) * 100.0000
 
 #define F_CTOP(C, R) ((int)R) ? (double)C / (double)R * 100.0 : 0.0
 #define F_CTOX(C, R) ((int)R) ? (double)C / (double)R * 100.0 : 0.0

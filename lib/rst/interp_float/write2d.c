@@ -28,8 +28,8 @@
  * and offset) in corresponding temp file
  */
 int IL_write_temp_2d(struct interp_params *params,
-                     int ngstc,    /*!< begin. column */
-                     int nszc,     /*!<  end. column */
+                     int ngstc, /*!< begin. column */
+                     int nszc, /*!<  end. column */
                      off_t offset2 /*!< offset */
 )
 {

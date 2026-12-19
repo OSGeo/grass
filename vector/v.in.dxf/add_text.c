@@ -6,14 +6,14 @@ void add_text(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
-    int xflag = 0;             /* indicates if a x value has been found */
-    int yflag = 0;             /* indicates if a y value has been found */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
 
     /* double height = 1.0; */ /* read in from dxf file */
-    /* double angle = 0.0; */  /* read in from dxf file */
-    char label[DXF_BUF_SIZE];  /* read in from dxf file */
+    /* double angle = 0.0; */ /* read in from dxf file */
+    char label[DXF_BUF_SIZE]; /* read in from dxf file */
     int label_len = 0;
 
     handle[0] = 0;
@@ -69,7 +69,7 @@ void add_text(struct dxf_file *dxf, struct Map_info *Map)
             /* angle = atof(dxf_buf); */
             break;
 
-        case 7:  /* text style name */
+        case 7: /* text style name */
         case 11: /* alignment point */
         case 21: /* alignment point */
         case 31: /* alignment point */

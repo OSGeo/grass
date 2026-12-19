@@ -24,7 +24,7 @@
 int main(int argc, char *argv[])
 {
     char path[GPATH_MAX];
-    int perms;        /* full mapset permissions */
+    int perms; /* full mapset permissions */
     int group, other; /* bool. want group/other permission */
     struct Option *group_opt, *other_opt;
     struct GModule *module;

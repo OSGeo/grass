@@ -15,17 +15,17 @@ const char *rast_out_name, /* Name of the raster output file.      */
     *mapset_out;
 
 int fd_out, /* File descriptor of output raster     */
-    Steps;  /* Number of intermediate images.       */
+    Steps; /* Number of intermediate images.       */
 
 double H; /* Hausdorff-Besickovitch dimension.    */
 
 int main(int argc, char *argv[])
 {
     struct GModule *module;
-    struct Option *rast_out;   /* Structure for output raster          */
-    struct Option *frac_dim;   /* Fractal dimension of surface.        */
+    struct Option *rast_out; /* Structure for output raster          */
+    struct Option *frac_dim; /* Fractal dimension of surface.        */
     struct Option *num_images; /* Number of images to produce.         */
-    struct Option *seed;       /* Seed for random number generator.    */
+    struct Option *seed; /* Seed for random number generator.    */
     long seed_value;
 
     G_gisinit(argv[0]); /* Link with GRASS interface.      */
@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
     seed = G_define_standard_option(G_OPT_M_SEED);
 
     if (G_parser(argc, argv)) /* Performs the prompting for      */
-        exit(EXIT_FAILURE);   /* keyboard input.                 */
+        exit(EXIT_FAILURE); /* keyboard input.                 */
 
     /****** INITIALISE RANDOM NUMBER GENERATOR ******/
     if (seed->answer) {

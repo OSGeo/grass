@@ -88,12 +88,12 @@ void **avl_probe(struct avl_table *tree, void *item)
 {
     struct avl_node *y, *z; /* Top node to update balance factor, and parent. */
     struct avl_node *p, *q; /* Iterator, and parent. */
-    struct avl_node *n;     /* Newly inserted node. */
-    struct avl_node *w;     /* New root of rebalanced subtree. */
-    int dir;                /* Direction to descend. */
+    struct avl_node *n; /* Newly inserted node. */
+    struct avl_node *w; /* New root of rebalanced subtree. */
+    int dir; /* Direction to descend. */
 
     unsigned char da[AVL_MAX_HEIGHT]; /* Cached comparison results. */
-    int k = 0;                        /* Number of cached results. */
+    int k = 0; /* Number of cached results. */
 
     assert(tree != NULL && item != NULL);
 
@@ -231,12 +231,12 @@ void *avl_delete(struct avl_table *tree, const void *item)
 {
     /* Stack of nodes. */
     struct avl_node *pa[AVL_MAX_HEIGHT]; /* Nodes. */
-    unsigned char da[AVL_MAX_HEIGHT];    /* |avl_link[]| indexes. */
-    int k;                               /* Stack pointer. */
+    unsigned char da[AVL_MAX_HEIGHT]; /* |avl_link[]| indexes. */
+    int k; /* Stack pointer. */
 
     struct avl_node *p; /* Traverses tree to find node to delete. */
-    int dir;            /* Side of |pa[k]| on which |p| is linked. */
-    int cmp;            /* Result of comparison between |item| and |p|. */
+    int dir; /* Side of |pa[k]| on which |p| is linked. */
+    int cmp; /* Result of comparison between |item| and |p|. */
 
     assert(tree != NULL && item != NULL);
 

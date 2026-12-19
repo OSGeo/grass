@@ -62,9 +62,9 @@ int main(int argc, char *argv[])
     DCELL *cell_real, *cell_imag;
     CELL *maskbuf;
 
-    int i, j;       /* Loop control variables */
+    int i, j; /* Loop control variables */
     int rows, cols; /* number of rows & columns */
-    long totsize;   /* Total number of data points */
+    long totsize; /* Total number of data points */
     double (
         *data)[2]; /* Data structure containing real & complex values of FFT */
 
@@ -172,15 +172,15 @@ int main(int argc, char *argv[])
         G_free(maskbuf);
     }
 
-#define SWAP1(a, b)        \
-    do {                   \
+#define SWAP1(a, b) \
+    do { \
         double temp = (a); \
-        (a) = (b);         \
-        (b) = temp;        \
+        (a) = (b); \
+        (b) = temp; \
     } while (0)
 
-#define SWAP2(a, b)                        \
-    do {                                   \
+#define SWAP2(a, b) \
+    do { \
         SWAP1(data[(a)][0], data[(b)][0]); \
         SWAP1(data[(a)][1], data[(b)][1]); \
     } while (0)

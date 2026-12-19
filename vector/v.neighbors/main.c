@@ -29,9 +29,9 @@
 
 struct menu {
     stat_func *method; /* routine to compute new value */
-    int otype;         /* whether the result is an integer (unused) */
-    char *name;        /* method name */
-    char *text;        /* menu display - full description */
+    int otype; /* whether the result is an integer (unused) */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 };
 
 enum out_type { T_FLOAT = 1, T_INT = 2, T_COUNT = 3, T_COPY = 4, T_SUM = 5 };

@@ -97,8 +97,8 @@ struct ScaleRange {
 };
 
 struct RBitem {
-    int alt;           /* elevation */
-    int vis;           /* visibility */
+    int alt; /* elevation */
+    int vis; /* visibility */
     TransformInput ti; /* transformation parameters */
 };
 
@@ -263,7 +263,7 @@ static void process_raster(int ifd, InputMask imask, ScaleRange iscale,
                            int ialt_fd, int ivis_fd, int ofd, bool oint,
                            ScaleRange oscale)
 {
-    FCELL *buf;        /* buffer for the input values */
+    FCELL *buf; /* buffer for the input values */
     FCELL *alt = NULL; /* buffer for the elevation values */
     FCELL *vis = NULL; /* buffer for the visibility values */
     int cur_alt = -100000;
@@ -381,7 +381,7 @@ static void process_raster(int ifd, InputMask imask, ScaleRange iscale,
                     else {
                         pre_compute_v(
                             vis[col] /
-                            1000.);     /* re-compute transformation inputs */
+                            1000.); /* re-compute transformation inputs */
                         ti = compute(); /* ... */
                     }
                 }
@@ -404,7 +404,7 @@ static void process_raster(int ifd, InputMask imask, ScaleRange iscale,
                     else {
                         pre_compute_h(
                             alt[col] /
-                            1000.);     /* re-compute transformation inputs */
+                            1000.); /* re-compute transformation inputs */
                         ti = compute(); /* ... */
                     }
                 }
@@ -590,10 +590,10 @@ int main(int argc, char *argv[])
     struct Options opts;
     struct ScaleRange iscale; /* input file's data is scaled to this interval */
     struct ScaleRange oscale; /* output file's scale */
-    int iimg_fd;              /* input image's file descriptor */
-    int oimg_fd;              /* output image's file descriptor */
-    int ialt_fd = -1;         /* input elevation map's file descriptor */
-    int ivis_fd = -1;         /* input visibility map's file descriptor */
+    int iimg_fd; /* input image's file descriptor */
+    int oimg_fd; /* output image's file descriptor */
+    int ialt_fd = -1; /* input elevation map's file descriptor */
+    int ivis_fd = -1; /* input visibility map's file descriptor */
     struct History hist;
     struct Cell_head orig_window;
 

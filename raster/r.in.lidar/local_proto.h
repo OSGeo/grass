@@ -21,27 +21,27 @@
 #include <grass/raster.h>
 #include <liblas/capi/liblas.h>
 
-#define BUFFSIZE          256
+#define BUFFSIZE 256
 
-#define METHOD_NONE       0
-#define METHOD_N          1
-#define METHOD_MIN        2
-#define METHOD_MAX        3
-#define METHOD_RANGE      4
-#define METHOD_SUM        5
-#define METHOD_MEAN       6
-#define METHOD_STDDEV     7
-#define METHOD_VARIANCE   8
-#define METHOD_COEFF_VAR  9
-#define METHOD_MEDIAN     10
+#define METHOD_NONE 0
+#define METHOD_N 1
+#define METHOD_MIN 2
+#define METHOD_MAX 3
+#define METHOD_RANGE 4
+#define METHOD_SUM 5
+#define METHOD_MEAN 6
+#define METHOD_STDDEV 7
+#define METHOD_VARIANCE 8
+#define METHOD_COEFF_VAR 9
+#define METHOD_MEDIAN 10
 #define METHOD_PERCENTILE 11
-#define METHOD_SKEWNESS   12
-#define METHOD_TRIMMEAN   13
+#define METHOD_SKEWNESS 12
+#define METHOD_TRIMMEAN 13
 
-#define LAS_ALL           0
-#define LAS_FIRST         1
-#define LAS_MID           2
-#define LAS_LAST          3
+#define LAS_ALL 0
+#define LAS_FIRST 1
+#define LAS_MID 2
+#define LAS_LAST 3
 
 /* info.c */
 void print_lasinfo(LASHeaderH, LASSRSH);

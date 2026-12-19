@@ -86,61 +86,61 @@
 /*      TAG NAME        VALUE       DATA (comments)                     */
 
 /*----------------------------------------------------------------------*/
-#define TAG_ID              0x5635440a /* hex encoding of "V5D\n"          */
+#define TAG_ID 0x5635440a /* hex encoding of "V5D\n"          */
 
 /* general stuff 1000+ */
-#define TAG_VERSION         1000 /* char*10 FileVersion              */
-#define TAG_NUMTIMES        1001 /* int*4 NumTimes                   */
-#define TAG_NUMVARS         1002 /* int*4 NumVars                    */
-#define TAG_VARNAME         1003 /* int*4 var; char*10 VarName[var]  */
+#define TAG_VERSION 1000 /* char*10 FileVersion              */
+#define TAG_NUMTIMES 1001 /* int*4 NumTimes                   */
+#define TAG_NUMVARS 1002 /* int*4 NumVars                    */
+#define TAG_VARNAME 1003 /* int*4 var; char*10 VarName[var]  */
 
-#define TAG_NR              1004 /* int*4 Nr                         */
-#define TAG_NC              1005 /* int*4 Nc                         */
-#define TAG_NL              1006 /* int*4 Nl  (Nl for all vars)      */
-#define TAG_NL_VAR          1007 /* int*4 var; int*4 Nl[var]         */
-#define TAG_LOWLEV_VAR      1008 /* int*4 var; int*4 LowLev[var]     */
+#define TAG_NR 1004 /* int*4 Nr                         */
+#define TAG_NC 1005 /* int*4 Nc                         */
+#define TAG_NL 1006 /* int*4 Nl  (Nl for all vars)      */
+#define TAG_NL_VAR 1007 /* int*4 var; int*4 Nl[var]         */
+#define TAG_LOWLEV_VAR 1008 /* int*4 var; int*4 LowLev[var]     */
 
-#define TAG_TIME            1010 /* int*4 t;  int*4 TimeStamp[t]     */
-#define TAG_DATE            1011 /* int*4 t;  int*4 DateStamp[t]     */
+#define TAG_TIME 1010 /* int*4 t;  int*4 TimeStamp[t]     */
+#define TAG_DATE 1011 /* int*4 t;  int*4 DateStamp[t]     */
 
-#define TAG_MINVAL          1012 /* int*4 var;  real*4 MinVal[var]   */
-#define TAG_MAXVAL          1013 /* int*4 var;  real*4 MaxVal[var]   */
+#define TAG_MINVAL 1012 /* int*4 var;  real*4 MinVal[var]   */
+#define TAG_MAXVAL 1013 /* int*4 var;  real*4 MaxVal[var]   */
 
-#define TAG_COMPRESS        1014 /* int*4 CompressMode; (#bytes/grid) */
+#define TAG_COMPRESS 1014 /* int*4 CompressMode; (#bytes/grid) */
 
-#define TAG_UNITS           1015 /* int *4 var; char*20 Units[var]   */
+#define TAG_UNITS 1015 /* int *4 var; char*20 Units[var]   */
 
 /* vertical coordinate system 2000+ */
 #define TAG_VERTICAL_SYSTEM 2000 /* int*4 VerticalSystem             */
-#define TAG_VERT_ARGS       2100 /* int*4 n;  real*4 VertArgs[0..n-1] */
+#define TAG_VERT_ARGS 2100 /* int*4 n;  real*4 VertArgs[0..n-1] */
 
-#define TAG_BOTTOMBOUND     2001 /* real*4 BottomBound     (PHASED OUT)  */
-#define TAG_LEVINC          2002 /* real*4 LevInc      (PHASED OUT)      */
-#define TAG_HEIGHT          2003 /* int*4 l;  real*4 Height[l] (PHASED OUT) */
+#define TAG_BOTTOMBOUND 2001 /* real*4 BottomBound     (PHASED OUT)  */
+#define TAG_LEVINC 2002 /* real*4 LevInc      (PHASED OUT)      */
+#define TAG_HEIGHT 2003 /* int*4 l;  real*4 Height[l] (PHASED OUT) */
 
 /* projection 3000+ */
-#define TAG_PROJECTION      3000 /* int*4 projection:                    */
-                                 /*   0 = generic linear                 */
-                                 /*   1 = cylindrical equidistant        */
-                                 /*   2 = Lambert conformal/Polar Stereo */
-                                 /*   3 = rotated equidistant            */
-#define TAG_PROJ_ARGS       3100 /* int *4 n;  real*4 ProjArgs[0..n-1]   */
+#define TAG_PROJECTION 3000 /* int*4 projection:                    */
+/*   0 = generic linear                 */
+/*   1 = cylindrical equidistant        */
+/*   2 = Lambert conformal/Polar Stereo */
+/*   3 = rotated equidistant            */
+#define TAG_PROJ_ARGS 3100 /* int *4 n;  real*4 ProjArgs[0..n-1]   */
 
-#define TAG_NORTHBOUND      3001 /* real*4 NorthBound       (PHASED OUT) */
-#define TAG_WESTBOUND       3002 /* real*4 WestBound        (PHASED OUT) */
-#define TAG_ROWINC          3003 /* real*4 RowInc           (PHASED OUT) */
-#define TAG_COLINC          3004 /* real*4 ColInc           (PHASED OUT) */
-#define TAG_LAT1            3005 /* real*4 Lat1             (PHASED OUT) */
-#define TAG_LAT2            3006 /* real*4 Lat2             (PHASED OUT) */
-#define TAG_POLE_ROW        3007 /* real*4 PoleRow          (PHASED OUT) */
-#define TAG_POLE_COL        3008 /* real*4 PoleCol          (PHASED OUT) */
-#define TAG_CENTLON         3009 /* real*4 CentralLon       (PHASED OUT) */
-#define TAG_CENTLAT         3010 /* real*4 CentralLat       (PHASED OUT) */
-#define TAG_CENTROW         3011 /* real*4 CentralRow       (PHASED OUT) */
-#define TAG_CENTCOL         3012 /* real*4 CentralCol       (PHASED OUT) */
-#define TAG_ROTATION        3013 /* real*4 Rotation         (PHASED OUT) */
+#define TAG_NORTHBOUND 3001 /* real*4 NorthBound       (PHASED OUT) */
+#define TAG_WESTBOUND 3002 /* real*4 WestBound        (PHASED OUT) */
+#define TAG_ROWINC 3003 /* real*4 RowInc           (PHASED OUT) */
+#define TAG_COLINC 3004 /* real*4 ColInc           (PHASED OUT) */
+#define TAG_LAT1 3005 /* real*4 Lat1             (PHASED OUT) */
+#define TAG_LAT2 3006 /* real*4 Lat2             (PHASED OUT) */
+#define TAG_POLE_ROW 3007 /* real*4 PoleRow          (PHASED OUT) */
+#define TAG_POLE_COL 3008 /* real*4 PoleCol          (PHASED OUT) */
+#define TAG_CENTLON 3009 /* real*4 CentralLon       (PHASED OUT) */
+#define TAG_CENTLAT 3010 /* real*4 CentralLat       (PHASED OUT) */
+#define TAG_CENTROW 3011 /* real*4 CentralRow       (PHASED OUT) */
+#define TAG_CENTCOL 3012 /* real*4 CentralCol       (PHASED OUT) */
+#define TAG_ROTATION 3013 /* real*4 Rotation         (PHASED OUT) */
 
-#define TAG_END             9999
+#define TAG_END 9999
 
 /**********************************************************************/
 
@@ -501,8 +501,8 @@ static void compute_ga_gb(int nr, int nc, int nl, const float data[],
      * Compress grid on level-by-level basis.
      */
 #define SMALLVALUE -1.0e30
-#define BIGVALUE   1.0e30
-#define ABS(x)     (((x) < 0.0) ? -(x) : (x))
+#define BIGVALUE 1.0e30
+#define ABS(x) (((x) < 0.0) ? -(x) : (x))
     float gridmin, gridmax;
     float levmin[MAXLEVELS], levmax[MAXLEVELS];
     float d[MAXLEVELS], dmax;
@@ -1415,7 +1415,7 @@ static int read_comp_header(int f, v5dstruct *v)
     }
 
     v->CompressMode = 1; /* one byte per grid point */
-    v->Projection = 1;   /* Cylindrical equidistant */
+    v->Projection = 1; /* Cylindrical equidistant */
     v->FileVersion[0] = 0;
 
     return 1;
@@ -1516,14 +1516,14 @@ static int read_comp_grid(v5dstruct *v, int time, int var, float *ga, float *gb,
  */
 static int read_v5d_header(v5dstruct *v)
 {
-#define SKIP(N)                                                       \
-    do {                                                              \
-        if (lseek(f, N, SEEK_CUR) == -1) {                            \
-            int err = errno;                                          \
+#define SKIP(N) \
+    do { \
+        if (lseek(f, N, SEEK_CUR) == -1) { \
+            int err = errno; \
             G_warning(_("File read/write operation failed: %s (%d)"), \
-                      strerror(err), err);                            \
-            return 0;                                                 \
-        }                                                             \
+                      strerror(err), err); \
+            return 0; \
+        } \
     } while (0)
     int end_of_header = 0;
     unsigned int id;
@@ -2117,7 +2117,7 @@ static int write_v5d_header(v5dstruct *v)
     /*
      * Write the tagged header info
      */
-#define WRITE_TAG(V, T, L)            \
+#define WRITE_TAG(V, T, L) \
     if (!write_tag(V, T, L, newfile)) \
         return 0;
 

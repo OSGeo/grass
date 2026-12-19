@@ -65,13 +65,13 @@ int main(int argc, char *argv[])
     struct Cell_head cellhd, elevhd;
 
     struct Option *grp, /* imagery group */
-        *ifile,         /* input files */
-        *ext,           /* extension */
-        *tres,          /* target resolution */
-        *mem,           /* amount of memory for cache */
-        *angle,         /* camera angle relative to ground surface */
-        *interpol;      /* interpolation method:
-                           nearest neighbor, bilinear, cubic */
+        *ifile, /* input files */
+        *ext, /* extension */
+        *tres, /* target resolution */
+        *mem, /* amount of memory for cache */
+        *angle, /* camera angle relative to ground surface */
+        *interpol; /* interpolation method:
+                      nearest neighbor, bilinear, cubic */
 
     struct Flag *c, *a, *pan_flag;
     struct GModule *module;

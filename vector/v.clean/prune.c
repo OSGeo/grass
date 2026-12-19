@@ -29,8 +29,8 @@
 int prune(struct Map_info *Out, int otype, double thresh, struct Map_info *Err)
 {
     int line, type, nlines;
-    int nremoved = 0;         /* number of removed vertices */
-    int nvertices = 0;        /* number of input vertices in given type */
+    int nremoved = 0; /* number of removed vertices */
+    int nvertices = 0; /* number of input vertices in given type */
     int not_pruned_lines = 0; /* number of not pruned because of topology */
     int norig;
     struct line_pnts *Points, *TPoints, *BPoints, *Points_orig;

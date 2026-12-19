@@ -5,10 +5,10 @@
 
 #include "ps_info.h"
 
-#define LEFT   0
-#define RIGHT  1
-#define LOWER  0
-#define UPPER  1
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
 #define CENTER 2
 
 /* font name, size, and color must be set first, outside text_box_path()

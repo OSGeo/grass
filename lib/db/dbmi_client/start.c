@@ -22,7 +22,7 @@
 #include <grass/spawn.h>
 #include <grass/dbmi.h>
 
-#define READ  0
+#define READ 0
 #define WRITE 1
 
 static void close_on_exec(int fd)

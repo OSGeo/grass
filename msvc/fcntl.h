@@ -29,8 +29,8 @@ int __creat(const char *, int);
 #endif
 
 #include <io.h>
-#define open      __open
-#define creat     __creat
+#define open __open
+#define creat __creat
 
 #define O_TMPFILE O_TEMPORARY
 #define O_ACCMODE (_O_RDONLY | _O_WRONLY | _O_RDWR)

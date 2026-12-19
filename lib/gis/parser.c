@@ -762,7 +762,7 @@ char *recreate_command(int original_path)
     opt = &st->first_option;
     while (st->n_opts && opt) {
         if (opt->answer && opt->answer[0] == '\0') { /* answer = "" */
-            slen = strlen(opt->key) + 4;             /* +4 for: ' ' = " " */
+            slen = strlen(opt->key) + 4; /* +4 for: ' ' = " " */
             if (len + slen >= nalloced) {
                 nalloced += (nalloced + 1024 > len + slen) ? 1024 : slen + 1;
                 buff = G_realloc(buff, nalloced);

@@ -22,14 +22,14 @@
 #include <grass/bitmap.h>
 #include <grass/vector.h>
 
-#define APP_VERSION        1.0
-#define MAX_PTS            10000
+#define APP_VERSION 1.0
+#define MAX_PTS 10000
 
 /* 2x2 determinat */
 #define DET2_2(a, b, c, d) ((a * d) - (b * c))
 
-#define LINTERP(a, b, r)   ((a) + (r) * ((b) - (a)))
-#define SQR(x)             (x * x)
+#define LINTERP(a, b, r) ((a) + (r) * ((b) - (a)))
+#define SQR(x) (x * x)
 
 typedef double Point2[2];
 

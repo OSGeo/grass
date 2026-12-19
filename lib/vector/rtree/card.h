@@ -18,8 +18,8 @@
 /* balance criteria for node splitting */
 /* NOTE: can be changed if needed but
  * must be >= 2 and <= (t)->[nodecard|leafcard] / 2 */
-#define MinNodeFill(t)    ((t)->minfill_node_split)
-#define MinLeafFill(t)    ((t)->minfill_leaf_split)
+#define MinNodeFill(t) ((t)->minfill_node_split)
+#define MinLeafFill(t) ((t)->minfill_leaf_split)
 
 #define MAXKIDS(level, t) ((level) > 0 ? (t)->nodecard : (t)->leafcard)
 #define MINFILL(level, t) \

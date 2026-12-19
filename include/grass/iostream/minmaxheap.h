@@ -70,7 +70,7 @@ O(lg n)
 *****************************************************************/
 
 #undef XXX
-#define XXX                if (0)
+#define XXX if (0)
 
 #define MY_LOG_DEBUG_ID(x) // inhibit debug printing
 // #define MY_LOG_DEBUG_ID(x) LOG_DEBUG_ID(x)

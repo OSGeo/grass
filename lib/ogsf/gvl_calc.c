@@ -24,41 +24,41 @@
 /*!
    \brief memory buffer for writing
  */
-#define BUFFER_SIZE      1000000
+#define BUFFER_SIZE 1000000
 
 /* USEFUL MACROS */
 
 /* interp. */
 #define LINTERP(d, a, b) (a + d * (b - a))
-#define TINTERP(d, v)                                                   \
-    ((v[0] * (1. - d[0]) * (1. - d[1]) * (1. - d[2])) +                 \
-     (v[1] * d[0] * (1. - d[1]) * (1. - d[2])) +                        \
-     (v[2] * d[0] * d[1] * (1. - d[2])) +                               \
-     (v[3] * (1. - d[0]) * d[1] * (1. - d[2])) +                        \
-     (v[4] * (1. - d[0]) * (1. - d[1]) * d[2]) +                        \
+#define TINTERP(d, v) \
+    ((v[0] * (1. - d[0]) * (1. - d[1]) * (1. - d[2])) + \
+     (v[1] * d[0] * (1. - d[1]) * (1. - d[2])) + \
+     (v[2] * d[0] * d[1] * (1. - d[2])) + \
+     (v[3] * (1. - d[0]) * d[1] * (1. - d[2])) + \
+     (v[4] * (1. - d[0]) * (1. - d[1]) * d[2]) + \
      (v[5] * d[0] * (1. - d[1]) * d[2]) + (v[6] * d[0] * d[1] * d[2]) + \
      (v[7] * (1. - d[0]) * d[1] * d[2]))
 
 #define FOR_VAR i_for
-#define FOR_0_TO_N(n, cmd)                          \
-    {                                               \
-        int FOR_VAR;                                \
+#define FOR_0_TO_N(n, cmd) \
+    { \
+        int FOR_VAR; \
         for (FOR_VAR = 0; FOR_VAR < n; FOR_VAR++) { \
-            cmd;                                    \
-        }                                           \
+            cmd; \
+        } \
     }
 
 /*!
    \brief writing and reading isosurface data
  */
-#define WRITE(c)         gvl_write_char(dbuff->ndx_new++, &(dbuff->new), c)
-#define READ()           gvl_read_char(dbuff->ndx_old++, dbuff->old)
-#define SKIP(n)          dbuff->ndx_old = dbuff->ndx_old + n
+#define WRITE(c) gvl_write_char(dbuff->ndx_new++, &(dbuff->new), c)
+#define READ() gvl_read_char(dbuff->ndx_old++, dbuff->old)
+#define SKIP(n) dbuff->ndx_old = dbuff->ndx_old + n
 
 /*!
    \brief check and set data descriptor
  */
-#define IS_IN_DATA(att)  ((isosurf->data_desc >> att) & 1)
+#define IS_IN_DATA(att) ((isosurf->data_desc >> att) & 1)
 #define SET_IN_DATA(att) isosurf->data_desc = (isosurf->data_desc | (1 << att))
 
 typedef struct {
@@ -802,7 +802,7 @@ void gvl_align_data(int pos, unsigned char **data)
 #define DISTANCE_2(x1, y1, x2, y2) \
     sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2))
 
-#define SLICE_MODE_INTERP_NO  0
+#define SLICE_MODE_INTERP_NO 0
 #define SLICE_MODE_INTERP_YES 1
 
 /*!

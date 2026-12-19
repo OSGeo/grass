@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
 
     output.num_maps = 0;
     com_line_Gwater(&input, &output); /* develops r.watershed command line */
-    basin_maps(&input, &output);      /* organizes map layers output */
+    basin_maps(&input, &output); /* organizes map layers output */
     if (input.fast || input.slow) {
         if (input.fast) {
             if (G_system(input.com_line_ram)) {

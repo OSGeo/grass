@@ -26,7 +26,7 @@
 
 #include <math.h>
 
-#define LTONE  7.0
+#define LTONE 7.0
 #define UTZERO 18.66
 
 double Cdhc_alnorm(double x, int upper)

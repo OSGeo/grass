@@ -56,8 +56,8 @@
 #include <grass/glocale.h>
 #include <grass/ogsf.h>
 
-#define LUCKY  33
-#define BLOC   20
+#define LUCKY 33
+#define BLOC 20
 #define MAX_DS 100
 
 static int init_gsds(void);

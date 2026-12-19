@@ -47,14 +47,14 @@ static void do_history(const char *name, const char *input,
 
 int IL_resample_output_2d(
     struct interp_params *params, double zmin,
-    double zmax,                  /* min,max input z-values */
+    double zmax, /* min,max input z-values */
     double zminac, double zmaxac, /* min,max interpolated values */
     double c1min, double c1max, double c2min, double c2max,
     double gmin G_UNUSED, double gmax G_UNUSED,
-    double ertot,                           /* total interplating func. error */
-    char *input,                            /* input file name */
+    double ertot, /* total interplating func. error */
+    char *input, /* input file name */
     double *dnorm, struct Cell_head *outhd, /* Region with desired resolution */
-    struct Cell_head *winhd,                /* Current region */
+    struct Cell_head *winhd, /* Current region */
     char *smooth, int n_points)
 /*
  * Creates output files as well as history files  and color tables for
@@ -63,9 +63,9 @@ int IL_resample_output_2d(
 {
     FCELL *cell1; /* cell buffer */
     int cf1 = 0, cf2 = 0, cf3 = 0, cf4 = 0, cf5 = 0,
-        cf6 = 0;      /* cell file descriptors */
+        cf6 = 0; /* cell file descriptors */
     int nrows, ncols; /* current region rows and columns */
-    int i;            /* loop counter */
+    int i; /* loop counter */
     const char *mapset;
     float dat1, dat2;
     struct Colors colors, colors2;

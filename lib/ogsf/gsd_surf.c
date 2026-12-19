@@ -40,11 +40,11 @@
 /*!
    \brief MACROS for use in gsd_ortho_wall ONLY !!!
  */
-#define SET_SCOLOR(sf)                                             \
-    if (check_color[sf]) {                                         \
-        tx = points[sf][i][X] - gsurfs[sf]->x_trans;               \
-        ty = points[sf][i][Y] - gsurfs[sf]->y_trans;               \
-        offset = XY2OFF(gsurfs[sf], tx, ty);                       \
+#define SET_SCOLOR(sf) \
+    if (check_color[sf]) { \
+        tx = points[sf][i][X] - gsurfs[sf]->x_trans; \
+        ty = points[sf][i][Y] - gsurfs[sf]->y_trans; \
+        offset = XY2OFF(gsurfs[sf], tx, ty); \
         colors[sf] = gs_mapcolor(cobuf[sf], coloratt[sf], offset); \
     }
 
@@ -2082,7 +2082,7 @@ int gsd_surf_map(geosurf *surf)
     float kem, ksh, pkem, pksh;
     unsigned int ktrans;
 
-    int step_val = 2;  /* should always be factor of 2 for fan */
+    int step_val = 2; /* should always be factor of 2 for fan */
     int start_val = 1; /* one half of step_val */
 
     /* avoid scaling by zero */

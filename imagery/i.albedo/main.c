@@ -48,10 +48,10 @@ int main(int argc, char *argv[])
     struct Flag *flag4, *flag5, *flag6;
     struct Flag *flag7, *flag8;
     struct History history; /*metadata */
-    struct Colors colors;   /*Color rules */
+    struct Colors colors; /*Color rules */
 
     /************************************/
-    char *name;   /*input raster name */
+    char *name; /*input raster name */
     char *result; /*output raster name */
 
     /*File Descriptors */

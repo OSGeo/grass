@@ -44,8 +44,8 @@
 #define INFINITY_DISTANCE -1
 
 /* File/directory name lengths for GRASS compatibility */
-#define GNAME_MAX         256
-#define GPATH_MAX         4096
+#define GNAME_MAX 256
+#define GPATH_MAX 4096
 
 typedef struct viewpoint_ {
     dimensionType row, col;
@@ -114,8 +114,8 @@ typedef struct viewOptions_ {
     /*determines if atmospheric refraction should be considered
        when calculating.  Only implemented for GRASS version. */
 
-    double ellps_a;            /* the parameter of the ellipsoid */
-    float cellsize;            /* the cell resolution */
+    double ellps_a; /* the parameter of the ellipsoid */
+    float cellsize; /* the cell resolution */
     char streamdir[GPATH_MAX]; /* directory for tmp files */
 } ViewOptions;
 

@@ -1,5 +1,5 @@
 #define OP_AND 0
-#define OP_OR  1
+#define OP_OR 1
 #define OP_NOT 2
 #define OP_XOR 3
 

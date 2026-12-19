@@ -61,8 +61,8 @@ int G_math_findzc(double conv[], int size, double zc[], double thresh,
             int ni;
 
             /* examine the 4-neighbors of position p */
-            nbr[0] = p - 1;    /* left */
-            nbr[1] = p + 1;    /* right */
+            nbr[0] = p - 1; /* left */
+            nbr[1] = p + 1; /* right */
             nbr[2] = p - size; /* up */
             nbr[3] = p + size; /* down */
 

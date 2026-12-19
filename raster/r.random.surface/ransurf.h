@@ -6,19 +6,19 @@
 #include <math.h>
 #include <grass/raster.h>
 
-#define ODD(a)               ((a) & 1)
+#define ODD(a) ((a) & 1)
 
-#define MAX_INTERVAL         10
-#define MIN_INTERVAL         -10
+#define MAX_INTERVAL 10
+#define MIN_INTERVAL -10
 /* DELTA_T is the inverse of the number of subdivisions within the      */
 /*      Norm[] distribution for each standard deviation.                */
 /* DELTA_T == 1 / 1000                                                  */
-#define DELTA_T              0.001
+#define DELTA_T 0.001
 /* S_O_D == (2 * MAX_INTERVAL) / DELTA_T                                */
 #define SIZE_OF_DISTRIBUTION 20000
-#define PI                   M_PI
+#define PI M_PI
 
-#define BIGF                 struct _big_f_filter_
+#define BIGF struct _big_f_filter_
 BIGF
 {
     int RowPlus, ColPlus, NumR, NumC, *LowBF, *HihBF;

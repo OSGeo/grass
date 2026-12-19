@@ -44,14 +44,14 @@
  */
 int IL_vector_input_data_2d(
     struct interp_params *params, /*!< interpolation parameters */
-    struct Map_info *Map,         /*!< input vector map */
-    int field,                    /*!< category field number */
-    char *zcol,                   /*!< name of the column containing z values */
-    char *scol,             /*!< name of the column containing smooth values */
+    struct Map_info *Map, /*!< input vector map */
+    int field, /*!< category field number */
+    char *zcol, /*!< name of the column containing z values */
+    char *scol, /*!< name of the column containing smooth values */
     struct tree_info *info, /*!< quadtree info */
     double *xmin, double *xmax, double *ymin, double *ymax, double *zmin,
     double *zmax, int *n_points, /*!< number of points used for interpolation */
-    double *dmax                 /*!< max distance between points */
+    double *dmax /*!< max distance between points */
 )
 {
     double dmax2; /* max distance between points squared */
@@ -300,7 +300,7 @@ int IL_vector_input_data_2d(
 
 int process_point(double x, double y, double z, double sm,
                   struct tree_info *info, /* quadtree info */
-                  double zmult,           /* multiplier for z-values */
+                  double zmult, /* multiplier for z-values */
                   double *xmin, double *xmax, double *ymin, double *ymax,
                   double *zmin, double *zmax, int *npoint, int *OUTRANGE,
                   int *total)

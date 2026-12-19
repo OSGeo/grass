@@ -34,7 +34,7 @@ class flowPriority;
 /* ---------------------------------------------------------------------- */
 class sweepOutput {
 public:
-    dimension_type i, j;        /* position in the grid */
+    dimension_type i, j; /* position in the grid */
     flowaccumulation_type accu; /* count  */
 #ifdef OUTPUT_TCI
     tci_type tci; /* tci */
@@ -296,9 +296,9 @@ template <class T>
 class sweepItemBaseType {
 public:
     dimension_type i, j;
-    direction_type dir;                    /* precomputed direction */
+    direction_type dir; /* precomputed direction */
     genericWindow<elevation_type> elevwin; /* elevation window */
-    genericWindow<T> toporwin;             /* topological_rank window */
+    genericWindow<T> toporwin; /* topological_rank window */
 
 public:
     /***************************************************************/

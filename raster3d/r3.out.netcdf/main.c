@@ -29,35 +29,35 @@
 #include <grass/gprojects.h>
 
 // Constant to string conversion
-#define STR_HELPER(x)   #x
-#define STR(x)          STR_HELPER(x)
+#define STR_HELPER(x) #x
+#define STR(x) STR_HELPER(x)
 
-#define NDIMS           3
-#define LONG_NAME       "long_name"
-#define STANDARD_NAME   "standard_name"
-#define LAT_NAME        "latitude"
-#define LAT_LONG_NAME   "Latitude values"
-#define LON_NAME        "longitude"
-#define LON_LONG_NAME   "Longitude values"
-#define TIME_NAME       "time"
-#define X_NAME          "x"
+#define NDIMS 3
+#define LONG_NAME "long_name"
+#define STANDARD_NAME "standard_name"
+#define LAT_NAME "latitude"
+#define LAT_LONG_NAME "Latitude values"
+#define LON_NAME "longitude"
+#define LON_LONG_NAME "Longitude values"
+#define TIME_NAME "time"
+#define X_NAME "x"
 #define X_STANDARD_NAME "projection_x_coordinate"
-#define X_LONG_NAME     "x coordinate of projection"
-#define Y_NAME          "y"
-#define Y_LONG_NAME     "y coordinate of projection"
+#define X_LONG_NAME "x coordinate of projection"
+#define Y_NAME "y"
+#define Y_LONG_NAME "y coordinate of projection"
 #define Y_STANDARD_NAME "projection_y_coordinate"
-#define Z_NAME          "z"
-#define Z_LONG_NAME     "z coordinate of projection"
+#define Z_NAME "z"
+#define Z_LONG_NAME "z coordinate of projection"
 #define Z_STANDARD_NAME "projection_z_coordinate"
-#define UNITS           "units"
-#define DEGREES_EAST    "degrees_east"
-#define DEGREES_NORTH   "degrees_north"
+#define UNITS "units"
+#define DEGREES_EAST "degrees_east"
+#define DEGREES_NORTH "degrees_north"
 #define HISTORY_TEXT \
     "GRASS GIS " STR(GRASS_VERSION_MAJOR) " netCDF export of r3.out.netcdf"
 #define CF_SUPPORT "CF-1.5"
 
-#define ERR(e)                      \
-    {                               \
+#define ERR(e) \
+    { \
         fatalError(nc_strerror(e)); \
     }
 

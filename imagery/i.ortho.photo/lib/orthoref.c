@@ -32,8 +32,8 @@
 #include "matrixdefs.h"
 #include "local_proto.h"
 
-#define MAX_ITERS  1000 /* Max iteration is normal equation solution */
-#define CONV_LIMIT 0.1  /* meters */
+#define MAX_ITERS 1000 /* Max iteration is normal equation solution */
+#define CONV_LIMIT 0.1 /* meters */
 
 #ifdef DEBUG
 FILE *debug;

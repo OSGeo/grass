@@ -5,7 +5,7 @@
 #include <grass/glocale.h>
 #include "nrutil.h"
 
-#define NR_END   1
+#define NR_END 1
 #define FREE_ARG char *
 
 float sqrarg;

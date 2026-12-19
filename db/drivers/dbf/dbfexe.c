@@ -24,9 +24,9 @@
 
 /* Results of eval_node */
 #define NODE_FALSE 0
-#define NODE_TRUE  1
+#define NODE_TRUE 1
 #define NODE_VALUE 2
-#define NODE_NULL  3
+#define NODE_NULL 3
 #define NODE_ERROR 4
 
 int yyparse(void);

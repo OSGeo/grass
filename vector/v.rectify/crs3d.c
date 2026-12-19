@@ -31,12 +31,12 @@ struct MATRIX {
 
 #define M(row, col) m->v[(((row) - 1) * (m->n)) + (col) - 1]
 
-#define MSUCCESS    1  /* SUCCESS */
-#define MNPTERR     0  /* NOT ENOUGH POINTS */
+#define MSUCCESS 1 /* SUCCESS */
+#define MNPTERR 0 /* NOT ENOUGH POINTS */
 #define MUNSOLVABLE -1 /* NOT SOLVABLE */
-#define MMEMERR     -2 /* NOT ENOUGH MEMORY */
-#define MPARMERR    -3 /* PARAMETER ERROR */
-#define MINTERR     -4 /* INTERNAL ERROR */
+#define MMEMERR -2 /* NOT ENOUGH MEMORY */
+#define MPARMERR -3 /* PARAMETER ERROR */
+#define MINTERR -4 /* INTERNAL ERROR */
 
 /***********************************************************************
 
@@ -61,17 +61,17 @@ static double term(int, double, double, double);
 ************************************************************************/
 
 int CRS_georef_3d(
-    double e1,  /* EASTING TO BE TRANSFORMED */
-    double n1,  /* NORTHING TO BE TRANSFORMED */
-    double z1,  /* HEIGHT TO BE TRANSFORMED */
-    double *e,  /* EASTING, TRANSFORMED */
-    double *n,  /* NORTHING, TRANSFORMED */
-    double *z,  /* HEIGHT, TRANSFORMED */
+    double e1, /* EASTING TO BE TRANSFORMED */
+    double n1, /* NORTHING TO BE TRANSFORMED */
+    double z1, /* HEIGHT TO BE TRANSFORMED */
+    double *e, /* EASTING, TRANSFORMED */
+    double *n, /* NORTHING, TRANSFORMED */
+    double *z, /* HEIGHT, TRANSFORMED */
     double E[], /* EASTING COEFFICIENTS */
     double N[], /* NORTHING COEFFICIENTS */
     double Z[], /* HEIGHT COEFFICIENTS */
-    int order   /* ORDER OF TRANSFORMATION TO BE PERFORMED, MUST MATCH THE
-                   ORDER USED TO CALCULATE THE COEFFICIENTS */
+    int order /* ORDER OF TRANSFORMATION TO BE PERFORMED, MUST MATCH THE
+                 ORDER USED TO CALCULATE THE COEFFICIENTS */
 )
 {
     double e2, n2, z2, en, ez, nz, e3, n3, z3, e2n, e2z, en2, ez2, n2z, nz2,
@@ -272,7 +272,7 @@ static int exactdet(struct Control_Points_3D *cp, struct MATRIX *m, double a[],
                     double b[], double c[],
                     double E[], /* EASTING COEFFICIENTS */
                     double N[], /* NORTHING COEFFICIENTS */
-                    double Z[]  /* HEIGHT COEFFICIENTS */
+                    double Z[] /* HEIGHT COEFFICIENTS */
 )
 {
     int pntnow, currow, j;
@@ -313,7 +313,7 @@ static int exactdet(struct Control_Points_3D *cp, struct MATRIX *m, double a[],
 static int calcls(struct Control_Points_3D *cp, struct MATRIX *m, double a[],
                   double b[], double c[], double E[], /* EASTING COEFFICIENTS */
                   double N[], /* NORTHING COEFFICIENTS */
-                  double Z[]  /* HEIGHT COEFFICIENTS */
+                  double Z[] /* HEIGHT COEFFICIENTS */
 )
 {
     int i, j, n, numactive = 0;

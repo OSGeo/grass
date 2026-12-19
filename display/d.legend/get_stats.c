@@ -43,13 +43,13 @@ void get_stats(const char *mapname, struct stat_list *dist_stats, int nsteps,
     char buf[1024]; /* input buffer for reading stats */
     int done = FALSE;
     char *tempfile; /* temp file name */
-    FILE *fd;       /* temp file pointer */
+    FILE *fd; /* temp file pointer */
 
     /*
        int is_fp;
        struct FPRange fp_range;
      */
-    long int cat;  /* a category value */
+    long int cat; /* a category value */
     long int stat; /* a category stat value */
     struct stat_node *ptr = NULL;
     int first;

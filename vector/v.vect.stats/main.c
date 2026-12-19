@@ -24,9 +24,9 @@
 
 struct menu {
     stat_func *method; /* routine to compute new value */
-    int is_int;        /* whether the result is an integer (unused) */
-    char *name;        /* method name */
-    char *text;        /* menu display - full description */
+    int is_int; /* whether the result is an integer (unused) */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 };
 
 /* modify this table to add new methods */
@@ -48,7 +48,7 @@ static struct menu menu[] = {
 /* Structure to store info for each area category */
 typedef struct {
     int area_cat; /* area category */
-    int count;    /* number of points in areas with area_cat */
+    int count; /* number of points in areas with area_cat */
     double *values;
     int *cats;
     int nvalues, nalloc;
@@ -77,20 +77,20 @@ int main(int argc, char *argv[])
     const char *mapset;
     struct GModule *module;
     struct Option *point_opt, /* point vector */
-        *area_opt,            /* area vector */
-        *point_type_opt,      /* point type */
-        *point_field_opt,     /* point layer */
-        *point_cats_opt,      /* point cats */
-        *point_where_opt,     /* point where */
-        *area_field_opt,      /* area layer */
-        *area_cats_opt,       /* area cats */
-        *area_where_opt,      /* area where */
-        *method_opt,          /* stats method */
-        *point_column_opt,    /* point column for stats */
-        *count_column_opt,    /* area column for point count */
-        *stats_column_opt,    /* area column for stats result */
-        *fs_opt,              /* field separator for printed output */
-        *format_opt;          /* output format for printed output */
+        *area_opt, /* area vector */
+        *point_type_opt, /* point type */
+        *point_field_opt, /* point layer */
+        *point_cats_opt, /* point cats */
+        *point_where_opt, /* point where */
+        *area_field_opt, /* area layer */
+        *area_cats_opt, /* area cats */
+        *area_where_opt, /* area where */
+        *method_opt, /* stats method */
+        *point_column_opt, /* point column for stats */
+        *count_column_opt, /* area column for point count */
+        *stats_column_opt, /* area column for stats result */
+        *fs_opt, /* field separator for printed output */
+        *format_opt; /* output format for printed output */
     struct Flag *print_flag;
     char *fs;
     struct Map_info PIn, AIn;

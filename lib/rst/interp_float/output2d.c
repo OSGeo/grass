@@ -58,7 +58,7 @@ int IL_output_2d(struct interp_params *params,
                  double c2min, double c2max, double gmin G_UNUSED,
                  double gmax G_UNUSED,
                  double ertot, /*!< total interpolating func. error */
-                 char *input,  /*!< input file name */
+                 char *input, /*!< input file name */
                  double dnorm, /*!< normalization factor */
                  int dtens, int vect, int n_points)
 {

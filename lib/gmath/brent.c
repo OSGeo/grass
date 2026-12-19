@@ -28,7 +28,7 @@
 #include <float.h>
 
 #define GSL_SQRT_DBL_EPSILON 1.e-4
-#define GSL_DBL_EPSILON      1.e-8
+#define GSL_DBL_EPSILON 1.e-8
 
 /*
    #define SAFE_FUNC_CALL(f, x, yp) \

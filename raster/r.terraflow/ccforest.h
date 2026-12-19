@@ -148,7 +148,7 @@ public:
     ~ccforest();
 
     void insert(const T &i, const T &j); /* insert edge (i,j) */
-    T findNextRoot(const T &i);          /* find root where i >= prev i */
+    T findNextRoot(const T &i); /* find root where i >= prev i */
     void printRootStream();
     void printEdgeStream();
     off_t size();

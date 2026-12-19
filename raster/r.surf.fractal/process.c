@@ -28,7 +28,7 @@ int process(void)
 
     int nrows, /* Will store the current number of     */
         ncols, /* rows and columns in the raster.      */
-        nn;    /* Size of raster to nearest power of 2. */
+        nn; /* Size of raster to nearest power of 2. */
 
     double *data[2]; /* Array holding complex data.          */
 

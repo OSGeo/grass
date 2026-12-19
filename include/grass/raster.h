@@ -4,22 +4,22 @@
 #include <grass/gis.h>
 
 /*** defines ***/
-#define RECLASS_TABLE   1
-#define RECLASS_RULES   2
-#define RECLASS_SCALE   3
+#define RECLASS_TABLE 1
+#define RECLASS_RULES 2
+#define RECLASS_SCALE 3
 
-#define CELL_TYPE       0
-#define FCELL_TYPE      1
-#define DCELL_TYPE      2
+#define CELL_TYPE 0
+#define FCELL_TYPE 1
+#define DCELL_TYPE 2
 
 /*! \brief Interpolation methods
 
    For G_get_raster_sample(), INTERP_TYPE
  */
-#define INTERP_UNKNOWN  0
-#define INTERP_NEAREST  1 /* nearest neighbor interpolation  */
+#define INTERP_UNKNOWN 0
+#define INTERP_NEAREST 1 /* nearest neighbor interpolation  */
 #define INTERP_BILINEAR 2 /* bilinear interpolation          */
-#define INTERP_BICUBIC  3 /* bicubic interpolation           */
+#define INTERP_BICUBIC 3 /* bicubic interpolation           */
 
 /*** typedefs ***/
 typedef int RASTER_MAP_TYPE;
@@ -29,44 +29,44 @@ typedef int INTERP_TYPE;
 
 /*** structures ***/
 struct Reclass {
-    char *name;   /* name of raster map being reclassed    */
+    char *name; /* name of raster map being reclassed    */
     char *mapset; /* mapset in which "name" is found      */
-    int type;     /* type of reclass                      */
-    int num;      /* size of reclass table                */
-    CELL min;     /* table min                            */
-    CELL max;     /* table max                            */
-    CELL *table;  /* reclass table                        */
+    int type; /* type of reclass                      */
+    int num; /* size of reclass table                */
+    CELL min; /* table min                            */
+    CELL max; /* table max                            */
+    CELL *table; /* reclass table                        */
 };
 
 struct FPReclass_table {
-    DCELL dLow;  /* domain low */
+    DCELL dLow; /* domain low */
     DCELL dHigh; /* domain high */
-    DCELL rLow;  /* range low */
+    DCELL rLow; /* range low */
     DCELL rHigh; /* range high */
 };
 
 /* reclass structure from double to double used by r.recode to reclass */
 /* between types: int to double, float to int,... */
 struct FPReclass {
-    int defaultDRuleSet;  /* 1 if default domain rule set */
-    int defaultRRuleSet;  /* 1 if default range rule set */
-    int infiniteLeftSet;  /* 1 if negative infinite interval rule exists */
+    int defaultDRuleSet; /* 1 if default domain rule set */
+    int defaultRRuleSet; /* 1 if default range rule set */
+    int infiniteLeftSet; /* 1 if negative infinite interval rule exists */
     int infiniteRightSet; /* 1 if positive infinite interval rule exists */
-    int rRangeSet;        /* 1 if range range (i.e. interval) is set */
+    int rRangeSet; /* 1 if range range (i.e. interval) is set */
     int maxNofRules;
     int nofRules;
-    DCELL defaultDMin;    /* default domain minimum value */
-    DCELL defaultDMax;    /* default domain maximum value */
-    DCELL defaultRMin;    /* default range minimum value */
-    DCELL defaultRMax;    /* default range maximum value */
-    DCELL infiniteDLeft;  /* neg infinite rule */
+    DCELL defaultDMin; /* default domain minimum value */
+    DCELL defaultDMax; /* default domain maximum value */
+    DCELL defaultRMin; /* default range minimum value */
+    DCELL defaultRMax; /* default range maximum value */
+    DCELL infiniteDLeft; /* neg infinite rule */
     DCELL infiniteDRight; /* neg infinite rule */
-    DCELL infiniteRLeft;  /* pos infinite rule */
+    DCELL infiniteRLeft; /* pos infinite rule */
     DCELL infiniteRRight; /* pos infinite rule */
-    DCELL dMin;           /* minimum domain values in rules */
-    DCELL dMax;           /* maximum domain values in rules */
-    DCELL rMin;           /* minimum range values in rules */
-    DCELL rMax;           /* maximum range values in rules */
+    DCELL dMin; /* minimum domain values in rules */
+    DCELL dMax; /* maximum domain values in rules */
+    DCELL rMin; /* minimum range values in rules */
+    DCELL rMax; /* maximum range values in rules */
     struct FPReclass_table *table;
 };
 
@@ -119,20 +119,20 @@ struct Quant {
 };
 
 struct Categories {
-    CELL ncats;     /* total number of categories              */
-    CELL num;       /* the highest cell values. Only exists
-                       for backwards compatibility = (CELL)
-                       max_fp_values in quant rules          */
-    char *title;    /* name of data layer                      */
-    char *fmt;      /* printf-like format to generate labels   */
-    float m1;       /* Multiplication coefficient 1            */
-    float a1;       /* Addition coefficient 1                  */
-    float m2;       /* Multiplication coefficient 2            */
-    float a2;       /* Addition coefficient 2                  */
+    CELL ncats; /* total number of categories              */
+    CELL num; /* the highest cell values. Only exists
+                 for backwards compatibility = (CELL)
+                 max_fp_values in quant rules          */
+    char *title; /* name of data layer                      */
+    char *fmt; /* printf-like format to generate labels   */
+    float m1; /* Multiplication coefficient 1            */
+    float a1; /* Addition coefficient 1                  */
+    float m2; /* Multiplication coefficient 2            */
+    float a2; /* Addition coefficient 2                  */
     struct Quant q; /* rules mapping cell values to index in
                        list of labels                        */
-    char **labels;  /* array of labels of size num             */
-    int *marks;     /* was the value with this label was used? */
+    char **labels; /* array of labels of size num             */
+    int *marks; /* was the value with this label was used? */
     int nalloc;
     int last_marked_rule;
     /* NOTE: to get a rule corresponfing to cats.labels[i], use */
@@ -187,7 +187,7 @@ struct Cell_stats {
     } *node; /* tree of values */
 
     int tlen; /* allocated tree size */
-    int N;    /* number of actual nodes in tree */
+    int N; /* number of actual nodes in tree */
     int curp;
     long null_data_count;
     int curoffset;

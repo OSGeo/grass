@@ -7,16 +7,16 @@
 #include <grass/glocale.h>
 #include "local_proto.h"
 
-#define NL       012
-#define TAB      011
-#define BACK     0134
-#define MTEXT    1024
+#define NL 012
+#define TAB 011
+#define BACK 0134
+#define MTEXT 1024
 
-#define TOP      0
-#define CENT     1
-#define BOT      2
-#define LEFT     0
-#define RITE     2
+#define TOP 0
+#define CENT 1
+#define BOT 2
+#define LEFT 0
+#define RITE 2
 
 #define BUFFSIZE 128
 #define FONTSIZE 256
@@ -176,7 +176,7 @@ int show_it(void)
     double t, b, l, r;
     double xarr[5];
     double yarr[5];
-    double Xoffset, Yoffset;             /* in XY plane */
+    double Xoffset, Yoffset; /* in XY plane */
     double X_just_offset, Y_just_offset; /* in rotated label plane */
     double ll_x, ll_y, ul_x, ul_y, lr_x, lr_y, ur_x, ur_y, text_x, text_y;
 

@@ -16,7 +16,7 @@
  *
  *****************************************************************************/
 #define NFILES 400
-#define BUFSZ  256
+#define BUFSZ 256
 
 #include <stdio.h>
 #include <stdlib.h>

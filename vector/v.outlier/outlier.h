@@ -9,11 +9,11 @@
 void P_Outlier(struct Map_info *, /**/
                struct Map_info *, /**/
                struct Map_info *, /**/
-               struct Cell_head,  /**/
-               struct bound_box,  /**/
-               struct bound_box,  /**/
-               double **,         /**/
-               double *,          /**/
+               struct Cell_head, /**/
+               struct bound_box, /**/
+               struct bound_box, /**/
+               double **, /**/
+               double *, /**/
                double, /**/ double, /**/ int *, /**/ int, /**/ dbDriver *,
                /**/ char *);
 

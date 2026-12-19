@@ -138,10 +138,10 @@ int G_bz2_compress(unsigned char *src, int src_sz, unsigned char *dst,
     /* Do single pass compression */
     nbytes = buf_sz;
     err = BZ2_bzBuffToBuffCompress((char *)buf, &nbytes, /* destination */
-                                   (char *)src, src_sz,  /* source */
-                                   9,                    /* blockSize100k */
-                                   0,                    /* verbosity */
-                                   100);                 /* workFactor */
+                                   (char *)src, src_sz, /* source */
+                                   9, /* blockSize100k */
+                                   0, /* verbosity */
+                                   100); /* workFactor */
 
     if (err != BZ_OK) {
         G_warning(_("BZIP2 version %s compression error %d"),
@@ -208,9 +208,9 @@ int G_bz2_expand(unsigned char *src, int src_sz, unsigned char *dst, int dst_sz)
     /* Do single pass decompression */
     nbytes = dst_sz;
     err = BZ2_bzBuffToBuffDecompress((char *)dst, &nbytes, /* destination */
-                                     (char *)src, src_sz,  /* source */
-                                     0,                    /* small */
-                                     0);                   /* verbosity */
+                                     (char *)src, src_sz, /* source */
+                                     0, /* small */
+                                     0); /* verbosity */
 
     if (err != BZ_OK) {
         G_warning(_("BZIP2 version %s decompression error %d"),

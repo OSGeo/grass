@@ -20,17 +20,17 @@ ASSUMPTION:
 
 void rgb2his(CELL *rowbuffer[3], int columns)
 {
-    int sample;        /* sample indicator                      */
-    double red;        /* the red band output                   */
-    double green;      /* the green band output                 */
-    double blue;       /* the blue band output                  */
-    double scaler;     /* red value                             */
-    double scaleg;     /* green value                           */
-    double scaleb;     /* blue value                            */
-    double high;       /* maximum red, green, blue              */
-    double low;        /* minimum red, green, blue              */
-    double intens;     /* intensity                             */
-    double sat;        /* saturation                            */
+    int sample; /* sample indicator                      */
+    double red; /* the red band output                   */
+    double green; /* the green band output                 */
+    double blue; /* the blue band output                  */
+    double scaler; /* red value                             */
+    double scaleg; /* green value                           */
+    double scaleb; /* blue value                            */
+    double high; /* maximum red, green, blue              */
+    double low; /* minimum red, green, blue              */
+    double intens; /* intensity                             */
+    double sat; /* saturation                            */
     double hue = 0.0L; /* hue                                   */
 
     for (sample = 0; sample < columns; sample++) {

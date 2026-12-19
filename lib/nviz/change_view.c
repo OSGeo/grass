@@ -339,7 +339,7 @@ void Nviz_flythrough(nv_data *data G_UNUSED, float *fly_info, int *scale,
     speed = scale[0] * fly_info[0];
 
     h += scale[1] * fly_info[1]; /* change heading */
-    if (!lateral)                /* in case of "lateral" doesn't change pitch */
+    if (!lateral) /* in case of "lateral" doesn't change pitch */
         p -= scale[1] * fly_info[2];
 
     h = fmod(h + M_PI, 2 * M_PI) - M_PI;

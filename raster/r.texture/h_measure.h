@@ -22,11 +22,11 @@
 #include "matvec.h"
 
 typedef struct menu {
-    char *name;   /* measure name */
-    char *desc;   /* menu display - full description */
+    char *name; /* measure name */
+    char *desc; /* menu display - full description */
     char *suffix; /* output suffix */
-    char useme;   /* calculate this measure if set */
-    int idx;      /* measure index */
+    char useme; /* calculate this measure if set */
+    int idx; /* measure index */
 } menu;
 
 float h_measure(int t_m, struct matvec *mv);

@@ -29,14 +29,14 @@
 #ifdef HAVE_POSTGRES
 #include "pg_local_proto.h"
 
-#define WKBSRIDFLAG     0x20000000
+#define WKBSRIDFLAG 0x20000000
 
 #define TOPOGEOM_COLUMN "topo"
 
 /*! Use SQL statements from PostGIS Topology extension (this options
    is quite slow. By default are used simple SQL statements (INSERT, UPDATE)
  */
-#define USE_TOPO_STMT   0
+#define USE_TOPO_STMT 0
 
 static int create_table(struct Format_info_pg *);
 static int check_schema(const struct Format_info_pg *);
@@ -1463,7 +1463,7 @@ off_t write_line_tp(struct Map_info *Map, int type, int is_node,
                 offset += Vect_get_num_nodes(
                     Map); /* nodes are also stored in 'node' table */
             }
-            else {                                                   /* LINES */
+            else { /* LINES */
                 offset = Vect_get_num_primitives(Map, GV_LINES) + 1; /* next */
             }
 

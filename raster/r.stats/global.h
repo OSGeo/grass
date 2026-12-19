@@ -3,8 +3,8 @@
 #include <grass/gjson.h>
 
 #define SORT_DEFAULT 0
-#define SORT_ASC     1
-#define SORT_DESC    2
+#define SORT_ASC 1
+#define SORT_DESC 2
 
 enum OutputFormat { PLAIN, CSV, JSON };
 

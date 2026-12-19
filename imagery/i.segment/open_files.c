@@ -21,7 +21,7 @@ int open_files(struct globals *globals)
     CELL *boundsbuf, bounds_val;
     int have_bounds = 0;
     CELL id;
-    struct Range range;       /* min/max values of bounds map */
+    struct Range range; /* min/max values of bounds map */
     struct FPRange *fp_range; /* min/max values of each input raster */
     DCELL *min, *max;
     struct ngbr_stats Ri, Rk;
@@ -525,7 +525,7 @@ static int manage_memory(int srows, int scols, struct globals *globals)
 
         /* minimum region size to store in search tree */
         reg_size_mb = 2 * globals->datasize + /* mean, sum */
-                      2 * sizeof(int) +       /* id, count */
+                      2 * sizeof(int) + /* id, count */
                       sizeof(unsigned char) + 2 * sizeof(struct REG_NODE *);
         reg_size_mb /= (1024. * 1024.);
 

@@ -67,7 +67,7 @@ static int make_parent_dir(char *path, int mode)
     if (slash == NULL || slash == path)
         return DB_OK; /* no parent dir to make. return ok */
 
-    *slash = 0;                 /* add NULL to terminate parentdir string */
+    *slash = 0; /* add NULL to terminate parentdir string */
     if (access(path, 0) == 0) { /* path exists, good enough */
         stat = DB_OK;
     }

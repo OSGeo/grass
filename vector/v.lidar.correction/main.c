@@ -378,7 +378,7 @@ int main(int argc, char *argv[])
                 BW = P_get_BandWidth(P_BILINEAR,
                                      nsply); /* Bilinear interpolation */
                 N = G_alloc_matrix(nparameters, BW); /* Normal matrix */
-                TN = G_alloc_vector(nparameters);    /* vector */
+                TN = G_alloc_vector(nparameters); /* vector */
                 parVect = G_alloc_vector(
                     nparameters); /* Bilinear parameters vector */
                 obsVect = G_alloc_matrix(

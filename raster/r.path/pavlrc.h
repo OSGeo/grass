@@ -53,23 +53,23 @@ void pavlrc_free(struct libavl_allocator *, void *);
 
 /* Tree data structure. */
 struct pavlrc_table {
-    struct pavlrc_node *pavl_root;       /* Tree's root. */
+    struct pavlrc_node *pavl_root; /* Tree's root. */
     struct libavl_allocator *pavl_alloc; /* Memory allocator. */
-    size_t pavl_count;                   /* Number of items in tree. */
+    size_t pavl_count; /* Number of items in tree. */
 };
 
 /* An PAVL tree node. */
 struct pavlrc_node {
     struct pavlrc_node *pavl_link[2]; /* Subtrees. */
-    struct pavlrc_node *pavl_parent;  /* Parent node. */
-    struct pavlrc pavl_data;          /* data. */
-    signed char pavl_balance;         /* Balance factor. */
+    struct pavlrc_node *pavl_parent; /* Parent node. */
+    struct pavlrc pavl_data; /* data. */
+    signed char pavl_balance; /* Balance factor. */
 };
 
 /* PAVL traverser structure. */
 struct pavlrc_traverser {
     struct pavlrc_table *pavl_table; /* Tree being traversed. */
-    struct pavlrc_node *pavl_node;   /* Current node in tree. */
+    struct pavlrc_node *pavl_node; /* Current node in tree. */
 };
 
 /* Table functions. */

@@ -28,7 +28,7 @@ struct TransformInput {
 /* The following combinations of input values types exist */
 enum InputMask {
     REFLECTANCE = 0,
-    RADIANCE = 1,   /* the default */
+    RADIANCE = 1, /* the default */
     ETM_BEFORE = 2, /* etm+ taken before July 1, 2000 */
     REF_ETM_BEFORE = 2,
     RAD_ETM_BEFORE = 3,

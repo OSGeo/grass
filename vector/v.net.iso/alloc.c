@@ -189,7 +189,7 @@ int alloc_from_centers(dglGraph_s *graph, NODE *Nodes, CENTER *Centers,
         int v = Centers[i].node;
 
         if (Nodes[v].cost == 0)
-            continue;      /* ignore duplicates */
+            continue; /* ignore duplicates */
         Nodes[v].cost = 0; /* make sure all centers are processed first */
         Nodes[v].center = i;
         dglHeapData_u heap_data;
@@ -280,7 +280,7 @@ int alloc_to_centers(dglGraph_s *graph, NODE *Nodes, CENTER *Centers,
         int v = Centers[i].node;
 
         if (Nodes[v].cost == 0)
-            continue;      /* ignore duplicates */
+            continue; /* ignore duplicates */
         Nodes[v].cost = 0; /* make sure all centers are processed first */
         Nodes[v].center = i;
         dglHeapData_u heap_data;

@@ -330,7 +330,7 @@ Viewnode *gk_make_framesfromkeys(Keylist *keys, int keysteps, int newsteps,
 
         newview = (Viewnode *)G_malloc(newsteps *
                                        sizeof(Viewnode)); /* G_fatal_error */
-        if (!newview) {                                   /* not used */
+        if (!newview) { /* not used */
             G_free(tkeys);
             return (NULL);
         }
@@ -639,7 +639,7 @@ Viewnode *gk_make_linear_framesfromkeys(Keylist *keys, int keysteps,
 
         newview = (Viewnode *)G_malloc(newsteps *
                                        sizeof(Viewnode)); /* G_fatal_error */
-        if (!newview) {                                   /* not used */
+        if (!newview) { /* not used */
             G_free(tkeys);
             return (NULL);
         }

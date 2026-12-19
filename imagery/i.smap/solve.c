@@ -5,10 +5,10 @@ double solve(
     /* Returns code=1 if signs are both positive.                           */
     /* Returns code=1 if signs are both negative.                           */
     double (*f)(double), /* pointer to function to be solved */
-    double a,            /* minimum value of solution */
-    double b,            /* maximum value of solution */
-    double err,          /* accuracy of solution */
-    int *code            /* error code */
+    double a, /* minimum value of solution */
+    double b, /* maximum value of solution */
+    double err, /* accuracy of solution */
+    int *code /* error code */
 )
 {
     int signa, signb, signc;

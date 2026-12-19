@@ -38,7 +38,7 @@ int douglas_peucker(struct line_pnts *Points, double thresh, int with_z)
         return Points->n_points;
     }
 
-    int top = 2;    /* first free slot in the stack */
+    int top = 2; /* first free slot in the stack */
     int icount = 1; /* number of indices stored */
     int i;
 

@@ -3,12 +3,12 @@
 #include <grass/gjson.h>
 
 #define YAML_MIN_INDENT 0
-#define XML_MIN_INDENT  1
-#define MAX_STR_LEN     GNAME_MAX
-#define MAX_TOKENS      20000
+#define XML_MIN_INDENT 1
+#define MAX_STR_LEN GNAME_MAX
+#define MAX_TOKENS 20000
 #define MAX_STACK_ELEMS 100
 
-#define WRITE_INDENT(f, indent)       \
+#define WRITE_INDENT(f, indent) \
     if (!write_indent((f), (indent))) \
     return 0
 
@@ -16,7 +16,7 @@
  * Instead of using a variadic macro or defining multiple arities just write
  * one value at a time.
  */
-#define WRITE_VAL(f, format, v)          \
+#define WRITE_VAL(f, format, v) \
     if (fprintf((f), (format), (v)) < 0) \
     return 0
 

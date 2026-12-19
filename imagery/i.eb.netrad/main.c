@@ -28,8 +28,8 @@ int main(int argc, char *argv[])
     struct Option *input1, *input2, *input3, *input4, *input5;
     struct Option *input6, *input7, *input8, *input9, *output1;
     struct History history; /*metadata */
-    struct Colors colors;   /*Color rules */
-    char *result;           /*output raster name */
+    struct Colors colors; /*Color rules */
+    char *result; /*output raster name */
     int infd_albedo, infd_ndvi, infd_tempk, infd_time, infd_dtair;
     int infd_emissivity, infd_tsw, infd_doy, infd_sunzangle;
     int outfd;

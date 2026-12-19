@@ -18,29 +18,29 @@
 /*
  * Node macros - addresses in a flat node
  */
-#define DGL_IN_NODEID_v2         0
-#define DGL_IN_STATUS_v2         1
+#define DGL_IN_NODEID_v2 0
+#define DGL_IN_STATUS_v2 1
 #define DGL_IN_EDGESET_OFFSET_v2 2
-#define DGL_IN_ATTR_v2           3
-#define DGL_IN_SIZE_v2           DGL_IN_ATTR_v2
+#define DGL_IN_ATTR_v2 3
+#define DGL_IN_SIZE_v2 DGL_IN_ATTR_v2
 
 #define DGL_NODE_SIZEOF_v2(nattr) \
     (sizeof(dglInt32_t) * DGL_IN_SIZE_v2 + (nattr))
 #define DGL_NODE_WSIZE_v2(nattr) \
     (DGL_NODE_SIZEOF_v2(nattr) / sizeof(dglInt32_t))
-#define DGL_NODE_ALLOC_v2(nattr)        (malloc(DGL_NODE_SIZEOF_v2(nattr)))
+#define DGL_NODE_ALLOC_v2(nattr) (malloc(DGL_NODE_SIZEOF_v2(nattr)))
 
-#define DGL_NODE_ID_v2(p)               ((p)[DGL_IN_NODEID_v2])
-#define DGL_NODE_STATUS_v2(p)           ((p)[DGL_IN_STATUS_v2])
-#define DGL_NODE_EDGESET_OFFSET_v2(p)   ((p)[DGL_IN_EDGESET_OFFSET_v2])
-#define DGL_NODE_ATTR_PTR_v2(p)         ((p) + DGL_IN_ATTR_v2)
+#define DGL_NODE_ID_v2(p) ((p)[DGL_IN_NODEID_v2])
+#define DGL_NODE_STATUS_v2(p) ((p)[DGL_IN_STATUS_v2])
+#define DGL_NODE_EDGESET_OFFSET_v2(p) ((p)[DGL_IN_EDGESET_OFFSET_v2])
+#define DGL_NODE_ATTR_PTR_v2(p) ((p) + DGL_IN_ATTR_v2)
 
 /*
  * Edgeset macros - addresses in a flat edge-area
  */
-#define DGL_ILA_TOCNT_v2                0
-#define DGL_ILA_SIZE_v2                 1
-#define DGL_ILA_TOARR_v2                DGL_ILA_SIZE_v2
+#define DGL_ILA_TOCNT_v2 0
+#define DGL_ILA_SIZE_v2 1
+#define DGL_ILA_TOARR_v2 DGL_ILA_SIZE_v2
 
 #define DGL_EDGESET_SIZEOF_v2(C, lattr) (sizeof(dglInt32_t) * ((C) + 1))
 #define DGL_EDGESET_WSIZE_v2(C, lattr) \
@@ -49,7 +49,7 @@
 #define DGL_EDGESET_REALLOC_v2(P, C, lattr) \
     (realloc(P, DGL_EDGESET_SIZEOF_v2(C, lattr)))
 
-#define DGL_EDGESET_EDGECOUNT_v2(p)     ((p)[DGL_ILA_TOCNT_v2])
+#define DGL_EDGESET_EDGECOUNT_v2(p) ((p)[DGL_ILA_TOCNT_v2])
 #define DGL_EDGESET_EDGEARRAY_PTR_v2(p) ((p) + DGL_ILA_TOARR_v2)
 #define DGL_EDGESET_EDGE_PTR_v2(pgrp, p, i) \
     DGL_EDGEBUFFER_SHIFT_v2(pgrp, *((p) + DGL_ILA_TOARR_v2 + (i)))
@@ -59,47 +59,47 @@
  */
 #define DGL_IL_HEAD_OFFSET_v2 0
 #define DGL_IL_TAIL_OFFSET_v2 1
-#define DGL_IL_STATUS_v2      2
-#define DGL_IL_COST_v2        3
-#define DGL_IL_ID_v2          4
-#define DGL_IL_ATTR_v2        5
-#define DGL_IL_SIZE_v2        DGL_IL_ATTR_v2
+#define DGL_IL_STATUS_v2 2
+#define DGL_IL_COST_v2 3
+#define DGL_IL_ID_v2 4
+#define DGL_IL_ATTR_v2 5
+#define DGL_IL_SIZE_v2 DGL_IL_ATTR_v2
 
 #define DGL_EDGE_SIZEOF_v2(lattr) \
     (sizeof(dglInt32_t) * DGL_IL_SIZE_v2 + (lattr))
 #define DGL_EDGE_WSIZE_v2(lattr) \
     (DGL_EDGE_SIZEOF_v2(lattr) / sizeof(dglInt32_t))
-#define DGL_EDGE_ALLOC_v2(lattr)       (malloc(DGL_EDGE_SIZEOF_v2(lattr)))
+#define DGL_EDGE_ALLOC_v2(lattr) (malloc(DGL_EDGE_SIZEOF_v2(lattr)))
 
 #define DGL_EDGE_HEADNODE_OFFSET_v2(p) ((p)[DGL_IL_HEAD_OFFSET_v2])
 #define DGL_EDGE_TAILNODE_OFFSET_v2(p) ((p)[DGL_IL_TAIL_OFFSET_v2])
-#define DGL_EDGE_STATUS_v2(p)          ((p)[DGL_IL_STATUS_v2])
-#define DGL_EDGE_COST_v2(p)            ((p)[DGL_IL_COST_v2])
-#define DGL_EDGE_ID_v2(p)              ((p)[DGL_IL_ID_v2])
-#define DGL_EDGE_ATTR_PTR_v2(p)        ((p) + DGL_IL_ATTR_v2)
-#define DGL_EDGE_HEADNODE_ID_v2(pgrp, pl)                                      \
-    ((pgrp->Flags & 1)                                                         \
+#define DGL_EDGE_STATUS_v2(p) ((p)[DGL_IL_STATUS_v2])
+#define DGL_EDGE_COST_v2(p) ((p)[DGL_IL_COST_v2])
+#define DGL_EDGE_ID_v2(p) ((p)[DGL_IL_ID_v2])
+#define DGL_EDGE_ATTR_PTR_v2(p) ((p) + DGL_IL_ATTR_v2)
+#define DGL_EDGE_HEADNODE_ID_v2(pgrp, pl) \
+    ((pgrp->Flags & 1) \
          ? DGL_NODE_ID_v2(pgrp->pNodeBuffer + DGL_EDGE_HEADNODE_OFFSET_v2(pl)) \
          : DGL_EDGE_HEADNODE_OFFSET_v2(pl))
-#define DGL_EDGE_TAILNODE_ID_v2(pgrp, pl)                                      \
-    ((pgrp->Flags & 1)                                                         \
+#define DGL_EDGE_TAILNODE_ID_v2(pgrp, pl) \
+    ((pgrp->Flags & 1) \
          ? DGL_NODE_ID_v2(pgrp->pNodeBuffer + DGL_EDGE_TAILNODE_OFFSET_v2(pl)) \
          : DGL_EDGE_TAILNODE_OFFSET_v2(pl))
 
 /*
  * Scan a node buffer
  */
-#define DGL_FOREACH_NODE_v2(pgrp, pn)                                      \
-    for ((pn) = (dglInt32_t *)(pgrp)->pNodeBuffer;                         \
-         (pgrp)->pNodeBuffer &&                                            \
+#define DGL_FOREACH_NODE_v2(pgrp, pn) \
+    for ((pn) = (dglInt32_t *)(pgrp)->pNodeBuffer; \
+         (pgrp)->pNodeBuffer && \
          (pn) < (dglInt32_t *)((pgrp)->pNodeBuffer + (pgrp)->iNodeBuffer); \
          (pn) += DGL_NODE_WSIZE_v2((pgrp)->NodeAttrSize))
 /*
  * Scan a edgeset
  */
-#define DGL_FOREACH_EDGE_v2(pgrp, pla, pl, il)                    \
+#define DGL_FOREACH_EDGE_v2(pgrp, pla, pl, il) \
     for ((il) = 0, (pl) = DGL_EDGESET_EDGE_PTR_v2(pgrp, pla, il); \
-         (il) < DGL_EDGESET_EDGECOUNT_v2(pla);                    \
+         (il) < DGL_EDGESET_EDGECOUNT_v2(pla); \
          (il)++, (pl) = DGL_EDGESET_EDGE_PTR_v2(pgrp, pla, il))
 /*
  * Node Buffer Utilities

@@ -1,7 +1,7 @@
 #ifndef GRASS_E_INTERSECT_H
 #define GRASS_E_INTERSECT_H
 
-#define FZERO(X, TOL)     (fabs(X) < TOL)
+#define FZERO(X, TOL) (fabs(X) < TOL)
 #define FEQUAL(X, Y, TOL) (fabs(X - Y) < TOL)
 
 /*int segment_intersection_2d_e(double ax1, double ay1, double ax2, double ay2,

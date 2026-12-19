@@ -47,12 +47,12 @@ int main(int argc, char *argv[])
     FILE *fp;
 
     struct Option *grp, /* imagery group */
-        *val,           /* transformation order */
-        *in_opt,        /* input vector name */
-        *out_opt,       /* output vector name */
-        *pfile,         /* text file with GCPs */
-        *rfile,         /* text file to hold RMS errors */
-        *sep;           /* field separator for RMS report */
+        *val, /* transformation order */
+        *in_opt, /* input vector name */
+        *out_opt, /* output vector name */
+        *pfile, /* text file with GCPs */
+        *rfile, /* text file to hold RMS errors */
+        *sep; /* field separator for RMS report */
 
     struct Flag *flag_use3d, *no_topo, *print_rms, *ortho;
 

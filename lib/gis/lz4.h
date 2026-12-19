@@ -92,10 +92,10 @@ extern "C" {
 #if defined(LZ4_DLL_EXPORT) && (LZ4_DLL_EXPORT == 1)
 #define LZ4LIB_API __declspec(dllexport) LZ4LIB_VISIBILITY
 #elif defined(LZ4_DLL_IMPORT) && (LZ4_DLL_IMPORT == 1)
-#define LZ4LIB_API                                                             \
-    __declspec(dllimport)                                                      \
+#define LZ4LIB_API \
+    __declspec(dllimport) \
     LZ4LIB_VISIBILITY /* It isn't required but allows to generate better code, \
-                         saving a function pointer load from the IAT and an    \
+                         saving a function pointer load from the IAT and an \
                          indirect jump.*/
 #else
 #define LZ4LIB_API LZ4LIB_VISIBILITY
@@ -114,8 +114,8 @@ extern "C" {
  *  - See tests/freestanding.c to check its basic setup.
  */
 #if defined(LZ4_FREESTANDING) && (LZ4_FREESTANDING == 1)
-#define LZ4_HEAPMODE                                      0
-#define LZ4HC_HEAPMODE                                    0
+#define LZ4_HEAPMODE 0
+#define LZ4HC_HEAPMODE 0
 #define LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION 1
 #if !defined(LZ4_memcpy)
 #error "LZ4_FREESTANDING requires macro 'LZ4_memcpy'."
@@ -132,17 +132,17 @@ extern "C" {
 
 /*------   Version   ------*/
 #define LZ4_VERSION_MAJOR 1 /* for breaking interface changes  */
-#define LZ4_VERSION_MINOR                                                      \
-    10                        /* for new (non-breaking) interface capabilities \
-                               */
+#define LZ4_VERSION_MINOR \
+    10 /* for new (non-breaking) interface capabilities \
+        */
 #define LZ4_VERSION_RELEASE 0 /* for tweaks, bug-fixes, or development */
 
-#define LZ4_VERSION_NUMBER                                     \
+#define LZ4_VERSION_NUMBER \
     (LZ4_VERSION_MAJOR * 100 * 100 + LZ4_VERSION_MINOR * 100 + \
      LZ4_VERSION_RELEASE)
 
 #define LZ4_LIB_VERSION LZ4_VERSION_MAJOR.LZ4_VERSION_MINOR.LZ4_VERSION_RELEASE
-#define LZ4_QUOTE(str)  #str
+#define LZ4_QUOTE(str) #str
 #define LZ4_EXPAND_AND_QUOTE(str) LZ4_QUOTE(str)
 #define LZ4_VERSION_STRING \
     LZ4_EXPAND_AND_QUOTE(LZ4_LIB_VERSION) /* requires v1.7.3+ */
@@ -171,9 +171,9 @@ LZ4_versionString(void); /**< library version string; useful to check dll
 #endif
 
 /* These are absolute limits, they should not be changed by users */
-#define LZ4_MEMORY_USAGE_MIN     10
+#define LZ4_MEMORY_USAGE_MIN 10
 #define LZ4_MEMORY_USAGE_DEFAULT 14
-#define LZ4_MEMORY_USAGE_MAX     20
+#define LZ4_MEMORY_USAGE_MAX 20
 
 #if (LZ4_MEMORY_USAGE < LZ4_MEMORY_USAGE_MIN)
 #error "LZ4_MEMORY_USAGE is too small !"
@@ -240,9 +240,9 @@ LZ4LIB_API int LZ4_decompress_safe(const char *src, char *dst,
  *  Advanced Functions
  **************************************/
 #define LZ4_MAX_INPUT_SIZE 0x7E000000 /* 2 113 929 216 bytes */
-#define LZ4_COMPRESSBOUND(isize)                      \
+#define LZ4_COMPRESSBOUND(isize) \
     ((unsigned)(isize) > (unsigned)LZ4_MAX_INPUT_SIZE \
-         ? 0                                          \
+         ? 0 \
          : (isize) + ((isize) / 255) + 16)
 
 /*! LZ4_compressBound() :
@@ -377,7 +377,7 @@ typedef union LZ4_stream_u LZ4_stream_t; /* incomplete type (defined later) */
    "#if !defined(RC_INVOKED) ... #endif" block that means
    "skip this block when rc.exe is trying to read it".
 */
-#if !defined(                                                                              \
+#if !defined( \
     RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros \
                  */
 #if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)
@@ -532,7 +532,7 @@ typedef union LZ4_streamDecode_u LZ4_streamDecode_t; /* tracking context */
  *  creation / destruction of streaming decompression tracking context.
  *  A tracking context can be reused multiple times.
  */
-#if !defined(                                                                              \
+#if !defined( \
     RC_INVOKED) /* https://docs.microsoft.com/en-us/windows/win32/menurc/predefined-macros \
                  */
 #if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)
@@ -565,7 +565,7 @@ LZ4LIB_API int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
  */
 LZ4LIB_API int LZ4_decoderRingBufferSize(int maxBlockSize);
 #define LZ4_DECODER_RING_BUFFER_SIZE(maxBlockSize) \
-    (65536 + 14 +                                  \
+    (65536 + 14 + \
      (maxBlockSize)) /* for static allocation; maxBlockSize presumed valid */
 
 /*! LZ4_decompress_safe_continue() :
@@ -761,28 +761,28 @@ int LZ4_compress_destSize_extState(void *state, const char *src, char *dst,
 
 #define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize) \
     (((compressedSize) >> 8) + 32)
-#define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize)           \
-    ((decompressedSize) +                                              \
-     LZ4_DECOMPRESS_INPLACE_MARGIN(                                    \
-         decompressedSize)) /**< note: presumes that compressedSize <  \
-                               decompressedSize. note2: margin is      \
+#define LZ4_DECOMPRESS_INPLACE_BUFFER_SIZE(decompressedSize) \
+    ((decompressedSize) + \
+     LZ4_DECOMPRESS_INPLACE_MARGIN( \
+         decompressedSize)) /**< note: presumes that compressedSize < \
+                               decompressedSize. note2: margin is \
                                overestimated a bit, since it could use \
                                compressedSize instead */
 
-#ifndef LZ4_DISTANCE_MAX       /* history window size; can be user-defined at \
-                                  compile time */
+#ifndef LZ4_DISTANCE_MAX /* history window size; can be user-defined at \
+                            compile time */
 #define LZ4_DISTANCE_MAX 65535 /* set to maximum value by default */
 #endif
 
-#define LZ4_COMPRESS_INPLACE_MARGIN                                       \
+#define LZ4_COMPRESS_INPLACE_MARGIN \
     (LZ4_DISTANCE_MAX + 32) /* LZ4_DISTANCE_MAX can be safely replaced by \
                                srcSize when it's smaller */
-#define LZ4_COMPRESS_INPLACE_BUFFER_SIZE(maxCompressedSize)                   \
-    ((maxCompressedSize) +                                                    \
-     LZ4_COMPRESS_INPLACE_MARGIN) /**< maxCompressedSize is generally         \
+#define LZ4_COMPRESS_INPLACE_BUFFER_SIZE(maxCompressedSize) \
+    ((maxCompressedSize) + \
+     LZ4_COMPRESS_INPLACE_MARGIN) /**< maxCompressedSize is generally \
                                      LZ4_COMPRESSBOUND(inputSize), but can be \
-                                     set to any lower value, with the risk    \
-                                     that compression can fail (return code   \
+                                     set to any lower value, with the risk \
+                                     that compression can fail (return code \
                                      0(zero)) */
 
 #endif /* LZ4_STATIC_3504398509 */
@@ -799,7 +799,7 @@ int LZ4_compress_destSize_extState(void *state, const char *src, char *dst,
  *`LZ4_streamDecode_t`. Accessing members will expose user code to API and/or
  *ABI break in future versions of the library.
  **************************************************************/
-#define LZ4_HASHLOG       (LZ4_MEMORY_USAGE - 2)
+#define LZ4_HASHLOG (LZ4_MEMORY_USAGE - 2)
 #define LZ4_HASHTABLESIZE (1 << LZ4_MEMORY_USAGE)
 #define LZ4_HASH_SIZE_U32 \
     (1 << LZ4_HASHLOG) /* required as macro for static allocation */
@@ -835,7 +835,7 @@ struct LZ4_stream_t_internal {
     /* Implicit padding to ensure structure is aligned */
 };
 
-#define LZ4_STREAM_MINSIZE         \
+#define LZ4_STREAM_MINSIZE \
     ((1UL << (LZ4_MEMORY_USAGE)) + \
      32) /* static size, for inter-version compatibility */
 union LZ4_stream_u {

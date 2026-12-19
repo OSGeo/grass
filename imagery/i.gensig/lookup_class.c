@@ -6,9 +6,9 @@
 
 int lookup_class(
     CELL *cats, /* input: category numbers to lookup */
-    int ncats,  /* input: number of categories to translate */
+    int ncats, /* input: number of categories to translate */
     CELL *list, /* input: list of known categories (sorted) */
-    int nlist,  /* input: "size" of the list - number of cats in list. */
+    int nlist, /* input: "size" of the list - number of cats in list. */
     CELL *class /* output: resultant class - where each cat is found in list */
 )
 {

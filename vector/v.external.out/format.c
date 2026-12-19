@@ -18,7 +18,7 @@ int is_ogr(const char *format)
                         "GRASS-PostGIS data driver."));
         else
             use_ogr = FALSE;
-#else  /* -> force using OGR */
+#else /* -> force using OGR */
         G_warning(_("GRASS is not compiled with PostgreSQL support. "
                     "Using OGR-PostgreSQL driver instead of native "
                     "GRASS-PostGIS data driver."));

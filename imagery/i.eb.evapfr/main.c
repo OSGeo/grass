@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
     struct GModule *module;
     struct Option *input1, *input2, *input3, *output1, *output2;
     struct Flag *flag1;
-    struct History history;  /*metadata */
+    struct History history; /*metadata */
     char *result1, *result2; /*output raster name */
 
     int infd_rnet, infd_g0, infd_h0;

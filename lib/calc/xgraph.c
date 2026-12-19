@@ -48,7 +48,7 @@ int f_graph(int argc, const int *argt, void **args)
     for (i = 0; i < columns; i++) {
 #define X(j) (argz[2 + 2 * (j) + 0][i])
 #define Y(j) (argz[2 + 2 * (j) + 1][i])
-#define x    (argz[1][i])
+#define x (argz[1][i])
 
         if (IS_NULL_D(&x))
             goto null;
@@ -122,7 +122,7 @@ int f_graph2(int argc, const int *argt, void **args)
     for (i = 0; i < columns; i++) {
 #define X(j) (argz[2 + (j) + 0][i])
 #define Y(j) (argz[2 + (j) + n][i])
-#define x    (argz[1][i])
+#define x (argz[1][i])
 
         if (IS_NULL_D(&x))
             goto null;

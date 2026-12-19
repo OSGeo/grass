@@ -41,13 +41,13 @@ static void run_stats(const char *mapname, const char *tempfile)
 }
 
 int get_stats(const char *mapname, struct stat_list *dist_stats)
-{                   /* linked list of stats */
+{ /* linked list of stats */
     char buf[1024]; /* input buffer for reading stats */
     int done = 0;
     char *tempfile; /* temp file name */
-    FILE *fd;       /* temp file pointer */
+    FILE *fd; /* temp file pointer */
 
-    long int cat;  /* a category value */
+    long int cat; /* a category value */
     long int stat; /* a category stat value */
     struct stat_node *ptr = NULL;
     int first;

@@ -28,27 +28,27 @@
 /*--------------------------------------------------------------------------*/
 int edge_detection(struct Cell_head, /**/
                    struct bound_box, /**/
-                   double *,         /**/
-                   double,           /**/
-                   double,           /**/
-                   double *,         /**/
+                   double *, /**/
+                   double, /**/
+                   double, /**/
+                   double *, /**/
                    double, /**/ double, /**/ double, /**/ double /**/);
 
 int Get_Gradient(struct Cell_head, /**/
                  double, /**/ double, /**/ double *, /**/ double *);
 
 void classification(struct Map_info *, /**/
-                    struct Cell_head,  /**/
-                    struct bound_box,  /**/
-                    struct bound_box,  /**/
-                    double **,         /**/
-                    double *,          /**/
-                    double *,          /**/
-                    double,            /**/
-                    double,            /**/
-                    double,            /**/
-                    double,            /**/
-                    double,            /**/
+                    struct Cell_head, /**/
+                    struct bound_box, /**/
+                    struct bound_box, /**/
+                    double **, /**/
+                    double *, /**/
+                    double *, /**/
+                    double, /**/
+                    double, /**/
+                    double, /**/
+                    double, /**/
+                    double, /**/
                     int *, /**/ int, /**/ dbDriver *, /**/ char *,
                     /**/ char *);
 

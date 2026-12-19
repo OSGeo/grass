@@ -26,7 +26,7 @@
 
 #define FORWARD 1
 #define INVERSE -1
-#define SCALE   1
+#define SCALE 1
 #define NOSCALE 0
 
 /*!

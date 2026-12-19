@@ -17,7 +17,7 @@
 #include "test_raster3d_lib.h"
 #include "grass/interpf.h"
 
-#define EPSILON                0.000000001
+#define EPSILON 0.000000001
 #define RAND_VALUE_VECTOR_SIZE 1000
 
 static int test_large_file(int depths, int rows, int cols, int tile_size);

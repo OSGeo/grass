@@ -13,11 +13,11 @@
 #include <grass/gis.h>
 #include <grass/raster.h>
 
-#define GC_HIGHER         1
-#define GC_EQUAL          2
-#define GC_LOWER          3
+#define GC_HIGHER 1
+#define GC_EQUAL 2
+#define GC_LOWER 3
 #define GC_DIFFERENT_TYPE 0
-#define GC_ERR_UNKNOWN    -1
+#define GC_ERR_UNKNOWN -1
 
 typedef union cella {
     CELL c;

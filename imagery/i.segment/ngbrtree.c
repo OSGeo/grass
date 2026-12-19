@@ -88,8 +88,8 @@ int nbtree_insert(struct NB_TREE *tree, struct ngbr_stats *data)
     else {
         struct NB_NODE head = {
             0, {0, 0}, {0, 0, 0, 0, 0}}; /* False tree root */
-        struct NB_NODE *g, *t;           /* Grandparent & parent */
-        struct NB_NODE *p, *q;           /* Iterator & parent */
+        struct NB_NODE *g, *t; /* Grandparent & parent */
+        struct NB_NODE *p, *q; /* Iterator & parent */
         int dir = 0, last = 0;
 
         /* Set up helpers */
@@ -160,8 +160,8 @@ int nbtree_insert(struct NB_TREE *tree, struct ngbr_stats *data)
 int nbtree_remove(struct NB_TREE *tree, struct ngbr_stats *data)
 {
     struct NB_NODE head = {0, {0, 0}, {0, 0, 0, 0, 0}}; /* False tree root */
-    struct NB_NODE *q, *p, *g;                          /* Helpers */
-    struct NB_NODE *f = NULL;                           /* Found item */
+    struct NB_NODE *q, *p, *g; /* Helpers */
+    struct NB_NODE *f = NULL; /* Found item */
     int dir = 1, removed = 0;
 
     assert(tree && data);

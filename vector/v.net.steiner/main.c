@@ -29,8 +29,8 @@ int nnodes; /* number of nodes */
 int *terms; /* array of 1. terminals; 2. accepted steiner points; 3. tested
                steiner point */
 COST *term_costs; /* costs between terminals */
-COST *sp_costs;   /* costs between StP and terminals */
-int *comps;       /* numbers of component, the terminal was assigned to */
+COST *sp_costs; /* costs between StP and terminals */
+int *comps; /* numbers of component, the terminal was assigned to */
 
 /* pointer to array of pointers to costs to other nodes,
  * matrix: from-to, from < to:
@@ -120,7 +120,7 @@ int get_node_costs(int from, int to, double *cost)
  */
 int mst(
     struct Map_info *Map, int *trms,
-    int ntrms,                   /* array of terminal, number of terminals */
+    int ntrms, /* array of terminal, number of terminals */
     double *cst, double max_cst, /* cost, maximum cost */
     struct ilist *AList, struct ilist *NList, /* list of arcs/nodes in ST */
     int sp, /* Steiner point (node) to be tested with terminals, (0 = ignore) */
@@ -332,10 +332,10 @@ int main(int argc, char **argv)
     struct Flag *geo_f;
     struct GModule *module;
     struct Map_info Map, Out;
-    int *testnode;         /* array all nodes: 1 - should be tested as Steiner,
-                            * 0 - no need to test (unreachable or terminal) */
-    struct ilist *TList;   /* list of terminal nodes */
-    struct ilist *StArcs;  /* list of arcs on Steiner tree */
+    int *testnode; /* array all nodes: 1 - should be tested as Steiner,
+                    * 0 - no need to test (unreachable or terminal) */
+    struct ilist *TList; /* list of terminal nodes */
+    struct ilist *StArcs; /* list of arcs on Steiner tree */
     struct ilist *StNodes; /* list of nodes on Steiner tree */
     struct boxlist *pointlist;
     double cost, tmpcost;

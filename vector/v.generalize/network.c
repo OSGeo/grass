@@ -19,7 +19,7 @@
 #include <grass/glocale.h>
 
 typedef struct {
-    int **edge;  /* edge for each vertex */
+    int **edge; /* edge for each vertex */
     int *degree; /* degree of vertices */
     int vertices;
 } NdglGraph_s;

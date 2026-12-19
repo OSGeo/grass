@@ -58,20 +58,20 @@
 
 void spot(struct costHa *pres_cell, int dir /* direction of forward ROS */)
 {
-    extern CELL *map_max;      /* max ROS (cm/min) */
+    extern CELL *map_max; /* max ROS (cm/min) */
     extern CELL *map_spotdist; /* max spotting distance (m) */
     extern CELL *map_velocity; /* midflame windspeed (ft/min) */
-    extern CELL *map_mois;     /* fuel moisture (%) */
+    extern CELL *map_mois; /* fuel moisture (%) */
 
     /*      extern float    PI; */
     extern int nrows, ncols;
     extern struct Cell_head window;
     float spot_cost; /* spotting travel time (min) */
-    float min_cost;  /* min cumulative time (min) */
-    float U;         /* wind speed at 6m (m/min) */
-    float Te;        /* time to reach max ROS (min) */
-    int land_dist;   /* stochastic landing dist (m) */
-    int land_distc;  /* land_dist in cell counts */
+    float min_cost; /* min cumulative time (min) */
+    float U; /* wind speed at 6m (m/min) */
+    float Te; /* time to reach max ROS (min) */
+    int land_dist; /* stochastic landing dist (m) */
+    int land_distc; /* land_dist in cell counts */
     int row, col;
 
     /* Find the (cell) location spotting might reach */

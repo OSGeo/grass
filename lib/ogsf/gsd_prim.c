@@ -44,21 +44,21 @@
 
 #define USE_GL_NORMALIZE
 
-#define RED_MASK         0x000000FF
-#define GRN_MASK         0x0000FF00
-#define BLU_MASK         0x00FF0000
-#define ALP_MASK         0xFF000000
+#define RED_MASK 0x000000FF
+#define GRN_MASK 0x0000FF00
+#define BLU_MASK 0x00FF0000
+#define ALP_MASK 0xFF000000
 
 #define INT_TO_RED(i, r) (r = (i & RED_MASK))
 #define INT_TO_GRN(i, g) (g = (i & GRN_MASK) >> 8)
 #define INT_TO_BLU(i, b) (b = (i & BLU_MASK) >> 16)
 #define INT_TO_ALP(i, a) (a = (i & ALP_MASK) >> 24)
 
-#define MAX_OBJS         64
+#define MAX_OBJS 64
 /* ^ TMP - move to gstypes */
 
 /* define border width (pixels) for viewport check */
-#define border           15
+#define border 15
 
 static GLuint ObjList[MAX_OBJS];
 static int numobjs = 0;
@@ -212,8 +212,8 @@ void gsd_sphere(float *center, float siz)
         QOsphere = gluNewQuadric();
 
         if (QOsphere) {
-            gluQuadricNormals(QOsphere, GLU_SMOOTH);      /* default */
-            gluQuadricTexture(QOsphere, GL_FALSE);        /* default */
+            gluQuadricNormals(QOsphere, GLU_SMOOTH); /* default */
+            gluQuadricTexture(QOsphere, GL_FALSE); /* default */
             gluQuadricOrientation(QOsphere, GLU_OUTSIDE); /* default */
             gluQuadricDrawStyle(QOsphere, GLU_FILL);
         }

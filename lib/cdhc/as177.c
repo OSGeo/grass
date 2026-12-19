@@ -11,7 +11,7 @@
  */
 
 #define NSTEP 721
-#define H     0.025
+#define H 0.025
 
 #include <math.h>
 #include <stdio.h>

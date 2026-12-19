@@ -89,7 +89,7 @@ void draw(const char *map_name, int maptype, int color, int thin, int lines,
          (int)((b - t) * (100. - Y0) / 100.); /* make lower left the origin */
     y1 = t + (int)((b - t) * (100. - Y1) / 100.);
 
-    if (y0 > y1) {    /* allow for variety in order of corner */
+    if (y0 > y1) { /* allow for variety in order of corner */
         flip = !flip; /*   selection without broken output    */
         xyTemp = y0;
         y0 = y1;
@@ -340,7 +340,7 @@ void draw(const char *map_name, int maptype, int color, int thin, int lines,
                     MaxLabelLen = strlen(opt_use->answers[i]);
             }
         }
-        do_cats = 0;  /* if only to get rid of the compiler warning  */
+        do_cats = 0; /* if only to get rid of the compiler warning  */
         cats_num = 0; /* if only to get rid of the compiler warning  */
         /* determine how many significant digits to display based on range */
         if (digits != -1) /* number of digits given by user */

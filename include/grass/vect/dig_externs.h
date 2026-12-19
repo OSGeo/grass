@@ -17,7 +17,7 @@ dig__alloc_space(int, int *, int, void *,
                  int); /* returns NULL on error, calls calloc(), _frealloc() */
 void *dig_falloc(int, int); /* exits on error, calls _falloc () */
 void *dig_frealloc(void *, int, int,
-                   int);     /* exits on error, calls _frealloc () */
+                   int); /* exits on error, calls _frealloc () */
 void *dig__falloc(int, int); /* returns NULL on error, calls calloc () */
 void *dig__frealloc(void *, int, int,
                     int); /* returns NULL on error, calls calloc () */

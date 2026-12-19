@@ -19,16 +19,16 @@
  */
 
 /* copied from limits.h, checked against gdal-1.6.0/gcore/gdalrasterband.cpp */
-#define TYPE_BYTE_MIN   0
-#define TYPE_BYTE_MAX   255
-#define TYPE_INT16_MIN  (-32768)
-#define TYPE_INT16_MAX  32767
+#define TYPE_BYTE_MIN 0
+#define TYPE_BYTE_MAX 255
+#define TYPE_INT16_MIN (-32768)
+#define TYPE_INT16_MAX 32767
 #define TYPE_UINT16_MIN 0
 #define TYPE_UINT16_MAX 65535
 #define TYPE_UINT32_MIN 0
 #define TYPE_UINT32_MAX 4294967295U
-#define TYPE_INT32_MIN  (-TYPE_INT32_MAX - 1)
-#define TYPE_INT32_MAX  2147483647
+#define TYPE_INT32_MIN (-TYPE_INT32_MAX - 1)
+#define TYPE_INT32_MAX 2147483647
 
 /* new systems: FLT_MAX, DBL_MAX, old systems: MAXFLOAT, MAXDOUBLE,
  * fallback: 3.4E38 and 1.79E308f */

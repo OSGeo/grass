@@ -34,7 +34,7 @@
 #include <sys/stat.h>
 
 #define PIPE_TIMEOUT 5000
-#define BUFSIZE      2048
+#define BUFSIZE 2048
 
 /* ---------------------------------------------------------------------
  * _get_make_pipe_path(), builds and tests the path for the socket
@@ -146,16 +146,16 @@ HANDLE G_pipe_bind(char *name)
         return -1;
     }
 
-    hPipe = CreateNamedPipe(name,                       // pipe name
-                            PIPE_ACCESS_DUPLEX,         // read/write access
-                            PIPE_TYPE_MESSAGE |         // message type pipe
+    hPipe = CreateNamedPipe(name, // pipe name
+                            PIPE_ACCESS_DUPLEX, // read/write access
+                            PIPE_TYPE_MESSAGE | // message type pipe
                                 PIPE_READMODE_MESSAGE | // message-read mode
-                                PIPE_WAIT,              // blocking mode
-                            PIPE_UNLIMITED_INSTANCES,   // max. instances
-                            BUFSIZE,                    // output buffer size
-                            BUFSIZE,                    // input buffer size
-                            PIPE_TIMEOUT,               // client time-out
-                            NULL);                      // no security attribute
+                                PIPE_WAIT, // blocking mode
+                            PIPE_UNLIMITED_INSTANCES, // max. instances
+                            BUFSIZE, // output buffer size
+                            BUFSIZE, // input buffer size
+                            PIPE_TIMEOUT, // client time-out
+                            NULL); // no security attribute
 
     if (hPipe == INVALID_HANDLE_VALUE) {
         return (-1);
@@ -213,14 +213,14 @@ HANDLE G_pipe_connect(char *name)
     }
 
     while (1) {
-        hPipe = CreateFile(name,          // pipe name
+        hPipe = CreateFile(name, // pipe name
                            GENERIC_READ | // read and write access
                                GENERIC_WRITE,
-                           0,             // no sharing
-                           NULL,          // no security attributes
+                           0, // no sharing
+                           NULL, // no security attributes
                            OPEN_EXISTING, // opens existing pipe
-                           0,             // default attributes
-                           NULL);         // no template file
+                           0, // default attributes
+                           NULL); // no template file
 
         if (hPipe != INVALID_HANDLE_VALUE) {
             break;
@@ -236,6 +236,6 @@ HANDLE G_pipe_connect(char *name)
     return (hPipe);
 }
 
-#endif                              /* __MINGW32__ */
+#endif /* __MINGW32__ */
 extern int dummy_for_iso_compilers; /* suppress -Wempty-translation-unit */
-#endif                              /* __MINGW32__ */
+#endif /* __MINGW32__ */

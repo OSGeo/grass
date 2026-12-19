@@ -185,21 +185,21 @@ static void Vect_snap_lines_list_kdtree(struct Map_info *Map,
     int line, ltype, line_idx;
     double thresh2;
 
-    int point;              /* index of a point */
+    int point; /* index of a point */
     int nsnapped, ncreated; /* number of snapped verices, number of new vertices
                                (on segments) */
-    int npoints;            /* number of registered points */
-    int ncoords;            /* number of collected coordinates */
-    int acoords;            /* number of allocated coordinates */
-    double *coords;         /* coordinates of the vertices */
-    int *uids;              /* uid of the vertices */
-    int *uid2idx;           /* index of a point for its uid */
-    XPNT *XPnts;            /* Array of points */
-    NEW *New = NULL;        /* Array of new points */
-    int anew = 0, nnew;     /* allocated new points, number of new points */
+    int npoints; /* number of registered points */
+    int ncoords; /* number of collected coordinates */
+    int acoords; /* number of allocated coordinates */
+    double *coords; /* coordinates of the vertices */
+    int *uids; /* uid of the vertices */
+    int *uid2idx; /* index of a point for its uid */
+    XPNT *XPnts; /* Array of points */
+    NEW *New = NULL; /* Array of new points */
+    int anew = 0, nnew; /* allocated new points, number of new points */
     struct ilist *List;
     int *Index = NULL; /* indexes of anchors for vertices */
-    int aindex = 0;    /* allocated Index */
+    int aindex = 0; /* allocated Index */
 
     struct kdtree *KDTree;
     double c[2];
@@ -528,7 +528,7 @@ static void Vect_snap_lines_list_kdtree(struct Map_info *Map,
         v = Points->n_points - 1;
         Vect_append_point(NPoints, Points->x[v], Points->y[v], Points->z[v]);
 
-        if (changed) {                /* rewrite the line */
+        if (changed) { /* rewrite the line */
             Vect_line_prune(NPoints); /* remove duplicates */
             if (NPoints->n_points > 1 || !(ltype & GV_LINES)) {
                 Vect_rewrite_line(Map, line, ltype, NPoints, Cats);
@@ -567,16 +567,16 @@ static void Vect_snap_lines_list_rtree(struct Map_info *Map,
     int line, ltype, line_idx;
     double thresh2;
 
-    int point;              /* index in points array */
+    int point; /* index in points array */
     int nsnapped, ncreated; /* number of snapped verices, number of new vertices
                                (on segments) */
-    int apoints, npoints;   /* number of allocated points, registered points */
-    XPNT *XPnts;            /* Array of points */
-    NEW *New = NULL;        /* Array of new points */
-    int anew = 0, nnew;     /* allocated new points , number of new points */
+    int apoints, npoints; /* number of allocated points, registered points */
+    XPNT *XPnts; /* Array of points */
+    NEW *New = NULL; /* Array of new points */
+    int anew = 0, nnew; /* allocated new points , number of new points */
     struct ilist *List;
     int *Index = NULL; /* indexes of anchors for vertices */
-    int aindex = 0;    /* allocated Index */
+    int aindex = 0; /* allocated Index */
 
     struct RTree *RTree;
     int rtreefd = -1;
@@ -896,7 +896,7 @@ static void Vect_snap_lines_list_rtree(struct Map_info *Map,
         v = Points->n_points - 1;
         Vect_append_point(NPoints, Points->x[v], Points->y[v], Points->z[v]);
 
-        if (changed) {                /* rewrite the line */
+        if (changed) { /* rewrite the line */
             Vect_line_prune(NPoints); /* remove duplicates */
             if (NPoints->n_points > 1 || !(ltype & GV_LINES)) {
                 Vect_rewrite_line(Map, line, ltype, NPoints, Cats);
@@ -1001,16 +1001,16 @@ int Vect_snap_line(struct Map_info *Map, struct ilist *reflist,
     int changed;
     double thresh2;
 
-    int point;          /* index in points array */
-    int segment;        /* index in segments array */
-    int asegments;      /* number of allocated segments */
+    int point; /* index in points array */
+    int segment; /* index in segments array */
+    int asegments; /* number of allocated segments */
     char *XSegs = NULL; /* Array of segments */
-    NEW2 *New = NULL;   /* Array of new points */
+    NEW2 *New = NULL; /* Array of new points */
     int anew = 0, nnew; /* allocated new points , number of new points */
     struct boxlist *List;
 
     struct RTree *pnt_tree, /* spatial index for reference points */
-        *seg_tree;          /* spatial index for reference segments */
+        *seg_tree; /* spatial index for reference segments */
     struct RTree_Rect rect;
 
     rect.boundary = G_malloc(6 * sizeof(RectReal));

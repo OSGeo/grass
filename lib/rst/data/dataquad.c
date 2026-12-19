@@ -223,8 +223,8 @@ struct quaddata **quad_divide_data(struct quaddata *data, int kmax, double dmin)
 {
     struct quaddata **datas;
     int cols1, cols2, rows1, rows2, i; /*j1, j2, jmin = 0; */
-    double dx, dy;                     /* x2, y2, dist, mindist; */
-    double xr, xm, xl, yr, ym, yl;     /* left, right, middle coord */
+    double dx, dy; /* x2, y2, dist, mindist; */
+    double xr, xm, xl, yr, ym, yl; /* left, right, middle coord */
     double ew_res, ns_res;
 
     ew_res = (data->xmax - data->x_orig) / data->n_cols;

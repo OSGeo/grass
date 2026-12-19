@@ -86,7 +86,7 @@ static int find_cross(int id, const struct RTree_Rect *rect, void *arg);
 int line_check_intersection(struct line_pnts *APoints,
                             struct line_pnts *BPoints, int with_z);
 
-#define D  ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
+#define D ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
 #define D1 ((bx1 - ax1) * (by1 - by2) - (by1 - ay1) * (bx1 - bx2))
 #define D2 ((ax2 - ax1) * (by1 - ay1) - (ay2 - ay1) * (bx1 - ax1))
 
@@ -513,7 +513,7 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
     return 0;
 }
 
-typedef struct {    /* in arrays 0 - A line , 1 - B line */
+typedef struct { /* in arrays 0 - A line , 1 - B line */
     int segment[2]; /* segment number, start from 0 for first */
     double distance[2];
     double x, y, z;
@@ -1229,7 +1229,7 @@ int Vect_line_intersection(struct line_pnts *APoints, struct line_pnts *BPoints,
 static struct line_pnts *APnts, *BPnts, *IPnts;
 
 static int cross_found; /* set by find_cross() */
-static int report_all;  /* should all crossings be reported or just first one */
+static int report_all; /* should all crossings be reported or just first one */
 
 /* break segments (called by rtree search) */
 static int find_cross(int id, const struct RTree_Rect *rect G_UNUSED, void *arg)

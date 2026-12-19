@@ -59,10 +59,10 @@ static const dimensionType maxDimension = USHRT_MAX - 1;
 typedef struct grid_header {
     dimensionType ncols; /*number of columns in the grid */
     dimensionType nrows; /*number of rows in the grid */
-    double xllcorner;    /*xllcorner refers to the western edge of grid */
-    double yllcorner;    /*yllcorner refers to the southern edge of grid */
-    double ew_res;       /*the ew resolution of the grid */
-    double ns_res;       /*the ns resolution of the grid */
+    double xllcorner; /*xllcorner refers to the western edge of grid */
+    double yllcorner; /*yllcorner refers to the southern edge of grid */
+    double ew_res; /*the ew resolution of the grid */
+    double ns_res; /*the ns resolution of the grid */
     surface_type nodata_value; /*the value that represents missing data */
 
     struct Cell_head window;

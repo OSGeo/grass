@@ -90,7 +90,7 @@ static int find_cross(int i, int j, int b);
 int line_check_intersection2(struct line_pnts *APoints,
                              struct line_pnts *BPoints, int with_z, int all);
 
-typedef struct {    /* in arrays 0 - A line , 1 - B line */
+typedef struct { /* in arrays 0 - A line , 1 - B line */
     int segment[2]; /* segment number, start from 0 for first */
     double distance[2];
     double x, y, z;
@@ -337,12 +337,12 @@ static int cross_seg(int i, int j, int b)
 }
 
 /* event queue for Bentley-Ottmann */
-#define QEVT_IN          1
-#define QEVT_OUT         2
-#define QEVT_CRS         3
+#define QEVT_IN 1
+#define QEVT_OUT 2
+#define QEVT_CRS 3
 
 #define GET_PARENT(p, c) ((p) = (int)(((c) - 2) / 3 + 1))
-#define GET_CHILD(c, p)  ((c) = (int)(((p) * 3) - 1))
+#define GET_CHILD(c, p) ((c) = (int)(((p) * 3) - 1))
 
 struct qitem {
     int l; /* line 0 - A line , 1 - B line */

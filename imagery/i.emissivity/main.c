@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
     struct History history; /*metadata */
 
     /************************************/
-    char *result1;   /*output raster name */
+    char *result1; /*output raster name */
     int infd, outfd; /*File Descriptors */
     char *ndvi;
     void *inr;

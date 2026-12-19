@@ -6,9 +6,9 @@
 #include "seg.h"
 
 #define INDEX(r, c) ((r) * ncols + (c))
-#define MAXDEPTH    1000 /* maximum supported tree depth of stream network */
+#define MAXDEPTH 1000 /* maximum supported tree depth of stream network */
 
-#define POINT       struct a_point
+#define POINT struct a_point
 POINT
 {
     int r, c;
@@ -39,9 +39,9 @@ ASP_FLAG
 struct snode {
     int r, c;
     int id;
-    int n_trib;       /* number of tributaries */
+    int n_trib; /* number of tributaries */
     int n_trib_total; /* number of all upstream stream segments */
-    int n_alloc;      /* n allocated tributaries */
+    int n_alloc; /* n allocated tributaries */
     int *trib;
 };
 

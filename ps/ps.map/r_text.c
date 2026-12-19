@@ -13,12 +13,12 @@
 #include "local_proto.h"
 
 #define EQ(x, y) (strcmp(x, y) == 0)
-#define KEY(x)   EQ(key, x)
-#define LEFT     0
-#define RIGHT    1
-#define LOWER    0
-#define UPPER    1
-#define CENTER   2
+#define KEY(x) EQ(key, x)
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
+#define CENTER 2
 
 static char *help[] = {"font        fontname",
                        "color       color",

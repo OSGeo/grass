@@ -32,8 +32,8 @@ extern "C" {
 #include <grass/glocale.h>
 }
 
-extern statsRecorder *stats;     /* stats file */
-extern userOptions *opt;         /* command-line options */
+extern statsRecorder *stats; /* stats file */
+extern userOptions *opt; /* command-line options */
 extern struct Cell_head *region; /* header of the region */
 extern dimension_type nrows, ncols;
 

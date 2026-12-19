@@ -74,9 +74,9 @@
  * return  1 if rb_a > rb_b
  */
 struct ngbr_stats {
-    int id;       /* region ID */
+    int id; /* region ID */
     int row, col; /* row, col of one cell in this region */
-    int count;    /* number cells in this region */
+    int count; /* number cells in this region */
     double *mean; /* mean for each band = sum[b] / count */
 };
 
@@ -89,17 +89,17 @@ struct NB_NODE {
 
 struct NB_TREE {
     struct NB_NODE *root; /* root node */
-    size_t datasize;      /* item size */
-    size_t count;         /* number of items in tree. */
-    int nbands;           /* number of bands */
+    size_t datasize; /* item size */
+    size_t count; /* number of items in tree. */
+    int nbands; /* number of bands */
 };
 
 struct NB_TRAV {
-    struct NB_TREE *tree;                  /* tree being traversed */
-    struct NB_NODE *curr_node;             /* current node */
+    struct NB_TREE *tree; /* tree being traversed */
+    struct NB_NODE *curr_node; /* current node */
     struct NB_NODE *up[NBTREE_MAX_HEIGHT]; /* stack of parent nodes */
-    int top;                               /* index for stack */
-    int first;                             /* little helper flag */
+    int top; /* index for stack */
+    int first; /* little helper flag */
 };
 
 /* tree functions */

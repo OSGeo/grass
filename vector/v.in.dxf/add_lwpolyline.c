@@ -6,16 +6,16 @@ void add_lwpolyline(struct dxf_file *dxf, struct Map_info *Map)
 {
     int code;
     char handle[DXF_BUF_SIZE]; /* entity handle, 16 hexadecimal digits */
-    char layer[DXF_BUF_SIZE];  /* layer name */
-    int layer_flag = 0;        /* indicates if a layer name has been found */
-    int polyline_flag = 0;     /* indicates the type of polyline */
-    int xflag = 0;             /* indicates if a x value has been found */
-    int yflag = 0;             /* indicates if a y value has been found */
-    double elevation = 0.0;    /* elevation */
+    char layer[DXF_BUF_SIZE]; /* layer name */
+    int layer_flag = 0; /* indicates if a layer name has been found */
+    int polyline_flag = 0; /* indicates the type of polyline */
+    int xflag = 0; /* indicates if a x value has been found */
+    int yflag = 0; /* indicates if a y value has been found */
+    double elevation = 0.0; /* elevation */
     int arr_size = 0;
 
     /* variables to create arcs */
-    double bulge = 0.0;      /* for arc curves */
+    double bulge = 0.0; /* for arc curves */
     double prev_bulge = 0.0; /* for arc curves */
 
     handle[0] = 0;

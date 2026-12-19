@@ -66,15 +66,15 @@ typedef unsigned short uint16;
 typedef unsigned int uint32;
 typedef signed int int32;
 
-#define LCG_A                UINT64_C(0x5DEECE66D)
-#define LCG_B                UINT64_C(0xB)
-#define MASK48               UINT64_C(0xFFFFFFFFFFFF)
+#define LCG_A UINT64_C(0x5DEECE66D)
+#define LCG_B UINT64_C(0xB)
+#define MASK48 UINT64_C(0xFFFFFFFFFFFF)
 
 /* The multiplier has order 2^46 modulo 2^48, so two states 2^46, 2^47 or
  * 3 * 2^46 draws apart give values which differ by a constant for as long
  * as they run. The layouts therefore place all their units within the
  * first 2^46 draws after the seed, the span. */
-#define LCG_SPAN             (UINT64_C(1) << 46)
+#define LCG_SPAN (UINT64_C(1) << 46)
 
 /* The most units a layout of the whole span takes; see
  * G_random_init_layout() for why. */
@@ -416,7 +416,7 @@ static uint64_t lcg_seed(int64_t seed)
 static uint64_t lcg_jump(uint64_t x, uint64_t steps)
 {
     uint64_t a_total = 1, c_total = 0; /* the identity map */
-    uint64_t a = LCG_A, c = LCG_B;     /* one step */
+    uint64_t a = LCG_A, c = LCG_B; /* one step */
 
     while (steps) {
         if (steps & 1) {

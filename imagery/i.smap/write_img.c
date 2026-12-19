@@ -5,7 +5,7 @@
 #include "bouman.h"
 
 int write_img(unsigned char **img, float **goodness, int ncols, int nrows,
-              struct SigSet *S,    /* class parameters */
+              struct SigSet *S, /* class parameters */
               struct parms *parms, /* parms: command line parameters */
               struct files *files)
 { /* files: contains file to output */

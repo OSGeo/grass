@@ -26,9 +26,9 @@
 #endif
 
 /* return codes */
-#define MISSED    0
+#define MISSED 0
 #define FRONTFACE 1
-#define BACKFACE  -1
+#define BACKFACE -1
 /* end Ray-Convex Polyhedron Intersection Test values */
 
 /*!

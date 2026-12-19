@@ -6,7 +6,7 @@
 
 /* hash definitions (these should be prime numbers) ************* */
 #define HASHSIZE 7307
-#define HASHMOD  89
+#define HASHMOD 89
 
 static CELL *values;
 static struct Node *node_pool;
@@ -14,7 +14,7 @@ static int node_pool_count;
 static CELL *value_pool;
 static int value_pool_count;
 
-#define NODE_INCR  32
+#define NODE_INCR 32
 #define VALUE_INCR 32
 
 static struct Node **sorted_list;

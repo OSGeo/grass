@@ -39,10 +39,10 @@ struct ut {
 
 void utrace __P((void *, int));
 
-#define UTRACE(s)                     \
-    {                                 \
-        struct ut u;                  \
-        strncpy(u.buf, s, 8);         \
+#define UTRACE(s) \
+    { \
+        struct ut u; \
+        strncpy(u.buf, s, 8); \
         utrace((void *)&u, sizeof u); \
     }
 #else /* !HAS_UTRACE */

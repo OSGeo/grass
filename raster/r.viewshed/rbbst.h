@@ -39,8 +39,8 @@
 /*this value is returned by findMaxValueWithinDist() is there is no
    key within that distance.  The largest double value is 1.7 E 308 */
 
-#define RB_RED            (0)
-#define RB_BLACK          (1)
+#define RB_RED (0)
+#define RB_BLACK (1)
 
 /*<===========================================>
    //public:

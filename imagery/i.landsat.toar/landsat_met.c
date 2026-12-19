@@ -9,12 +9,12 @@
 #include "local_proto.h"
 #include "earth_sun.h"
 
-#define PI            M_PI
-#define D2R           M_PI / 180.
+#define PI M_PI
+#define D2R M_PI / 180.
 
-#define MAX_STR       256
+#define MAX_STR 256
 #define METADATA_SIZE 65535 /* MTL.txt file size  65535 bytes */
-#define TM5_MET_SIZE  28700 /* .met file size 28686 bytes */
+#define TM5_MET_SIZE 28700 /* .met file size 28686 bytes */
 
 static void chrncpy(char *dest, char src[], int n)
 {
@@ -199,7 +199,7 @@ void lsat_metadata(char *metafile, lsat_data *lsat)
         get_mtldata(mtldata, "SCENE_CENTER_SCAN_TIME", value);
     }
     if (value[0] != '\0') {
-        value[strlen(value) - 1] = '\0';  /* Remove trailing 'z' */
+        value[strlen(value) - 1] = '\0'; /* Remove trailing 'z' */
         G_llres_scan(value, &lsat->time); /* Cast from hh:mm:ss into hh.hhh */
     }
     if (lsat->time == 0.)

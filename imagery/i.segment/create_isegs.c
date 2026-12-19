@@ -11,7 +11,7 @@
 #include <grass/glocale.h>
 #include <grass/raster.h>
 #include <grass/segment.h> /* segmentation library */
-#include <grass/rbtree.h>  /* Red Black Tree library functions */
+#include <grass/rbtree.h> /* Red Black Tree library functions */
 #include "iseg.h"
 
 int create_isegs(struct globals *globals)

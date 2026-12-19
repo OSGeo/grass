@@ -14,7 +14,7 @@ int compute_means(struct files *files, struct Signature *S)
     CELL *class;
     DCELL *cell;
 
-    for (n = 0; n < S->nsigs; n++)      /* for each signature (aka class) */
+    for (n = 0; n < S->nsigs; n++) /* for each signature (aka class) */
         for (b = 0; b < S->nbands; b++) /* for each band file */
             S->sig[n].mean[b] = 0.0;
 
@@ -42,7 +42,7 @@ int compute_means(struct files *files, struct Signature *S)
     }
     G_percent(nrows, nrows, 2);
 
-    for (n = 0; n < S->nsigs; n++)      /* for each signature (aka class) */
+    for (n = 0; n < S->nsigs; n++) /* for each signature (aka class) */
         for (b = 0; b < S->nbands; b++) /* for each band file */
             S->sig[n].mean[b] /= S->sig[n].npoints;
     G_free(class);

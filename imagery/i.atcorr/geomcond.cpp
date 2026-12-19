@@ -373,10 +373,10 @@ void GeomCond::parse()
         posnoa(tu, nc, xlonan, campm, hna);
         break;
     }
-    case 6:  /* hrv   ( spot )    * enter month,day,hh.ddd,long.,lat. */
-    case 7:  /* tm    ( landsat ) * enter month,day,hh.ddd,long.,lat. */
-    case 8:  /* etm+  ( landsat7) * enter month,day,hh.ddd,long.,lat. */
-    case 9:  /* liss  ( IRS 1C)   * enter month,day,hh.ddd,long.,lat. */
+    case 6: /* hrv   ( spot )    * enter month,day,hh.ddd,long.,lat. */
+    case 7: /* tm    ( landsat ) * enter month,day,hh.ddd,long.,lat. */
+    case 8: /* etm+  ( landsat7) * enter month,day,hh.ddd,long.,lat. */
+    case 9: /* liss  ( IRS 1C)   * enter month,day,hh.ddd,long.,lat. */
     case 10: /* aster            * enter month,day,hh.ddd,long.,lat. */
     case 11: /* avnir            * enter month,day,hh.ddd,long.,lat. */
     case 12: /* ikonos           * enter month,day,hh.ddd,long.,lat. */

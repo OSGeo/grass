@@ -28,11 +28,11 @@ int main(int argc, char *argv[])
     struct GModule *module;
     struct Option *input, *input1, *input2, *input3, *input4, *input5, *output;
     struct History history; /*metadata */
-    struct Colors colors;   /*Color rules */
+    struct Colors colors; /*Color rules */
 
     /************************************/
     char *name, *name1, *name2; /*input raster name */
-    char *result;               /*output raster name */
+    char *result; /*output raster name */
 
     /*File Descriptors */
     int nfiles, nfiles1, nfiles2;

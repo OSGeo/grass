@@ -17,18 +17,18 @@
 #include <math.h>
 #include "global.h"
 
-void p_lanczos(struct cache *ibuffer,   /* input buffer                  */
-               void *obufptr,           /* ptr in output buffer          */
-               int cell_type,           /* raster map type of obufptr    */
-               double *row_idx,         /* row index (decimal)           */
-               double *col_idx,         /* column index (decimal)        */
+void p_lanczos(struct cache *ibuffer, /* input buffer                  */
+               void *obufptr, /* ptr in output buffer          */
+               int cell_type, /* raster map type of obufptr    */
+               double *row_idx, /* row index (decimal)           */
+               double *col_idx, /* column index (decimal)        */
                struct Cell_head *cellhd /* information of output map     */
 )
 {
     int row; /* row indices for interp        */
     int col; /* column indices for interp     */
     int i, j, k;
-    DCELL t, u;   /* intermediate slope            */
+    DCELL t, u; /* intermediate slope            */
     DCELL result; /* result of interpolation       */
     DCELL cell[25];
 
@@ -65,11 +65,11 @@ void p_lanczos(struct cache *ibuffer,   /* input buffer                  */
     Rast_set_d_value(obufptr, result, cell_type);
 }
 
-void p_lanczos_f(struct cache *ibuffer,   /* input buffer                  */
-                 void *obufptr,           /* ptr in output buffer          */
-                 int cell_type,           /* raster map type of obufptr    */
-                 double *row_idx,         /* row index (decimal)           */
-                 double *col_idx,         /* column index (decimal)        */
+void p_lanczos_f(struct cache *ibuffer, /* input buffer                  */
+                 void *obufptr, /* ptr in output buffer          */
+                 int cell_type, /* raster map type of obufptr    */
+                 double *row_idx, /* row index (decimal)           */
+                 double *col_idx, /* column index (decimal)        */
                  struct Cell_head *cellhd /* information of output map     */
 )
 {

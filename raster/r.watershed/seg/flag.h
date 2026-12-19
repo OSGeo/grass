@@ -19,10 +19,10 @@
  * check flag at position 5: is_set_at_5 = FLAG_GET(flag, 5)
  */
 
-#define FLAG_SET(flag, bitno)   ((flag) |= (1 << (bitno)))
+#define FLAG_SET(flag, bitno) ((flag) |= (1 << (bitno)))
 
 #define FLAG_UNSET(flag, bitno) ((flag) &= ~(1 << (bitno)))
 
-#define FLAG_GET(flag, bitno)   ((flag) & (1 << (bitno)))
+#define FLAG_GET(flag, bitno) ((flag) & (1 << (bitno)))
 
 #endif /* __FLAG_H__ */

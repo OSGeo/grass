@@ -15,7 +15,7 @@ RASTER3D_Region *g3reg;
 
 /* this subroutine only needs to be called once */
 {
-    int min;        /*the smallest dimension */
+    int min; /*the smallest dimension */
     int dim1, dim2; /* the two largest dimensions */
 
     /* In order to determine how much memory to malloc for a D_buff

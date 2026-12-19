@@ -72,11 +72,11 @@ int main(int argc, char *argv[])
         struct Flag *print, *all, *square;
     } flag;
 
-    int print;        /* -p: print to stdout */
-    int create_map;   /* output=: create a new map */
+    int print; /* -p: print to stdout */
+    int create_map; /* output=: create a new map */
     int create_table; /* table=: create a new table */
     int update_table; /* column= !table=: update the "from" table */
-    int do_all;       /* -a: calculate from each to each within the threshold */
+    int do_all; /* -a: calculate from each to each within the threshold */
     int print_as_matrix; /* only for do_all=TRUE */
 
     int i, j;
@@ -89,7 +89,7 @@ int main(int argc, char *argv[])
     struct line_pnts *FPoints, *TPoints;
     struct line_cats *FCats, *TCats;
     NEAR *Near, *near;
-    int anear;      /* allocated space, used only for do_all */
+    int anear; /* allocated space, used only for do_all */
     UPLOAD *Upload; /* zero terminated */
     int ftype, ttype, fcat, nfcats, tcat, count, fline, tfeature;
     int nfrom, nfromlines, nfromareas, nto, ntolines, ntoareas;
@@ -1584,7 +1584,7 @@ int main(int argc, char *argv[])
                 break;
             }
         }
-        else if (create_table) {    /* insert new record */
+        else if (create_table) { /* insert new record */
             if (Near[i].count == 0) /* no nearest found */
                 continue;
 

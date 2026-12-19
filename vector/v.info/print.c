@@ -10,10 +10,10 @@
 #include "local_proto.h"
 
 #define printline(x) G_faprintf(stdout, " | %-74.74s |\n", x)
-#define divider(x)             \
+#define divider(x) \
     fprintf(stdout, " %c", x); \
-    for (i = 0; i < 76; i++)   \
-        fprintf(stdout, "-");  \
+    for (i = 0; i < 76; i++) \
+        fprintf(stdout, "-"); \
     fprintf(stdout, "%c\n", x)
 
 /* cloned from lib/gis/wind_format.c */

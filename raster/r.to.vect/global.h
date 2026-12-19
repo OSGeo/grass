@@ -20,17 +20,17 @@
 /*    write_boundary  write a line out to the digit files */
 /*    write_area    make table of area mappings and write dlg label file */
 
-#define BACKWARD  1
-#define FORWARD   2
-#define OPEN      1
-#define END       2
-#define LOOP      3
+#define BACKWARD 1
+#define FORWARD 2
+#define OPEN 1
+#define END 2
+#define LOOP 3
 
-#define SMOOTH    1
+#define SMOOTH 1
 #define NO_SMOOTH 0
 
-#define CATNUM    0
-#define CATLABEL  1
+#define CATNUM 0
+#define CATLABEL 1
 
 extern int data_type;
 extern int data_size;
@@ -48,7 +48,7 @@ extern int n_alloced_ptrs;
 
 extern int
     smooth_flag; /* this is 0 for no smoothing, 1 for smoothing of lines */
-extern int value_flag;    /* use raster values as categories */
+extern int value_flag; /* use raster values as categories */
 extern int centroid_flag; /* re-center centroids */
 
 extern struct Categories RastCats;
@@ -59,10 +59,10 @@ extern dbString sql, label;
 
 struct COOR {
     struct COOR *bptr, *fptr; /* pointers to neighboring points */
-    int row, col, node;       /* row, column of point; node flag */
-    int val;                  /* CELL value */
-    double dval;              /* FCELL/DCELL value */
-    double right, left;       /* areas to right and left of line */
+    int row, col, node; /* row, column of point; node flag */
+    int val; /* CELL value */
+    double dval; /* FCELL/DCELL value */
+    double right, left; /* areas to right and left of line */
 };
 
 struct line_hdr {
@@ -77,11 +77,11 @@ struct line_hdr {
 /* area number */
 
 struct area_table {
-    int free;   /* this entry is not taken yet */
+    int free; /* this entry is not taken yet */
     double cat; /* category number for this area */
-    int row;    /* row and column of point where the */
-    int col;    /*   area is widest */
-    int width;  /*   and width there */
+    int row; /* row and column of point where the */
+    int col; /*   area is widest */
+    int width; /*   and width there */
 };
 
 /* equiv_table - structure in which to compile equivalences between area */
@@ -89,8 +89,8 @@ struct area_table {
 
 struct equiv_table {
     int mapped; /* is this area number mapped? */
-    int where;  /* if so, where */
-    int count;  /* if not, number mapped here */
+    int where; /* if so, where */
+    int count; /* if not, number mapped here */
     int length;
     int *ptr; /*   and pointer to them */
 };

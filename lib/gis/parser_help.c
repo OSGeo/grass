@@ -63,8 +63,8 @@ static void usage(FILE *fp, int markers)
     int len, n;
     int new_prompt = 0;
     int extensive = 0; /* include also less important parts */
-    int standard = 0;  /* include also standard flags */
-    int detailed = 0;  /* details for each flag and option */
+    int standard = 0; /* include also standard flags */
+    int detailed = 0; /* details for each flag and option */
 
     new_prompt = G__uses_new_gisprompt();
 

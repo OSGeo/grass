@@ -31,7 +31,7 @@ void fdraw_polys(
     double xadd, yadd, zadd;
     poly_info *Polyfax; /* local pointer */
     float tmp_vect[3];
-    Cube_data Cube;     /*structure containing poly info */
+    Cube_data Cube; /*structure containing poly info */
     cube_info *cubefax; /* local pointer */
     int curr;
     short color[3];

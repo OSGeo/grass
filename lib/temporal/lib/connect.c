@@ -85,7 +85,7 @@ int tgis_get_connection(dbConnection *connection)
     return DB_OK;
 }
 
-#define DRIVER_NAME   0
+#define DRIVER_NAME 0
 #define DATABASE_NAME 1
 
 static char *get_mapset_connection_name(const char *mapset, int contype)

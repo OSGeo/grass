@@ -106,7 +106,7 @@ void normalDefBicubic(double **N, double *TN, double *Q, double **obsVect,
 {
 
     int i, k, h, m, n, n0; /* counters             */
-    double alpha[4][4];    /* coefficients */
+    double alpha[4][4]; /* coefficients */
 
     int i_x; /* x = (xMin + (i_x * deltaX) + csi_x) */
     double csi_x;
@@ -118,7 +118,7 @@ void normalDefBicubic(double **N, double *TN, double *Q, double **obsVect,
     for (k = 0; k < parNum; k++) {
         for (h = 0; h < BW; h++)
             N[k][h] = 0.; /* Normal matrix inizialization */
-        TN[k] = 0.;       /* Normal vector inizialization */
+        TN[k] = 0.; /* Normal vector inizialization */
     }
 
     /*--------------------------------------*/
@@ -196,7 +196,7 @@ void nCorrectLapl(double **N, double lambda, int xNum, int yNum, double deltaX,
                   double deltaY)
 {
 
-    int i_x, i_y;       /* counters     */
+    int i_x, i_y; /* counters     */
     int k, h, m, n, n0; /* counters     */
 
     double alpha[5][5]; /* coefficients */
@@ -290,7 +290,7 @@ void normalDefBilin(double **N, double *TN, double *Q, double **obsVect,
 {
 
     int i, k, h, m, n, n0; /* counters     */
-    double alpha[2][2];    /* coefficients */
+    double alpha[2][2]; /* coefficients */
 
     int i_x; /* x = (xMin + (i_x * deltaX) + csi_x) */
     double csi_x;
@@ -302,7 +302,7 @@ void normalDefBilin(double **N, double *TN, double *Q, double **obsVect,
     for (k = 0; k < parNum; k++) {
         for (h = 0; h < BW; h++)
             N[k][h] = 0.; /* Normal matrix inizialization */
-        TN[k] = 0.;       /* Normal vector inizialization */
+        TN[k] = 0.; /* Normal vector inizialization */
     }
 
     /*--------------------------------------*/
@@ -432,7 +432,7 @@ void obsEstimateBicubic(double **obsV, double *obsE, double *parV, double deltX,
                         int obsN)
 {
 
-    int i, k, h;        /* counters     */
+    int i, k, h; /* counters     */
     double alpha[4][4]; /* coefficients */
 
     int i_x; /* x = (xMin + (i_x * deltaX) + csi_x) */
@@ -497,10 +497,10 @@ double dataInterpolateBicubic(double x, double y, double deltaX, double deltaY,
 
     double z; /* abscissa, ordinate and associated value */
 
-    int k, h;           /* counters             */
+    int k, h; /* counters             */
     double alpha[4][4]; /* coefficients */
 
-    int i_x, i_y;        /* x = (xMin + (i_x * deltaX) + csi_x) */
+    int i_x, i_y; /* x = (xMin + (i_x * deltaX) + csi_x) */
     double csi_x, csi_y; /* y = (yMin + (i_y * deltaY) + csi_y) */
 
     z = 0;
@@ -554,7 +554,7 @@ void obsEstimateBilin(double **obsV, double *obsE, double *parV, double deltX,
                       int obsN)
 {
 
-    int i, k, h;        /* counters     */
+    int i, k, h; /* counters     */
     double alpha[2][2]; /* coefficients */
 
     int i_x; /* x = (xMin + (i_x * deltaX) + csi_x) */
@@ -604,10 +604,10 @@ double dataInterpolateBilin(double x, double y, double deltaX, double deltaY,
 
     double z; /* abscissa, ordinate and associated value */
 
-    int k, h;           /* counters             */
+    int k, h; /* counters             */
     double alpha[2][2]; /* coefficients */
 
-    int i_x, i_y;        /* x = (xMin + (i_x * deltaX) + csi_x) */
+    int i_x, i_y; /* x = (xMin + (i_x * deltaX) + csi_x) */
     double csi_x, csi_y; /* y = (yMin + (i_y * deltaY) + csi_y) */
 
     z = 0;

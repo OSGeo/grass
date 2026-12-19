@@ -3,7 +3,7 @@
 #include "orthophoto.h"
 #include <grass/ortholib.h>
 
-#define IN_BUF      100
+#define IN_BUF 100
 #define CAMERA_FILE "CAMERA"
 
 int I_read_cam_info(FILE *fd, struct Ortho_Camera_File_Ref *cam_info)

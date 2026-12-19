@@ -6,7 +6,7 @@ char percent[] = "%";
 
 int draw_slice(struct Colors *colors, int fill_flag, DCELL fill_color1,
                DCELL fill_color2, int txt_color, double cx, double cy,
-               double r,            /* in normalized coords. */
+               double r, /* in normalized coords. */
                double a1, double a2 /* in degrees */
 )
 {
@@ -88,9 +88,9 @@ int draw_slice(struct Colors *colors, int fill_flag, DCELL fill_color1,
 
 int draw_slice_unfilled(struct Colors *colors, int tc, double cx,
                         double cy, /* circle center, in normalized coords. */
-                        double r,  /* circle radius, in normalized units */
+                        double r, /* circle radius, in normalized units */
                         double a1, /* arc start position, in degrees */
-                        double a2  /* arc size, in degrees */
+                        double a2 /* arc size, in degrees */
 )
 {
     draw_slice(colors, 0, 0., 0., tc, cx, cy, r, a1, a2);
@@ -99,12 +99,12 @@ int draw_slice_unfilled(struct Colors *colors, int tc, double cx,
 }
 
 int draw_slice_filled(struct Colors *colors, DCELL fc, /* fill color */
-                      int tc,                          /* text color */
+                      int tc, /* text color */
                       double cx,
                       double cy, /* circle center, in normalized coords. */
-                      double r,  /* circle radius, in normalized units */
+                      double r, /* circle radius, in normalized units */
                       double a1, /* arc start position, in degrees */
-                      double a2  /* arc size, in degrees */
+                      double a2 /* arc size, in degrees */
 )
 {
     draw_slice(colors, 1, fc, fc, tc, cx, cy, r, a1, a2);

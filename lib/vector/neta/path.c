@@ -63,7 +63,7 @@ int NetA_distance_from_points(dglGraph_s *graph, struct ilist *from, int *dst,
 
         if (dst[v] == 0)
             continue; /* ignore duplicates */
-        dst[v] = 0;   /* make sure all from nodes are processed first */
+        dst[v] = 0; /* make sure all from nodes are processed first */
         dglHeapData_u heap_data;
 
         heap_data.ul = v;
@@ -167,7 +167,7 @@ int NetA_distance_to_points(dglGraph_s *graph, struct ilist *to, int *dst,
 
         if (dst[v] == 0)
             continue; /* ignore duplicates */
-        dst[v] = 0;   /* make sure all to nodes are processed first */
+        dst[v] = 0; /* make sure all to nodes are processed first */
         dglHeapData_u heap_data;
 
         heap_data.ul = v;

@@ -15,7 +15,7 @@
 #include <grass/gis.h>
 #include <grass/raster.h>
 
-#define INCR  10
+#define INCR 10
 #define NCATS 100
 
 typedef struct {
@@ -26,8 +26,8 @@ typedef struct {
 } NODE;
 
 static NODE *tree = 0; /* tree of values */
-static int tlen;       /* allocated tree size */
-static int N;          /* number of actual nodes in tree */
+static int tlen; /* allocated tree size */
+static int N; /* number of actual nodes in tree */
 
 int plant_tree(void)
 {
@@ -97,11 +97,11 @@ int add_node_to_tree(register CELL cat)
 
     if (tree[p].idx > idx) {
         tree[N].right = -p; /* create thread */
-        tree[p].left = N;   /* insert left */
+        tree[p].left = N; /* insert left */
     }
     else {
         tree[N].right = tree[p].right; /* copy right link/thread */
-        tree[p].right = N;             /* add right */
+        tree[p].right = N; /* add right */
     }
 
     return 0;

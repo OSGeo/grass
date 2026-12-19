@@ -49,7 +49,7 @@ static char *make_ipol_list(void);
 int main(int argc, char *argv[])
 {
     char extension[INAME_LEN];
-    int order;      /* ADDED WITH CRS MODIFICATIONS */
+    int order; /* ADDED WITH CRS MODIFICATIONS */
     char *ipolname; /* name of interpolation method */
     int method;
     char *seg_mb;
@@ -64,13 +64,13 @@ int main(int argc, char *argv[])
     struct Cell_head cellhd;
 
     struct Option *grp, /* imagery group */
-        *val,           /* transformation order */
-        *ifile,         /* input files */
-        *ext,           /* extension */
-        *tres,          /* target resolution */
-        *mem,           /* amount of memory for cache */
-        *interpol;      /* interpolation method:
-                           nearest neighbor, bilinear, cubic */
+        *val, /* transformation order */
+        *ifile, /* input files */
+        *ext, /* extension */
+        *tres, /* target resolution */
+        *mem, /* amount of memory for cache */
+        *interpol; /* interpolation method:
+                      nearest neighbor, bilinear, cubic */
     struct Flag *c, *a, *t;
     struct GModule *module;
 

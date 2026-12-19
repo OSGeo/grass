@@ -18,26 +18,26 @@
 #include <grass/raster.h>
 
 /* Point binning methods: */
-#define METHOD_NONE       0
-#define METHOD_N          1
-#define METHOD_MIN        2
-#define METHOD_MAX        3
-#define METHOD_RANGE      4
-#define METHOD_SUM        5
-#define METHOD_MEAN       6
-#define METHOD_STDDEV     7
-#define METHOD_VARIANCE   8
-#define METHOD_COEFF_VAR  9
-#define METHOD_MEDIAN     10
-#define METHOD_MODE       11
+#define METHOD_NONE 0
+#define METHOD_N 1
+#define METHOD_MIN 2
+#define METHOD_MAX 3
+#define METHOD_RANGE 4
+#define METHOD_SUM 5
+#define METHOD_MEAN 6
+#define METHOD_STDDEV 7
+#define METHOD_VARIANCE 8
+#define METHOD_COEFF_VAR 9
+#define METHOD_MEDIAN 10
+#define METHOD_MODE 11
 #define METHOD_PERCENTILE 12
-#define METHOD_SKEWNESS   13
-#define METHOD_TRIMMEAN   14
-#define METHOD_SIDNMAX    15
-#define METHOD_SIDNMIN    16
-#define METHOD_EV1        17
-#define METHOD_EV2        18
-#define METHOD_EV3        19
+#define METHOD_SKEWNESS 13
+#define METHOD_TRIMMEAN 14
+#define METHOD_SIDNMAX 15
+#define METHOD_SIDNMIN 16
+#define METHOD_EV1 17
+#define METHOD_EV2 18
+#define METHOD_EV3 19
 
 struct z_node {
     int next;

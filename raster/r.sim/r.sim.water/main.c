@@ -49,14 +49,14 @@
 
 /********************************/
 /* #define NWALK        "1000000" */
-#define DIFFC    "0.8"
-#define HMAX     "0.3"
-#define HALPHA   "4.0"
-#define HBETA    "0.5"
-#define NITER    "10"
-#define ITEROUT  "2"
-#define DENSITY  "200"
-#define RAINVAL  "50"
+#define DIFFC "0.8"
+#define HMAX "0.3"
+#define HALPHA "4.0"
+#define HBETA "0.5"
+#define NITER "10"
+#define ITEROUT "2"
+#define DENSITY "200"
+#define RAINVAL "50"
 #define MANINVAL "0.1"
 #define INFILVAL "0.0"
 

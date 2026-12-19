@@ -42,21 +42,21 @@
 
 #define DEFAULT_FILE_NAME "map.png"
 
-#define HEADER_SIZE       64
+#define HEADER_SIZE 64
 
 /* Scale for converting colors from [0..255] to cairo's [0.0..1.0] */
-#define COLORSCALE        (1.0 / 255.0)
-#define CAIROCOLOR(a)     (((double)(a)) * COLORSCALE)
+#define COLORSCALE (1.0 / 255.0)
+#define CAIROCOLOR(a) (((double)(a)) * COLORSCALE)
 
 /* File types */
-#define FTYPE_UNKNOWN     0
-#define FTYPE_PPM         1
-#define FTYPE_BMP         2
-#define FTYPE_PNG         3
-#define FTYPE_PDF         4
-#define FTYPE_PS          5
-#define FTYPE_SVG         6
-#define FTYPE_X11         7
+#define FTYPE_UNKNOWN 0
+#define FTYPE_PPM 1
+#define FTYPE_BMP 2
+#define FTYPE_PNG 3
+#define FTYPE_PDF 4
+#define FTYPE_PS 5
+#define FTYPE_SVG 6
+#define FTYPE_X11 7
 
 extern cairo_surface_t *surface;
 extern cairo_t *cairo;

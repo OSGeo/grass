@@ -43,11 +43,11 @@ static void getpoint(struct cell *curr, double, struct Cell_head,
 void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
              struct Cell_head Cell, int n_cut)
 {
-    int nrow, ncol;         /* number of rows and columns in current region */
+    int nrow, ncol; /* number of rows and columns in current region */
     int startrow, startcol; /* start row and col of current line */
-    int n, i, j;            /* loop counters */
-    double level;           /* current contour level */
-    char **hit;             /* array of flags--1 if Cell has been hit;  */
+    int n, i, j; /* loop counters */
+    double level; /* current contour level */
+    char **hit; /* array of flags--1 if Cell has been hit;  */
 
     /*  0 if Cell is still to be checked */
     struct line_pnts *Points;
@@ -277,7 +277,7 @@ static int findcrossing(struct cell *current, double level,
                         int *ncrossing)
 {
     int i, j;
-    int numcross;   /* number of crossings found in this Cell */
+    int numcross; /* number of crossings found in this Cell */
     int edgehit[4]; /* hit flag for each edge of Cell */
     int cellhit = 0;
     double mid;

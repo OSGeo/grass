@@ -18,30 +18,30 @@
 
 #include "local_proto.h"
 
-#define SCALE    200.
-#define K_BASE   230.
+#define SCALE 200.
+#define K_BASE 230.
 
 /* value and count */
-#define TOTAL    0
-#define WARM     1
-#define COLD     2
-#define SNOW     3
-#define SOIL     4
+#define TOTAL 0
+#define WARM 1
+#define COLD 2
+#define SNOW 3
+#define SOIL 4
 
 /* signa */
-#define COVER    1
+#define COVER 1
 #define SUM_COLD 0
 #define SUM_WARM 1
-#define KMEAN    2
-#define KMAX     3
-#define KMIN     4
+#define KMEAN 2
+#define KMAX 3
+#define KMIN 4
 
 /* reuse value */
-#define KLOWER   0
-#define KUPPER   1
-#define MEAN     2
-#define SKEW     3
-#define DSTD     4
+#define KLOWER 0
+#define KUPPER 1
+#define MEAN 2
+#define SKEW 3
+#define DSTD 4
 
 /**********************************************************
  *
@@ -63,9 +63,9 @@ double th_2_b = 0.8;
 double th_3 = 300.; /* Band 6 Temperature Threshold */
 double th_4 = 225.; /* Band 5/6 Composite */
 double th_4_b = 0.08;
-double th_5 = 2.35;    /* Band 4/3 Ratio */
+double th_5 = 2.35; /* Band 4/3 Ratio */
 double th_6 = 2.16248; /* Band 4/2 Ratio */
-double th_7 = 1.0;     /* Band 4/5 Ratio */
+double th_7 = 1.0; /* Band 4/5 Ratio */
 
 double th_8 = 210.; /* Band 5/6 Composite */
 

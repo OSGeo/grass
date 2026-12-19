@@ -17,14 +17,14 @@
 #include "N_pde.h"
 
 typedef struct {
-    N_array_3d *t;       /*temperature */
+    N_array_3d *t; /*temperature */
     N_array_3d *t_start; /*temperature start conditions */
     N_array_3d *gamma_x; /*x part of the gamma tensor */
     N_array_3d *gamma_y; /*y part of the gamma tensor */
     N_array_3d *gamma_z; /*z part of the gamma tensor */
-    N_array_3d *q;       /*sources and sinks */
-    N_array_3d *rho;     /*density */
-    N_array_3d *c;       /*c */
+    N_array_3d *q; /*sources and sinks */
+    N_array_3d *rho; /*density */
+    N_array_3d *c; /*c */
 
     N_array_3d *status; /*active/inactive/dirichlet cell status */
 
@@ -33,13 +33,13 @@ typedef struct {
 } N_heatflow_data3d;
 
 typedef struct {
-    N_array_2d *t;       /*temperature */
+    N_array_2d *t; /*temperature */
     N_array_2d *t_start; /*temperature start conditions */
     N_array_2d *gamma_x; /*x part of the gamma tensor */
     N_array_2d *gamma_y; /*y part of the gamma tensor */
-    N_array_2d *q;       /*sources and sinks */
-    N_array_2d *rho;     /*density */
-    N_array_2d *c;       /*c */
+    N_array_2d *q; /*sources and sinks */
+    N_array_2d *rho; /*density */
+    N_array_2d *c; /*c */
 
     N_array_2d *status; /*active/inactive/dirichlet cell status */
 

@@ -214,98 +214,98 @@ spr_error:
 
 #if defined(DGL_DEFINE_TREE_PROCS) || defined(DGL_DEFINE_FLAT_PROCS)
 
-#define __EDGELOOP_BODY_1(f)                                                  \
-    if ((f) == 0) {                                                           \
-        pDestination = _DGL_EDGE_TAILNODE(pgraph, pEdge);                     \
-    }                                                                         \
-    else {                                                                    \
-        pDestination = _DGL_EDGE_HEADNODE(pgraph, pEdge);                     \
-    }                                                                         \
-    if (!(DGL_NODE_STATUS(pDestination) & DGL_NS_TAIL) &&                     \
-        pgraph->Version < 3) {                                                \
-        pgraph->iErrno = DGL_ERR_BadEdge;                                     \
-        goto sp_error;                                                        \
-    }                                                                         \
-    clipOutput.nEdgeCost = DGL_EDGE_COST(pEdge);                              \
-    if (fnClip) {                                                             \
-        clipInput.pnPrevEdge = NULL;                                          \
-        clipInput.pnNodeFrom = pStart;                                        \
-        clipInput.pnEdge = pEdge;                                             \
-        clipInput.pnNodeTo = pDestination;                                    \
-        clipInput.nFromDistance = 0;                                          \
-        if (fnClip(pgraph, &clipInput, &clipOutput, pvClipArg))               \
-            continue;                                                         \
-    }                                                                         \
-    findPredist.nKey = DGL_NODE_ID(pDestination);                             \
+#define __EDGELOOP_BODY_1(f) \
+    if ((f) == 0) { \
+        pDestination = _DGL_EDGE_TAILNODE(pgraph, pEdge); \
+    } \
+    else { \
+        pDestination = _DGL_EDGE_HEADNODE(pgraph, pEdge); \
+    } \
+    if (!(DGL_NODE_STATUS(pDestination) & DGL_NS_TAIL) && \
+        pgraph->Version < 3) { \
+        pgraph->iErrno = DGL_ERR_BadEdge; \
+        goto sp_error; \
+    } \
+    clipOutput.nEdgeCost = DGL_EDGE_COST(pEdge); \
+    if (fnClip) { \
+        clipInput.pnPrevEdge = NULL; \
+        clipInput.pnNodeFrom = pStart; \
+        clipInput.pnEdge = pEdge; \
+        clipInput.pnNodeTo = pDestination; \
+        clipInput.nFromDistance = 0; \
+        if (fnClip(pgraph, &clipInput, &clipOutput, pvClipArg)) \
+            continue; \
+    } \
+    findPredist.nKey = DGL_NODE_ID(pDestination); \
     if ((pPredistItem = avl_find(pCache->pvPredist, &findPredist)) == NULL) { \
-        if ((pPredistItem = dglTreePredistAdd(                                \
-                 pCache->pvPredist, DGL_NODE_ID(pDestination))) == NULL) {    \
-            pgraph->iErrno = DGL_ERR_MemoryExhausted;                         \
-            goto sp_error;                                                    \
-        }                                                                     \
-    }                                                                         \
-    else {                                                                    \
-        if (pPredistItem->nDistance <= clipOutput.nEdgeCost) {                \
-            continue;                                                         \
-        }                                                                     \
-    }                                                                         \
-    pPredistItem->nFrom = nStart;                                             \
-    pPredistItem->pnEdge = pEdge;                                             \
-    pPredistItem->nCost = clipOutput.nEdgeCost;                               \
-    pPredistItem->nDistance = clipOutput.nEdgeCost;                           \
-    pPredistItem->bFlags = (f);                                               \
-    heapvalue.pv = pEdge;                                                     \
-    if (dglHeapInsertMin(&pCache->NodeHeap, pPredistItem->nDistance, f,       \
-                         heapvalue) < 0) {                                    \
-        pgraph->iErrno = DGL_ERR_HeapError;                                   \
-        goto sp_error;                                                        \
+        if ((pPredistItem = dglTreePredistAdd( \
+                 pCache->pvPredist, DGL_NODE_ID(pDestination))) == NULL) { \
+            pgraph->iErrno = DGL_ERR_MemoryExhausted; \
+            goto sp_error; \
+        } \
+    } \
+    else { \
+        if (pPredistItem->nDistance <= clipOutput.nEdgeCost) { \
+            continue; \
+        } \
+    } \
+    pPredistItem->nFrom = nStart; \
+    pPredistItem->pnEdge = pEdge; \
+    pPredistItem->nCost = clipOutput.nEdgeCost; \
+    pPredistItem->nDistance = clipOutput.nEdgeCost; \
+    pPredistItem->bFlags = (f); \
+    heapvalue.pv = pEdge; \
+    if (dglHeapInsertMin(&pCache->NodeHeap, pPredistItem->nDistance, f, \
+                         heapvalue) < 0) { \
+        pgraph->iErrno = DGL_ERR_HeapError; \
+        goto sp_error; \
     }
 
-#define __EDGELOOP_BODY_2(f)                                                  \
-    if ((f) == 0) {                                                           \
-        pDestination = _DGL_EDGE_TAILNODE(pgraph, pEdge);                     \
-    }                                                                         \
-    else if (pgraph->Version == 3) {                                          \
-        pDestination = _DGL_EDGE_HEADNODE(pgraph, pEdge);                     \
-    }                                                                         \
-    if (!(DGL_NODE_STATUS(pDestination) & DGL_NS_TAIL) &&                     \
-        pgraph->Version < 3) {                                                \
-        pgraph->iErrno = DGL_ERR_BadEdge;                                     \
-        goto sp_error;                                                        \
-    }                                                                         \
-    clipOutput.nEdgeCost = DGL_EDGE_COST(pEdge);                              \
-    if (fnClip) {                                                             \
-        clipInput.pnPrevEdge = pEdge_prev;                                    \
-        clipInput.pnNodeFrom = pStart;                                        \
-        clipInput.pnEdge = pEdge;                                             \
-        clipInput.pnNodeTo = pDestination;                                    \
-        clipInput.nFromDistance = fromDist;                                   \
-        if (fnClip(pgraph, &clipInput, &clipOutput, pvClipArg))               \
-            continue;                                                         \
-    }                                                                         \
-    findPredist.nKey = DGL_NODE_ID(pDestination);                             \
+#define __EDGELOOP_BODY_2(f) \
+    if ((f) == 0) { \
+        pDestination = _DGL_EDGE_TAILNODE(pgraph, pEdge); \
+    } \
+    else if (pgraph->Version == 3) { \
+        pDestination = _DGL_EDGE_HEADNODE(pgraph, pEdge); \
+    } \
+    if (!(DGL_NODE_STATUS(pDestination) & DGL_NS_TAIL) && \
+        pgraph->Version < 3) { \
+        pgraph->iErrno = DGL_ERR_BadEdge; \
+        goto sp_error; \
+    } \
+    clipOutput.nEdgeCost = DGL_EDGE_COST(pEdge); \
+    if (fnClip) { \
+        clipInput.pnPrevEdge = pEdge_prev; \
+        clipInput.pnNodeFrom = pStart; \
+        clipInput.pnEdge = pEdge; \
+        clipInput.pnNodeTo = pDestination; \
+        clipInput.nFromDistance = fromDist; \
+        if (fnClip(pgraph, &clipInput, &clipOutput, pvClipArg)) \
+            continue; \
+    } \
+    findPredist.nKey = DGL_NODE_ID(pDestination); \
     if ((pPredistItem = avl_find(pCache->pvPredist, &findPredist)) == NULL) { \
-        if ((pPredistItem = dglTreePredistAdd(                                \
-                 pCache->pvPredist, DGL_NODE_ID(pDestination))) == NULL) {    \
-            pgraph->iErrno = DGL_ERR_MemoryExhausted;                         \
-            goto sp_error;                                                    \
-        }                                                                     \
-    }                                                                         \
-    else {                                                                    \
-        if (pPredistItem->nDistance <= fromDist + clipOutput.nEdgeCost) {     \
-            continue;                                                         \
-        }                                                                     \
-    }                                                                         \
-    pPredistItem->nFrom = DGL_NODE_ID(pStart);                                \
-    pPredistItem->pnEdge = pEdge;                                             \
-    pPredistItem->nCost = clipOutput.nEdgeCost;                               \
-    pPredistItem->nDistance = fromDist + clipOutput.nEdgeCost;                \
-    pPredistItem->bFlags = (f);                                               \
-    heapvalue.pv = pEdge;                                                     \
-    if (dglHeapInsertMin(&pCache->NodeHeap, pPredistItem->nDistance, f,       \
-                         heapvalue) < 0) {                                    \
-        pgraph->iErrno = DGL_ERR_HeapError;                                   \
-        goto sp_error;                                                        \
+        if ((pPredistItem = dglTreePredistAdd( \
+                 pCache->pvPredist, DGL_NODE_ID(pDestination))) == NULL) { \
+            pgraph->iErrno = DGL_ERR_MemoryExhausted; \
+            goto sp_error; \
+        } \
+    } \
+    else { \
+        if (pPredistItem->nDistance <= fromDist + clipOutput.nEdgeCost) { \
+            continue; \
+        } \
+    } \
+    pPredistItem->nFrom = DGL_NODE_ID(pStart); \
+    pPredistItem->pnEdge = pEdge; \
+    pPredistItem->nCost = clipOutput.nEdgeCost; \
+    pPredistItem->nDistance = fromDist + clipOutput.nEdgeCost; \
+    pPredistItem->bFlags = (f); \
+    heapvalue.pv = pEdge; \
+    if (dglHeapInsertMin(&pCache->NodeHeap, pPredistItem->nDistance, f, \
+                         heapvalue) < 0) { \
+        pgraph->iErrno = DGL_ERR_HeapError; \
+        goto sp_error; \
     }
 
 /*
@@ -319,7 +319,7 @@ int DGL_SP_DIJKSTRA_FUNC(dglGraph_s *pgraph, dglSPReport_s **ppReport,
     dglInt32_t *pStart; /* pointer to the start node (pgraph->pNodeBuffer) */
     register dglInt32_t *pDestination; /* temporary destination pointer */
     register dglInt32_t
-        *pEdgeset;              /* pointer to the edge (pgraph->pEdgeBuffer) */
+        *pEdgeset; /* pointer to the edge (pgraph->pEdgeBuffer) */
     register dglInt32_t *pEdge; /* pointer to the to-edges in edge  */
     register dglInt32_t *pEdge_prev; /* pointer to the previous edge in path */
     int nRet;

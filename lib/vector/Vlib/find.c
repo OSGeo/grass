@@ -393,8 +393,8 @@ int Vect_find_island(struct Map_info *Map, double x, double y)
         island = List->id[i];
         ret = Vect_point_in_island(x, y, Map, island, &List->box[i]);
 
-        if (ret >= 1) {                   /* inside */
-            if (current > 0) {            /* not first */
+        if (ret >= 1) { /* inside */
+            if (current > 0) { /* not first */
                 if (current_size == -1) { /* second */
                     G_begin_polygon_area_calculations();
                     Vect_get_isle_points(Map, current, Points);

@@ -34,11 +34,11 @@ int globalG3dMapType;
 /*- prototypes --------------------------------------------------------------*/
 void fatal_error(void *map, int *fd, int depths,
                  char *errorMsg); /*Simple Error message */
-void set_params(void);            /*Fill the paramType structure */
+void set_params(void); /*Fill the paramType structure */
 void raster_to_g3d(void *map, RASTER3D_Region region,
-                   int *fd);                 /*Write the raster */
+                   int *fd); /*Write the raster */
 int open_input_raster_map(const char *name); /*opens the outputmap */
-void close_input_raster_map(int fd);         /*close the map */
+void close_input_raster_map(int fd); /*close the map */
 
 /* ************************************************************************* */
 /* Error handling ********************************************************** */

@@ -20,7 +20,7 @@
 int main(int argc, char *argv[])
 {
 
-    float val_f;  /* for misc use */
+    float val_f; /* for misc use */
     double val_d; /* for misc use */
     stat_table *stats = NULL;
     double min, max;

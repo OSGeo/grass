@@ -32,13 +32,13 @@
 struct spidxstack {
     off_t pos[MAXCARD]; /* file position of child node, object ID on level 0 */
     struct RTree_Node sn; /* stack node */
-    int branch_id;        /* branch no to follow down */
+    int branch_id; /* branch no to follow down */
 };
 
 struct spidxpstack {
     off_t pos[MAXCARD]; /* file position of child node, object ID on level 0 */
     struct RTree_Node *sn; /* stack node pointer */
-    int branch_id;         /* branch no to follow down */
+    int branch_id; /* branch no to follow down */
 };
 
 /*!

@@ -44,16 +44,16 @@ void processProfiles(int inputFile, FILE *outputF);
 #define YMAX 65536 /*  max length scan line */
 #define XMAX 65536 /*  max # of scan lines */
 
-#define SW   0
-#define NW   1
-#define NE   2
-#define SE   3
+#define SW 0
+#define NW 1
+#define NE 2
+#define SE 3
 
 int base[XMAX]; /* array of base elevations */
 
 double defaultElev = 0; /* elevation for empty points */
-int width, height;      /* height-field image width and height */
-int hfType = 0;         /* height-field type */
+int width, height; /* height-field image width and height */
+int hfType = 0; /* height-field type */
 double hfBias, hfNorm = 1.0;
 
 double verticalScale = 1.0; /* to stretch or shrink elevations */
@@ -262,7 +262,7 @@ void processProfiles(int inputFile, FILE *outputF)
                 minValue = tempFloat;
 
             /* write pixel */
-            putc((char)0, outputF);                      /* Blue  empty     */
+            putc((char)0, outputF); /* Blue  empty     */
             putc((char)((int)tempFloat % 256), outputF); /* Green low byte  */
             putc((char)((int)tempFloat / 256), outputF); /* Red   high byte */
         }

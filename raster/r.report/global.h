@@ -9,8 +9,8 @@
 #include <grass/gjson.h>
 
 #define SORT_DEFAULT 0
-#define SORT_ASC     1
-#define SORT_DESC    2
+#define SORT_ASC 1
+#define SORT_DESC 2
 
 extern struct Cell_head window;
 
@@ -51,7 +51,7 @@ extern UNITS unit[MAX_UNITS];
 extern int nunits;
 
 #define DEFAULT_PAGE_LENGTH "0"
-#define DEFAULT_PAGE_WIDTH  "79"
+#define DEFAULT_PAGE_WIDTH "79"
 
 enum OutputFormat { PLAIN, JSON };
 
@@ -134,14 +134,14 @@ double area_sum(int *, int);
 long count_sum(int *, int);
 int same_cats(int, int, int);
 
-#define EVERYTHING    0
-#define REPORT_ONLY   1
-#define STATS_ONLY    2
+#define EVERYTHING 0
+#define REPORT_ONLY 1
+#define STATS_ONLY 2
 
-#define ACRES         1
-#define HECTARES      2
-#define SQ_MILES      3
+#define ACRES 1
+#define HECTARES 2
+#define SQ_MILES 3
 #define PERCENT_COVER 4
-#define CELL_COUNTS   5
-#define SQ_METERS     6
+#define CELL_COUNTS 5
+#define SQ_METERS 6
 #define SQ_KILOMETERS 7

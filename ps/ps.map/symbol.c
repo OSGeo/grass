@@ -87,7 +87,7 @@ int symbol_save(SYMBOL *Symb, PSCOLOR *color, PSCOLOR *fcolor, char *name)
             part = Symb->part[i];
             switch (part->type) {
             case S_POLYGON:
-                fprintf(PS.fp, "NP\n");             /* Start ring */
+                fprintf(PS.fp, "NP\n"); /* Start ring */
                 for (j = 0; j < part->count; j++) { /* RINGS */
                     chain = part->chain[j];
                     draw_chain(chain, s);

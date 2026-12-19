@@ -42,10 +42,10 @@ int main(int argc, char *argv[])
     struct line_pnts *Points;
     struct line_cats *Cats;
     int point;
-    int point_cnt;   /* number of points in cache */
+    int point_cnt; /* number of points in cache */
     int outside_cnt; /* points outside region */
-    int nocat_cnt;   /* points inside region but without category */
-    int dupl_cnt;    /* duplicate categories */
+    int nocat_cnt; /* points inside region but without category */
+    int dupl_cnt; /* duplicate categories */
     int typeIntern;
     int is_empty;
     struct bound_box box;

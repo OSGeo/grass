@@ -166,7 +166,7 @@ double dig_find_poly_orientation(struct line_pnts *Points)
         if (y[pnext] < y[pcur])
             continue;
         else if (y[pnext] == y[pcur]) { /* just as high */
-            if (x[pnext] > x[pcur])     /* but to the right */
+            if (x[pnext] > x[pcur]) /* but to the right */
                 continue;
             if (x[pnext] ==
                 x[pcur]) { /* duplicate point, self-intersecting polygon ? */
@@ -213,7 +213,7 @@ double dig_find_poly_orientation(struct line_pnts *Points)
         if (y[pnext] < y[pcur])
             continue;
         else if (y[pnext] == y[pcur]) { /* just as high */
-            if (x[pnext] < x[pcur])     /* but to the left */
+            if (x[pnext] < x[pcur]) /* but to the left */
                 continue;
             if (x[pnext] ==
                 x[pcur]) { /* duplicate point, self-intersecting polygon ? */
@@ -260,7 +260,7 @@ double dig_find_poly_orientation(struct line_pnts *Points)
         if (y[pnext] > y[pcur])
             continue;
         else if (y[pnext] == y[pcur]) { /* just as low */
-            if (x[pnext] > x[pcur])     /* but to the right */
+            if (x[pnext] > x[pcur]) /* but to the right */
                 continue;
             if (x[pnext] ==
                 x[pcur]) { /* duplicate point, self-intersecting polygon ? */
@@ -307,7 +307,7 @@ double dig_find_poly_orientation(struct line_pnts *Points)
         if (y[pnext] > y[pcur])
             continue;
         else if (y[pnext] == y[pcur]) { /* just as low */
-            if (x[pnext] < x[pcur])     /* but to the left */
+            if (x[pnext] < x[pcur]) /* but to the left */
                 continue;
             if (x[pnext] ==
                 x[pcur]) { /* duplicate point, self-intersecting polygon ? */

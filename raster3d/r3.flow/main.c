@@ -156,7 +156,7 @@ int main(int argc, char *argv[])
     struct line_pnts *seed_points;
     struct line_cats *seed_cats;
     struct Map_info fl_map;
-    struct line_cats *fl_cats;   /* for flowlines */
+    struct line_cats *fl_cats; /* for flowlines */
     struct line_pnts *fl_points; /* for flowlines */
     struct field_info *finfo;
     dbDriver *driver;

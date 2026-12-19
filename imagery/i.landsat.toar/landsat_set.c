@@ -171,7 +171,7 @@ void set_MSS2(lsat_data *lsat)
     /* Spectral radiances at detector */
     double Lmax[][4] = {
         {210., 156., 140., 138.}, /* before      July 16, 1975 */
-        {263., 176., 152., 130.}  /* on or after July 16, 1975 */
+        {263., 176., 152., 130.} /* on or after July 16, 1975 */
     };
     double Lmin[][4] = {{10., 7., 7., 5.}, {8., 6., 6., 4.}};
 
@@ -218,7 +218,7 @@ void set_MSS3(lsat_data *lsat)
     /* Spectral radiances at detector */
     double Lmax[][4] = {
         {220., 175., 145., 147.}, /* before      June 1, 1978 */
-        {259., 179., 149., 128.}  /* on or after June 1, 1978 */
+        {259., 179., 149., 128.} /* on or after June 1, 1978 */
     };
     double Lmin[][4] = {{4., 3., 3., 1.}, {4., 3., 3., 1.}};
     /* Solar exoatmospheric spectral irradiances */
@@ -263,7 +263,7 @@ void set_MSS4(lsat_data *lsat)
     double Lmax[][4] = {
         {250., 180., 150., 133.}, /* before      August 26, 1982 */
         {230., 180., 130., 133.}, /* between                     */
-        {238., 164., 142., 116.}  /* on or after April 1, 1983   */
+        {238., 164., 142., 116.} /* on or after April 1, 1983   */
     };
     double Lmin[][4] = {{2., 4., 4., 3.}, {2., 4., 4., 3.}, {4., 4., 5., 4.}};
 
@@ -366,7 +366,7 @@ void set_MSS5(lsat_data *lsat)
     double Lmax[][4] = {
         {240., 170., 150., 127.}, /* before   April 6, 1984    */
         {268., 179., 159., 123.}, /* between                   */
-        {268., 179., 148., 123.}  /* after    November 9, 1984 */
+        {268., 179., 148., 123.} /* after    November 9, 1984 */
     };
     double Lmin[][4] = {{4., 3., 4., 2.}, {3., 3., 4., 3.}, {3., 3., 5., 3.}};
 

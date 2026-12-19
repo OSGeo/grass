@@ -22,10 +22,10 @@
 #include <grass/glocale.h>
 
 #define FROM_KILOMETERS 1000.0
-#define FROM_FEET       0.3048
-#define FROM_SFEET      1200.0 / 3937.0
-#define FROM_MILES      1609.344
-#define FROM_NAUTMILES  1852.0
+#define FROM_FEET 0.3048
+#define FROM_SFEET 1200.0 / 3937.0
+#define FROM_MILES 1609.344
+#define FROM_NAUTMILES 1852.0
 
 int main(int argc, char *argv[])
 {

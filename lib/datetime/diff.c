@@ -254,7 +254,7 @@ static int _datetime_ymd_to_ddays(const DateTime *dtymd, double *days)
     *days = 0.0;
 
     if (dtymd->positive) {
-        *days = dtymd->day - 1;                     /* start w/ days - 1 */
+        *days = dtymd->day - 1; /* start w/ days - 1 */
         for (mo = dtymd->month - 1; mo > 0; mo--) { /* add earlier months */
             *days += datetime_days_in_month(dtymd->year, mo, dtymd->positive);
         }

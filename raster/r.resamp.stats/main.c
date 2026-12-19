@@ -26,10 +26,10 @@
 #include <grass/stats.h>
 
 static const struct menu {
-    stat_func *method;     /* routine to compute new value */
+    stat_func *method; /* routine to compute new value */
     stat_func_w *method_w; /* routine to compute new value (weighted) */
-    char *name;            /* method name */
-    char *text;            /* menu display - full description */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 } menu[] = {{c_ave, w_ave, "average", "average (mean) value"},
             {c_median, w_median, "median", "median value"},
             {c_mode, w_mode, "mode", "most frequently occurring value"},

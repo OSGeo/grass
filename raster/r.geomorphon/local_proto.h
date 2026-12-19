@@ -27,7 +27,7 @@
 #define RAD2DEGREE(a) ((a) * (180 / PI))
 
 /* Number of cardinal directions. */
-#define NUM_DIRS      8
+#define NUM_DIRS 8
 
 typedef struct {
     char elevname[150];
@@ -49,18 +49,18 @@ typedef struct {
 
 typedef enum {
     ZERO, /* zero cats do not accept zero category */
-    FL,   /* flat */
-    PK,   /* peak (summit) */
-    RI,   /* ridge */
-    SH,   /* shoulder */
-    SP,   /* spur (convex slope) */
-    SL,   /* slope */
-    HL,   /* hollow (concave slope) */
-    FS,   /* footslope */
-    VL,   /* valley */
-    PT,   /* pit (depression) */
-    __,   /* error (impossible) */
-    CNT   /* counter */
+    FL, /* flat */
+    PK, /* peak (summit) */
+    RI, /* ridge */
+    SH, /* shoulder */
+    SP, /* spur (convex slope) */
+    SL, /* slope */
+    HL, /* hollow (concave slope) */
+    FS, /* footslope */
+    VL, /* valley */
+    PT, /* pit (depression) */
+    __, /* error (impossible) */
+    CNT /* counter */
 } FORMS;
 
 /* Invariant compute_forms inputs shared by every cell in a run. */

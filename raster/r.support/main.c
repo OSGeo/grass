@@ -29,9 +29,9 @@
 
 int main(int argc, char *argv[])
 {
-    char rname[GNAME_MAX];     /* Reclassed map name */
+    char rname[GNAME_MAX]; /* Reclassed map name */
     char rmapset[GMAPSET_MAX]; /* Reclassed mapset   */
-    const char *mapset;        /* Raster mapset      */
+    const char *mapset; /* Raster mapset      */
     struct Cell_head cellhd;
     struct GModule *module;
     struct Option *raster, *title_opt, *history_opt;

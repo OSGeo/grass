@@ -16,35 +16,35 @@
 #include "cseg.h"
 #include "flag.h"
 
-#define AR_SIZE              16
-#define AR_INCR              16
-#define NOMASK               1
-#define MIN_SLOPE            .00001
+#define AR_SIZE 16
+#define AR_INCR 16
+#define NOMASK 1
+#define MIN_SLOPE .00001
 #define MIN_GRADIENT_DEGREES 1
-#define DEG_TO_RAD           ((2 * M_PI) / 360.)
-#define METER_TO_FOOT        (1 / 0.3048)
-#define MAX_BYTES            10485760
-#define PAGE_BLOCK           1024
-#define SROW                 64
-#define SCOL                 64
-#define RITE                 1
-#define LEFT                 2
-#define NEITHER              0
-#define ABS(x)               (((x) < 0) ? -(x) : (x))
-#define TSTSTR(a)            (fprintf(stderr, "%s\n", a))
-#define TST(a)               (fprintf(stderr, "%e\n", (double)(a)))
+#define DEG_TO_RAD ((2 * M_PI) / 360.)
+#define METER_TO_FOOT (1 / 0.3048)
+#define MAX_BYTES 10485760
+#define PAGE_BLOCK 1024
+#define SROW 64
+#define SCOL 64
+#define RITE 1
+#define LEFT 2
+#define NEITHER 0
+#define ABS(x) (((x) < 0) ? -(x) : (x))
+#define TSTSTR(a) (fprintf(stderr, "%s\n", a))
+#define TST(a) (fprintf(stderr, "%e\n", (double)(a)))
 
 /* flag positions */
-#define NULLFLAG             0 /* elevation is NULL */
-#define EDGEFLAG             1 /* edge cell */
-#define INLISTFLAG           2 /* in open A* list */
-#define WORKEDFLAG           3 /* in closed A* list/ accumulation done */
-#define SWALEFLAG            4 /* swale */
-#define PITFLAG              5 /* user-defined real depression */
-#define RUSLEBLOCKFLAG       6 /* is RUSLE block */
-/* #define XXXFLAG   7 */      /* last bit unused */
+#define NULLFLAG 0 /* elevation is NULL */
+#define EDGEFLAG 1 /* edge cell */
+#define INLISTFLAG 2 /* in open A* list */
+#define WORKEDFLAG 3 /* in closed A* list/ accumulation done */
+#define SWALEFLAG 4 /* swale */
+#define PITFLAG 5 /* user-defined real depression */
+#define RUSLEBLOCKFLAG 6 /* is RUSLE block */
+/* #define XXXFLAG   7 */ /* last bit unused */
 
-#define POINT                struct points
+#define POINT struct points
 POINT
 {
     int r, c;

@@ -4,27 +4,27 @@
 #include <stdio.h>
 #include <grass/gis.h>
 
-#define RAM_NAME            "ram"
-#define SEG_NAME            "seg"
-#define NON_NAME            "watershed"
-#define ACRE_TO_METERSQ     4047.0
-#define MILESQ_TO_ACRE      640.0
+#define RAM_NAME "ram"
+#define SEG_NAME "seg"
+#define NON_NAME "watershed"
+#define ACRE_TO_METERSQ 4047.0
+#define MILESQ_TO_ACRE 640.0
 #define HECTACRE_TO_METERSQ 10000.0
-#define KILOSQ_TO_ACRE      247.1
-#define KILOSQ_TO_METERSQ   1000000.0
-#define MILESQ_TO_METERSQ   2590080.0
-#define METERSQ_TO_ACRE     0.00024709661
-#define METERSQ_TO_MILESQ   0.00000038608
+#define KILOSQ_TO_ACRE 247.1
+#define KILOSQ_TO_METERSQ 1000000.0
+#define MILESQ_TO_METERSQ 2590080.0
+#define METERSQ_TO_ACRE 0.00024709661
+#define METERSQ_TO_MILESQ 0.00000038608
 #define METERSQ_TO_HECTACRE 0.0001
-#define METERSQ_TO_KILOSQ   0.000001
-#define METER_TO_FOOT       3.281
-#define INCR                32
-#define INPUT               struct inputtttttt
-#define OUTPUT              struct outputttttt
-#define BASIN               struct mapvallllllll
-#define MAP                 struct mapssssss
-#define B_FACTS             struct bfactsssssss
-#define CAT                 struct cattttttttttt
+#define METERSQ_TO_KILOSQ 0.000001
+#define METER_TO_FOOT 3.281
+#define INCR 32
+#define INPUT struct inputtttttt
+#define OUTPUT struct outputttttt
+#define BASIN struct mapvallllllll
+#define MAP struct mapssssss
+#define B_FACTS struct bfactsssssss
+#define CAT struct cattttttttttt
 
 INPUT
 {
@@ -41,7 +41,7 @@ CAT
 
 BASIN
 {
-    CAT first_cat;     /* linked list of cats with num */
+    CAT first_cat; /* linked list of cats with num */
     double sum_values; /* summation */
 };
 
@@ -55,7 +55,7 @@ MAP
 
 OUTPUT
 {
-    MAP *maps;            /* map layers of output stuff */
+    MAP *maps; /* map layers of output stuff */
     B_FACTS *basin_facts; /* basin information array */
     FILE *out_file;
     struct Cell_head window;

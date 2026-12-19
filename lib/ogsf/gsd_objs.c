@@ -61,9 +61,9 @@ float CubeVertices[8][3] = {
 
 float origin[3] = {0.0, 0.0, 0.0};
 
-#define UP_NORM   Octo[2]
+#define UP_NORM Octo[2]
 #define DOWN_NORM Octo[5]
-#define ORIGIN    origin
+#define ORIGIN origin
 
 /**
  * @brief vertices & normals for octagon in xy plane

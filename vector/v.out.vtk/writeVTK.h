@@ -28,13 +28,13 @@ typedef struct {
 
 /* essential vtk file information */
 typedef struct {
-    int maxnumpoints;        /* The max number of points */
-    int maxnumvertices;      /* the max number of vertices */
-    int maxnumlines;         /* The max number of lines */
-    int maxnumlinepoints;    /* The max number of line points */
-    int maxnumpolygons;      /* The max number of polygons */
+    int maxnumpoints; /* The max number of points */
+    int maxnumvertices; /* the max number of vertices */
+    int maxnumlines; /* The max number of lines */
+    int maxnumlinepoints; /* The max number of line points */
+    int maxnumpolygons; /* The max number of polygons */
     int maxnumpolygonpoints; /* The max number of polygon points */
-    VTKTypeInfo **typeinfo;  /* The info struct for every vector type */
+    VTKTypeInfo **typeinfo; /* The info struct for every vector type */
 } VTKInfo;
 
 /* Writes the point cooridanets for every vector type */

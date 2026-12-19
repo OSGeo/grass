@@ -30,9 +30,9 @@
 #define INCR 1024
 
 /* defeats the purpose of padding ... */
-#define CISNULL(r, c)              \
+#define CISNULL(r, c) \
     (((c) == 0 || (c) == ncols + 1 \
-          ? 1                      \
+          ? 1 \
           : (FLAG_GET(globals->null_flag, (r), (c - 1)))))
 
 CELL cluster_bands(struct globals *globals)

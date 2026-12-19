@@ -16,10 +16,10 @@
    header is included. */
 #include <grass/config.h>
 
-#define LAS_ALL   0
+#define LAS_ALL 0
 #define LAS_FIRST 1
-#define LAS_MID   2
-#define LAS_LAST  3
+#define LAS_MID 2
+#define LAS_LAST 3
 
 /* Type and format specifier for count of points */
 #ifdef HAVE_LONG_LONG_INT

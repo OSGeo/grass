@@ -2,15 +2,15 @@
 #include "clr.h"
 
 /* Font sizes */
-#define PS_FONT_MAX_SIZE     50
-#define PS_FONT_MIN_SIZE     1
+#define PS_FONT_MAX_SIZE 50
+#define PS_FONT_MIN_SIZE 1
 #define PS_FONT_DEFAULT_SIZE 8
 
-#define DELTA_Y              0.05
-#define MAX_PSFILES          20
+#define DELTA_Y 0.05
+#define MAX_PSFILES 20
 
-#define PAGE_PORTRAIT        1
-#define PAGE_LANDSCAPE       2
+#define PAGE_PORTRAIT 1
+#define PAGE_LANDSCAPE 2
 
 /* Following XCONV, YCONV were commented because of using G_plot_where_xy()
  * and uncommented again because G_adjust_easting

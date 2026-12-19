@@ -6,10 +6,10 @@
 
 /*--------------------------------------------------------------------------*/
 
-#define XDR_DOUBLE_LENGTH        8
+#define XDR_DOUBLE_LENGTH 8
 #define XDR_DOUBLE_NOF_EXP_BYTES 2
-#define XDR_FLOAT_LENGTH         4
-#define XDR_FLOAT_NOF_EXP_BYTES  1
+#define XDR_FLOAT_LENGTH 4
+#define XDR_FLOAT_NOF_EXP_BYTES 1
 
 /*--------------------------------------------------------------------------*/
 
@@ -53,7 +53,7 @@ static unsigned char clearMask[9] = {255, 128, 192, 224, 240,
 
 /*--------------------------------------------------------------------------*/
 
-#define ALL_NULL_CODE  2
+#define ALL_NULL_CODE 2
 #define ZERO_NULL_CODE 1
 #define SOME_NULL_CODE 0
 

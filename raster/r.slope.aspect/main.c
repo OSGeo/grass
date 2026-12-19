@@ -36,7 +36,7 @@
 /* 10/99 from GMSL, updated to new GRASS 5 code style , changed default "prec"
  * to float */
 
-#define abs(x)       ((x) < 0 ? -(x) : (x))
+#define abs(x) ((x) < 0 ? -(x) : (x))
 #define FIRST_THREAD 0
 
 /**************************************************************************
@@ -569,8 +569,8 @@ int main(int argc, char *argv[])
         int start = written;
         int end = written + range;
 
-#pragma omp parallel if (nprocs > 1)                                        \
-    firstprivate(north, east, south, west, ns_med, H, V)                    \
+#pragma omp parallel if (nprocs > 1) \
+    firstprivate(north, east, south, west, ns_med, H, V) \
     private(row, col, size, slp_ptr, asp_ptr, pcurv_ptr, tcurv_ptr, dx_ptr, \
                 dxx_ptr, dxy_ptr, dy_ptr, dyy_ptr)
         {
@@ -597,7 +597,7 @@ int main(int argc, char *argv[])
 
             /* static scheduling is essential for buffer to be initialized
              * properly */
-#pragma omp for schedule(static)                    \
+#pragma omp for schedule(static) \
     reduction(min : c1min, c2min, min_asp, min_slp) \
     reduction(max : c1max, c2max, max_asp, max_slp)
             for (row = start; row < end; row++) {
