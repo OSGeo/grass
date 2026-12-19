@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -881,6 +881,9 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr ""
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1047,6 +1050,10 @@ msgid "Option is NULL."
 msgstr ""
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3111,7 +3118,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 msgid "mapset locking timeout in seconds"
