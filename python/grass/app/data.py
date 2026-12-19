@@ -27,8 +27,11 @@ from grass.grassdb.checks import is_location_valid
 
 
 def get_possible_database_path():
-    """Looks for directory 'grassdata' (case-insensitive) in standard
-    locations to detect existing GRASS Database.
+    """Find an existing GRASS database in the home directory or Documents.
+
+    Within each location, prefer an exact case-insensitive 'grassdata' match,
+    then choose the first partial match in case-insensitive name order.
+    If listing fails partway through, only entries already seen are considered.
 
     Returns the path as a string or None if nothing was found.
     """
@@ -40,14 +43,21 @@ def get_possible_database_path():
     ]
 
     for candidate in candidates:
-        try:
-            with os.scandir(candidate) as entries:
-                for entry in entries:
-                    with suppress(OSError):
-                        if "grassdata" in entry.name.lower() and entry.is_dir():
-                            return entry.path
-        except OSError:
-            continue
+        matches = []
+        with suppress(OSError), os.scandir(candidate) as entries:
+            for entry in entries:
+                with suppress(OSError):
+                    if "grassdata" in entry.name.lower() and entry.is_dir():
+                        matches.append(entry)
+        if matches:
+            return min(
+                matches,
+                key=lambda entry: (
+                    entry.name.lower() != "grassdata",
+                    entry.name.lower(),
+                    entry.name,
+                ),
+            ).path
     return None
 
 
