@@ -21,6 +21,12 @@
 #include <grass/gis.h>
 #include <grass/gmath.h>
 
+/*
+ * The elementwise loops below use combined OpenMP "parallel for simd" or
+ * "for simd" constructs. OpenMP distributes the iterations across threads,
+ * while the simd clause lets the compiler vectorize the work of each thread.
+ */
+
 /* **************************************************************** */
 /* *************** D O U B L E ************************************ */
 /* **************************************************************** */
@@ -47,7 +53,7 @@ void G_math_d_x_dot_y(double *x, double *y, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * y[i];
     }
@@ -79,7 +85,7 @@ void G_math_d_euclid_norm(double *x, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * x[i];
     }
@@ -111,7 +117,7 @@ void G_math_d_asum_norm(double *x, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += fabs(x[i]);
     }
@@ -127,7 +133,9 @@ void G_math_d_asum_norm(double *x, double *value, int rows)
  *
  * \f[ a = ||{\bf x}||_\infty \f]
  *
- * This function is not multi-threaded
+ * The function creates its own parallel OpenMP region and vectorizes the
+ * loop with SIMD. It can be called within a parallel OpenMP region if nested
+ * parallelism is supported by the compiler.
  *
  * \param x       (double *)-- the vector
  * \param value (double *)  -- the return value
@@ -141,10 +149,12 @@ void G_math_d_max_norm(double *x, double *value, int rows)
 
     double max = 0.0;
 
-    max = fabs(x[rows - 1]);
-    for (i = rows - 2; i >= 0; i--) {
-        if (max < fabs(x[i]))
-            max = fabs(x[i]);
+#pragma omp parallel for simd schedule(static) reduction(max : max)
+    for (i = rows - 1; i >= 0; i--) {
+        double abs_value = fabs(x[i]);
+
+        if (max < abs_value)
+            max = abs_value;
     }
 
     *value = max;
@@ -174,43 +184,43 @@ void G_math_d_ax_by(double *x, double *y, double *z, double a, double b,
 
     /*find specific cases */
     if (b == 0.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i];
         }
     }
     else if ((a == 1.0) && (b == 1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] + y[i];
         }
     }
     else if ((a == 1.0) && (b == -1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] - y[i];
         }
     }
     else if (a == b) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * (x[i] + y[i]);
         }
     }
     else if (b == -1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] - y[i];
         }
     }
     else if (b == 1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + y[i];
         }
     }
     else {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + b * y[i];
         }
@@ -264,7 +274,7 @@ void G_math_f_x_dot_y(float *x, float *y, float *value, int rows)
 
     float s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * y[i];
     }
@@ -296,7 +306,7 @@ void G_math_f_euclid_norm(float *x, float *value, int rows)
 
     float s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * x[i];
     }
@@ -328,7 +338,7 @@ void G_math_f_asum_norm(float *x, float *value, int rows)
 
     float s = 0.0;
 
-#pragma omp parallel for schedule(static) private(i) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) private(i) reduction(+ : s)
     for (i = 0; i < rows; i++) {
         s += fabs(x[i]);
     }
@@ -344,7 +354,9 @@ void G_math_f_asum_norm(float *x, float *value, int rows)
  *
  * \f[ a = ||{\bf x}||_\infty \f]
  *
- * This function is not multi-threaded
+ * The function creates its own parallel OpenMP region and vectorizes the
+ * loop with SIMD. It can be called within a parallel OpenMP region if nested
+ * parallelism is supported by the compiler.
  *
  * \param x       (float *)-- the vector
  * \param value (float *)  -- the return value
@@ -358,11 +370,14 @@ void G_math_f_max_norm(float *x, float *value, int rows)
 
     float max = 0.0;
 
-    max = fabs(x[rows - 1]);
-    for (i = rows - 2; i >= 0; i--) {
-        if (max < fabs(x[i]))
-            max = fabs(x[i]);
+#pragma omp parallel for simd schedule(static) reduction(max : max)
+    for (i = rows - 1; i >= 0; i--) {
+        float abs_value = fabs(x[i]);
+
+        if (max < abs_value)
+            max = abs_value;
     }
+
     *value = max;
     return;
 }
@@ -390,43 +405,43 @@ void G_math_f_ax_by(float *x, float *y, float *z, float a, float b, int rows)
 
     /*find specific cases */
     if (b == 0.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i];
         }
     }
     else if ((a == 1.0) && (b == 1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] + y[i];
         }
     }
     else if ((a == 1.0) && (b == -1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] - y[i];
         }
     }
     else if (a == b) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * (x[i] + y[i]);
         }
     }
     else if (b == -1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] - y[i];
         }
     }
     else if (b == 1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + y[i];
         }
     }
     else {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + b * y[i];
         }
@@ -480,7 +495,7 @@ void G_math_i_x_dot_y(int *x, int *y, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * y[i];
     }
@@ -512,7 +527,7 @@ void G_math_i_euclid_norm(int *x, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += x[i] * x[i];
     }
@@ -544,7 +559,7 @@ void G_math_i_asum_norm(int *x, double *value, int rows)
 
     double s = 0.0;
 
-#pragma omp parallel for schedule(static) reduction(+ : s)
+#pragma omp parallel for simd schedule(static) reduction(+ : s)
     for (i = rows - 1; i >= 0; i--) {
         s += (double)abs(x[i]);
     }
@@ -560,7 +575,9 @@ void G_math_i_asum_norm(int *x, double *value, int rows)
  *
  * \f[ a = ||{\bf x}||_\infty \f]
  *
- * This function is not multi-threaded
+ * The function creates its own parallel OpenMP region and vectorizes the
+ * loop with SIMD. It can be called within a parallel OpenMP region if nested
+ * parallelism is supported by the compiler.
  *
  * \param x       (int *)-- the vector
  * \param value (int *)  -- the return value
@@ -572,12 +589,14 @@ void G_math_i_max_norm(int *x, int *value, int rows)
 {
     int i;
 
-    int max = 0.0;
+    int max = 0;
 
-    max = abs(x[rows - 1]);
-    for (i = rows - 2; i >= 0; i--) {
-        if (max < abs(x[i]))
-            max = abs(x[i]);
+#pragma omp parallel for simd schedule(static) reduction(max : max)
+    for (i = rows - 1; i >= 0; i--) {
+        int abs_value = abs(x[i]);
+
+        if (max < abs_value)
+            max = abs_value;
     }
 
     *value = max;
@@ -606,43 +625,43 @@ void G_math_i_ax_by(int *x, int *y, int *z, int a, int b, int rows)
 
     /*find specific cases */
     if (b == 0.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i];
         }
     }
     else if ((a == 1.0) && (b == 1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] + y[i];
         }
     }
     else if ((a == 1.0) && (b == -1.0)) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = x[i] - y[i];
         }
     }
     else if (a == b) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * (x[i] + y[i]);
         }
     }
     else if (b == -1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] - y[i];
         }
     }
     else if (b == 1.0) {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + y[i];
         }
     }
     else {
-#pragma omp for schedule(static)
+#pragma omp for simd schedule(static)
         for (i = rows - 1; i >= 0; i--) {
             z[i] = a * x[i] + b * y[i];
         }
