@@ -61,7 +61,7 @@ int main(int argc, char *argv[])
 
     /* create tempfile so next run of this program will create a unique name */
     if (!dry_run->answer)
-        close(creat(tempfile, 0666));
+        close(open(tempfile, O_WRONLY | O_CREAT | O_TRUNC, 0666));
     fprintf(stdout, "%s\n", tempfile);
 
     exit(EXIT_SUCCESS);

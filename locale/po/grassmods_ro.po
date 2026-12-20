@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_ro\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 19:23+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2025-07-26 01:37+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Romanian <https://weblate.osgeo.org/projects/grass-gis/grassmods/ro/>\n"
@@ -16872,6 +16872,13 @@ msgstr ""
 msgid "Use instead of the 'coordinates' option. \"-\" reads from stdin."
 msgstr ""
 
+#, fuzzy
+msgid "Name of input vector map with profile lines"
+msgstr "Numele hărții vectoriale"
+
+msgid "Each line is profiled separately. Use instead of the 'coordinates' option."
+msgstr ""
+
 msgid "Resolution along profile (default = current region resolution)"
 msgstr ""
 
@@ -16882,9 +16889,6 @@ msgid "Output color values for each profile point (format controlled by color_fo
 msgstr ""
 
 msgid "If units are not specified, current project units are used. Meters are used by default in geographic (latlon) projects."
-msgstr ""
-
-msgid "Either use profile option or coordinate_file  option, but not both"
 msgstr ""
 
 #, c-format
@@ -16899,11 +16903,15 @@ msgid "Output columns:"
 msgstr ""
 
 #, c-format
-msgid "Easting, Northing, Along track dist. [%s], Elevation"
+msgid "Along track dist. [%s], Elevation"
 msgstr ""
 
-#, c-format
-msgid "Along track dist. [%s], Elevation"
+#, fuzzy
+#| msgid "category"
+msgid "Category, "
+msgstr "categorie"
+
+msgid "Easting, Northing, "
 msgstr ""
 
 msgid " RGB color"
@@ -16922,6 +16930,50 @@ msgid "Approx. transect length: %f [%s]"
 msgstr ""
 
 msgid "Endpoint coordinates are outside of current region settings"
+msgstr ""
+
+#, c-format
+msgid "Options <cats> and <where> require a valid layer, not <%s>"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "Point without category"
+msgid "Line %d (no category)"
+msgstr "Punct fără categorie"
+
+#, fuzzy, c-format
+#| msgid ""
+#| "Layer: %d\n"
+#| "Category: %d\n"
+msgid "Line %d (category %d)"
+msgstr ""
+"Strat: %d\n"
+"Categorie: %d\n"
+
+#, c-format
+msgid "%s: approx. length %f [%s]"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "There are no valid locations in the current region"
+msgid "%s is not fully inside the current region"
+msgstr "Nu sunt locații valide în regiunea curentă"
+
+#, c-format
+msgid "Unable to read vector map <%s>"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "Unable to open vector map <%s>"
+msgid "No lines found in vector map <%s>"
+msgstr "Imposibil de deschis harta vectorială <%s>"
+
+#, fuzzy, c-format
+msgid "No lines selected from vector map <%s>"
+msgstr "Imposibil de copiat elementele din harta vector <%s>"
+
+#, c-format
+msgid "No selected line has a category in layer <%s>"
 msgstr ""
 
 #, c-format
@@ -18538,27 +18590,12 @@ msgstr ""
 msgid "Water diffusion constant"
 msgstr ""
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Număr de rânduri"
-
 msgid "Print run summary to standard output"
 msgstr ""
 
 #, fuzzy, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "proiecția lat/lon nu este acceptată in acest moment."
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, c-format
-msgid "Number of threads: %d"
-msgstr ""
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr ""
@@ -19700,9 +19737,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr ""
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr ""
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -19713,14 +19747,6 @@ msgid "Do not incorporate the shadowing effect of terrain"
 msgstr ""
 
 msgid "Use the low-memory version of the program"
-msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, c-format
-msgid "Number of threads <%d>"
 msgstr ""
 
 msgid "You must give the longitude raster if you use civil time"
@@ -22109,10 +22135,6 @@ msgid "Unable to read category file for <%s>"
 msgstr ""
 
 #, c-format
-msgid "Unable to read vector map <%s>"
-msgstr ""
-
-#, c-format
 msgid "Line %d is not point or centroid, skipped"
 msgstr ""
 
@@ -23329,6 +23351,9 @@ msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
 msgid "Downloading precompiled GRASS Addons <{}>..."
+msgstr ""
+
+msgid "On MS-Windows, the 'url' option must point to a ZIP file (URL ending in '.zip'). To use a different addon server, set the ADDONS_BASE_URL gisenv variable or the GRASS_ADDONS_BASE_URL environment variable instead."
 msgstr ""
 
 msgid "svn not found but needed to fetch AddOns from an SVN repository"
@@ -25533,26 +25558,32 @@ msgstr ""
 msgid "Unable to temporally shift the space time %s dataset <%s>"
 msgstr "Nume de ieșire pentru harta raster pantă "
 
-#, c-format, python-format
-msgid "%s= or %s= must be specified"
-msgstr "%s= or %s= trebuie specificat"
+msgid "Unable to connect to a temporal database in the current mapset. Nothing to unregister"
+msgstr ""
 
-#, fuzzy
-#| msgid "unregister"
-msgid "Unregister maps"
-msgstr "neînregistrat"
+#, python-brace-format
+msgid "Maps can only be unregistered from a space time dataset in the current mapset, but <{mapid}> is in mapset <{mapset}>"
+msgstr ""
 
-#, fuzzy, python-format
+#, fuzzy, python-brace-format
+msgid "Unable to read map list from file <{filename}>: {error}"
+msgstr "Imposibil de creat fișierul <%s>"
+
+msgid "Collecting SQL statements to unregister {} maps"
+msgstr ""
+
+#, fuzzy, python-brace-format
 #| msgid "Unable to create database:"
-msgid "Unable to find %s map <%s> in temporal database"
+msgid "Unable to find {map_type} map <{map_id}> in temporal database"
 msgstr "Imposibil de creat baza de date:"
 
-#, fuzzy, python-format
-msgid "Unregister maps from space time dataset <%s>"
+#, fuzzy
+msgid "Unregistering maps from space time dataset <{}>"
 msgstr "Gestionează valorile nule pentru o hartă raster dată."
 
-msgid "Unregister maps from the temporal database"
-msgstr ""
+#, fuzzy
+msgid "Unregistering maps from the temporal database"
+msgstr "Gestionează valorile nule pentru o hartă raster dată."
 
 #, fuzzy
 msgid "The number of columns must be equal to the number of space time raster datasets"
@@ -27422,6 +27453,10 @@ msgstr ""
 
 msgid "Print current status in shell script style"
 msgstr ""
+
+#, c-format
+msgid "%s= or %s= must be specified"
+msgstr "%s= or %s= trebuie specificat"
 
 #, c-format
 msgid "%s= must be specified"
@@ -33179,9 +33214,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-msgid "Number of threads for parallel computing"
-msgstr ""
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -33204,9 +33236,6 @@ msgid "Maximum distance between points on isoline (to insert additional points)"
 msgstr ""
 
 msgid "Conversion factor for values used for approximation"
-msgstr ""
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
 msgstr ""
 
 #, c-format
@@ -34727,6 +34756,15 @@ msgstr ""
 
 msgid "Image file"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Număr de rânduri"
+
+#, fuzzy
+#~| msgid "unregister"
+#~ msgid "Unregister maps"
+#~ msgstr "neînregistrat"
 
 #, fuzzy, c-format
 #~| msgid "Invalid map <%s>"
@@ -37230,10 +37268,6 @@ msgstr ""
 #, fuzzy
 #~ msgid "Output kappa simulation raster"
 #~ msgstr "Tipul de ieșire"
-
-#, fuzzy
-#~ msgid "Output name of the vector map with power lines"
-#~ msgstr "Numele hărții vectoriale"
 
 #, fuzzy
 #~ msgid "Output probability raster"

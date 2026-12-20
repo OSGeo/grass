@@ -15,4 +15,4 @@ set(sqlp_SRCS
     ${CMAKE_CURRENT_BINARY_DIR}/sqlp.yy.c
 )
 
-build_module(NAME grass_sqlp SOURCES "${sqlp_SRCS}" HTML_FILE_NAME sql)
+build_module(NAME grass_sqlp SOURCES "${sqlp_SRCS}" DOC_FILE_NAME sql)

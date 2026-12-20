@@ -19,6 +19,7 @@ from pathlib import Path
 import pytest
 
 import grass.script as gs
+import grass.temporal as tgis
 from grass.tools import Tools
 
 
@@ -196,3 +197,54 @@ def test_selection_and_expression_simple_name(session):
         assert strds_info[k] == v, (
             f"Expected value for key '{k}' is {v}. Got: {strds_info[k]}"
         )
+
+
+class FakeProcess:
+    """Process which has already finished with the given exit code."""
+
+    def __init__(self, exitcode):
+        self.exitcode = exitcode
+
+    def wait(self):
+        return self.exitcode
+
+
+@pytest.mark.parametrize(
+    "exitcodes",
+    [
+        [1, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 1],
+        # Failures with a different sign must not cancel each other out.
+        [1, -1, 0, 0, 0, 0],
+        [0, 0, 0, 0, 1, -1],
+        [0, 0, 0, 0, 0, -9],
+    ],
+)
+def test_failed_tool_is_reported(session, monkeypatch, capfd, exitcodes):
+    """A nonzero exit code is a failure in a full and in the last, partial batch.
+
+    There are six maps and four processes, so the last batch has two maps.
+    """
+    # tgis reads the session from os.environ.
+    for key, value in session.env.items():
+        if os.environ.get(key) != value:
+            monkeypatch.setenv(key, value)
+    tgis.init()
+    codes = iter(exitcodes)
+    monkeypatch.setattr(
+        gs, "start_command", lambda *args, **kwargs: FakeProcess(next(codes))
+    )
+    # The temporal message interface exits on a fatal error.
+    with pytest.raises(SystemExit):
+        tgis.extract_dataset(
+            input="perc",
+            output="perc_exit_codes",
+            type="raster",
+            where="start_time > '2025-07-01'",
+            expression="perc@perc + 1",
+            base="perc_exit_codes",
+            time_suffix="num",
+            nprocs=4,
+        )
+    # Later steps fail too, because the fake tools create no maps.
+    assert "Error in computation process" in capfd.readouterr().err
