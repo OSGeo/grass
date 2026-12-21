@@ -40,7 +40,9 @@ static int findcrossing(struct cell *, double, struct Cell_head,
 static void getpoint(struct cell *curr, double, struct Cell_head,
                      struct line_pnts *);
 
-void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
+static void clean_level(struct Map_info *, double);
+
+void contour(double levels[], int nlevels, struct Map_info *Map, DCELL **z,
              struct Cell_head Cell, int n_cut)
 {
     int nrow, ncol;         /* number of rows and columns in current region */
@@ -56,7 +58,9 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
     struct cell current;
     int p1, p2; /* indexes to end points of cell edges */
 
-    int ncrossing; /* number of found crossing */
+    int ncrossing;         /* number of found crossing */
+    struct Map_info Level; /* contours of the current level */
+    double snap;
 
     Points = Vect_new_line_struct();
     Cats = Vect_new_cats_struct();
@@ -69,6 +73,7 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
         hit[i] = (char *)G_malloc((ncol - 1) * sizeof(char));
 
     ncrossing = 0;
+    snap = (Cell.ns_res + Cell.ew_res) / 2000.0;
 
     G_message(n_("Writing vector contour (one level)...",
                  "Writing vector contours (total levels %d)...", nlevels),
@@ -77,6 +82,11 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
     for (n = 0; n < nlevels; n++) {
         level = levels[n];
         G_percent(n + 1, nlevels, 2); /* print progress */
+
+        /* Lines of different levels never cross, so each level is
+         * written to a temporary map and cleaned on its own. */
+        if (Vect_open_tmp_new(&Level, NULL, WITH_Z) < 0)
+            G_fatal_error(_("Unable to create temporary vector map"));
 
         /* initialize hit array */
         for (i = 0; i < nrow - 1; i++) {
@@ -117,7 +127,7 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
                         if ((n_cut <= 0) || ((Points->n_points) >= n_cut)) {
                             Vect_reset_cats(Cats);
                             Vect_cat_set(Cats, 1, n + 1);
-                            Vect_write_line(&Map, GV_LINE, Points, Cats);
+                            Vect_write_line(&Level, GV_LINE, Points, Cats);
                         }
                         Vect_reset_line(Points);
                     } /* if checkedge */
@@ -155,7 +165,7 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
                         if ((n_cut <= 0) || ((Points->n_points) >= n_cut)) {
                             Vect_reset_cats(Cats);
                             Vect_cat_set(Cats, 1, n + 1);
-                            Vect_write_line(&Map, GV_LINE, Points, Cats);
+                            Vect_write_line(&Level, GV_LINE, Points, Cats);
                         }
                         Vect_reset_line(Points);
                     } /* if checkedge */
@@ -195,13 +205,18 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
                         if ((n_cut <= 0) || ((Points->n_points) >= n_cut)) {
                             Vect_reset_cats(Cats);
                             Vect_cat_set(Cats, 1, n + 1);
-                            Vect_write_line(&Map, GV_LINE, Points, Cats);
+                            Vect_write_line(&Level, GV_LINE, Points, Cats);
                         }
                         Vect_reset_line(Points);
                     } /* if checkedge */
                 } /* if ! hit */
             } /* for rows */
         } /* for columns */
+
+        clean_level(&Level, snap);
+        Vect_copy_map_lines(&Level, Map);
+        Vect_build_partial(&Level, GV_BUILD_NONE); /* nothing to save */
+        Vect_close(&Level);
     } /* for levels */
 
     if (ncrossing > 0) {
@@ -214,6 +229,19 @@ void contour(double levels[], int nlevels, struct Map_info Map, DCELL **z,
     G_free(hit);
     Vect_destroy_line_struct(Points);
     Vect_destroy_cats_struct(Cats);
+}
+
+/* if a contour line hits a border of NULL cells, it traces
+ * itself back until it hits a border of NULL cells again,
+ * then goes back to the starting point
+ * -> cleaning is needed */
+static void clean_level(struct Map_info *Level, double snap)
+{
+    Vect_build(Level);
+    Vect_snap_lines(Level, GV_LINE, snap, NULL);
+    Vect_break_lines(Level, GV_LINE, NULL);
+    Vect_remove_duplicates(Level, GV_LINE, NULL);
+    Vect_merge_lines(Level, GV_LINE, NULL, NULL);
 }
 
 /***************************************************************************
