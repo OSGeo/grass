@@ -179,10 +179,7 @@ def binder_badge(tag):
 
 
 def print_support(placeholder=True, file=None):
-    """Print the section on financial support
-
-    With *placeholder*, the section starts with a placeholder for sponsors.
-    """
+    """Print the section on financial support"""
     print_section_heading_2("Support GRASS", file=file)
     if placeholder:
         print(

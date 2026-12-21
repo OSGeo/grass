@@ -15,10 +15,8 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # A newer run cancels an older one for the same pull request, or for the
-  # same ref and commit.
-  # The event is part of the group, so that a manually started run does not
-  # cancel a run for a push, e.g., the run which creates the release draft.
+  # One run for each pull request, and for each event, ref, and commit
+  # otherwise. A newer run in the same group replaces an older one.
   group: >-
     ${{ github.workflow }}-${{ github.event_name }}-${{
     github.event_name == 'pull_request' && github.head_ref
