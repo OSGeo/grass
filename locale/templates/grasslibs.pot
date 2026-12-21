@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 06:06+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6040,7 +6040,7 @@ msgstr ""
 #: ../lib/rst/interp_float/segmen2d_parallel.c:79
 #: ../lib/rst/interp_float/segmen2d_parallel.c:86
 #: ../lib/rst/interp_float/segmen2d_parallel.c:94
-#: ../lib/rst/interp_float/segmen2d_parallel.c:257 ../lib/segment/open.c:114
+#: ../lib/rst/interp_float/segmen2d_parallel.c:257 ../lib/segment/open.c:115
 #: ../lib/vector/Vlib/line.c:48 ../lib/vector/Vlib/line.c:151
 #: ../lib/vector/Vlib/map.c:46 ../lib/vector/diglib/struct_alloc.c:489
 #: ../lib/vector/neta/articulation_point.c:59 ../lib/vector/neta/bridge.c:58
@@ -6245,23 +6245,23 @@ msgstr ""
 msgid "Segment file exists already"
 msgstr ""
 
-#: ../lib/segment/open.c:82
+#: ../lib/segment/open.c:83
 msgid "Unable to create segment file"
 msgstr ""
 
-#: ../lib/segment/open.c:90
+#: ../lib/segment/open.c:91
 msgid "Could not write segment file"
 msgstr ""
 
-#: ../lib/segment/open.c:94
+#: ../lib/segment/open.c:95
 msgid "Illegal segment configuration parameter(s)"
 msgstr ""
 
-#: ../lib/segment/open.c:103
+#: ../lib/segment/open.c:104
 msgid "Unable to re-open segment file"
 msgstr ""
 
-#: ../lib/segment/open.c:110
+#: ../lib/segment/open.c:111
 msgid "Could not read segment file"
 msgstr ""
 
