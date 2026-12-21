@@ -11,6 +11,15 @@
 - Your own fork is the remote called "origin" or "fork".
 - You don't have any local un-pushed or un-committed changes.
 - You are using Bash or a similar shell.
+- For a release from main, merges to main are stopped from the version
+  change to the release until the change to the next version (e.g., CI limited
+  to selected developers).
+
+A major or minor release (x.Y.0, e.g., 8.6.0) is tagged on the main branch.
+Immediately after the tag is pushed, the release branch (e.g.,
+`releasebranch_8_6`) is created from the tag and main gets the next version
+(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
+Micro releases (x.y.Z) are tagged on the release branch.
 
 _Note: Some later steps in this text are to be done by the development coordinator
 (currently Markus Neteler and Martin Landa) due to needed logins._
@@ -29,7 +38,8 @@ echo "$BRANCH"
 
 The commands below use the variable, so set it again if you continue
 in a new terminal. To release from an older branch, set it by hand instead
-(e.g., `BRANCH=releasebranch_8_4`).
+(e.g., `BRANCH=releasebranch_8_4`). For a major or minor release, use
+`BRANCH=main`.
 
 Switch to the branch:
 
@@ -136,6 +146,16 @@ Push the commit to the upstream repo:
 git push upstream
 ```
 
+On main, push the commit to your fork and merge it through a PR instead.
+The squash merge creates a new commit, so after the merge, drop your local
+commit and get the merged one:
+
+```bash
+git fetch upstream
+git reset --hard upstream/$BRANCH
+git show
+```
+
 ## Create release tag
 
 The tag is created locally, while the release draft is created automatically by
@@ -147,6 +167,14 @@ see: <https://help.github.com/en/articles/creating-releases>.
 Before creating the tag, it is a good idea to see if the CI jobs are not failing.
 Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
 or [GitHub Branches](https://github.com/OSGeo/grass/branches).
+
+Also check that [Binder](https://mybinder.org) can build and start the branch,
+because its configuration can't be fixed for the release after the tag is created.
+Open the following link in a web browser:
+
+```bash
+echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
+```
 
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
@@ -181,6 +209,13 @@ git push upstream $TAG
 If any of the tag-related jobs fails, open an issue and see what you can do manually
 so that you can continue in the release process.
 
+### Create release branch and update main
+
+For a major or minor release, immediately create the release branch from the
+tag and increase the version on main, as described in
+`doc/development/branching_how-to.md`. The addon and server steps below use
+the branch and the new version on main.
+
 ### Create release notes
 
 Generate a draft of release notes using a script. The script needs to be
@@ -197,16 +232,17 @@ each case, so check it before generating the notes:
 echo "$PREVIOUS"
 ```
 
-#### First RC of a major and minor releases
+#### Major and minor releases or their first RC
 
-For a first RC of a major (X.y.z) and minor (x.Y.z) release, the GitHub API gives
-good results for the first release candidate because it contains contributor handles
+For a major (X.y.z) or minor (x.Y.z) release or its first RC, the GitHub API gives
+good results because it contains contributor handles
 and can identify new contributors, so use the _api_ backend. The notes are
-relative to the first release of the previous series (e.g., 8.3.0 for 8.4.0RC1),
-which is the latest x.y.0 tag at this point:
+relative to the first release of the previous series (e.g., 8.5.0 for 8.6.0),
+which is the latest x.y.0 tag before the new one:
 
 ```bash
-PREVIOUS=$(git tag --list --sort=-v:refname "[0-9]*.[0-9]*.0" | head -n 1)
+PREVIOUS=$(git tag --list --sort=-v:refname "[0-9]*.[0-9]*.0" \
+    | grep -v -x -F "$TAG" | head -n 1)
 python ./utils/generate_release_notes.py api $BRANCH $PREVIOUS $VERSION
 ```
 
@@ -305,6 +341,10 @@ or major (X.y.y) version. E.g., for micro version, use:
 
 Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
+
+After a major or minor release, update the new release branch to the next micro
+version (e.g., 8.6.1dev). Main already has the next minor or major version,
+see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
@@ -479,10 +519,15 @@ distributed):
 
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
-   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`.
+   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
+   also put it in the `grass-version` list, which is for GRASS from conda-forge.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
    two publish the addons, builds for pushes and pull requests do not.
+   Avoid merging other changes of workflow files until the build is finished,
+   because publishing can then fail. If it does, start the workflow again.
+   The addons for the conda package are built by the first nightly or manually
+   started build after the release is on conda-forge.
 3. Check that the addons are on the server. The cronjob there takes a new
    build within a few hours:
 
@@ -516,10 +561,30 @@ if there are any which show well specific features added or updated in the relea
 
 ### Cron jobs
 
-Only in case of major releases:
+For major and minor releases, switch the
+[cronjobs](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd/)
+on grass.osgeo.org: the stable jobs to the new release branch and the preview
+jobs to the next version. Prepare the change as a PR in the addons repo before
+the tag is created, because main gets the next version immediately after the
+tag. Until the change is deployed, the manual of main is published as
+the manual of the release:
 
-- update '[cronjob(s)](https://github.com/OSGeo/grass-addons/tree/grass8/utils/cronjobs_osgeo_lxd/)'
-  on grass.osgeo.org to next but one release tag for the differences
+1. Wait for a successful documentation workflow run for the new release
+   branch and for main with the next version. The manual script takes the
+   latest successful run for a branch name, so check the commit of the run.
+2. On the server, clone the new release branch into `~/src/`.
+3. Merge the PR and copy the scripts to `~/cronjobs/`.
+4. Run `fetch_unpack_manual_GHA.sh` and check the manuals of both versions
+   and the `grass-stable` and `grass-devel` redirects, e.g.:
+
+   ```bash
+   curl -I "https://grass.osgeo.org/grass86/manuals/index.html"
+   ```
+
+5. Load the job list with `crontab cron_job_list_grass`.
+
+Do steps 3 and 4 together. The preview jobs publish into the directory of the
+next version, which is empty until the manual script runs.
 
 ### Update Hugo web site
 

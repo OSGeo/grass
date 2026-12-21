@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-31 18:56+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Hindi <https://weblate.osgeo.org/projects/grass-gis/grasslibs/hi/>\n"
@@ -7287,6 +7287,11 @@ msgstr ""
 
 msgid "Cannot find GRASS module {}"
 msgstr ""
+
+#, fuzzy
+#| msgid "Invalid polygon"
+msgid "Invalid color: {}"
+msgstr "अमान्य बहुभुज"
 
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
