@@ -9,10 +9,6 @@ name: CMake MSVC
 #
 # Tests which fail only in this job are deselected in
 # pytest_args_msvc_deselect.txt, one line each, in this order:
-# - test_gis_lib_getl opens the file with msvcrt.dll, the C runtime of the
-#   MinGW build, while the MSVC build uses the Universal C Runtime.
-# - test_grass_lib_usable_after_init is marked xfail on Windows, but the
-#   reason only applies to the MinGW build, so it passes here.
 # - test_install of g.extension downloads precompiled addons, which the
 #   server has only for the OSGeo4W (MinGW) build.
 
