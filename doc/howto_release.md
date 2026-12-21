@@ -168,14 +168,6 @@ Before creating the tag, it is a good idea to see if the CI jobs are not failing
 Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
 or [GitHub Branches](https://github.com/OSGeo/grass/branches).
 
-Also check that [Binder](https://mybinder.org) can build and start the branch,
-because its configuration can't be fixed for the release after the tag is created.
-Open the following link in a web browser:
-
-```bash
-echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-```
-
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
 
@@ -553,9 +545,10 @@ For final releases only, go to [Zenodo](https://doi.org/10.5281/zenodo.5176030)
 and get a Markdown badge for the release which Zenodo creates with a DOI
 for the published release.
 
-For all releases, click the Binder badge to get Binder to build. Use it to test
-it and to cache the built image. Add more links to (or badges for) more notebooks
-if there are any which show well specific features added or updated in the release.
+For all releases, the _Binder test_ workflow builds and caches the Binder image
+on mybinder.org for each push to the release branch and weekly for main.
+Add more links to (or badges for) more notebooks if there are any which show
+well specific features added or updated in the release.
 
 ## Create various entries for the new release
 
