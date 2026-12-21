@@ -153,9 +153,9 @@ def test_long_command_history_split(session, tmp_path, name_length):
     """A command too long for one history line is split into lines of 68
     characters ending with a backslash and a last line with the rest.
 
-    With the r.neighbors defaults at the time of writing, the map names give
-    two lines with 70 characters on the last one, the longest possible rest,
-    and three and four lines with 3 characters on the last one, the shortest.
+    The lengths of the map name are chosen so that the last line has 70
+    characters (the most possible) or 3 characters (the least possible),
+    given the r.neighbors defaults at the time of writing.
     """
     tools = Tools(session=session)
     name = "b" * name_length
