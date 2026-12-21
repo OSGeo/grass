@@ -281,6 +281,7 @@ def get_raster_for_points(poi_vector, raster, column=None, region=None):
     True
     >>> l[1] == (2, 12.0, 6.0, 1)
     True
+    >>> vect.close()
 
     Add a new column and sample again
 
