@@ -170,20 +170,23 @@ parts of the release are built only on schedule, by hand, or from the tag,
 so the CI of pull requests does not show their problems. Most checks below
 have a command and the expected result.
 
-1. All workflows for the commit finished on the branch, not only the
-   required checks:
+1. The workflows on the branch pass. Not all workflows are required
+   checks of pull requests, so look at all of them:
 
    ```bash
-   gh run list --repo OSGeo/grass --commit "$(git rev-parse HEAD)" \
-       --branch "$BRANCH" --event push --limit 50 \
-       --json name,status,conclusion --jq '.[] | [.name, .status, .conclusion] | @tsv'
+   gh run list --repo OSGeo/grass --branch "$BRANCH" --event push --limit 50 \
+       --json headSha,name,status,conclusion \
+       --jq '.[] | [.headSha[0:10], .name, .status, .conclusion] | @tsv'
    ```
 
-   Expected: `completed` and `success` in every row. Wait for rows which are
-   queued or in progress, and rerun the cancelled ones (`gh run rerun`).
+   Expected: `success` for each workflow on a recent commit. The runs for the
+   commit to be tagged may still be queued; if the last commits are small,
+   such as the version change, the results of the commit before them are
+   enough. Rerun the cancelled runs (`gh run rerun`).
 
 2. The macOS app builds. Its workflow runs only weekly, by hand, and for
-   tags, so start it for the branch and wait for it (about an hour):
+   tags, so start it for the branch and wait for it (about an hour of
+   runtime):
 
    ```bash
    gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
@@ -245,14 +248,6 @@ have a command and the expected result.
    (see _Cron jobs_).
 
 ### Tag release
-
-Also check that [Binder](https://mybinder.org) can build and start the branch,
-because its configuration can't be fixed for the release after the tag is created.
-Open the following link in a web browser:
-
-```bash
-echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-```
 
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
