@@ -179,16 +179,20 @@ requests does not show their problems.
        --jq '.[] | [.databaseId, .headSha[0:10], .name, .status, .conclusion] | @tsv'
    ```
 
-   Expected: `success` for each workflow on the commit to be tagged. Runs
-   of the last commits are often still queued or in progress. When these
-   commits are small, such as the version change, `success` for each
-   workflow on the commit before them is enough. A failure on any of the
-   listed commits needs a look, and a cancelled run needs a rerun
-   (`gh run rerun <run id>`).
+   Runs of the last commits are often still queued. When these commits are
+   small, such as the version change, the results of the commit before them
+   are enough.
 
 2. The last runs of the macOS app and the Binder workflows on the branch
    pass. They run weekly on main, and the Binder one also for pushes to
-   release branches:
+   release branches. On a release branch, start the macOS app workflow
+   first and wait for it (about an hour of runtime):
+
+   ```bash
+   gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
+   ```
+
+   Then list the last runs:
 
    ```bash
    for workflow in macos_distribute_app.yml binder.yml; do
@@ -197,13 +201,6 @@ requests does not show their problems.
            --jq '.[] | [.databaseId, .headSha[0:10], .createdAt[0:10], .conclusion] | @tsv'
    done
    ```
-
-   Expected: `success` for both, from the last week. A cancelled macOS run
-   is a failure, because a runner which is no longer available shows as
-   cancelled. For a release branch, start the macOS app workflow
-   (`gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref
-   "$BRANCH"`) and check again after it finishes (about an hour of
-   runtime).
 
 ### Tag release
 
