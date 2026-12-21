@@ -15,12 +15,14 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # A newer run cancels an older one for the same pull request or commit.
+  # A newer run cancels an older one for the same pull request, or for the
+  # same ref and commit.
   # The event is part of the group, so that a manually started run does not
   # cancel a run for a push, e.g., the run which creates the release draft.
   group: >-
     ${{ github.workflow }}-${{ github.event_name }}-${{
-    github.event_name == 'pull_request' && github.head_ref || github.sha }}
+    github.event_name == 'pull_request' && github.head_ref
+    || format('{0}-{1}', github.ref, github.sha) }}
   cancel-in-progress: true
 
 env:
@@ -76,7 +78,7 @@ jobs:
         # which gh release create lets GitHub generate.
         continue-on-error: true
         run: |
-          python -m pip install PyYAML requests
+          python -m pip install PyYAML
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             tag="${GITHUB_REF_NAME}"
           else

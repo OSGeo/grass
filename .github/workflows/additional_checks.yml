@@ -27,7 +27,7 @@ jobs:
       contents: read
     env:
       # renovate: datasource=pypi depName=prek
-      PREK_VERSION: 0.6.0
+      PREK_VERSION: 0.6.1
 
     steps:
       - name: Checkout repository contents
@@ -59,7 +59,7 @@ jobs:
 
       - name: Test generating release notes and generate them using git log
         run: |
-          python -m pip install PyYAML requests
+          python -m pip install PyYAML
           pytest utils/tests/generate_release_notes_test.py
           # Git works without any special permissions.
           # Using current branch or the branch against the PR is open.
