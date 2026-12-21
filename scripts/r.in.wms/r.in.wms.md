@@ -152,7 +152,8 @@ r.info jrc_copernicus_core003_mosaik2
 
 ## REQUIREMENTS
 
-*r.in.wms* requires the
+*r.in.wms* requires the GDAL Python bindings (Python package `osgeo`).
+To reproject the data, it also needs the
 [gdalwarp](https://gdal.org/en/stable/programs/gdalwarp.html) utility
 from the GDAL/OGR library.
 
