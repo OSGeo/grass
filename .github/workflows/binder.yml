@@ -1,5 +1,5 @@
 ---
-name: Binder
+name: Binder test
 
 # Build the Binder image the way mybinder.org does and run the example
 # notebooks in it. Runs for changes of the Binder configuration and on
