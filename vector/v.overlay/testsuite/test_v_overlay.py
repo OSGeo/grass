@@ -47,6 +47,11 @@ class TestVOverlay(TestCase):
     def test_voverlay_nocleaning(self):
         """
         Overlay two input vectors and compare the output to the expected output.
+        The two input area sets are nearly coincident along shared boundary
+        stretches, differing only by a few units in the last place of the
+        coordinates. Without snapping, these stretches are broken at their
+        ends and the small sliver areas between the nearly coincident
+        boundary chains become separate areas with their own centroids.
         The output will have many very small areas.
         This test would fail in GRASS84 with a too small number of centroids.
         Since GRASS84, calculation for centroids has been improved for
@@ -70,13 +75,13 @@ class TestVOverlay(TestCase):
             sep="=",
             precision=0.1,
             reference={
-                "nodes": 1050,
-                "primitives": 1802,
+                "nodes": 1194,
+                "primitives": 2087,
                 "points": 0,
                 "lines": 0,
-                "boundaries": 1572,
-                "centroids": 230,
-                "areas": 529,
+                "boundaries": 1788,
+                "centroids": 299,
+                "areas": 601,
                 "islands": 7,
             },
         )
