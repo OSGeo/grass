@@ -165,10 +165,9 @@ see: <https://help.github.com/en/articles/creating-releases>.
 ### Check before the tag
 
 A pushed tag is never moved, so check the commit which will be tagged (the
-version change at the head of `$BRANCH`) before creating the tag. Several
-parts of the release are built only on schedule, by hand, or from the tag,
-so the CI of pull requests does not show their problems. Most checks below
-have a command and the expected result.
+version change at the head of `$BRANCH`) before creating the tag. Some
+workflows run only for pushes, on schedule, or by hand, so the CI of pull
+requests does not show their problems.
 
 1. The workflows on the branch pass. Not all workflows are required
    checks of pull requests, so look at all which run for pushes to the
@@ -187,70 +186,24 @@ have a command and the expected result.
    listed commits needs a look, and a cancelled run needs a rerun
    (`gh run rerun <run id>`).
 
-2. The macOS app builds. Its workflow runs only weekly, by hand, and for
-   tags, so start it for the branch and wait for it (about an hour of
-   runtime):
+2. The last runs of the macOS app and the Binder workflows on the branch
+   pass. They run weekly on main, and the Binder one also for pushes to
+   release branches:
 
    ```bash
-   gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
-   sleep 15
-   RUN=$(gh run list --repo OSGeo/grass --workflow macos_distribute_app.yml \
-       --branch "$BRANCH" --event workflow_dispatch --limit 1 \
-       --json databaseId --jq '.[0].databaseId')
-   gh run watch "$RUN" --repo OSGeo/grass
-   gh run view "$RUN" --repo OSGeo/grass --json jobs \
-       --jq '.jobs[] | [.name, .conclusion] | @tsv'
+   for workflow in macos_distribute_app.yml binder.yml; do
+       gh run list --repo OSGeo/grass --workflow "$workflow" --branch "$BRANCH" \
+           --limit 1 --json databaseId,headSha,createdAt,conclusion \
+           --jq '.[] | [.databaseId, .headSha[0:10], .createdAt[0:10], .conclusion] | @tsv'
+   done
    ```
 
-   Expected: `success` for both the x86_64 and the arm64 job. A cancelled
-   job is a failure here, because a runner which is no longer available
-   shows as cancelled.
-
-3. [Binder](https://mybinder.org) can build and start the branch. Its
-   configuration can't be fixed for the release after the tag is created.
-   This check needs a person with a web browser. Open the following link:
-
-   ```bash
-   echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-   ```
-
-   Expected: JupyterLab opens.
-
-4. The addons for Windows are published. The ones for the new version are
-   built only after the tag (see _Addons for Windows_), so check that the
-   nightly build works:
-
-   ```bash
-   gh release list --repo OSGeo/grass-addons --limit 1
-   ```
-
-   Expected: a `windows-addons-...` pre-release from the last few days.
-
-5. The packages can be built. Tell the packagers which commit will be
-   tagged. Build the conda-forge recipe from the commit in a PR on your fork
-   of [the feedstock](https://github.com/conda-forge/grass-feedstock) and
-   wait for its CI. For a release from main, check that the nightly OSGeo4W
-   package, which is built from main, is recent:
-
-   ```bash
-   COMMIT=$(curl -s https://download.osgeo.org/osgeo4w/v2/x86_64/setup.ini \
-       | awk '/^@ grass-dev$/ {p = 1} p && /^version:/ {print $2; exit}' \
-       | cut -d- -f3)
-   git log -1 --format=%cs "$COMMIT"
-   ```
-
-   Expected: the CI of the feedstock passes, and the commit of the nightly
-   package is at most a few days old.
-
-6. For a major or minor release, the change of the cron jobs on the server
-   is ready:
-
-   ```bash
-   gh pr list --repo OSGeo/grass-addons --search "cronjobs in:title"
-   ```
-
-   Expected: an open PR which switches the stable and the preview jobs
-   (see _Cron jobs_).
+   Expected: `success` for both, from the last week. A cancelled macOS run
+   is a failure, because a runner which is no longer available shows as
+   cancelled. For a release branch, start the macOS app workflow
+   (`gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref
+   "$BRANCH"`) and check again after it finishes (about an hour of
+   runtime).
 
 ### Tag release
 
