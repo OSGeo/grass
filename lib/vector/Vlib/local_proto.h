@@ -31,6 +31,9 @@ void Vect__free_offset(struct Format_info_offset *);
 /* copy.c */
 int Vect__copy_areas(struct Map_info *, int, struct Map_info *);
 
+/* intersect2.c */
+double V__d_ulp(double a, double b);
+
 /* map.c */
 int Vect__delete(const char *, int);
 
@@ -57,4 +60,4 @@ off_t V2__write_area_sfa(struct Map_info *, const struct line_pnts **, int,
 off_t V2__write_area_ogr(struct Map_info *, const struct line_pnts **, int,
                          const struct line_cats *);
 
-#endif /* PG_LOCAL_PROTO_H__ */
+#endif /* __LOCAL_PROTO_H__ */

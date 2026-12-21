@@ -69,6 +69,7 @@
 #include <math.h>
 #include <grass/vector.h>
 #include <grass/glocale.h>
+#include "local_proto.h"
 
 /* function prototypes */
 static int cmp_cross(const void *pa, const void *pb);
@@ -85,10 +86,6 @@ static int cross_seg(int id, const struct RTree_Rect *rect, void *arg);
 static int find_cross(int id, const struct RTree_Rect *rect, void *arg);
 int line_check_intersection(struct line_pnts *APoints,
                             struct line_pnts *BPoints, int with_z);
-
-#define D  ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
-#define D1 ((bx1 - ax1) * (by1 - by2) - (by1 - ay1) * (bx1 - bx2))
-#define D2 ((ax2 - ax1) * (by1 - ay1) - (ay2 - ay1) * (bx1 - ax1))
 
 /*!
  * \brief Check for intersect of 2 line segments.
@@ -114,6 +111,8 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
 {
     static int first_3d = 1;
     double d, d1, d2, r1, dtol, t;
+    double t1, t2, t3, t4, t5, t6;
+    double la, cscale;
     int switched;
     int end_points;
 
@@ -137,7 +136,7 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
     *z2 = 0;
 
     /*  'Sort' each segment by x, y
-     *   MUST happen before D, D1, D2 are calculated */
+     *   MUST happen before the product terms are calculated */
     switched = 0;
     if (bx2 < bx1)
         switched = 1;
@@ -191,7 +190,7 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
     }
 
     /*  'Sort' segments by x, y: make sure a <= b
-     *   MUST happen before D, D1, D2 are calculated */
+     *   MUST happen before the product terms are calculated */
     switched = 0;
     if (bx1 < ax1)
         switched = 1;
@@ -231,9 +230,21 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
         bz2 = t;
     }
 
-    d = D;
-    d1 = D1;
-    d2 = D2;
+    /* product terms of coordinate differences */
+    t1 = (ax2 - ax1) * (by1 - by2);
+    t2 = (ay2 - ay1) * (bx1 - bx2);
+    t3 = (bx1 - ax1) * (by1 - by2);
+    t4 = (by1 - ay1) * (bx1 - bx2);
+    t5 = (ax2 - ax1) * (by1 - ay1);
+    t6 = (ay2 - ay1) * (bx1 - ax1);
+
+    /* d, d1, d2 are deterministically the rounded differences
+     * of the rounded products.
+     * The products must stay separately rounded; FMA contraction
+     * of the difference would break the dtol bound */
+    d = t1 - t2;
+    d1 = t3 - t4;
+    d2 = t5 - t6;
 
     G_debug(2, "Vect_segment_intersection(): d = %f, d1 = %f, d2 = %f", d, d1,
             d2);
@@ -260,9 +271,11 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
         *y1 = ay2;
     }
 
-    /* TODO: dtol was originally set to 1.0e-10, which was usually working but
-     * not always. Can it be a problem to set the tolerance to 0.0 ? */
-    dtol = 0.0;
+    /* rounding noise of d is bounded by the relaxed ULP of its product terms;
+     * below this, the segments must be treated as parallel or collinear.
+     * The tolerance is derived from the coordinate differences because the
+     * meaningful noise of d is the rounding of their products. */
+    dtol = V__d_ulp(t1, t2);
     if (fabs(d) > dtol) {
 
         G_debug(2, " -> not parallel/collinear: d1 = %f, d2 = %f", d1, d2);
@@ -314,7 +327,19 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
     /* segments are parallel or collinear */
     G_debug(3, " -> parallel/collinear");
 
-    if (d1 || d2) { /* lines are parallel */
+    /* Collinearity test: for exactly collinear segments, d2 and d2 - d are
+     * zero. For segments collinear within the representation error of the
+     * coordinates, d2 and d2 - d are the perpendicular deviations of b's
+     * endpoints from a's line multiplied by the length of a. Larger
+     * deviations mean the lines are parallel but distinct.
+     * The meaningful noise here is the representation error of the
+     * coordinates: use absolute coordinate magnitudes for the tolerance. */
+    la = hypot(ax2 - ax1, ay2 - ay1);
+    cscale =
+        V__d_ulp(fmax(fmax(fabs(ax1), fabs(ax2)), fmax(fabs(bx1), fabs(bx2))),
+                 fmax(fmax(fabs(ay1), fabs(ay2)), fmax(fabs(by1), fabs(by2))));
+    if (fabs(d2) > cscale * la || fabs(d2 - d) > cscale * la) {
+        /* lines are parallel but not collinear */
         G_debug(2, "  -> parallel");
         if (end_points)
             G_debug(2, "Segments are apparently parallel, but connected at end "
