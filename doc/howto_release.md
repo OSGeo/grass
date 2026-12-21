@@ -558,9 +558,10 @@ the manual of the release:
    branch, and install its dependencies:
 
    ```bash
+   RELEASE_BRANCH=releasebranch_X_Y
    cd ~/src/
-   git clone -b releasebranch_X_Y https://github.com/OSGeo/grass.git releasebranch_X_Y
-   cd releasebranch_X_Y
+   git clone -b "$RELEASE_BRANCH" https://github.com/OSGeo/grass.git "$RELEASE_BRANCH"
+   cd "$RELEASE_BRANCH"
    sudo apt install $(cat .github/workflows/apt.txt)
    ```
 
