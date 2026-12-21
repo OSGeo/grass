@@ -15,10 +15,10 @@
   change to the release until the change to the next version (e.g., CI limited
   to selected developers).
 
-A major or minor release (x.Y.0, e.g., 8.6.0) is tagged on the main branch.
+A major or minor release (x.Y.0, e.g., 8.4.0) is tagged on the main branch.
 Immediately after the tag is pushed, the release branch (e.g.,
-`releasebranch_8_6`) is created from the tag and main gets the next version
-(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
+`releasebranch_8_4`) is created from the tag and main gets the next version
+(e.g., 8.5.0dev), see `doc/development/branching_how-to.md`.
 Micro releases (x.y.Z) are tagged on the release branch.
 
 _Note: Some later steps in this text are to be done by the development coordinator
@@ -237,7 +237,7 @@ echo "$PREVIOUS"
 For a major (X.y.z) or minor (x.Y.z) release or its first RC, the GitHub API gives
 good results because it contains contributor handles
 and can identify new contributors, so use the _api_ backend. The notes are
-relative to the first release of the previous series (e.g., 8.5.0 for 8.6.0),
+relative to the first release of the previous series (e.g., 8.3.0 for 8.4.0),
 which is the latest x.y.0 tag before the new one:
 
 ```bash
@@ -343,7 +343,7 @@ Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
 After a major or minor release, switch to the new release branch and update it
-to the next micro version (e.g., 8.6.1dev). Main already has the next minor or
+to the next micro version (e.g., 8.4.1dev). Main already has the next minor or
 major version, see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
@@ -499,7 +499,7 @@ distributed):
 
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
-   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
+   in the addons repo, e.g., `"8.4.1"` next to `"8.4.0"`. For a final release,
    also put it in the `grass-version` list, which is for GRASS from conda-forge.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
@@ -517,13 +517,13 @@ distributed):
 
 Keep the latest final release and its predecessor in the list, plus the current
 release candidate if there is one. Remove everything else, e.g., when adding
-8.5.2, remove 8.5.0, and when adding 8.6.0, remove 8.6.0RC2 and keep 8.5.2.
+8.4.2, remove 8.4.0, and when adding 8.5.0, remove 8.5.0RC2 and keep 8.4.2.
 Each version in the list adds a Windows build to every pull request in the
 addons repo. Addons of a removed version stay on the server, but are no longer
 updated.
 
 Nothing needs to be done for a new release branch: `main` is always built and
-its addons are published under the new development version (e.g., 8.7.0dev).
+its addons are published under the new development version (e.g., 8.5.0dev).
 On a major version change, review the workflow, which publishes only from the
 `grass8` branch.
 
@@ -559,8 +559,8 @@ the manual of the release:
 
    ```bash
    cd ~/src/
-   git clone -b releasebranch_8_6 https://github.com/OSGeo/grass.git releasebranch_8_6
-   cd releasebranch_8_6
+   git clone -b releasebranch_X_Y https://github.com/OSGeo/grass.git releasebranch_X_Y
+   cd releasebranch_X_Y
    sudo apt install $(cat .github/workflows/apt.txt)
    ```
 
@@ -591,8 +591,7 @@ in a single PR:
   [releases.md](https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md).
 
 Check the PRs with the last two release articles for examples and for other files
-to update (e.g., [8.6.0](https://github.com/OSGeo/grass-website/pull/782) and
-[8.5.0](https://github.com/OSGeo/grass-website/pull/627)).
+to update.
 
 ### GRASS Wiki
 
