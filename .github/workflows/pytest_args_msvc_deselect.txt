@@ -1,3 +1,1 @@
---deselect=lib/gis/testsuite/test_gis_lib_getl.py
---deselect=python/grass/script/tests/grass_script_setup_lib_loading_test.py::test_grass_lib_usable_after_init
 --deselect=scripts/g.extension/tests/g_extension_test.py::test_install
