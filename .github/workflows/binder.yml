@@ -7,9 +7,11 @@ name: Binder test
 #
 # Weekly on main and for pushes to release branches, it also builds the
 # image on mybinder.org, which is the only way to see problems specific to
-# mybinder.org, and which caches the image there for the users. Releases are
-# tagged on these branches. A build on mybinder.org also starts a session
-# there, so it does not run more often (see the guidelines of mybinder.org).
+# mybinder.org, and which also caches the image there. Major and minor
+# releases are tagged on main, micro releases on release branches. A build on
+# mybinder.org also starts a session there, so it does not run more often
+# (see the guidelines of mybinder.org), and the session is stopped when the
+# build is done.
 
 on:
   push:
@@ -38,7 +40,8 @@ on:
 concurrency:
   group: >-
     ${{ github.workflow }}-${{ github.event_name == 'pull_request'
-    && github.head_ref || inputs.pull_request || github.sha }}
+    && github.event.pull_request.number || inputs.pull_request
+    || github.ref }}
   cancel-in-progress: true
 
 permissions: {}
@@ -70,10 +73,10 @@ jobs:
               echo "::error::Not a pull request number: ${PR_INPUT}"
               exit 1
             fi
-            repo="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
-              --jq .head.repo.full_name)"
-            sha="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
-              --jq .head.sha)"
+            read -r repo sha < <(
+              gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
+                --jq '"\(.head.repo.full_name) \(.head.sha)"'
+            )
           else
             repo="${GITHUB_REPOSITORY}"
             sha="${GITHUB_SHA}"
@@ -89,6 +92,8 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: read
+    outputs:
+      built: ${{ steps.image.outputs.built }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -103,9 +108,11 @@ jobs:
       - name: Install repo2docker
         run: pip install jupyter-repo2docker==2026.4.0
       - name: Build the image
+        id: image
         run: |
           repo2docker --no-run --user-id 1000 --user-name jovyan \
             --image-name grass-binder .
+          echo "built=true" >> "${GITHUB_OUTPUT}"
       - name: Run the example notebooks
         run: |
           mkdir executed
@@ -125,7 +132,7 @@ jobs:
           exit "${failed}"
       - name: Upload the executed notebooks
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binder-notebooks
           path: executed
@@ -134,11 +141,14 @@ jobs:
   mybinder:
     name: Build on mybinder.org
     needs: [source, build]
-    # Only the main repository builds on mybinder.org on its own, not forks.
+    # It needs only the image, not the notebooks, which may fail for reasons
+    # outside of Binder, such as a download. Only the main repository builds
+    # on mybinder.org on its own, not forks.
     if: >-
-      ${{ (github.event_name == 'workflow_dispatch' && inputs.mybinder)
+      ${{ !cancelled() && needs.build.outputs.built == 'true'
+      && ((github.event_name == 'workflow_dispatch' && inputs.mybinder)
       || (contains(fromJSON('["push", "schedule"]'), github.event_name)
-      && github.repository == 'OSGeo/grass') }}
+      && github.repository == 'OSGeo/grass')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions: {}
@@ -148,12 +158,24 @@ jobs:
           REPO: ${{ needs.source.outputs.repo }}
           SHA: ${{ needs.source.outputs.sha }}
         # The build API sends the progress as server-sent events and ends
-        # with the phase "ready" or "failed".
+        # with the phase "ready" or "failed". When ready, it has started a
+        # session, which is stopped right away.
         run: |
           curl --silent --show-error --location --no-buffer --max-time 5000 \
             "https://mybinder.org/build/gh/${REPO}/${SHA}" \
             | python3 -u -c '
-          import json, sys
+          import json, sys, urllib.request
+          def stop_session(event):
+              request = urllib.request.Request(
+                  event["url"].rstrip("/") + "/api/shutdown",
+                  method="POST",
+                  headers={"Authorization": "token " + event["token"]},
+              )
+              try:
+                  urllib.request.urlopen(request, timeout=60)
+                  print("Stopped the session")
+              except Exception as error:
+                  print(f"Could not stop the session: {type(error).__name__}")
           for line in sys.stdin:
               if not line.startswith("data:"):
                   continue
@@ -163,6 +185,7 @@ jobs:
                   print(message)
               phase = event.get("phase")
               if phase == "ready":
+                  stop_session(event)
                   sys.exit(0)
               if phase == "failed":
                   sys.exit(1)
