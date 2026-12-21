@@ -171,18 +171,21 @@ so the CI of pull requests does not show their problems. Most checks below
 have a command and the expected result.
 
 1. The workflows on the branch pass. Not all workflows are required
-   checks of pull requests, so look at all of them:
+   checks of pull requests, so look at all which run for pushes to the
+   branch:
 
    ```bash
    gh run list --repo OSGeo/grass --branch "$BRANCH" --event push --limit 50 \
-       --json headSha,name,status,conclusion \
-       --jq '.[] | [.headSha[0:10], .name, .status, .conclusion] | @tsv'
+       --json databaseId,headSha,name,status,conclusion \
+       --jq '.[] | [.databaseId, .headSha[0:10], .name, .status, .conclusion] | @tsv'
    ```
 
-   Expected: `success` for each workflow on a recent commit. The runs for the
-   commit to be tagged may still be queued; if the last commits are small,
-   such as the version change, the results of the commit before them are
-   enough. Rerun the cancelled runs (`gh run rerun`).
+   Expected: `success` for each workflow on the commit to be tagged. Runs
+   of the last commits are often still queued or in progress. When these
+   commits are small, such as the version change, `success` for each
+   workflow on the commit before them is enough. A failure on any of the
+   listed commits needs a look, and a cancelled run needs a rerun
+   (`gh run rerun <run id>`).
 
 2. The macOS app builds. Its workflow runs only weekly, by hand, and for
    tags, so start it for the branch and wait for it (about an hour of
@@ -192,7 +195,8 @@ have a command and the expected result.
    gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
    sleep 15
    RUN=$(gh run list --repo OSGeo/grass --workflow macos_distribute_app.yml \
-       --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')
+       --branch "$BRANCH" --event workflow_dispatch --limit 1 \
+       --json databaseId --jq '.[0].databaseId')
    gh run watch "$RUN" --repo OSGeo/grass
    gh run view "$RUN" --repo OSGeo/grass --json jobs \
        --jq '.jobs[] | [.name, .conclusion] | @tsv'
@@ -229,9 +233,10 @@ have a command and the expected result.
    package, which is built from main, is recent:
 
    ```bash
-   curl -s https://download.osgeo.org/osgeo4w/v2/x86_64/setup.ini \
-       | awk '/^@ grass-dev$/ {p = 1} p && /^version:/ {print; exit}'
-   git log -1 --format=%cs <commit from the version>
+   COMMIT=$(curl -s https://download.osgeo.org/osgeo4w/v2/x86_64/setup.ini \
+       | awk '/^@ grass-dev$/ {p = 1} p && /^version:/ {print $2; exit}' \
+       | cut -d- -f3)
+   git log -1 --format=%cs "$COMMIT"
    ```
 
    Expected: the CI of the feedstock passes, and the commit of the nightly
