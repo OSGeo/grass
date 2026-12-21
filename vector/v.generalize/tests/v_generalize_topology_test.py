@@ -94,8 +94,8 @@ def boundaries(session, name):
         "v.out.ascii", input=name, format="standard", type="boundary", layer=-1,
         env=session.env,
     )  # fmt: skip
-    # splitlines() also handles the CRLF line endings on Windows
-    lines = text.splitlines()
+    # skip blank lines, which Windows output may contain
+    lines = [line for line in text.splitlines() if line.strip()]
     lines = lines[lines.index("VERTI:") + 1 :]
     result = []
     i = 0
