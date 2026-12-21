@@ -184,9 +184,10 @@ requests does not show their problems.
    are enough.
 
 2. The last runs of the macOS app and the Binder workflows on the branch
-   pass. They run weekly on main, and the Binder one also for pushes to
-   release branches. On a release branch, start the macOS app workflow
-   first and wait for it (about an hour of runtime):
+   pass. They run weekly on main, and for main, the last weekly runs are
+   enough. The Binder one also runs for pushes to release branches. On a
+   release branch, start the macOS app workflow first and wait for it
+   (about an hour of runtime):
 
    ```bash
    gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
