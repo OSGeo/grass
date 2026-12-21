@@ -74,10 +74,10 @@
  * return  1 if rb_a > rb_b
  */
 struct reg_stats {
-    int id;      /* region ID */
-    int count;   /* number of cells of this region */
+    int id; /* region ID */
+    int count; /* number of cells of this region */
     double *sum, /* sum for each band */
-        *mean;   /* mean for each band = sum[b] / count */
+        *mean; /* mean for each band = sum[b] / count */
 
     /* unused; stddev and thus sumsq may be needed for
      * eCognition-like multi-scale segmentation */
@@ -100,18 +100,18 @@ struct RG_NODE {
 
 struct RG_TREE {
     struct RG_NODE *root; /* root node */
-    size_t datasize;      /* item size */
-    size_t count;         /* number of items in tree. */
-    int nbands;           /* number of bands */
-    rg_compare_fn *cmp;   /* function to compare data */
+    size_t datasize; /* item size */
+    size_t count; /* number of items in tree. */
+    int nbands; /* number of bands */
+    rg_compare_fn *cmp; /* function to compare data */
 };
 
 struct RG_TRAV {
-    struct RG_TREE *tree;                   /* tree being traversed */
-    struct RG_NODE *curr_node;              /* current node */
+    struct RG_TREE *tree; /* tree being traversed */
+    struct RG_NODE *curr_node; /* current node */
     struct RG_NODE *up[REGTREE_MAX_HEIGHT]; /* stack of parent nodes */
-    int top;                                /* index for stack */
-    int first;                              /* little helper flag */
+    int top; /* index for stack */
+    int first; /* little helper flag */
 };
 
 /* tree functions */

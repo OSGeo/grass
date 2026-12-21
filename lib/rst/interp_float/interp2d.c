@@ -55,15 +55,15 @@
  */
 int IL_grid_calc_2d(
     struct interp_params *params, struct quaddata *data, /*!< given segment */
-    struct BM *bitmask,                                  /*!< bitmask */
-    double zmin, double zmax,       /*!< min and max input z-values */
+    struct BM *bitmask, /*!< bitmask */
+    double zmin, double zmax, /*!< min and max input z-values */
     double *zminac, double *zmaxac, /*!< min and max interp. z-values */
-    double *gmin, double *gmax,     /*!< min and max interp. slope val. */
-    double *c1min, double *c1max,   /*!< min and max interp. curv. val. */
-    double *c2min, double *c2max,   /*!< min and max interp. curv. val. */
-    double *ertot G_UNUSED,         /*!< total interpolating func. error */
-    double *b,                      /*!< solutions of linear equations */
-    off_t offset1,                  /*!< offset for temp file writing */
+    double *gmin, double *gmax, /*!< min and max interp. slope val. */
+    double *c1min, double *c1max, /*!< min and max interp. curv. val. */
+    double *c2min, double *c2max, /*!< min and max interp. curv. val. */
+    double *ertot G_UNUSED, /*!< total interpolating func. error */
+    double *b, /*!< solutions of linear equations */
+    off_t offset1, /*!< offset for temp file writing */
     double dnorm)
 {
 
@@ -150,7 +150,7 @@ int IL_grid_calc_2d(
     nszr = ngstr + n_rows - 1;
 
     for (k = ngstr; k <= nszr; k++) {
-        offset = offset1 * (k - 1);              /* rows offset */
+        offset = offset1 * (k - 1); /* rows offset */
         yg = (k - ngstr) * stepiy + stepiy / 2.; /* fixed by J.H. in July 01 */
         for (m = 1; m <= n_points; m++) {
             wm = yg - points[m - 1].y;

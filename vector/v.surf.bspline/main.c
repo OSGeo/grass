@@ -46,9 +46,9 @@ int main(int argc, char *argv[])
     char xname[GNAME_MAX], xmapset[GMAPSET_MAX];
 
     int dim_vect, nparameters, BW;
-    int *lineVect;            /* Vector restoring primitive's ID */
+    int *lineVect; /* Vector restoring primitive's ID */
     double *TN, *Q, *parVect; /* Interpolating and least-square vectors */
-    double **N, **obsVect;    /* Interpolation and least-square matrix */
+    double **N, **obsVect; /* Interpolation and least-square matrix */
 
     SEGMENT out_seg, mask_seg;
     char *out_file, *mask_file;
@@ -710,10 +710,10 @@ int main(int argc, char *argv[])
                 BW = P_get_BandWidth(bilin, nsply);
 
                 /* Least Squares system */
-                N = G_alloc_matrix(nparameters, BW);   /* Normal matrix */
-                TN = G_alloc_vector(nparameters);      /* vector */
+                N = G_alloc_matrix(nparameters, BW); /* Normal matrix */
+                TN = G_alloc_vector(nparameters); /* vector */
                 parVect = G_alloc_vector(nparameters); /* Parameters vector */
-                obsVect = G_alloc_matrix(npoints, 3);  /* Observation vector */
+                obsVect = G_alloc_matrix(npoints, 3); /* Observation vector */
                 Q = G_alloc_vector(npoints); /* "a priori" var-cov matrix */
                 lineVect = G_alloc_ivector(npoints); /*  */
 

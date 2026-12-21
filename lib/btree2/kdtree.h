@@ -68,11 +68,11 @@
  * \brief Node for k-d tree
  */
 struct kdnode {
-    unsigned char dim;     /*!< split dimension of this node */
-    unsigned char depth;   /*!< depth at this node */
+    unsigned char dim; /*!< split dimension of this node */
+    unsigned char depth; /*!< depth at this node */
     unsigned char balance; /*!< flag to indicate if balancing is needed */
-    double *c;             /*!< coordinates */
-    int uid;               /*!< unique id of this node */
+    double *c; /*!< coordinates */
+    int uid; /*!< unique id of this node */
     struct kdnode
         *child[2]; /*!< link to children: `[0]` for smaller, `[1]` for larger */
 };
@@ -81,18 +81,18 @@ struct kdnode {
  * \brief k-d tree
  */
 struct kdtree {
-    unsigned char ndims;    /*!< number of dimensions */
+    unsigned char ndims; /*!< number of dimensions */
     unsigned char *nextdim; /*!< split dimension of child nodes */
-    int csize;              /*!< size of coordinates in bytes */
-    int btol;               /*!< balancing tolerance */
-    size_t count;           /*!< number of items in the tree */
-    struct kdnode *root;    /*!< tree root */
+    int csize; /*!< size of coordinates in bytes */
+    int btol; /*!< balancing tolerance */
+    size_t count; /*!< number of items in the tree */
+    struct kdnode *root; /*!< tree root */
     struct kdnode
-        *nodes;    /*!< nodes of a tree built by kdtree_create_from_points(),
-                        NULL for a tree built by inserting items */
-    double *pool;  /*!< coordinates of a tree built by
-                        kdtree_create_from_points(), NULL for a tree built by
-                        inserting items */
+        *nodes; /*!< nodes of a tree built by kdtree_create_from_points(),
+                     NULL for a tree built by inserting items */
+    double *pool; /*!< coordinates of a tree built by
+                       kdtree_create_from_points(), NULL for a tree built by
+                       inserting items */
     size_t nnodes; /*!< number of nodes in the nodes array */
 };
 
@@ -100,16 +100,16 @@ struct kdtree {
  * \brief k-d tree traversal
  */
 struct kdtrav {
-    struct kdtree *tree;      /*!< tree being traversed */
+    struct kdtree *tree; /*!< tree being traversed */
     struct kdnode *curr_node; /*!< current node */
-    struct kdnode *up[256];   /*!< stack of parent nodes */
-    int top;                  /*!< index for stack */
-    int first;                /*!< little helper flag */
+    struct kdnode *up[256]; /*!< stack of parent nodes */
+    int top; /*!< index for stack */
+    int first; /*!< little helper flag */
 };
 
 /*! create a new k-d tree */
 struct kdtree *kdtree_create(char ndims, /*!< number of dimensions */
-                             int *btol   /*!< optional balancing tolerance */
+                             int *btol /*!< optional balancing tolerance */
 );
 
 /*! destroy a tree */
@@ -144,9 +144,9 @@ void kdtree_clear(struct kdtree *t);
  * query results.
  */
 int kdtree_insert(struct kdtree *t, /*!< k-d tree */
-                  double *c,        /*!< coordinates */
-                  int uid,          /*!< the point's unique id */
-                  bool dc           /*!< allow duplicate coordinates */
+                  double *c, /*!< coordinates */
+                  int uid, /*!< the point's unique id */
+                  bool dc /*!< allow duplicate coordinates */
 );
 
 /*! create a new k-d tree from an array of points
@@ -195,18 +195,18 @@ int kdtree_insert(struct kdtree *t, /*!< k-d tree */
  * per point, in the same order.
  */
 struct kdtree *
-kdtree_create_from_points(char ndims,           /*!< number of dimensions */
+kdtree_create_from_points(char ndims, /*!< number of dimensions */
                           const double *coords, /*!< coordinates */
-                          int *uids,            /*!< unique ids of the points */
-                          int n,                /*!< number of points */
+                          int *uids, /*!< unique ids of the points */
+                          int n, /*!< number of points */
                           bool dc /*!< allow duplicate coordinates */
 );
 
 /*! remove an item from the k-d tree
  * coordinates c and uid must match */
 int kdtree_remove(struct kdtree *t, /*!< k-d tree */
-                  double *c,        /*!< coordinates */
-                  int uid           /*!< the point's unique id */
+                  double *c, /*!< coordinates */
+                  int uid /*!< the point's unique id */
 );
 
 /*! find k nearest neighbors
@@ -215,11 +215,11 @@ int kdtree_remove(struct kdtree *t, /*!< k-d tree */
  * useful when searching for the nearest neighbors of an item
  * that is also in the tree */
 int kdtree_knn(struct kdtree *t, /*!< k-d tree */
-               double *c,        /*!< coordinates */
-               int *uid,         /*!< unique ids of the neighbors */
-               double *d,        /*!< squared distances to the neighbors */
-               int k,            /*!< number of neighbors to find */
-               int *skip         /*!< unique id to skip */
+               double *c, /*!< coordinates */
+               int *uid, /*!< unique ids of the neighbors */
+               double *d, /*!< squared distances to the neighbors */
+               int k, /*!< number of neighbors to find */
+               int *skip /*!< unique id to skip */
 );
 
 /*! find all nearest neighbors within distance aka radius search
@@ -228,11 +228,11 @@ int kdtree_knn(struct kdtree *t, /*!< k-d tree */
  * optionally an uid to be skipped can be given */
 int kdtree_dnn(
     struct kdtree *t, /*!< k-d tree */
-    double *c,        /*!< coordinates */
-    int **puid,       /*!< unique ids of the neighbors */
-    double **pd,      /*!< squared distances to the neighbors */
-    double maxdist,   /*!< radius to search around the given coordinates */
-    int *skip         /*!< unique id to skip */
+    double *c, /*!< coordinates */
+    int **puid, /*!< unique ids of the neighbors */
+    double **pd, /*!< squared distances to the neighbors */
+    double maxdist, /*!< radius to search around the given coordinates */
+    int *skip /*!< unique id to skip */
 );
 
 /*! find all nearest neighbors within range aka box search
@@ -242,16 +242,16 @@ int kdtree_dnn(
  * memory is allocated as needed, the calling fn must free the memory
  * optionally an uid to be skipped can be given */
 int kdtree_rnn(struct kdtree *t, /*!< k-d tree */
-               double *c,        /*!< coordinates for range */
-               int **puid,       /*!< unique ids of the neighbors */
-               int *skip         /*!< unique id to skip */
+               double *c, /*!< coordinates for range */
+               int **puid, /*!< unique ids of the neighbors */
+               int *skip /*!< unique id to skip */
 );
 
 /*! k-d tree optimization, only useful if the tree will be heavily used
  * (more searches than items in the tree)
  * level 0 = a bit, 1 = more, 2 = a lot */
 void kdtree_optimize(struct kdtree *t, /*!< k-d tree */
-                     int level         /*!< optimization level */
+                     int level /*!< optimization level */
 );
 
 /*! initialize tree traversal

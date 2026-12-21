@@ -22,8 +22,8 @@
 #include "defs.h"
 
 #define NORMAL 1
-#define MVWIN  2
-#define GEN    3
+#define MVWIN 2
+#define GEN 3
 
 /**
  * \brief descriptor of a worker

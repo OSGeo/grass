@@ -88,7 +88,7 @@
 
 #include "compress.h"
 
-#define G_COMPRESSED_NO  (unsigned char)'0'
+#define G_COMPRESSED_NO (unsigned char)'0'
 #define G_COMPRESSED_YES (unsigned char)'1'
 
 /* get compressor number

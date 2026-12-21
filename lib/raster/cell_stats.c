@@ -14,7 +14,7 @@
 #include <grass/gis.h>
 #include <grass/raster.h>
 
-#define INCR  10
+#define INCR 10
 #define SHIFT 6
 
 static const int NCATS = 1 << SHIFT;
@@ -140,11 +140,11 @@ int Rast_update_cell_stats(const CELL *cell, int n, struct Cell_stats *s)
 
         if (pnode->idx > idx) {
             new_node->right = -p; /* create thread */
-            pnode->left = N;      /* insert left */
+            pnode->left = N; /* insert left */
         }
         else {
             new_node->right = pnode->right; /* copy right link/thread */
-            pnode->right = N;               /* add right */
+            pnode->right = N; /* add right */
         }
     } /* while n-- > 0 */
     s->N = N;

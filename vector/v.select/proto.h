@@ -1,16 +1,16 @@
 #ifndef PROTO_H
 #define PROTO_H
 
-#define OP_EQUALS     0
-#define OP_DISJOINT   1
+#define OP_EQUALS 0
+#define OP_DISJOINT 1
 #define OP_INTERSECTS 2
-#define OP_TOUCHES    3
-#define OP_CROSSES    4
-#define OP_WITHIN     5
-#define OP_CONTAINS   6
-#define OP_OVERLAPS   7
-#define OP_OVERLAP    8
-#define OP_RELATE     9
+#define OP_TOUCHES 3
+#define OP_CROSSES 4
+#define OP_WITHIN 5
+#define OP_CONTAINS 6
+#define OP_OVERLAPS 7
+#define OP_OVERLAP 8
+#define OP_RELATE 9
 
 struct GParm {
     struct Option *input[2], *output, *type[2], *field[2], *operator, * relate;

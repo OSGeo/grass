@@ -19,7 +19,7 @@
 #include "gsget.h"
 #include "rowcol.h"
 
-#define FRINGE_FORE  0x000000
+#define FRINGE_FORE 0x000000
 #define FRINGE_WIDTH 2
 
 /*!
@@ -48,7 +48,7 @@ void gsd_display_fringe(geosurf *surf, unsigned long clr, float elev,
                         int where[4])
 {
     float bot /*, xres, yres */; /* world size of view cell */
-    int ycnt, xcnt;              /* number of view cells across */
+    int ycnt, xcnt; /* number of view cells across */
 
     /* float xmax, ymax; */
 

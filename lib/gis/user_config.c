@@ -114,7 +114,7 @@ static char *_make_toplevel(void)
     /* Examine the stat "buf" */
     /* It better be a directory */
     if (!S_ISDIR(buf.st_mode)) { /* File, link, something else */
-        errno = ENOTDIR;         /* element is not a directory, but should be */
+        errno = ENOTDIR; /* element is not a directory, but should be */
         G_free(path);
         return NULL;
     }
@@ -173,7 +173,7 @@ static int _elem_count_split(char *elems)
         begin = end;
         if (begin != NULL) {
             *begin = '\0'; /* begin points at '/', change it */
-            begin++;       /* increment begin to next char */
+            begin++; /* increment begin to next char */
         }
     }
 

@@ -865,8 +865,8 @@ int main(int argc, char *argv[])
             const GDAL_GCP *pasGCPs = GDALGetGCPs(hDS);
             int iGCP;
             struct pj_info iproj, /* input map proj parameters */
-                oproj,            /* output map proj parameters */
-                tproj;            /* transformation parameters */
+                oproj, /* output map proj parameters */
+                tproj; /* transformation parameters */
             int create_target;
             struct Cell_head gcpcellhd;
             double emin, emax, nmin, nmax;
@@ -1096,7 +1096,7 @@ static void SetupReprojector(const char *pszSrcWKT, const char *pszDstLoc,
     int permissions;
     char target_mapset[GMAPSET_MAX];
     struct Key_Value *out_proj_info, /* projection information of    */
-        *out_unit_info;              /* input and output mapsets     */
+        *out_unit_info; /* input and output mapsets     */
 
     /* -------------------------------------------------------------------- */
     /*      Translate GCP WKT coordinate system into GRASS format.          */

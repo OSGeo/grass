@@ -155,8 +155,8 @@ int rgtree_insert(struct RG_TREE *tree, struct reg_stats *data)
 int rgtree_remove(struct RG_TREE *tree, struct reg_stats *data)
 {
     struct RG_NODE head = {0, {0, 0}, {0, 0, 0, 0}}; /* False tree root */
-    struct RG_NODE *q, *p, *g;                       /* Helpers */
-    struct RG_NODE *f = NULL;                        /* Found item */
+    struct RG_NODE *q, *p, *g; /* Helpers */
+    struct RG_NODE *f = NULL; /* Found item */
     int dir = 1, removed = 0;
 
     assert(tree && data);

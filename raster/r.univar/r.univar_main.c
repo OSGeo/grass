@@ -685,5 +685,5 @@ static void kahan_sum(double *sum, double *c, double x)
     double y = x - *c;
     double t = *sum + y;
     *c = (t - *sum) - y; /* (t - sum) recovers the high-order part of y; */
-    *sum = t;            /* Algebraically, c should always be zero. */
+    *sum = t; /* Algebraically, c should always be zero. */
 }

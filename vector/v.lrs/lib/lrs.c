@@ -87,9 +87,9 @@ int LR_get_milepost(dbDriver *driver, char *table_name, char *lcat_col,
      * AND more records with simple condition are selected and processed here */
     snprintf(buf, sizeof(buf),
              "select %s, %s, %s, %s, %s, %s, %s from %s where "
-             "%s = %d and "  /* lcat_col = line_cat */
+             "%s = %d and " /* lcat_col = line_cat */
              "%s <= %f and " /* start_map_col <= map_offset */
-             "%s >= %f",     /* end_map_col >= map_offset */
+             "%s >= %f", /* end_map_col >= map_offset */
              lid_col, start_map_col, end_map_col, start_mp_col, start_off_col,
              end_mp_col, end_off_col, table_name, lcat_col, line_cat,
              start_map_col, map_offset, end_map_col, map_offset);
@@ -376,8 +376,8 @@ int LR_get_nearest_offset(dbDriver *driver, char *table_name, char *lcat_col,
     int current_line_cat;
     double current_map_offset;
     int seg_found; /* number of segments found containing the offset */
-    int differ;    /* more segments with different line_cat/offset */
-    int nearest;   /* nearest found */
+    int differ; /* more segments with different line_cat/offset */
+    int nearest; /* nearest found */
 
     G_debug(2, "LR_get_offset() lid = %d, mpost = %f, offset = %f", lid, mpost,
             offset);

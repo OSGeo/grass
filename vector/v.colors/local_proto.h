@@ -1,7 +1,7 @@
 /* use option */
 #define USE_ATTR 1
-#define USE_CAT  2
-#define USE_Z    3
+#define USE_CAT 2
+#define USE_Z 3
 
 /* scan_cats.c */
 void scan_cats(struct Map_info *, int, const char *, const char *,

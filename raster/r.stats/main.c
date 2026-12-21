@@ -69,23 +69,23 @@ int main(int argc, char *argv[])
     DCELL dmin, dmax;
     struct GModule *module;
     struct {
-        struct Flag *A;   /* print averaged values instead of intervals */
-        struct Flag *a;   /* area */
-        struct Flag *c;   /* cell counts */
-        struct Flag *p;   /* percents */
-        struct Flag *l;   /* with labels */
-        struct Flag *n;   /* Suppress reporting of any NULLs */
-        struct Flag *N;   /* Suppress reporting of NULLs when
-                             all values are NULL */
+        struct Flag *A; /* print averaged values instead of intervals */
+        struct Flag *a; /* area */
+        struct Flag *c; /* cell counts */
+        struct Flag *p; /* percents */
+        struct Flag *l; /* with labels */
+        struct Flag *n; /* Suppress reporting of any NULLs */
+        struct Flag *N; /* Suppress reporting of NULLs when
+                           all values are NULL */
         struct Flag *one; /* one cell per line */
-        struct Flag *x;   /*    with row/col */
-        struct Flag *g;   /*    with east/north */
-        struct Flag *i;   /* use quant rules for fp map, i.e. read it as int */
-        struct Flag *r;   /*    raw output: when nsteps option is used,
-                             report indexes of ranges instead of ranges
-                             themselves; when -C (cats) option is used
-                             reports indexes of fp ranges = ind. of labels */
-        struct Flag *C;   /* report stats for labeled ranges in cats files */
+        struct Flag *x; /*    with row/col */
+        struct Flag *g; /*    with east/north */
+        struct Flag *i; /* use quant rules for fp map, i.e. read it as int */
+        struct Flag *r; /*    raw output: when nsteps option is used,
+                           report indexes of ranges instead of ranges
+                           themselves; when -C (cats) option is used
+                           reports indexes of fp ranges = ind. of labels */
+        struct Flag *C; /* report stats for labeled ranges in cats files */
     } flag;
     struct {
         struct Option *cell;
@@ -97,7 +97,7 @@ int main(int argc, char *argv[])
                                   NOTE: when -C flag is used, and there are
                                   explicit fp ranges in cats or when the map
                                   is int, nsteps is ignored */
-        struct Option *sort;   /* sort by cell counts */
+        struct Option *sort; /* sort by cell counts */
         struct Option *format;
     } option;
 

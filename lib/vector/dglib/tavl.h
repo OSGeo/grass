@@ -52,11 +52,11 @@ void tavl_free(struct libavl_allocator *, void *);
 
 /* Tree data structure. */
 struct tavl_table {
-    struct tavl_node *tavl_root;         /* Tree's root. */
-    tavl_comparison_func *tavl_compare;  /* Comparison function. */
-    void *tavl_param;                    /* Extra argument to |tavl_compare|. */
+    struct tavl_node *tavl_root; /* Tree's root. */
+    tavl_comparison_func *tavl_compare; /* Comparison function. */
+    void *tavl_param; /* Extra argument to |tavl_compare|. */
     struct libavl_allocator *tavl_alloc; /* Memory allocator. */
-    size_t tavl_count;                   /* Number of items in tree. */
+    size_t tavl_count; /* Number of items in tree. */
 };
 
 /* Characterizes a link as a child pointer or a thread. */
@@ -68,15 +68,15 @@ enum tavl_tag {
 /* An TAVL tree node. */
 struct tavl_node {
     struct tavl_node *tavl_link[2]; /* Subtrees. */
-    void *tavl_data;                /* Pointer to data. */
-    unsigned char tavl_tag[2];      /* Tag fields. */
-    signed char tavl_balance;       /* Balance factor. */
+    void *tavl_data; /* Pointer to data. */
+    unsigned char tavl_tag[2]; /* Tag fields. */
+    signed char tavl_balance; /* Balance factor. */
 };
 
 /* TAVL traverser structure. */
 struct tavl_traverser {
     struct tavl_table *tavl_table; /* Tree being traversed. */
-    struct tavl_node *tavl_node;   /* Current node in tree. */
+    struct tavl_node *tavl_node; /* Current node in tree. */
 };
 
 /* Table functions. */

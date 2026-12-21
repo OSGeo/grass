@@ -1,19 +1,19 @@
 #ifndef _LOCAL_PROTO_H
 #define _LOCAL_PROTO_H
 
-#define BAND2         0
-#define BAND3         1
-#define BAND4         2
-#define BAND5         3
-#define BAND6         4
+#define BAND2 0
+#define BAND3 1
+#define BAND4 2
+#define BAND5 3
+#define BAND6 4
 
-#define NO_CLOUD      0
-#define IS_CLOUD      1
-#define COLD_CLOUD    30
-#define WARM_CLOUD    50
+#define NO_CLOUD 0
+#define IS_CLOUD 1
+#define COLD_CLOUD 30
+#define WARM_CLOUD 50
 
-#define NO_DEFINED    1
-#define IS_SHADOW     2
+#define NO_DEFINED 1
+#define IS_SHADOW 2
 #define IS_COLD_CLOUD 6
 #define IS_WARM_CLOUD 9
 

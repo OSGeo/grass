@@ -56,10 +56,10 @@ int main(int argc, char *argv[])
     int nowrap = 0, recommend_nowrap = 0;
     double lmax;
     struct {
-        struct Flag *list;       /* list files in source location */
+        struct Flag *list; /* list files in source location */
         struct Flag *transformz; /* treat z as ellipsoidal height */
-        struct Flag *wrap;       /* latlon output: wrap to 0,360 */
-        struct Flag *no_topol;   /* do not build topology */
+        struct Flag *wrap; /* latlon output: wrap to 0,360 */
+        struct Flag *no_topol; /* do not build topology */
     } flag;
 
     G_gisinit(argv[0]);

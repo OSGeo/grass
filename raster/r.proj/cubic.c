@@ -17,18 +17,18 @@
 #include <math.h>
 #include "r.proj.h"
 
-void p_cubic(struct cache *ibuffer,   /* input buffer                  */
-             void *obufptr,           /* ptr in output buffer          */
-             int cell_type,           /* raster map type of obufptr    */
-             double col_idx,          /* column index (decimal)        */
-             double row_idx,          /* row index (decimal)           */
+void p_cubic(struct cache *ibuffer, /* input buffer                  */
+             void *obufptr, /* ptr in output buffer          */
+             int cell_type, /* raster map type of obufptr    */
+             double col_idx, /* column index (decimal)        */
+             double row_idx, /* row index (decimal)           */
              struct Cell_head *cellhd /* information of output map     */
 )
 {
     int row; /* row indices for interp        */
     int col; /* column indices for interp     */
     int i, j;
-    FCELL t, u;   /* intermediate slope            */
+    FCELL t, u; /* intermediate slope            */
     FCELL result; /* result of interpolation       */
     FCELL val[4]; /* buffer for temporary values   */
     FCELL c[4][4];

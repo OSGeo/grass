@@ -28,10 +28,10 @@
 #include "R.h"
 
 #define FORMAT_FILE "f_format"
-#define QUANT_FILE  "f_quant"
-#define NULL_FILE   "null"
+#define QUANT_FILE "f_quant"
+#define NULL_FILE "null"
 /* cmpressed null file */
-#define NULLC_FILE  "nullcmpr"
+#define NULLC_FILE "nullcmpr"
 
 static int close_old(int);
 static int close_new(int, int);

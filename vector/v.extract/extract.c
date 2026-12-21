@@ -239,10 +239,10 @@ int extract_line(int num_index, int *num_array, struct Map_info *In,
     int left_field_match,
         right_field_match; /* left/right area field match conditions */
     int left_cat_match,
-        right_cat_match;  /* left/right area cat match conditions */
-    int type_match;       /* line type match */
-    int field_match;      /* category of field match */
-    int cat_match;        /* category found in list */
+        right_cat_match; /* left/right area cat match conditions */
+    int type_match; /* line type match */
+    int field_match; /* category of field match */
+    int cat_match; /* category found in list */
     int centroid_in_area; /* centroid is in area */
     int type;
     int i, tmp, write, area;

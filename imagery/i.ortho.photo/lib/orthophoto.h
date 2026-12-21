@@ -4,11 +4,11 @@
 
 /* #define DEBUG  1 */
 
-#define INITIAL_X_VAR     500
-#define INITIAL_Y_VAR     500
-#define INITIAL_Z_VAR     1000
+#define INITIAL_X_VAR 500
+#define INITIAL_Y_VAR 500
+#define INITIAL_Z_VAR 1000
 #define INITIAL_OMEGA_VAR 0.01
-#define INITIAL_PHI_VAR   0.01
+#define INITIAL_PHI_VAR 0.01
 #define INITIAL_KAPPA_VAR 0.1
 
 /* REF file in a group doing orthophoto */
@@ -21,10 +21,10 @@ struct Ortho_Image_Group_Ref {
     struct Ortho_Ref_Color {
         unsigned char *table; /* color table for min-max values */
         unsigned char *index; /* data translation index */
-        unsigned char *buf;   /* data buffer for reading color file */
-        int fd;               /* for image i/o */
-        CELL min, max;        /* min,max CELL values */
-        int n;                /* index into Ref_Files */
+        unsigned char *buf; /* data buffer for reading color file */
+        int fd; /* for image i/o */
+        CELL min, max; /* min,max CELL values */
+        int n; /* index into Ref_Files */
     } red, grn, blu;
 };
 

@@ -238,7 +238,7 @@ static int update_list(int count)
         if (bl)
             v_list[col - 1].right = start_line(0);
         break;
-    case 2:                       /* straight or bent line */
+    case 2: /* straight or bent line */
         if (tl != 0 && br != 0) { /* slanted line (\) */
             if (value_flag) {
                 /* only CELL supported */
@@ -394,9 +394,9 @@ static int update_list(int count)
                 } /* starting in the middle of the line */
             }
         }
-        else if (value_flag) {          /* horizontal or vertical line */
+        else if (value_flag) { /* horizontal or vertical line */
             int ml_val, mc_val, mr_val; /* horiz */
-            int tc_val, bc_val;         /* vert */
+            int tc_val, bc_val; /* vert */
 
             ml_val = mc_val = mr_val = tc_val = bc_val = 0;
             /* only CELL supported */

@@ -29,11 +29,11 @@
 #include <grass/stats.h>
 
 struct menu {
-    stat_func *method;       /* routine to compute new value */
-    stat_func_w *method_w;   /* routine to compute new value (weighted) */
+    stat_func *method; /* routine to compute new value */
+    stat_func_w *method_w; /* routine to compute new value (weighted) */
     RASTER_MAP_TYPE outtype; /* type of result */
-    char *name;              /* method name */
-    char *text;              /* menu display - full description */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 } menu[] = {
     {c_ave, w_ave, DCELL_TYPE, "average", "average value"},
     {c_count, w_count, CELL_TYPE, "count", "count of non-NULL cells"},
@@ -136,7 +136,7 @@ int main(int argc, char *argv[])
     struct History history;
     DCELL **values = NULL, **values_tmp = NULL;
 
-    DCELL(**values_w)[2];     /* list of values and weights */
+    DCELL(**values_w)[2]; /* list of values and weights */
     DCELL(**values_w_tmp)[2]; /* list of values and weights */
     int have_weights;
     int nrows, ncols;

@@ -7,7 +7,7 @@ int viz_calc_tvals(cmndln_info *linefax, char **a_levels, char *a_min,
 {
     double interval; /*increment tvalue for intervals */
     float datarange; /*diff btwn min and max data tvalues */
-    float tval;      /*the threshold value being computed */
+    float tval; /*the threshold value being computed */
     float min, max;
     int ithresh;
     int do_interval = 0;

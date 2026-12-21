@@ -56,16 +56,16 @@ int main(int argc, char *argv[])
 {
     struct Cell_head cellhd; /* it stores region information,
                                 and header information of rasters */
-    char *name;              /* input raster name */
-    char *result;            /* output raster name */
-    char *mapset;            /* mapset name */
-    void *inrast;            /* input buffer */
-    unsigned char *outrast;  /* output buffer */
+    char *name; /* input raster name */
+    char *result; /* output raster name */
+    char *mapset; /* mapset name */
+    void *inrast; /* input buffer */
+    unsigned char *outrast; /* output buffer */
     int nrows, ncols;
     int row, col;
-    int infd, outfd;           /* file descriptor */
+    int infd, outfd; /* file descriptor */
     RASTER_MAP_TYPE data_type; /* type of the map (CELL/DCELL/...) */
-    struct History history;    /* holds meta-data (title, comments,..) */
+    struct History history; /* holds meta-data (title, comments,..) */
 
     struct GModule *module; /* GRASS module for parsing arguments */
 

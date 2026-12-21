@@ -59,16 +59,16 @@ struct Sixs_aer {
 };
 
 struct Sixs_aerbas {
-    double bdm_ph[10][83];  /* background desert model... */
-    double bbm_ph[10][83];  /* biomass burning model... */
-    double stm_ph[10][83];  /* stratospherique aerosol model... */
+    double bdm_ph[10][83]; /* background desert model... */
+    double bbm_ph[10][83]; /* biomass burning model... */
+    double stm_ph[10][83]; /* stratospherique aerosol model... */
     double dust_ph[10][83]; /* dust model */
     double wate_ph[10][83]; /* water model */
     double ocea_ph[10][83]; /* ocean model */
     double soot_ph[10][83]; /* soot model */
 
     double usr_ph[10][83]; /* user defined model from size distribution */
-    double (*ph)[10][83];  /* pointer to current active model */
+    double (*ph)[10][83]; /* pointer to current active model */
 };
 
 struct Sixs_trunc {

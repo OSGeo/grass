@@ -221,11 +221,11 @@ int main(int argc, char *argv[])
     struct GModule *module; /* GRASS module for parsing arguments */
     struct Option *map_in, *map_out;
     struct Option *tfield_opt, /* Input map: layer with existing timetable */
-        *walk_layer_opt;       /* Input map: layer with existing walking routes
-                                  between stops */
+        *walk_layer_opt; /* Input map: layer with existing walking routes
+                            between stops */
 
     struct Option *afield_opt, /* Input map: layer with arc costs */
-        *nfield_opt,           /* Input map: layer with node costs */
+        *nfield_opt, /* Input map: layer with node costs */
         *afcol, *abcol, *ncol; /* Input map: cost columns */
 
     struct Option *route_id_opt, *stop_time_opt, *to_stop_opt, *walk_length_opt;

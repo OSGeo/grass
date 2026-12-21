@@ -31,7 +31,7 @@
 
 #include "iclass_local_proto.h"
 
-#define extrema(x, y, z)     (((x < y) && (z < y)) || ((x > y) && (z > y)))
+#define extrema(x, y, z) (((x < y) && (z < y)) || ((x > y) && (z > y)))
 #define non_extrema(x, y, z) (((x < y) && (y < z)) || ((x > y) && (y > z)))
 
 /*!

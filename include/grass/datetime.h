@@ -7,12 +7,12 @@
 /* ranges - the values must start at 101 and increase
  * to make sure they do not interfere with the spatial
  * units in gis.h */
-#define DATETIME_YEAR     101
-#define DATETIME_MONTH    102
-#define DATETIME_DAY      103
-#define DATETIME_HOUR     104
-#define DATETIME_MINUTE   105
-#define DATETIME_SECOND   106
+#define DATETIME_YEAR 101
+#define DATETIME_MONTH 102
+#define DATETIME_DAY 103
+#define DATETIME_HOUR 104
+#define DATETIME_MINUTE 105
+#define DATETIME_SECOND 106
 
 typedef struct DateTime {
     int mode; /* absolute or relative */

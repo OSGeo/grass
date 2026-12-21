@@ -88,10 +88,10 @@ void gsbm_zero_mask(struct BM *map)
 /*!
    \brief mask types
  */
-#define MASK_OR    1
+#define MASK_OR 1
 #define MASK_ORNOT 2
-#define MASK_AND   3
-#define MASK_XOR   4
+#define MASK_AND 3
+#define MASK_XOR 4
 
 /*!
    \brief Mask bitmap

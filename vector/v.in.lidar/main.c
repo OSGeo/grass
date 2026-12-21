@@ -111,7 +111,7 @@ int main(int argc, char *argv[])
     int cat_max_reached = FALSE;
 
 #ifdef HAVE_LONG_LONG_INT
-    unsigned long long n_features;      /* what libLAS reports as point count */
+    unsigned long long n_features; /* what libLAS reports as point count */
     unsigned long long points_imported; /* counter how much we have imported */
     unsigned long long feature_count, n_outside, zrange_filtered,
         n_outside_mask, n_filtered, n_class_filtered, not_valid;

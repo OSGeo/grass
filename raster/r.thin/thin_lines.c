@@ -37,13 +37,13 @@ int thin_lines(int iterations)
     box_top = n_rows;
     bottom = get_a_row(pad_size - 1);
     for (row = pad_size; row < n_rows - pad_size; row++) {
-        top = bottom;            /* line above the one we're changing */
+        top = bottom; /* line above the one we're changing */
         bottom = get_a_row(row); /* line we're working on now */
         for (col = pad_size; col < n_cols - pad_size; col++) {
             /* skip background cells */
             if (!Rast_is_c_null_value(&(bottom[col]))) {
-                if (col < box_left)  /* find bounding box which will */
-                    box_left = col;  /*   cover part of raster map which */
+                if (col < box_left) /* find bounding box which will */
+                    box_left = col; /*   cover part of raster map which */
                 if (col > box_right) /*   has lines in it */
                     box_right = col;
                 if (row < box_top)

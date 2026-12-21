@@ -87,7 +87,7 @@ void remove_bridges(struct Map_info *Map, int chtype, struct Map_info *Err,
     int type, nlines, line, *bline;
     int left, right, node1, node2, current_line, next_line, abs_line;
     int bridges_removed = 0; /* number of removed bridges */
-    int lines_removed = 0;   /* number of lines removed */
+    int lines_removed = 0; /* number of lines removed */
     struct Plus_head *Plus;
     struct line_pnts *Points;
     struct line_cats *Cats;

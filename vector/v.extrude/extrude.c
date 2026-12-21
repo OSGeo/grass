@@ -36,7 +36,7 @@ int extrude(struct Map_info *In, struct Map_info *Out,
     int k; /* Points->n_points */
     int nlines;
 
-    double voffset_dem;  /* minimal offset */
+    double voffset_dem; /* minimal offset */
     double voffset_curr; /* offset of current point */
     double voffset_next; /* offset of next point */
 

@@ -154,7 +154,7 @@ AMI_STREAM<T> *mergeStream2Grid(AMI_STREAM<T> *grid, dimension_type rows,
                                 FUN fo)
 {
     AMI_err ae, aeS;
-    T *gep;  /* grid element */
+    T *gep; /* grid element */
     TT *sep; /* stream element */
 
     AMI_STREAM<T> *mergeStr = new AMI_STREAM<T>();

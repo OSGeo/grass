@@ -64,16 +64,16 @@ extern "C" {
 
 #include "mm.h" // Get the memory manager.
 
-#define DEBUG_DELETE       if (0)
-#define DEBUG_STREAM_LEN   if (0)
-#define DEBUG_ASSERT       if (0)
+#define DEBUG_DELETE if (0)
+#define DEBUG_STREAM_LEN if (0)
+#define DEBUG_ASSERT if (0)
 
 // The name of the environment variable which keeps the name of the
 // directory where streams are stored
-#define STREAM_TMPDIR      "STREAM_DIR"
+#define STREAM_TMPDIR "STREAM_DIR"
 
 // All streams will be names STREAM_*****
-#define BASE_NAME          "STREAM"
+#define BASE_NAME "STREAM"
 
 #define STREAM_BUFFER_SIZE (1 << 18)
 
@@ -102,10 +102,10 @@ extern const char *ami_str_error[];
 // AMI stream types passed to constructors
 //
 enum AMI_stream_type {
-    AMI_READ_STREAM = 1,    // Open existing stream for reading
-    AMI_WRITE_STREAM,       // Open for writing.  Create if non-existent
-    AMI_APPEND_STREAM,      // Open for writing at end.  Create if needed.
-    AMI_READ_WRITE_STREAM,  // Open to read and write.
+    AMI_READ_STREAM = 1, // Open existing stream for reading
+    AMI_WRITE_STREAM, // Open for writing.  Create if non-existent
+    AMI_APPEND_STREAM, // Open for writing at end.  Create if needed.
+    AMI_READ_WRITE_STREAM, // Open to read and write.
     AMI_APPEND_WRITE_STREAM // Open for writing at end (write only mode).
 };
 

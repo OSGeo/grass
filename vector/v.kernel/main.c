@@ -23,7 +23,7 @@
 #include <grass/vector.h>
 #include "global.h"
 
-static int ndists;    /* number of distances in dists */
+static int ndists; /* number of distances in dists */
 static double *dists; /* array of all distances < dmax */
 static int npoints;
 int net = 0;

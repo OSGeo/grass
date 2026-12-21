@@ -15,10 +15,10 @@ struct pg_edge {
 struct pg_vertex {
     double x; /* coordinates */
     double y;
-    int ecount;             /* number of neighbours */
-    int eallocated;         /* size of the array below */
+    int ecount; /* number of neighbours */
+    int eallocated; /* size of the array below */
     struct pg_edge **edges; /* array of pointers */
-    double *angles;         /* precalculated angles with Ox */
+    double *angles; /* precalculated angles with Ox */
 };
 
 struct planar_graph {

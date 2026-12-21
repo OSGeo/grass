@@ -37,7 +37,7 @@ extern struct  Cell_head *region;  header of the region
 extern dimension_type nrows, ncols;
 */
 
-#define FILL_DEBUG   if (0)
+#define FILL_DEBUG if (0)
 #define FILL_SAVEALL if (0)
 
 /* defined in this module */
@@ -472,7 +472,7 @@ long assignDirections(AMI_STREAM<plateauStats> *statstr,
                 plateauType *pt;
                 platstr->read_item(&pt);
                 pt->cclabel = label; /* assign new label */
-                waterType wt(*pt);   /* write it out */
+                waterType wt(*pt); /* write it out */
                 ae = waterstr->write_item(wt);
                 assert(ae == AMI_ERROR_NO_ERROR);
             }

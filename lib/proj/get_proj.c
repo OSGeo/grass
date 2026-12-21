@@ -21,8 +21,8 @@
 
 /* Finder function for datum transformation grids */
 #define FINDERFUNC set_proj_share
-#define PERMANENT  "PERMANENT"
-#define MAX_PARGS  100
+#define PERMANENT "PERMANENT"
+#define MAX_PARGS 100
 
 static void alloc_options(char *);
 

@@ -1,5 +1,5 @@
 #define MAXXSIZE 8192
-#define HSIZE    5003
+#define HSIZE 5003
 typedef int code_int;
 typedef long int count_int;
 typedef unsigned char char_type;
@@ -12,9 +12,9 @@ typedef unsigned char char_type;
  */
 typedef struct _vgl_GIFWriter {
     unsigned long *buffer; /* standard 32 bit pixel buffer */
-    unsigned short xsize;  /* width of image */
-    unsigned short ysize;  /* height of image */
-    int iscolor;           /* color or bw flag */
+    unsigned short xsize; /* width of image */
+    unsigned short ysize; /* height of image */
+    int iscolor; /* color or bw flag */
 
     /************** getgifpix2() variables ************************/
     int currow;
@@ -32,17 +32,17 @@ typedef struct _vgl_GIFWriter {
     int cur_bits;
 
     /************ GIF image compression variables **************/
-    int n_bits;          /* number of bits/code */
-    int maxbits;         /* user settable max # bits/code */
-    code_int maxcode;    /* maximum code, given n_bits */
+    int n_bits; /* number of bits/code */
+    int maxbits; /* user settable max # bits/code */
+    code_int maxcode; /* maximum code, given n_bits */
     code_int maxmaxcode; /* should NEVER generate this code */
     count_int htab[HSIZE];
     unsigned short codetab[HSIZE];
-    code_int hsize;    /* for dynamic table sizing */
+    code_int hsize; /* for dynamic table sizing */
     code_int free_ent; /* first unused entry */
     int clear_flg;
     int offset;
-    long int in_count;  /* length of input */
+    long int in_count; /* length of input */
     long int out_count; /* # of codes output (for debugging) */
     int g_init_bits;
     int clearCode;

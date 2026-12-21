@@ -35,18 +35,18 @@
 void select_linksB(struct costHa *pres_cell, int least, float comp_dens)
 {
     extern CELL *map_max, *map_dir, *map_base; /*for ellipse */
-    extern CELL *map_visit;                    /*for avoiding redundancy */
+    extern CELL *map_visit; /*for avoiding redundancy */
     extern int BARRIER;
     extern int nrows, ncols;
     extern struct cell_ptrHa *front_cell, *rear_cell;
-    float angle;     /*that of a link cell to spread cell */
+    float angle; /*that of a link cell to spread cell */
     float dir_angle; /*that of the maximum ROS */
 
     /* float cos_dir_angle, sin_dir_angle; */
     float polar_len; /*polar distance of the ellipse */
     float distance;
     int n = 0, s = 0, e = 0, w = 0; /*parameters defining a rectangule */
-    int ros_max, ros_base, dir;     /*3 params defining an elps */
+    int ros_max, ros_base, dir; /*3 params defining an elps */
     int row, col;
 
 #ifdef DEBUG

@@ -6,12 +6,12 @@
 #include <grass/gis.h>
 #include <grass/raster.h>
 
-#define umalloc(n)     (unsigned char *)G_malloc((size_t)n)
+#define umalloc(n) (unsigned char *)G_malloc((size_t)n)
 #define urealloc(s, n) (unsigned char *)G_realloc(s, (size_t)n)
 
-#define LIMIT(x)      \
-    if (x < 0)        \
-        x = 0;        \
+#define LIMIT(x) \
+    if (x < 0) \
+        x = 0; \
     else if (x > 255) \
         x = 255;
 

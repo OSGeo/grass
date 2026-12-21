@@ -26,9 +26,9 @@ int write_cube(Cube_data *Cube, /* array of poly info  by threshold */
                int cur_x, file_info *headfax)
 {
     register int i, j;
-    register int size;        /* final size of data written */
-    register int offset1;     /* pointer to n_polys */
-    register int offset2;     /* pointer to thresh_indexes */
+    register int size; /* final size of data written */
+    register int offset1; /* pointer to n_polys */
+    register int offset2; /* pointer to thresh_indexes */
     register int offset3 = 0; /* pointer to poly_info */
     poly_info *Poly_info;
     int t_cnt;
@@ -38,8 +38,8 @@ int write_cube(Cube_data *Cube, /* array of poly info  by threshold */
     Buffer[0] = t_cnt;
 
     if (t_cnt) {
-        offset1 = 3;                 /* pointer to n_polys */
-        offset2 = 3 + t_cnt;         /* pointer to thresh_indexes */
+        offset1 = 3; /* pointer to n_polys */
+        offset2 = 3 + t_cnt; /* pointer to thresh_indexes */
         offset3 = 3 + t_cnt + t_cnt; /* pointer to poly_info */
 
         /*poly_size = sizeof (poly_info) * t_cnt; */
@@ -76,7 +76,7 @@ int write_cube(Cube_data *Cube, /* array of poly info  by threshold */
                 }
             }
         }
-        size = offset3 - 3;             /* 3 is 1st 3 bytes header */
+        size = offset3 - 3; /* 3 is 1st 3 bytes header */
         Buffer[1] = (size >> 8) & 0xff; /* write short Big-endian */
         Buffer[2] = size & 0xff;
     }
@@ -210,8 +210,8 @@ int read_cube(Cube_data *Cube, file_info *headfax)
     }
 
     {
-        offset1 = 0;             /* pointer to n_polys */
-        offset2 = t_cnt;         /* pointer to thresh_indexes */
+        offset1 = 0; /* pointer to n_polys */
+        offset2 = t_cnt; /* pointer to thresh_indexes */
         offset3 = t_cnt + t_cnt; /* pointer to poly_info */
 
         for (i = 0; i < t_cnt; i++) { /* n_thresholds loop */

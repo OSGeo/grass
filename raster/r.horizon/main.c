@@ -46,19 +46,19 @@ Program was refactored by Anna Petrasova to remove most global variables.
 #include <grass/glocale.h>
 #include <grass/gjson.h>
 
-#define WHOLE_RASTER   1
-#define SINGLE_POINT   0
-#define RAD            (180. / M_PI)
-#define DEG            ((M_PI) / 180.)
-#define EARTHRADIUS    6371000.
-#define UNDEF          0.     /* undefined value for terrain aspect */
-#define UNDEFZ         -9999. /* undefined value for elevation */
-#define BIG            1.e20
-#define SMALL          1.e-20
-#define EPS            1.e-4
-#define DIST           "1.0"
-#define DEGREEINMETERS 111120.  /* 1852m/nm * 60nm/degree = 111120 m/deg */
-#define TANMINANGLE    0.008727 /* tan of minimum horizon angle (0.5 deg) */
+#define WHOLE_RASTER 1
+#define SINGLE_POINT 0
+#define RAD (180. / M_PI)
+#define DEG ((M_PI) / 180.)
+#define EARTHRADIUS 6371000.
+#define UNDEF 0. /* undefined value for terrain aspect */
+#define UNDEFZ -9999. /* undefined value for elevation */
+#define BIG 1.e20
+#define SMALL 1.e-20
+#define EPS 1.e-4
+#define DIST "1.0"
+#define DEGREEINMETERS 111120. /* 1852m/nm * 60nm/degree = 111120 m/deg */
+#define TANMINANGLE 0.008727 /* tan of minimum horizon angle (0.5 deg) */
 
 #define DISTANCE1(x1, x2, y1, y2) \
     (sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)))

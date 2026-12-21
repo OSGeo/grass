@@ -28,11 +28,11 @@
 #endif
 
 /* Data Files */
-#define ELLIPSOIDTABLE      "/proj/ellipse.table"
-#define DATUMTABLE          "/proj/datum.table"
+#define ELLIPSOIDTABLE "/proj/ellipse.table"
+#define DATUMTABLE "/proj/datum.table"
 #define DATUMTRANSFORMTABLE "/proj/datumtransform.table"
 /* GRASS relative location of datum conversion lookup tables */
-#define GRIDDIR             "/proj/nad"
+#define GRIDDIR "/proj/nad"
 
 /* TODO: rename pj_ to gpj_ to avoid symbol clash with PROJ lib */
 struct pj_info {

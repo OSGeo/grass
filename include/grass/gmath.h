@@ -33,27 +33,27 @@
 #include <stddef.h>
 
 /*solver names */
-#define G_MATH_SOLVER_DIRECT_GAUSS              "gauss"
-#define G_MATH_SOLVER_DIRECT_LU                 "lu"
-#define G_MATH_SOLVER_DIRECT_CHOLESKY           "cholesky"
-#define G_MATH_SOLVER_ITERATIVE_JACOBI          "jacobi"
-#define G_MATH_SOLVER_ITERATIVE_SOR             "sor"
-#define G_MATH_SOLVER_ITERATIVE_CG              "cg"
-#define G_MATH_SOLVER_ITERATIVE_PCG             "pcg"
-#define G_MATH_SOLVER_ITERATIVE_BICGSTAB        "bicgstab"
+#define G_MATH_SOLVER_DIRECT_GAUSS "gauss"
+#define G_MATH_SOLVER_DIRECT_LU "lu"
+#define G_MATH_SOLVER_DIRECT_CHOLESKY "cholesky"
+#define G_MATH_SOLVER_ITERATIVE_JACOBI "jacobi"
+#define G_MATH_SOLVER_ITERATIVE_SOR "sor"
+#define G_MATH_SOLVER_ITERATIVE_CG "cg"
+#define G_MATH_SOLVER_ITERATIVE_PCG "pcg"
+#define G_MATH_SOLVER_ITERATIVE_BICGSTAB "bicgstab"
 
 /*preconditioner */
-#define G_MATH_DIAGONAL_PRECONDITION            1
+#define G_MATH_DIAGONAL_PRECONDITION 1
 #define G_MATH_ROWSCALE_ABSSUMNORM_PRECONDITION 2
 #define G_MATH_ROWSCALE_EUKLIDNORM_PRECONDITION 3
-#define G_MATH_ROWSCALE_MAXNORM_PRECONDITION    4
+#define G_MATH_ROWSCALE_MAXNORM_PRECONDITION 4
 
 /*!
  * \brief The row vector of the sparse matrix
  * */
 typedef struct {
-    double *values;      /*The non null values of the row */
-    unsigned int cols;   /*Number of entries */
+    double *values; /*The non null values of the row */
+    unsigned int cols; /*Number of entries */
     unsigned int *index; /*the index number */
 } G_math_spvector;
 

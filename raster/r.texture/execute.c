@@ -41,8 +41,8 @@ int execute_texture(CELL **data, struct dimensions *dim,
     int have_px, have_py, have_pxpys, have_pxpyd;
 
     FCELL ***fbuf_threads; /* Buffer for each thread */
-    FCELL measure;         /* Containing measure done */
-    struct matvec **mvs;   /* matrices and vectors for each thread */
+    FCELL measure; /* Containing measure done */
+    struct matvec **mvs; /* matrices and vectors for each thread */
 
     /* allocate memory*/
     /* fbuf_threads[0] is used for writing out when program is not in loops*/

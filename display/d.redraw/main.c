@@ -17,7 +17,7 @@
 #include <grass/glocale.h>
 
 #define LINES_SIZE_INC 1024
-#define LINE_LEN       1024
+#define LINE_LEN 1024
 
 int main(int argc, char **argv)
 {

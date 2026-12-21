@@ -30,7 +30,7 @@ class weightWindow {
 
 public:
     float cell_dx, cell_dy; /* dimension of cell in the grid */
-    float celldiag;         /* diagonal of a cell in the grid */
+    float celldiag; /* diagonal of a cell in the grid */
     float sumweight, sumcontour;
     genericWindow<float> weight; /* weights */
 

@@ -5,13 +5,13 @@
    #define              WRITE_ATT_FORMAT        "%c %14.2lf %14.2lf %7d"
  */
 #define WRITE_ATT_FORMAT "%c %14s %14s %10d"
-#define FlSIZ            14
-#define READ_ATT_FORMAT  "%c %lf %lf %d"
+#define FlSIZ 14
+#define READ_ATT_FORMAT "%c %lf %lf %d"
 
 /*  only types allowed in atts file
  *      A - area, L - line, P - point
  */
-#define ATT_TYPES        "LAP"
+#define ATT_TYPES "LAP"
 
 /*      removed Jun 25 1991  dpg
    #define LINE 0

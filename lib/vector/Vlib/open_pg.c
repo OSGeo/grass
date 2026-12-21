@@ -1744,7 +1744,7 @@ int Vect__load_map_lines_pg(struct Map_info *Map)
         line_data.id = atoi(PQgetvalue(res, i, 0));
         line_data.wkb_geom = (char *)PQgetvalue(res, i, 1);
         line_data.left_face = atoi(PQgetvalue(res, i, 2)); /* face id */
-        line_data.fid = atoi(PQgetvalue(res, i, 3));       /* feature id */
+        line_data.fid = atoi(PQgetvalue(res, i, 3)); /* feature id */
         /* area id and face id can be different */
 
         read_p_line(plus, id + i, &line_data, pg_info->topo_geo_only,

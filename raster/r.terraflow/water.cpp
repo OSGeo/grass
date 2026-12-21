@@ -27,7 +27,7 @@
 #include "sortutils.h"
 
 #define WATER_DEBUG if (0)
-#define XXX         if (0)
+#define XXX if (0)
 
 char *labelElevType::printLabel(const labelElevType &p)
 {

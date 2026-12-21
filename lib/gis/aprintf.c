@@ -25,7 +25,7 @@
 #include <grass/glocale.h>
 
 /* printf(3) man page */
-#define CONVS         "diouxXeEfFgGaAcsCSpnm%"
+#define CONVS "diouxXeEfFgGaAcsCSpnm%"
 
 /* % + flags + width + precision + length + conversion + NULL */
 #define SPEC_BUF_SIZE 16

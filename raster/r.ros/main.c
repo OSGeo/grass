@@ -109,56 +109,56 @@ int main(int argc, char *argv[])
 
     /***input of Rothermel equation (1972)***/
     float h = 8000.0, /*heat of combustion, BTU/lb. */
-        rhop = 32,    /*ovendry fuel density, lb./ft.^3 */
-        ST = 0.0555;  /*fuel total mineral content, lb. minerals/lb. ovendry */
+        rhop = 32, /*ovendry fuel density, lb./ft.^3 */
+        ST = 0.0555; /*fuel total mineral content, lb. minerals/lb. ovendry */
 
     float sigma[14];
 
     /***derived parameters of Rothermel equation (1972)***/
-    float R,                            /*rate of spread, ft./min.
-                                           R = IR*xi*(1+phiw+phis)/(rhob*epsilon*Qig)  */
-        IR,                             /*reaction intensity, BTU/ft.^2/min.
-                                           IR = gamma*wn*h*etaM*etas  */
-        gamma,                          /*optimum reation velosity, 1/min.
-                                           gamma = gammamax*(beta/betaop)^A*
-                                           exp(A(1-beta/betaop))  */
-        gammamax,                       /*maximum reation velosity, 1/min.
-                                           gammamax = sigma^1.5/(495+0.0594*sigma^1.5)  */
-        betaop,                         /*optimum packing ratio
-                                           betaop = 3.348/(sigma^0.8189)  */
-        A,                              /*A = 1/(4.77*sigma^0.1-7.27)  */
+    float R, /*rate of spread, ft./min.
+                R = IR*xi*(1+phiw+phis)/(rhob*epsilon*Qig)  */
+        IR, /*reaction intensity, BTU/ft.^2/min.
+               IR = gamma*wn*h*etaM*etas  */
+        gamma, /*optimum reation velosity, 1/min.
+                  gamma = gammamax*(beta/betaop)^A*
+                  exp(A(1-beta/betaop))  */
+        gammamax, /*maximum reation velosity, 1/min.
+                     gammamax = sigma^1.5/(495+0.0594*sigma^1.5)  */
+        betaop, /*optimum packing ratio
+                   betaop = 3.348/(sigma^0.8189)  */
+        A, /*A = 1/(4.77*sigma^0.1-7.27)  */
         etas = 0.174 / pow(0.01, 0.19), /*mineral damping coefficient */
-        xi,                             /*propagating flux ratio,
-                                           xi = exp((0.792+0.681*sigma^0.5)(beta+0.1))/
-                                           (192+0.2595*sigma)  */
+        xi, /*propagating flux ratio,
+               xi = exp((0.792+0.681*sigma^0.5)(beta+0.1))/
+               (192+0.2595*sigma)  */
         phiw, /*wind coefficient,  phiw = C*U^B/(beta/betaop)^E */
-        C,    /*C = 7.47/exp(0.133*sigma^0.55)  */
-        B,    /*B = 0.02526*sigma^.054   */
-        E,    /*E = 0.715/exp(0.000359*sigma)  */
+        C, /*C = 7.47/exp(0.133*sigma^0.55)  */
+        B, /*B = 0.02526*sigma^.054   */
+        E, /*E = 0.715/exp(0.000359*sigma)  */
         phis, /*slope coefficient,phis = 5.275/beta^0.3*(tan(theta)^2) */
         rhob, /*ovendry bulk density, lb./ft.^3, rohb = wo/delta */
         epsilon[4]
                [14], /*effective heating number, epsilon = 1/exp(138/sigma) */
-        Qig[14],     /*heat of preignition, BTU/lb.  Qig = 250+1116*Mf */
-        beta;        /*packing ratio,  beta = rhob/rhop  */
+        Qig[14], /*heat of preignition, BTU/lb.  Qig = 250+1116*Mf */
+        beta; /*packing ratio,  beta = rhob/rhop  */
 
     /***intermediate variables***/
     float R0, /*base ROS (w/out wind/slope) */
         Rdir, sin_fac, cos_fac,
-        Ffactor_all[4][14],     /*in all fuel subclasses by sigma/WO */
+        Ffactor_all[4][14], /*in all fuel subclasses by sigma/WO */
         Ffactor_in_dead[3][14], /*in dead fuel subclasses by sigma/WO */
         /* Ffactor_dead[14], */ /*dead fuel weight by sigma/WO */
         /* Ffactor_live[14], */ /*live fuel weight by sigma/WO */
         Gfactor_in_dead[3][14], /*in dead fuel by the 6 classes */
         G1, G2, G3, G4, G5, wo_dead[14], /*dead fuel total load */
-        wn_dead,                         /*net dead fuel total load */
-        wn_live,                         /*net live fuel (total) load */
+        wn_dead, /*net dead fuel total load */
+        wn_live, /*net live fuel (total) load */
         class_sum, moisture[4], /*moistures of 1-h,10-h,100-h,live fuels */
-        Mf_dead,                /*total moisture of dead fuels */
-        etaM_dead,              /*dead fuel misture damping coefficient */
-        etaM_live,              /*live fuel misture damping coefficient */
-        xmext,                  /*live fuel moisture of extinction */
-        phi_ws,                 /*wind and slope combined coefficient */
+        Mf_dead, /*total moisture of dead fuels */
+        etaM_dead, /*dead fuel misture damping coefficient */
+        etaM_live, /*live fuel misture damping coefficient */
+        xmext, /*live fuel moisture of extinction */
+        phi_ws, /*wind and slope combined coefficient */
         wmfd, fdmois, fined, finel;
 
     /*other local variables */
@@ -169,20 +169,20 @@ int main(int argc, char *argv[])
 
     char *name_base, *name_max, *name_maxdir, *name_spotdist;
 
-    CELL *fuel,     /*cell buffer for fuel model map layer */
-        *mois_1h,   /*cell buffer for 1-hour fuel moisture map layer */
-        *mois_10h,  /*cell buffer for 10-hour fuel moisture map layer */
+    CELL *fuel, /*cell buffer for fuel model map layer */
+        *mois_1h, /*cell buffer for 1-hour fuel moisture map layer */
+        *mois_10h, /*cell buffer for 10-hour fuel moisture map layer */
         *mois_100h, /*cell buffer for 100-hour fuel moisture map layer */
         *mois_live, /*cell buffer for live fuel moisture map layer */
-        *vel,       /*cell buffer for wind velocity map layer */
-        *dir,       /*cell buffer for wind direction map layer */
+        *vel, /*cell buffer for wind velocity map layer */
+        *dir, /*cell buffer for wind direction map layer */
             *elev =
                 NULL, /*cell buffer for elevation map layer (for spotting) */
-        *slope,       /*cell buffer for slope map layer */
-        *aspect,      /*cell buffer for aspect map layer */
-        *base,        /*cell buffer for base ROS map layer */
-        *max,         /*cell buffer for max ROS map layer */
-        *maxdir,      /*cell buffer for max ROS direction map layer */
+        *slope, /*cell buffer for slope map layer */
+        *aspect, /*cell buffer for aspect map layer */
+        *base, /*cell buffer for base ROS map layer */
+        *max, /*cell buffer for max ROS map layer */
+        *maxdir, /*cell buffer for max ROS direction map layer */
             *spotdist =
                 NULL; /*cell buffer for max spotting distance map layer */
 

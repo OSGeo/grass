@@ -39,11 +39,11 @@ static int dump_eigen(int, double **, double *);
 
 int main(int argc, char *argv[])
 {
-    int i;          /* Loop control variables */
-    int bands;      /* Number of image bands */
-    int pcbands;    /* Number of pc scores to use for filtering */
-    int pcperc;     /* cumulative percent to use for filtering */
-    double *mu;     /* Mean vector for image bands */
+    int i; /* Loop control variables */
+    int bands; /* Number of image bands */
+    int pcbands; /* Number of pc scores to use for filtering */
+    int pcperc; /* cumulative percent to use for filtering */
+    double *mu; /* Mean vector for image bands */
     double *stddev; /* Stddev vector for image bands */
     double **covar; /* Covariance Matrix */
     double *eigval;

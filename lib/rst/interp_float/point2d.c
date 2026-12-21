@@ -47,12 +47,12 @@
  */
 int IL_check_at_points_2d(struct interp_params *params,
                           struct quaddata *data, /*!< current region */
-                          double *b,     /*!< solution of linear equations */
+                          double *b, /*!< solution of linear equations */
                           double *ertot, /*!< total error */
-                          double zmin,   /*!< min z-value */
+                          double zmin, /*!< min z-value */
                           double dnorm, struct triple *skip_point)
 {
-    int n_points = data->n_points;        /* number of points */
+    int n_points = data->n_points; /* number of points */
     struct triple *points = data->points; /* points for interpolation */
     struct triple point_writeout;
     double east = data->xmax;

@@ -26,7 +26,7 @@
  *
  * \brief A message
  */
-#define MSG  0
+#define MSG 0
 /*!
  * \def WARN
  *
@@ -38,7 +38,7 @@
  *
  * \brief A fatal error message
  */
-#define ERR  2
+#define ERR 2
 
 /* static int (*error)() = 0; */
 static int (*ext_error)(const char *, int); /* Roger Bivand 17 June 2000 */

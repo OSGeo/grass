@@ -21,19 +21,19 @@
 
 /* a couple defines to simplify reading the function */
 #define MULTIPLY_LOOP(x, y, c, m) \
-    do {                          \
+    do { \
         for (i = 0; i < c; ++i) { \
-            x[i] *= m;            \
-            y[i] *= m;            \
-        }                         \
+            x[i] *= m; \
+            y[i] *= m; \
+        } \
     } while (0)
 
-#define DIVIDE_LOOP(x, y, c, m)   \
-    do {                          \
+#define DIVIDE_LOOP(x, y, c, m) \
+    do { \
         for (i = 0; i < c; ++i) { \
-            x[i] /= m;            \
-            y[i] /= m;            \
-        }                         \
+            x[i] /= m; \
+            y[i] /= m; \
+        } \
     } while (0)
 
 int get_pj_area(const struct pj_info *iproj, double *xmin, double *xmax,

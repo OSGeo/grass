@@ -30,8 +30,8 @@ int main(int argc, char *argv[])
     struct Option *input1, *input2, *input3, *input4, *input5, *output1;
     struct Flag *flag1;
     struct History history; /*metadata */
-    struct Colors colors;   /*metadata */
-    char *result;           /*output raster name */
+    struct Colors colors; /*metadata */
+    char *result; /*output raster name */
     int infd_albedo, infd_ndvi, infd_tempk, infd_rnet, infd_time;
     int outfd;
     char *albedo, *ndvi, *tempk, *rnet, *time;

@@ -16,7 +16,7 @@ int poly_to_rast(char *input_file, char *raster_map, char *title, int nrows,
     int type;
     struct Categories labels;
     FILE *ifd; /* for input file */
-    int rfd;   /* for raster map */
+    int rfd; /* for raster map */
     int format;
     int stat;
     int pass, npasses;

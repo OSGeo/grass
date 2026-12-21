@@ -59,7 +59,7 @@ double set_sdlmr(double lon_diff)
 
 /* must be called first */
 int LL_set_geodesic_distance(
-    double *rowlook,  /* preprocessed latitude data by row */
+    double *rowlook, /* preprocessed latitude data by row */
     int unk, int data /* row (y) of interpolation target, data value */
 )
 {
@@ -110,7 +110,7 @@ double LL_geodesic_distance(double sdlmr)
 
     cd = 1 - 2 * q; /* ill-conditioned subtraction for small q */
     /* mod starts here */
-    sd = 2 * sqrt(q - q * q);  /* sd^2 = 1 - cd^2 */
+    sd = 2 * sqrt(q - q * q); /* sd^2 = 1 - cd^2 */
     if (q != 0.0 && cd == 1.0) /* test for small q */
         t = 1.0;
     else if (sd == 0.0)

@@ -11,9 +11,9 @@
 
 #include <math.h>
 
-#define RpD    ((2 * M_PI) / 360.) /* radians/degree */
-#define D2R(d) (double)(d * RpD)   /* degrees->radians */
-#define R2D(d) (double)(d / RpD)   /* radians->degrees */
+#define RpD ((2 * M_PI) / 360.) /* radians/degree */
+#define D2R(d) (double)(d * RpD) /* degrees->radians */
+#define R2D(d) (double)(d / RpD) /* radians->degrees */
 
 /*!
  * \brief Rotate point (double version)

@@ -11,17 +11,17 @@ extern DCELL f_d(DCELL);
 
 /* constant definition */
 /* #define k_sb    4.903  //[MJ/m2*h]   Stefan Bolzman constant */
-#define cp      1.013  /* [kJ/kg*degC] specific heat of moist air */
-#define epsilon 0.622  /* [-] ratio of molecular weight of water to dry air */
-#define Po      101.3  /* [kPa] atmospheric pressure at sea level */
-#define Tko     293.16 /* [K] reference temperature at sea level */
-#define eta     0.0065 /* [K/m] constant lapse rate */
-#define Ao      0      /* [m] altitude at sea level */
-#define g       9.81   /* [m/s] gravitational acceleration */
-#define R       287    /* [J/kg*K] specific gas constant */
-#define Zw      2      /* [m] height of wind measurements */
-#define Zh      2      /* [m] height of humidity measurements */
-#define k       0.41   /* [-] Von Karman constant */
+#define cp 1.013 /* [kJ/kg*degC] specific heat of moist air */
+#define epsilon 0.622 /* [-] ratio of molecular weight of water to dry air */
+#define Po 101.3 /* [kPa] atmospheric pressure at sea level */
+#define Tko 293.16 /* [K] reference temperature at sea level */
+#define eta 0.0065 /* [K/m] constant lapse rate */
+#define Ao 0 /* [m] altitude at sea level */
+#define g 9.81 /* [m/s] gravitational acceleration */
+#define R 287 /* [J/kg*K] specific gas constant */
+#define Zw 2 /* [m] height of wind measurements */
+#define Zh 2 /* [m] height of humidity measurements */
+#define k 0.41 /* [-] Von Karman constant */
 
 DCELL calc_ETp(DCELL T, DCELL Z, DCELL u2, DCELL Rn, int night, DCELL Rh,
                DCELL hc)

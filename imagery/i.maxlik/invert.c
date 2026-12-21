@@ -68,7 +68,7 @@ int invert(struct One_Sig *s, int nbands, int *ik, int *jk, double *det)
     *det = 1.0;
     for (k = 0; k < nbands; k++) { /* 30 */
         max = 0.0;
-        for (i = k; i < nbands; i++) {     /* 330 */
+        for (i = k; i < nbands; i++) { /* 330 */
             for (j = k; j < nbands; j++) { /* 330 */
                 if ((dx = v = s->var[i][j]) < 0)
                     dx = -dx;

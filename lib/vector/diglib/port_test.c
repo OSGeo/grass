@@ -58,8 +58,8 @@
 #else
 #define OFF_T_TEST 0x01020304
 #endif
-#define LONG_TEST  0x01020304
-#define INT_TEST   0x01020304
+#define LONG_TEST 0x01020304
+#define INT_TEST 0x01020304
 #define SHORT_TEST 0x0102
 
 union type_conv {

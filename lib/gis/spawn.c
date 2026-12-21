@@ -38,9 +38,9 @@
 /** \def MAX_SIGNALS Maximum number of signals */
 
 /** \def MAX_REDIRECTS Maximum number of redirects */
-#define MAX_ARGS      256
-#define MAX_BINDINGS  256
-#define MAX_SIGNALS   32
+#define MAX_ARGS 256
+#define MAX_BINDINGS 256
+#define MAX_SIGNALS 32
 #define MAX_REDIRECTS 32
 
 /**
@@ -360,15 +360,15 @@ static int win_spawn(const char *cmd, const char **argv, const char **envp,
     si.hStdError = handles[2];
 
     result = CreateProcess(program, /* lpApplicationName */
-                           args,    /* lpCommandLine */
-                           NULL,    /* lpProcessAttributes */
-                           NULL,    /* lpThreadAttributes */
-                           1,       /* bInheritHandles */
-                           0,       /* dwCreationFlags */
-                           env,     /* lpEnvironment */
-                           cwd,     /* lpCurrentDirectory */
-                           &si,     /* lpStartupInfo */
-                           &pi      /* lpProcessInformation */
+                           args, /* lpCommandLine */
+                           NULL, /* lpProcessAttributes */
+                           NULL, /* lpThreadAttributes */
+                           1, /* bInheritHandles */
+                           0, /* dwCreationFlags */
+                           env, /* lpEnvironment */
+                           cwd, /* lpCurrentDirectory */
+                           &si, /* lpStartupInfo */
+                           &pi /* lpProcessInformation */
     );
 
     G_free(args);
@@ -728,7 +728,7 @@ static void begin_spawn(struct spawn *sp)
 }
 
 #define NEXT_ARG(var, type) ((type) * (var)++)
-#define NEXT_ARG_INT(var)   (int)((intptr_t)*(var)++)
+#define NEXT_ARG_INT(var) (int)((intptr_t)*(var)++)
 
 static void parse_argvec(struct spawn *sp, const char **va)
 {

@@ -8,16 +8,16 @@
 #include <grass/glocale.h>
 
 /* Result code */
-#define SP_OK           0 /* Path found */
-#define SP_UNREACHABLE  1 /* Node is not reachable */
-#define SP_NOPOINT      2 /* Missing point of given category */
+#define SP_OK 0 /* Path found */
+#define SP_UNREACHABLE 1 /* Node is not reachable */
+#define SP_NOPOINT 2 /* Missing point of given category */
 
 #define INPUT_MODE_NODE 1
 #define INPUT_MODE_COOR 2
 
 typedef struct { /* category index */
-    int cat;     /* line category */
-    int line;    /* line number */
+    int cat; /* line category */
+    int line; /* line number */
 } CIDX;
 
 int cmp(const void *, const void *);

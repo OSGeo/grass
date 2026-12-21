@@ -28,23 +28,23 @@
  */
 int IL_secpar_loop_2d(
     struct interp_params *params, int ngstc, /*!< starting column */
-    int nszc,                                /*!< ending column */
-    int k,                                   /*!< current row */
+    int nszc, /*!< ending column */
+    int k, /*!< current row */
     struct BM *bitmask, double *gmin, double *gmax, double *c1min,
     double *c1max, double *c2min, double *c2max, /*!< min,max interp. values */
     int cond1,
     int cond2 /*!< determine if particular values need to be computed */
 )
 {
-    double dnorm1, ro,               /* rad to deg conv */
+    double dnorm1, ro, /* rad to deg conv */
         dx2 = 0, dy2 = 0, grad2 = 0, /* gradient squared */
-        slp = 0, grad,               /* gradient */
-        oor = 0,                     /* aspect  (orientation) */
-        curn = 0,                    /* profile curvature */
-        curh = 0,                    /* tangential curvature */
-        curm = 0,                    /* mean curvature */
-        temp,                        /* temp  variable */
-        dxy2;                        /* temp variable   square of part diriv. */
+        slp = 0, grad, /* gradient */
+        oor = 0, /* aspect  (orientation) */
+        curn = 0, /* profile curvature */
+        curh = 0, /* tangential curvature */
+        curm = 0, /* mean curvature */
+        temp, /* temp  variable */
+        dxy2; /* temp variable   square of part diriv. */
 
     double gradmin;
     int i, got, bmask = 1;

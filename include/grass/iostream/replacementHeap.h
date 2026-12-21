@@ -72,7 +72,7 @@ template <class T, class Compare>
 class ReplacementHeap {
 private:
     HeapElement<T> *mergeHeap; // the heap;
-    size_t arity;              // max size
+    size_t arity; // max size
     size_t size; // represents actual size, i.e. the nb of (non-empty)
                  // runs; they are stored contigously in the first
                  //<size> positions of mergeHeap; once a run becomes

@@ -83,7 +83,7 @@
 #include <grass/glocale.h>
 
 #define RAST_MISC "cell_misc"
-#define GRID3     "grid3"
+#define GRID3 "grid3"
 
 /*!
    \brief Initialize timestamp structure

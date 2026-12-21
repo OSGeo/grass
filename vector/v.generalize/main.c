@@ -22,19 +22,19 @@
 #include "misc.h"
 #include "operators.h"
 
-#define DOUGLAS            0
-#define LANG               1
-#define VERTEX_REDUCTION   2
-#define REUMANN            3
-#define BOYLE              4
+#define DOUGLAS 0
+#define LANG 1
+#define VERTEX_REDUCTION 2
+#define REUMANN 3
+#define BOYLE 4
 #define DISTANCE_WEIGHTING 5
-#define CHAIKEN            6
-#define HERMITE            7
-#define SNAKES             8
-#define DOUGLAS_REDUCTION  9
-#define SLIDING_AVERAGING  10
-#define NETWORK            100
-#define DISPLACEMENT       101
+#define CHAIKEN 6
+#define HERMITE 7
+#define SNAKES 8
+#define DOUGLAS_REDUCTION 9
+#define SLIDING_AVERAGING 10
+#define NETWORK 100
+#define DISPLACEMENT 101
 
 int main(int argc, char *argv[])
 {

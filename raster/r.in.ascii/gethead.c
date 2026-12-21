@@ -6,10 +6,10 @@
 #include <grass/glocale.h>
 #include "local_proto.h"
 
-#define DOT        "." /* for determining data type -tw */
-#define INT        "int"
-#define FLOAT      "float"
-#define DOUBLE     "double"
+#define DOT "." /* for determining data type -tw */
+#define INT "int"
+#define FLOAT "float"
+#define DOUBLE "double"
 #define TMPBUFSIZE 8192
 
 static int missing(int, char *);

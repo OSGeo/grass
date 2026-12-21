@@ -24,10 +24,10 @@ int main(int argc, char *argv[])
     int i, row, col; /* counters */
     unsigned long filesize;
 
-    int endianness;   /* 0=little, 1=big */
-    int data_format;  /* 0=double  1=float  2=32bit signed int  5=8bit unsigned
-                         int (ie text) */
-    int data_type;    /* 0=numbers  1=text */
+    int endianness; /* 0=little, 1=big */
+    int data_format; /* 0=double  1=float  2=32bit signed int  5=8bit unsigned
+                        int (ie text) */
+    int data_type; /* 0=numbers  1=text */
     int format_block; /* combo of endianness, 0, data_format, and type */
     int realflag = 0; /* 0=only real values used */
 
@@ -39,8 +39,8 @@ int main(int argc, char *argv[])
     int name_len;
     int mrows, ncols; /* text/data/map array dimensions */
 
-    int val_i;    /* for misc use */
-    float val_f;  /* for misc use */
+    int val_i; /* for misc use */
+    float val_f; /* for misc use */
     double val_d; /* for misc use */
 
     char *infile, *outfile, *maptitle, *basename;
@@ -106,7 +106,7 @@ int main(int argc, char *argv[])
     ncols = strlen(infile);
     data_format = 5; /* 0=double  1=float  2=32bit signed int  5=8bit unsigned
                         int(text) */
-    data_type = 1;   /* 0=numbers  1=text */
+    data_type = 1; /* 0=numbers  1=text */
 
     G_verbose_message(_("Exporting <%s>"), infile);
 
@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
         ncols = strlen(maptitle);
         data_format = 5; /* 0=double  1=float  2=32bit signed int  5=8bit
                             unsigned int(text) */
-        data_type = 1;   /* 0=numbers  1=text */
+        data_type = 1; /* 0=numbers  1=text */
 
         /* 4 byte data format */
         format_block = endianness * 1000 + data_format * 10 + data_type;
@@ -206,7 +206,7 @@ int main(int argc, char *argv[])
         /** write data element **/
         data_format = 0; /* 0=double  1=float  2=32bit signed int  5=8bit
                             unsigned int(text) */
-        data_type = 0;   /* 0=numbers  1=text */
+        data_type = 0; /* 0=numbers  1=text */
         mrows = 1;
         ncols = 1;
 

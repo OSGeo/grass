@@ -13,8 +13,8 @@
 static char buf[SIZE], old_time[SIZE], cur_time[SIZE];
 static double f2s_x, f2s_y; /*file-to-screen factors */
 static int old_value = 0;
-static int xoffset, yoffset;           /*screen coors of u-l corner of file */
-static int x1, y1, x2, y2;             /*diagonal pts of a box */
+static int xoffset, yoffset; /*screen coors of u-l corner of file */
+static int x1, y1, x2, y2; /*diagonal pts of a box */
 static int x1_st, y1_st, x2_st, y2_st; /*pts of the elapsed Spread Time box */
 static int x1_ct, y1_ct, x2_ct, y2_ct; /*pts of the Current Time box */
 static struct Colors colors;
@@ -25,7 +25,7 @@ void display_init(void)
 {
     extern struct Cell_head window;
     extern int nrows, ncols; /*numbers of rows and columns in file */
-    double t, b, l, r;       /*top, bottom, left and right of frame */
+    double t, b, l, r; /*top, bottom, left and right of frame */
     int width, height;
 
     /*set time zone for tracing local time */

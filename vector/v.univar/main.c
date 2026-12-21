@@ -58,14 +58,14 @@ dbCatValArray Cvarr;
 int otype, ofield;
 int compatible = 1; /* types are compatible: point+centroid or line+boundary
                        or area */
-int nmissing = 0;   /* number of missing attributes */
-int nnull = 0;      /* number of null values */
-int nzero = 0;      /* number of zero distances */
+int nmissing = 0; /* number of missing attributes */
+int nnull = 0; /* number of null values */
+int nzero = 0; /* number of zero distances */
 int first = 1;
 
 /* Statistics */
 int count = 0; /* number of features with non-null attribute */
-int nlines;    /* number of primitives */
+int nlines; /* number of primitives */
 double sum = 0.0;
 double sumsq = 0.0;
 double sumcb = 0.0;

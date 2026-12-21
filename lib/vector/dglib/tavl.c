@@ -92,12 +92,12 @@ void **tavl_probe(struct tavl_table *tree, void *item)
     struct tavl_node *y,
         *z; /* Top node to update balance factor, and parent. */
     struct tavl_node *p, *q; /* Iterator, and parent. */
-    struct tavl_node *n;     /* Newly inserted node. */
-    struct tavl_node *w;     /* New root of rebalanced subtree. */
-    int dir;                 /* Direction to descend. */
+    struct tavl_node *n; /* Newly inserted node. */
+    struct tavl_node *w; /* New root of rebalanced subtree. */
+    int dir; /* Direction to descend. */
 
     unsigned char da[TAVL_MAX_HEIGHT]; /* Cached comparison results. */
-    int k = 0;                         /* Number of cached results. */
+    int k = 0; /* Number of cached results. */
 
     assert(tree != NULL && item != NULL);
 
@@ -306,8 +306,8 @@ void *tavl_delete(struct tavl_table *tree, const void *item)
 {
     struct tavl_node *p; /* Traverses tree to find node to delete. */
     struct tavl_node *q; /* Parent of |p|. */
-    int dir;             /* Index into |q->tavl_link[]| to get |p|. */
-    int cmp;             /* Result of comparison between |item| and |p|. */
+    int dir; /* Index into |q->tavl_link[]| to get |p|. */
+    int cmp; /* Result of comparison between |item| and |p|. */
 
     assert(tree != NULL && item != NULL);
 

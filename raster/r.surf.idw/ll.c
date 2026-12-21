@@ -49,13 +49,13 @@ int completed_row_LL(EW *ewptr)
 int find_neighbors_LL(EW *ewptr, NEIGHBOR *nbr_head, int row, int col,
                       int npoints, int *neighbors)
 {
-    MELEMENT **Mptr;  /* double indirection !! */
+    MELEMENT **Mptr; /* double indirection !! */
     int westward = 1; /* 1 if west of interpolation point */
     double distance;
     int *active; /* TRUE if active search in this direction */
 
     active = &ewptr->walive; /* TRUE if searching west in this row */
-    Mptr = &ewptr->west;     /* process search west first, then east */
+    Mptr = &ewptr->west; /* process search west first, then east */
     do {
         if (*active) {
             distance = distance_LL(row, col, *Mptr);

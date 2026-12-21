@@ -128,8 +128,8 @@ static void dangles(struct Map_info *Map, int type, int option,
     int lcount, tmp_next_line = 0;
     double length;
     int dangles_removed; /* number of removed dangles */
-    int lines_removed;   /* number of lines removed */
-    struct ilist *List;  /* List of lines in chain */
+    int lines_removed; /* number of lines removed */
+    struct ilist *List; /* List of lines in chain */
     char *lmsg;
 
     next_line = tmp_next_line = 0;

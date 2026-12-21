@@ -7,43 +7,43 @@
 
 /* general-purpose macros */
 #define SWAP(t, x, y) \
-    {                 \
-        t = x;        \
-        x = y;        \
-        y = t;        \
+    { \
+        t = x; \
+        x = y; \
+        y = t; \
     }
 
-#define NEW(p, type)                                  \
+#define NEW(p, type) \
     if ((p = (type *)malloc(sizeof(type))) == NULL) { \
-        printf("Out of Memory!\n");                   \
-        exit(0);                                      \
+        printf("Out of Memory!\n"); \
+        exit(0); \
     }
 
-#define FREE(p)          \
-    if (p) {             \
+#define FREE(p) \
+    if (p) { \
         free((char *)p); \
-        p = NULL;        \
+        p = NULL; \
     }
 
-#define ADD(head, p)                 \
-    if (head) {                      \
-        p->next = head;              \
-        p->prev = head->prev;        \
-        head->prev = p;              \
-        p->prev->next = p;           \
-    }                                \
-    else {                           \
-        head = p;                    \
+#define ADD(head, p) \
+    if (head) { \
+        p->next = head; \
+        p->prev = head->prev; \
+        head->prev = p; \
+        p->prev->next = p; \
+    } \
+    else { \
+        head = p; \
         head->next = head->prev = p; \
     }
 
-#define DELETE(head, p)          \
-    if (head) {                  \
-        if (head == head->next)  \
-            head = NULL;         \
-        else if (p == head)      \
-            head = head->next;   \
+#define DELETE(head, p) \
+    if (head) { \
+        if (head == head->next) \
+            head = NULL; \
+        else if (p == head) \
+            head = head->next; \
         p->next->prev = p->prev; \
         p->prev->next = p->next; \
-        FREE(p);                 \
+        FREE(p); \
     }

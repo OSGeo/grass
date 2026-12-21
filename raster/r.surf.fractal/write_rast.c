@@ -19,8 +19,8 @@
 #include "frac.h"
 
 int write_rast(double *data[2], /* Array holding complex data.          */
-               int nn,          /* Size of side of array.               */
-               int step         /* Version of file to send.             */
+               int nn, /* Size of side of array.               */
+               int step /* Version of file to send.             */
 )
 {
 
@@ -32,10 +32,10 @@ int write_rast(double *data[2], /* Array holding complex data.          */
     DCELL *row_out; /* Buffers to hold raster rows.         */
 
     char file_name[GNAME_MAX]; /* Name of each file to be written      */
-    struct History history;    /* cmd line history metadata */
+    struct History history; /* cmd line history metadata */
 
-    int nrows,    /* Will store the current number of     */
-        ncols,    /* rows and columns in the raster.      */
+    int nrows, /* Will store the current number of     */
+        ncols, /* rows and columns in the raster.      */
         row, col; /* Counts through each row and column   */
 
     /* of the input raster.                 */

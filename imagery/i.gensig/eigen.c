@@ -5,9 +5,9 @@ double **matrix(int, int, int, int), *vector(int, int);
 
 /* Computes eigenvalues (and eigen vectors if desired) for      *
  *  symmetric matices.                                          */
-int eigen(double **M,     /* Input matrix */
+int eigen(double **M, /* Input matrix */
           double *lambda, /* Output eigenvalues */
-          int n           /* Input matrix dimension */
+          int n /* Input matrix dimension */
 )
 {
     int i, j;

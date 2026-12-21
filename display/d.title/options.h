@@ -4,4 +4,4 @@ extern float size;
 extern int type;
 
 #define NORMAL 1
-#define FANCY  2
+#define FANCY 2

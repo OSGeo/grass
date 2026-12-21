@@ -44,7 +44,7 @@ int main(int argc, char *argv[])
 
     int *lineVect;
     double *TN, *Q, *parVect_bilin,
-        *parVect_bicub;    /* Interpolating and least-square vectors */
+        *parVect_bicub; /* Interpolating and least-square vectors */
     double **N, **obsVect; /* Interpolation and least-square matrix */
 
     /* Structs' declarations */
@@ -406,7 +406,7 @@ int main(int argc, char *argv[])
                 BW = P_get_BandWidth(P_BILINEAR,
                                      nsply); /* Bilinear interpolation */
                 N = G_alloc_matrix(nparameters, BW); /* Normal matrix */
-                TN = G_alloc_vector(nparameters);    /* vector */
+                TN = G_alloc_vector(nparameters); /* vector */
                 parVect_bilin = G_alloc_vector(
                     nparameters); /* Bilinear parameters vector */
                 obsVect =

@@ -56,7 +56,7 @@
  * Any "acceleration" value higher than this threshold
  * get treated as LZ4_ACCELERATION_MAX instead (fix #876)
  */
-#define LZ4_ACCELERATION_MAX     65537
+#define LZ4_ACCELERATION_MAX 65537
 
 /*-************************************
  *  CPU Feature Detection
@@ -77,8 +77,8 @@
  * for details. Prefer these methods in priority order (0 > 1 > 2)
  */
 #ifndef LZ4_FORCE_MEMORY_ACCESS /* can be defined externally */
-#if defined(__GNUC__) &&                                     \
-    (defined(__ARM_ARCH_6__) || defined(__ARM_ARCH_6J__) ||  \
+#if defined(__GNUC__) && \
+    (defined(__ARM_ARCH_6__) || defined(__ARM_ARCH_6J__) || \
      defined(__ARM_ARCH_6K__) || defined(__ARM_ARCH_6Z__) || \
      defined(__ARM_ARCH_6ZK__) || defined(__ARM_ARCH_6T2__))
 #define LZ4_FORCE_MEMORY_ACCESS 2
@@ -93,7 +93,7 @@
  * Define this parameter if your target system or compiler does not support
  * hardware bit count
  */
-#if defined(_MSC_VER) &&                                                    \
+#if defined(_MSC_VER) && \
     defined(_WIN32_WCE) /* Visual Studio for WinCE doesn't support Hardware \
                            bit count */
 #undef LZ4_FORCE_SW_BITCOUNT /* avoid double def */
@@ -112,8 +112,8 @@
 #endif
 
 #ifndef LZ4_DISABLE_DEPRECATE_WARNINGS
-#define LZ4_DISABLE_DEPRECATE_WARNINGS    /* due to \
-                                             LZ4_decompress_safe_withPrefix64k */
+#define LZ4_DISABLE_DEPRECATE_WARNINGS /* due to \
+                                          LZ4_decompress_safe_withPrefix64k */
 #endif
 
 #ifndef LZ4_STATIC_LINKING_ONLY
@@ -126,20 +126,20 @@
  *  Compiler Options
  **************************************/
 #if defined(_MSC_VER) && (_MSC_VER >= 1400) /* Visual Studio 2005+ */
-#include <intrin.h>                         /* only present in VS2005+ */
+#include <intrin.h> /* only present in VS2005+ */
 #pragma warning( \
     disable : 4127) /* disable: C4127: conditional expression is constant */
 #pragma warning( \
     disable : 6237) /* disable: C6237: conditional expression is always 0 */
-#pragma warning(                                                             \
+#pragma warning( \
     disable : 6239) /* disable: C6239: (<non-zero constant> && <expression>) \
                        always evaluates to the result of <expression> */
-#pragma warning(                                                             \
+#pragma warning( \
     disable : 6240) /* disable: C6240: (<expression> && <non-zero constant>) \
                        always evaluates to the result of <expression> */
 #pragma warning(disable : 6326) /* disable: C6326: Potential comparison of a \
                                    constant with another constant */
-#endif                          /* _MSC_VER */
+#endif /* _MSC_VER */
 
 #ifndef LZ4_FORCE_INLINE
 #if defined(_MSC_VER) && !defined(__clang__) /* MSVC */
@@ -182,7 +182,7 @@
 #define LZ4_FORCE_O2
 #endif
 
-#if (defined(__GNUC__) && (__GNUC__ >= 3)) ||                   \
+#if (defined(__GNUC__) && (__GNUC__ >= 3)) || \
     (defined(__INTEL_COMPILER) && (__INTEL_COMPILER >= 800)) || \
     defined(__clang__)
 #define expect(expr, value) (__builtin_expect((expr), (value)))
@@ -224,9 +224,9 @@
  *  - lz4frame, lz4file : All LZ4F_* functions
  */
 #if defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)
-#define ALLOC(s)          lz4_error_memory_allocation_is_disabled
+#define ALLOC(s) lz4_error_memory_allocation_is_disabled
 #define ALLOC_AND_ZERO(s) lz4_error_memory_allocation_is_disabled
-#define FREEMEM(p)        lz4_error_memory_allocation_is_disabled
+#define FREEMEM(p) lz4_error_memory_allocation_is_disabled
 #elif defined(LZ4_USER_MEMORY_FUNCTIONS)
 /* memory management functions can be customized by user project.
  * Below functions must exist somewhere in the Project
@@ -234,14 +234,14 @@
 void *LZ4_malloc(size_t s);
 void *LZ4_calloc(size_t n, size_t s);
 void LZ4_free(void *p);
-#define ALLOC(s)          LZ4_malloc(s)
+#define ALLOC(s) LZ4_malloc(s)
 #define ALLOC_AND_ZERO(s) LZ4_calloc(1, s)
-#define FREEMEM(p)        LZ4_free(p)
+#define FREEMEM(p) LZ4_free(p)
 #else
 #include <stdlib.h> /* malloc, calloc, free */
-#define ALLOC(s)          malloc(s)
+#define ALLOC(s) malloc(s)
 #define ALLOC_AND_ZERO(s) calloc(1, s)
-#define FREEMEM(p)        free(p)
+#define FREEMEM(p) free(p)
 #endif
 
 #if !LZ4_FREESTANDING
@@ -255,23 +255,23 @@ void LZ4_free(void *p);
 /*-************************************
  *  Common Constants
  **************************************/
-#define MINMATCH          4
+#define MINMATCH 4
 
-#define WILDCOPYLENGTH    8
-#define LASTLITERALS                                                      \
-    5              /* see ../doc/lz4_Block_format.md#parsing-restrictions \
-                    */
+#define WILDCOPYLENGTH 8
+#define LASTLITERALS \
+    5 /* see ../doc/lz4_Block_format.md#parsing-restrictions \
+       */
 #define MFLIMIT 12 /* see ../doc/lz4_Block_format.md#parsing-restrictions */
-#define MATCH_SAFEGUARD_DISTANCE                                           \
-    ((2 * WILDCOPYLENGTH) -                                                \
+#define MATCH_SAFEGUARD_DISTANCE \
+    ((2 * WILDCOPYLENGTH) - \
      MINMATCH) /* ensure it's possible to write 2 x wildcopyLength without \
                   overflowing output buffer */
 #define FASTLOOP_SAFE_DISTANCE 64
 static const int LZ4_minLength = (MFLIMIT + 1);
 
-#define KB                        *(1 << 10)
-#define MB                        *(1 << 20)
-#define GB                        *(1U << 30)
+#define KB *(1 << 10)
+#define MB *(1 << 20)
+#define GB *(1U << 30)
 
 #define LZ4_DISTANCE_ABSOLUTE_MAX 65535
 #if (LZ4_DISTANCE_MAX > \
@@ -279,8 +279,8 @@ static const int LZ4_minLength = (MFLIMIT + 1);
 #error "LZ4_DISTANCE_MAX is too big : must be <= 65535"
 #endif
 
-#define ML_BITS  4
-#define ML_MASK  ((1U << ML_BITS) - 1)
+#define ML_BITS 4
+#define ML_MASK ((1U << ML_BITS) - 1)
 #define RUN_BITS (8 - ML_BITS)
 #define RUN_MASK ((1U << RUN_BITS) - 1)
 
@@ -295,25 +295,25 @@ static const int LZ4_minLength = (MFLIMIT + 1);
 #endif
 #endif
 
-#define LZ4_STATIC_ASSERT(c)                           \
-    {                                                  \
+#define LZ4_STATIC_ASSERT(c) \
+    { \
         enum { LZ4_static_assert = 1 / (int)(!!(c)) }; \
     } /* use after variable declarations */
 
 #if defined(LZ4_DEBUG) && (LZ4_DEBUG >= 2)
 #include <stdio.h>
 static int g_debuglog_enable = 1;
-#define DEBUGLOG(l, ...)                                 \
-    {                                                    \
-        if ((g_debuglog_enable) && (l <= LZ4_DEBUG)) {   \
+#define DEBUGLOG(l, ...) \
+    { \
+        if ((g_debuglog_enable) && (l <= LZ4_DEBUG)) { \
             fprintf(stderr, __FILE__ " %i: ", __LINE__); \
-            fprintf(stderr, __VA_ARGS__);                \
-            fprintf(stderr, " \n");                      \
-        }                                                \
+            fprintf(stderr, __VA_ARGS__); \
+            fprintf(stderr, " \n"); \
+        } \
     }
 #else
 #define DEBUGLOG(l, ...) \
-    {                    \
+    { \
     } /* disabled */
 #endif
 
@@ -666,7 +666,7 @@ static unsigned LZ4_NbCommonBytes(reg_t val)
     assert(val != 0);
     if (LZ4_isLittleEndian()) {
         if (sizeof(val) == 8) {
-#if defined(_MSC_VER) && (_MSC_VER >= 1800) &&     \
+#if defined(_MSC_VER) && (_MSC_VER >= 1800) && \
     (defined(_M_AMD64) && !defined(_M_ARM64EC)) && \
     !defined(LZ4_FORCE_SW_BITCOUNT)
 /*-*************************************************************************************************
@@ -687,8 +687,8 @@ static unsigned LZ4_NbCommonBytes(reg_t val)
             unsigned long r = 0;
             _BitScanForward64(&r, (U64)val);
             return (unsigned)r >> 3;
-#elif (defined(__clang__) ||                                                \
-       (defined(__GNUC__) &&                                                \
+#elif (defined(__clang__) || \
+       (defined(__GNUC__) && \
         ((__GNUC__ > 3) || ((__GNUC__ == 3) && (__GNUC_MINOR__ >= 4))))) && \
     !defined(LZ4_FORCE_SW_BITCOUNT)
             return (unsigned)__builtin_ctzll((U64)val) >> 3;
@@ -703,8 +703,8 @@ static unsigned LZ4_NbCommonBytes(reg_t val)
             unsigned long r;
             _BitScanForward(&r, (U32)val);
             return (unsigned)r >> 3;
-#elif (defined(__clang__) ||                                                \
-       (defined(__GNUC__) &&                                                \
+#elif (defined(__clang__) || \
+       (defined(__GNUC__) && \
         ((__GNUC__ > 3) || ((__GNUC__ == 3) && (__GNUC_MINOR__ >= 4))))) && \
     !defined(__TINYC__) && !defined(LZ4_FORCE_SW_BITCOUNT)
             return (unsigned)__builtin_ctz((U32)val) >> 3;
@@ -716,8 +716,8 @@ static unsigned LZ4_NbCommonBytes(reg_t val)
     }
     else /* Big Endian CPU */ {
         if (sizeof(val) == 8) {
-#if (defined(__clang__) ||                                                \
-     (defined(__GNUC__) &&                                                \
+#if (defined(__clang__) || \
+     (defined(__GNUC__) && \
       ((__GNUC__ > 3) || ((__GNUC__ == 3) && (__GNUC_MINOR__ >= 4))))) && \
     !defined(__TINYC__) && !defined(LZ4_FORCE_SW_BITCOUNT)
             return (unsigned)__builtin_clzll((U64)val) >> 3;
@@ -766,8 +766,8 @@ target. Note that this code path is never triggered in 32-bits mode. */
 #endif
         }
         else /* 32 bits */ {
-#if (defined(__clang__) ||                                                \
-     (defined(__GNUC__) &&                                                \
+#if (defined(__clang__) || \
+     (defined(__GNUC__) && \
       ((__GNUC__ > 3) || ((__GNUC__ == 3) && (__GNUC_MINOR__ >= 4))))) && \
     !defined(LZ4_FORCE_SW_BITCOUNT)
             return (unsigned)__builtin_clz((U32)val) >> 3;
@@ -950,7 +950,7 @@ LZ4_FORCE_INLINE void LZ4_clearHash(U32 h, void *tableBase,
                                     tableType_t const tableType)
 {
     switch (tableType) {
-    default:             /* fallthrough */
+    default: /* fallthrough */
     case clearedTable: { /* illegal! */
         assert(0);
         return;
@@ -977,9 +977,9 @@ LZ4_FORCE_INLINE void LZ4_putIndexOnHash(U32 idx, U32 h, void *tableBase,
                                          tableType_t const tableType)
 {
     switch (tableType) {
-    default:           /* fallthrough */
+    default: /* fallthrough */
     case clearedTable: /* fallthrough */
-    case byPtr: {      /* illegal! */
+    case byPtr: { /* illegal! */
         assert(0);
         return;
     }
@@ -2109,7 +2109,7 @@ int LZ4_compress_fast_continue(LZ4_stream_t *LZ4_stream, const char *source,
 
     /* invalidate tiny dictionaries */
     if ((streamPtr->dictSize < 4) /* tiny dictionary : not enough for a hash */
-        && (dictEnd != source)    /* prefix mode */
+        && (dictEnd != source) /* prefix mode */
         && (inputSize > 0) /* tolerance : don't lose history, in case next
                               invocation would use prefix mode */
         && (streamPtr->dictCtx == NULL) /* usingDictCtx */
@@ -2306,7 +2306,7 @@ LZ4_FORCE_INLINE int LZ4_decompress_unsafe_generic(
 
     size_t prefixSize,
     const BYTE *const dictStart, /* only if dict==usingExtDict */
-    const size_t dictSize        /* note: =0 if dictStart==NULL */
+    const size_t dictSize /* note: =0 if dictStart==NULL */
 )
 {
     const BYTE *ip = istart;
@@ -2330,7 +2330,7 @@ LZ4_FORCE_INLINE int LZ4_decompress_unsafe_generic(
                 ll += read_long_length_no_check(&ip);
             }
             if ((size_t)(oend - op) < ll)
-                return -1;           /* output buffer overflow */
+                return -1; /* output buffer overflow */
             LZ4_memmove(op, ip, ll); /* support in-place decompression */
             op += ll;
             ip += ll;
@@ -2478,10 +2478,10 @@ LZ4_FORCE_INLINE int LZ4_decompress_generic(
                        `dstCapacity` */
 
     earlyEnd_directive partialDecoding, /* full, partial */
-    dict_directive dict,         /* noDict, withPrefix64k, usingExtDict */
+    dict_directive dict, /* noDict, withPrefix64k, usingExtDict */
     const BYTE *const lowPrefix, /* always <= dst, == dst when no prefix */
     const BYTE *const dictStart, /* only if dict==usingExtDict */
-    const size_t dictSize        /* note : = 0 if noDict */
+    const size_t dictSize /* note : = 0 if noDict */
 )
 {
     if ((src == NULL) || (outputSize < 0)) {

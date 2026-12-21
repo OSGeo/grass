@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
             *sl_slope, *sl_int, *sl_red, *bits, *output;
     } opt;
     struct History history; /*metadata */
-    struct Colors colors;   /*Color rules */
+    struct Colors colors; /*Color rules */
 
     char *result; /*output raster name */
     int infd_redchan, infd_nirchan, infd_greenchan;

@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <grass/raster3d.h>
 
-#define G_254_SQUARE            64516
-#define G_254_TIMES_2           508
+#define G_254_SQUARE 64516
+#define G_254_TIMES_2 508
 
 #define G_RLE_OUTPUT_CODE(code) (*((unsigned char *)dst++) = (code))
 #define G_RLE_INPUT_CODE(codeP) (*(codeP) = *((unsigned char *)src++))

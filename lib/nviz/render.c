@@ -254,12 +254,12 @@ int Nviz_create_render_window(struct render_window *rwin,
 
     PIXELFORMATDESCRIPTOR pfd = {
         sizeof(PIXELFORMATDESCRIPTOR), /* size of this pfd         */
-        1,                             /* version number           */
-        PFD_DRAW_TO_WINDOW |           /* support window           */
-            PFD_SUPPORT_OPENGL |       /* support OpenGL           */
-            PFD_DOUBLEBUFFER,          /* double buffered          */
-        PFD_TYPE_RGBA,                 /* RGBA type                */
-        24,                            /* 24-bit color depth       */
+        1, /* version number           */
+        PFD_DRAW_TO_WINDOW | /* support window           */
+            PFD_SUPPORT_OPENGL | /* support OpenGL           */
+            PFD_DOUBLEBUFFER, /* double buffered          */
+        PFD_TYPE_RGBA, /* RGBA type                */
+        24, /* 24-bit color depth       */
         0,
         0,
         0,
@@ -272,12 +272,12 @@ int Nviz_create_render_window(struct render_window *rwin,
         0,
         0,
         0,
-        0,              /* accum bits ignored       */
-        32,             /* 32-bit z-buffer          */
-        0,              /* no stencil buffer        */
-        0,              /* no auxiliary buffer      */
+        0, /* accum bits ignored       */
+        32, /* 32-bit z-buffer          */
+        0, /* no stencil buffer        */
+        0, /* no auxiliary buffer      */
         PFD_MAIN_PLANE, /* main layer               */
-        0,              /* reserved                 */
+        0, /* reserved                 */
         0,
         0,
         0 /* layer masks ignored      */

@@ -57,11 +57,11 @@ int IL_check_at_points_2d_cvdev(struct interp_params *params,
                                 struct quaddata *data, /*!< current region */
                                 double *b, /*!< solution of linear equations */
                                 double *ertot, /*!< total error */
-                                double zmin,   /*!< min z-value */
+                                double zmin, /*!< min z-value */
                                 double dnorm, struct triple *target_point)
 {
     if ((data != NULL) && (b != NULL)) {
-        int n_points = data->n_points;        /* number of points */
+        int n_points = data->n_points; /* number of points */
         struct triple *points = data->points; /* points for interpolation */
         double west = data->x_orig;
         double south = data->y_orig;

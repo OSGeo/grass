@@ -35,10 +35,10 @@ typedef struct expr_data_func {
     const char *oper;
     int prec;
     func_t *func;
-    int argc;                 /* number of args in the whole expression */
+    int argc; /* number of args in the whole expression */
     struct expression **args; /* array of expressions */
-    int *argt;                /* type of expressions */
-    void ***argv;             /* values in e->buf for each expression */
+    int *argt; /* type of expressions */
+    void ***argv; /* values in e->buf for each expression */
 } expr_data_func;
 
 typedef struct expr_data_bind {

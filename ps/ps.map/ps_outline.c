@@ -114,7 +114,7 @@ int draw_outline(void)
     int raster_size;
 
     row = col = top = 0; /* get started for read of first */
-    bottom = 1;          /*   line from raster map */
+    bottom = 1; /*   line from raster map */
     scan_length = read_next();
     k = 0;
     raster_size = Rast_cell_size(map_type);
@@ -159,7 +159,7 @@ static int read_next(void)
 {
     int n;
 
-    top = bottom++;      /* switch top and bottom, */
+    top = bottom++; /* switch top and bottom, */
     bottom = 1 & bottom; /*   which are always 0 or 1 */
     n = o_read_row(buffer[bottom]);
     return (n);

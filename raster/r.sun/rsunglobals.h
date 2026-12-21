@@ -13,12 +13,12 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 #define EARTHRADIUS 6371000.
 /* undefined value for terrain aspect */
-#define UNDEF       0.
+#define UNDEF 0.
 /* internal undefined value for NULL */
-#define UNDEFZ      -9999.
+#define UNDEFZ -9999.
 
 /* Constant for calculating angular loss */
-#define a_r         0.155
+#define a_r 0.155
 
 extern int varCount_global;
 extern int bitCount_global;

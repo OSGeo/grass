@@ -18,17 +18,17 @@
 
 /* Defines and prototypes for WPS process_description XML document generation
  */
-#define TYPE_OTHER      -1
-#define TYPE_RASTER     0
-#define TYPE_VECTOR     1
+#define TYPE_OTHER -1
+#define TYPE_RASTER 0
+#define TYPE_VECTOR 1
 #define TYPE_PLAIN_TEXT 2
-#define TYPE_RANGE      3
-#define TYPE_LIST       4
+#define TYPE_RANGE 3
+#define TYPE_LIST 4
 #define TYPE_STDS \
     5 /* Space time datasets of type raster, raster3d and vector */
 #define TYPE_STRDS 6 /* Space time raster datasets */
 #define TYPE_STVDS 7 /* Space time vector datasets */
-#define WPS_INPUT  0
+#define WPS_INPUT 0
 #define WPS_OUTPUT 1
 
 static void wps_print_mimetype_text_plain(void);
@@ -176,7 +176,7 @@ void G__wps_print_process_description(void)
     int min = 0, max = 0;
     int num_keywords = 0;
     int found_output = 0;
-    int is_tuple;   /* Checks the key_descr for comma separated values */
+    int is_tuple; /* Checks the key_descr for comma separated values */
     int num_tuples; /* Counts the "," in key_descr */
 
     /* new_prompt = G__uses_new_gisprompt(); */

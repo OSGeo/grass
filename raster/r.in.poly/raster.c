@@ -111,7 +111,7 @@ int begin_rasterization(int nrows, int f)
     return pages;
 }
 
-#define DONE  1
+#define DONE 1
 #define ERROR -1
 #define AGAIN 0
 

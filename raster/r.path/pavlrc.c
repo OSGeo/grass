@@ -85,9 +85,9 @@ struct pavlrc *pavlrc_probe(struct pavlrc_table *tree, struct pavlrc *item)
 {
     struct pavlrc_node *y; /* Top node to update balance factor, and parent. */
     struct pavlrc_node *p, *q; /* Iterator, and parent. */
-    struct pavlrc_node *n;     /* Newly inserted node. */
-    struct pavlrc_node *w;     /* New root of rebalanced subtree. */
-    int dir;                   /* Direction to descend. */
+    struct pavlrc_node *n; /* Newly inserted node. */
+    struct pavlrc_node *w; /* New root of rebalanced subtree. */
+    int dir; /* Direction to descend. */
 
     assert(tree != NULL && item != NULL);
 
@@ -259,8 +259,8 @@ struct pavlrc *pavlrc_delete(struct pavlrc_table *tree, struct pavlrc *item)
 {
     struct pavlrc_node *p; /* Traverses tree to find node to delete. */
     struct pavlrc_node *q; /* Parent of |p|. */
-    int dir;               /* Side of |q| on which |p| is linked. */
-    int cmp;               /* Result of comparison between |item| and |p|. */
+    int dir; /* Side of |q| on which |p| is linked. */
+    int cmp; /* Result of comparison between |item| and |p|. */
 
     assert(tree != NULL && item != NULL);
 

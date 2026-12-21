@@ -1003,7 +1003,7 @@ int Vect_coor_info(struct Map_info *Map, struct Coor_info *Info)
             Info->mtime = -1L;
         }
         else {
-            Info->size = (off_t)stat_buf.st_size;  /* file size */
+            Info->size = (off_t)stat_buf.st_size; /* file size */
             Info->mtime = (long)stat_buf.st_mtime; /* last modified time */
         }
 

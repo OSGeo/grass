@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
     struct Cell_head region = {0};
     struct Cell_head input_region = {0};
     int rows, last_rows, row0, cols; /* scan box size */
-    int row;                         /* counters */
+    int row; /* counters */
 
     int pass, npasses;
     unsigned long line, line_total;

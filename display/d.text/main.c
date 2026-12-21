@@ -677,7 +677,7 @@ static void draw_text(char *text, double *x, double *y, double size,
         pb = D_d_to_u_row(*y - h - size / 2);
         D_use_color(bg_color);
         D_box_abs(pl, pt, pr, pb); /* draw the box */
-        D_use_color(fg_color);     /* restore */
+        D_use_color(fg_color); /* restore */
     }
 
     D_pos_abs(D_d_to_u_col(*x), D_d_to_u_row(*y));

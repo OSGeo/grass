@@ -205,7 +205,7 @@ AMI_STREAM<sweepOutput> *sweep(AMI_STREAM<sweepItem> *sweepstr,
         assert(!is_nodata(crtpoint->getElev()));
 #ifndef NDEBUG
         assert(crtpoint->getPriority() > prevprio); /* XXX */
-        prevprio = crtpoint->getPriority();         /* XXX */
+        prevprio = crtpoint->getPriority(); /* XXX */
 #endif
 
         /* compute flow accumulation of current point; initial flow value
@@ -216,7 +216,7 @@ AMI_STREAM<sweepOutput> *sweep(AMI_STREAM<sweepItem> *sweepstr,
         assert(flowpq->is_empty() ||
                (flowpq->min(x),
                 x.getPriority() >= crtpoint->getPriority())); /* XXX */
-        assert(flowpq->is_empty() != flowpq->min(x));         /* XXX */
+        assert(flowpq->is_empty() != flowpq->min(x)); /* XXX */
         if (flowpq->min(x) &&
             ((prio = x.getPriority()) == crtpoint->getPriority())) {
             flowpq->extract_all_min(x);

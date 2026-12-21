@@ -307,8 +307,8 @@ void G__usage_html(void)
  * \brief Format text for HTML output
  */
 #define do_escape(c, escaped) \
-    case c:                   \
-        fputs(escaped, f);    \
+    case c: \
+        fputs(escaped, f); \
         break
 void print_escaped_for_html(FILE *f, const char *str)
 {

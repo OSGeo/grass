@@ -50,20 +50,20 @@
  */
 
 typedef struct {
-    double x, y;   /* coords */
+    double x, y; /* coords */
     double a1, a2; /* angles */
-    char cross;    /* 0 - do not break, 1 - break */
-    char used;     /* 0 - was not used to break line, 1 - was used to break line
-                    *   this is stored because points are automatically marked as
-                    * cross, even if not used     later to break lines */
+    char cross; /* 0 - do not break, 1 - break */
+    char used; /* 0 - was not used to break line, 1 - was used to break line
+                *   this is stored because points are automatically marked as
+                * cross, even if not used     later to break lines */
 } XPNT;
 
 typedef struct {
     double a1, a2; /* angles */
-    char cross;    /* 0 - do not break, 1 - break */
-    char used;     /* 0 - was not used to break line, 1 - was used to break line
-                    *   this is stored because points are automatically marked as
-                    * cross, even if not used     later to break lines */
+    char cross; /* 0 - do not break, 1 - break */
+    char used; /* 0 - was not used to break line, 1 - was used to break line
+                *   this is stored because points are automatically marked as
+                * cross, even if not used     later to break lines */
 } XPNT2;
 
 static int fpoint;

@@ -47,7 +47,7 @@ extern "C" {
 #include "statusstructure.h"
 #include "grass.h"
 
-#define VIEWSHEDDEBUG  if (0)
+#define VIEWSHEDDEBUG if (0)
 #define INMEMORY_DEBUG if (0)
 
 /* ------------------------------------------------------------ */

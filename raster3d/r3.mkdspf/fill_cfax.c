@@ -5,8 +5,8 @@
 void fill_cfax(Cube_data *Cube, int flag, int index, float TEMP_VERT[13][3],
                float TEMP_NORM[13][3])
 {
-    int p;       /*loop variable */
-    int n;       /*index into TEMP_VERT array */
+    int p; /*loop variable */
+    int n; /*index into TEMP_VERT array */
     int num = 0; /*polygon number index into TEMP_NORM for flat shading */
     cube_info *CUBEFAX;
 

@@ -15,38 +15,38 @@ float rem(long int, long int); /* remainder function */
 /* normalized coordinates of bar-chart components */
 
 /* origin */
-#define ORIGIN_X    0.13
-#define ORIGIN_Y    0.28
+#define ORIGIN_X 0.13
+#define ORIGIN_Y 0.28
 
 /* y-coordinate of end of y-axis */
-#define YAXIS_END   0.85
+#define YAXIS_END 0.85
 
 /* x-coordinate of end of x-axis */
-#define XAXIS_END   0.93
+#define XAXIS_END 0.93
 
 /* minimum distance between numbered tic-marks on x-axis */
-#define XTIC_DIST   40
+#define XTIC_DIST 40
 
 /* minimum distance between numbered tic-marks on y-axis */
-#define YTIC_DIST   40
+#define YTIC_DIST 40
 
 /* sizes of tic-marks */
-#define BIG_TIC     0.025
-#define SMALL_TIC   0.015
+#define BIG_TIC 0.025
+#define SMALL_TIC 0.015
 
 /* y-coordinates of the two text labels */
-#define LABEL_1     0.10
-#define LABEL_2     0.03
+#define LABEL_1 0.10
+#define LABEL_2 0.03
 
 /* y-coordinate of x-axis tic-mark numbers */
-#define XNUMS_Y     0.20
+#define XNUMS_Y 0.20
 
 /* x-coordinate of y-axis tic-mark numbers */
-#define YNUMS_X     0.05
+#define YNUMS_X 0.05
 
 /* text width and height */
 #define TEXT_HEIGHT 0.05
-#define TEXT_WIDTH  TEXT_HEIGHT * 0.5
+#define TEXT_WIDTH TEXT_HEIGHT * 0.5
 
 struct units tics[] = {{"", 1, 2},
                        {"", 1, 5},

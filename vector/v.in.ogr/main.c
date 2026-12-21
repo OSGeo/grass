@@ -176,9 +176,9 @@ int main(int argc, char *argv[])
     const char *driver_name;
     const char *datetime_type;
     char *output;
-    char **layer_names;           /* names of layers to be imported */
-    int *layers;                  /* layer indexes */
-    int nlayers;                  /* number of layers to import */
+    char **layer_names; /* names of layers to be imported */
+    int *layers; /* layer indexes */
+    int nlayers; /* number of layers to import */
     char **available_layer_names; /* names of layers to be imported */
     int navailable_layers;
     int layer_id;

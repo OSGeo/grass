@@ -23,12 +23,12 @@
 
 static struct table {
     struct datum {
-        char *name;  /* Short Name / acronym of map datum */
+        char *name; /* Short Name / acronym of map datum */
         char *descr; /* Long Name for map datum */
         char *ellps; /* acronym for ellipsoid used with this datum */
-        double dx;   /* delta x */
-        double dy;   /* delta y */
-        double dz;   /* delta z */
+        double dx; /* delta x */
+        double dy; /* delta y */
+        double dz; /* delta z */
     } *datums;
     int size;
     int count;

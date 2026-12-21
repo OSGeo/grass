@@ -54,7 +54,7 @@ long calc_solar_position(double longitude, double latitude, double timezone,
 
     long retval; /* to capture S_solpos return codes */
     struct Key_Value *in_proj_info,
-        *in_unit_info;    /* projection information of input map */
+        *in_unit_info; /* projection information of input map */
     struct pj_info iproj; /* input map proj parameters  */
     struct pj_info oproj; /* output map proj parameters  */
     struct pj_info tproj; /* transformation parameters  */
@@ -139,8 +139,8 @@ long calc_solar_position(double longitude, double latitude, double timezone,
     } /* transform if not LL */
 
     pdat->longitude = longitude; /* Note that latitude and longitude are  */
-    pdat->latitude = latitude;   /*   in DECIMAL DEGREES, not Deg/Min/Sec */
-    pdat->timezone = timezone;   /* DO NOT ADJUST FOR DAYLIGHT SAVINGS TIME. */
+    pdat->latitude = latitude; /*   in DECIMAL DEGREES, not Deg/Min/Sec */
+    pdat->timezone = timezone; /* DO NOT ADJUST FOR DAYLIGHT SAVINGS TIME. */
 
     pdat->year = year; /* The year */
     pdat->function &= ~S_DOY;
@@ -171,7 +171,7 @@ long calc_solar_position(double longitude, double latitude, double timezone,
 
     /* perform the calculation */
     retval = S_solpos(pdat); /* S_solpos function call: returns long value */
-    S_decode(retval, pdat);  /* prints an error in case of problems */
+    S_decode(retval, pdat); /* prints an error in case of problems */
 
     return retval;
 }

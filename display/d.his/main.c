@@ -176,7 +176,7 @@ int main(int argc, char **argv)
     make_gray_scale(&gray_colors);
 
     /* Now do the work */
-    intensity = 255;  /* default is to not change intensity */
+    intensity = 255; /* default is to not change intensity */
     saturation = 255; /* default is to not change saturation */
 
     D_raster_draw_begin();

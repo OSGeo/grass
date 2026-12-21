@@ -22,7 +22,7 @@ int main(int argc, char **argv)
         len = strlen(buf2);
 
         if (buf2[len - 1] == ';') { /* end of statement */
-            buf2[len - 1] = 0;      /* truncate ';' */
+            buf2[len - 1] = 0; /* truncate ';' */
             db_append_string(&stmt, buf2);
 
             st->stmt = db_get_string(&stmt);

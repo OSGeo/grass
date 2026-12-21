@@ -25,8 +25,8 @@
 #include <liblas/capi/liblas.h>
 
 #define LAS_FIRST 1
-#define LAS_MID   2
-#define LAS_LAST  3
+#define LAS_MID 2
+#define LAS_LAST 3
 
 struct WriteContext {
     LASWriterH las_writer;

@@ -9,12 +9,12 @@
 
 /*---------------------------------------------------------------------------*/
 
-#define IS_ACTIVE_ELT(elt)       (c->locks[elt] != 2)
-#define IS_NOT_ACTIVE_ELT(elt)   (c->locks[elt] == 2)
-#define IS_LOCKED_ELT(elt)       (c->locks[elt] == 1)
-#define IS_UNLOCKED_ELT(elt)     (c->locks[elt] == 0)
+#define IS_ACTIVE_ELT(elt) (c->locks[elt] != 2)
+#define IS_NOT_ACTIVE_ELT(elt) (c->locks[elt] == 2)
+#define IS_LOCKED_ELT(elt) (c->locks[elt] == 1)
+#define IS_UNLOCKED_ELT(elt) (c->locks[elt] == 0)
 #define IS_NOT_IN_QUEUE_ELT(elt) (IS_LOCKED_ELT(elt))
-#define IS_IN_QUEUE_ELT(elt)     (!IS_NOT_IN_QUEUE_ELT(elt))
+#define IS_IN_QUEUE_ELT(elt) (!IS_NOT_IN_QUEUE_ELT(elt))
 
 #define DEACTIVATE_ELT(elt) \
     ((IS_LOCKED_ELT(elt) ? (c->nofUnlocked)++ : (0)), c->locks[elt] = 2)
@@ -24,7 +24,7 @@
     ((IS_LOCKED_ELT(elt) ? (c->nofUnlocked)++ : (0)), (c->locks[elt] = 0))
 
 #define ONE_UNLOCKED_ELT_ONLY (c->first == c->last)
-#define ARE_MIN_UNLOCKED      (c->nofUnlocked <= c->minUnlocked)
+#define ARE_MIN_UNLOCKED (c->nofUnlocked <= c->minUnlocked)
 
 /*---------------------------------------------------------------------------*/
 

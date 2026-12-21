@@ -21,10 +21,10 @@
 static char key[100], data[500];
 
 /* Define currently processed part */
-#define OBJ_NONE    0
-#define OBJ_STRING  1
+#define OBJ_NONE 0
+#define OBJ_STRING 1
 #define OBJ_POLYGON 2
-#define OBJ_RING    3
+#define OBJ_RING 3
 
 /* stores input to key an data */
 void get_key_data(char *buf)
@@ -238,10 +238,10 @@ SYMBOL *S_read(const char *sname)
     int ret;
     char clock;
     SYMBOL *symb;
-    int current;      /* current part_type */
-    SYMBPART *part;   /* current part */
+    int current; /* current part_type */
+    SYMBPART *part; /* current part */
     SYMBCHAIN *chain; /* current chain */
-    SYMBEL *elem;     /* current element */
+    SYMBEL *elem; /* current element */
 
     G_debug(3, "S_read(): sname = %s", sname);
 

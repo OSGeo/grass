@@ -1,6 +1,6 @@
 #include "basin.h"
 
-#define INCR     64
+#define INCR 64
 #define ONE_CELL struct one_cell
 ONE_CELL
 {

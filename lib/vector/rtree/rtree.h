@@ -38,7 +38,7 @@ typedef double RectReal;
  * this is LFS dependent, not good
  * on 32 bit without LFS this is 9.69
  * on 32 bit with LFS and on 64 bit this is 9 */
-#define MAXCARD  9
+#define MAXCARD 9
 #define NODECARD MAXCARD
 #define LEAFCARD MAXCARD
 
@@ -55,9 +55,9 @@ struct RTree_Rect {
 struct RTree_Node; /* node for spatial index */
 
 union RTree_Child {
-    int id;                 /* child id */
+    int id; /* child id */
     struct RTree_Node *ptr; /* pointer to child node */
-    off_t pos;              /* position of child node in file */
+    off_t pos; /* position of child node in file */
 };
 
 struct RTree_Branch /* branch for spatial index */
@@ -96,15 +96,15 @@ typedef int rt_valid_child_fn(union RTree_Child *);
 /* node stack used for non-recursive insertion/deletion */
 struct nstack {
     struct RTree_Node *sn; /* stack node */
-    int branch_id;         /* branch number to follow down */
-    off_t pos;             /* file position of stack node */
+    int branch_id; /* branch number to follow down */
+    off_t pos; /* file position of stack node */
 };
 
 /* node buffer for file-based index */
 struct NodeBuffer {
     struct RTree_Node n; /* buffered node */
-    off_t pos;           /* file position of buffered node */
-    char dirty;          /* node in buffer was modified */
+    off_t pos; /* file position of buffered node */
+    char dirty; /* node in buffer was modified */
 };
 
 /* temp vars for node splitting */
@@ -119,34 +119,34 @@ struct RTree_PartitionVars {
 
 struct RTree {
     /* RTree setup info */
-    int fd;                    /* file descriptor */
-    unsigned char ndims;       /* number of dimensions */
-    unsigned char nsides;      /* number of sides = 2 * ndims */
+    int fd; /* file descriptor */
+    unsigned char ndims; /* number of dimensions */
+    unsigned char nsides; /* number of sides = 2 * ndims */
     unsigned char ndims_alloc; /* number of dimensions allocated */
     unsigned char
         nsides_alloc; /* number of sides allocated = 2 * ndims allocated */
-    int nodesize;     /* node size in bytes */
-    int branchsize;   /* branch size in bytes */
-    int rectsize;     /* rectangle size in bytes */
+    int nodesize; /* node size in bytes */
+    int branchsize; /* branch size in bytes */
+    int rectsize; /* rectangle size in bytes */
 
     /* RTree info, useful to calculate space requirements */
-    int n_nodes;   /* number of nodes */
-    int n_leafs;   /* number of data items (level 0 leafs) */
+    int n_nodes; /* number of nodes */
+    int n_leafs; /* number of data items (level 0 leafs) */
     int rootlevel; /* root level = tree depth */
 
     /* settings for RTree building */
-    int nodecard;           /* max number of children in node */
-    int leafcard;           /* max number of children in leaf */
-    int min_node_fill;      /* balance criteria for node removal */
-    int min_leaf_fill;      /* balance criteria for leaf removal */
+    int nodecard; /* max number of children in node */
+    int leafcard; /* max number of children in leaf */
+    int min_node_fill; /* balance criteria for node removal */
+    int min_leaf_fill; /* balance criteria for leaf removal */
     int minfill_node_split; /* balance criteria for splitting */
     int minfill_leaf_split; /* balance criteria for splitting */
-    char overflow;          /* enable/disable overflow */
+    char overflow; /* enable/disable overflow */
 
     /* free node positions for recycling */
     struct _recycle {
-        int avail;  /* number of available positions */
-        int alloc;  /* number of allocated positions in *pos */
+        int avail; /* number of available positions */
+        int alloc; /* number of allocated positions in *pos */
         off_t *pos; /* array of available positions */
     } free_nodes;
 

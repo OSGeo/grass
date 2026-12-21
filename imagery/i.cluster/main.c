@@ -158,7 +158,7 @@ int main(int argc, char *argv[])
     if (G_parser(argc, argv))
         exit(EXIT_FAILURE);
 
-    group = parm.group_name->answer;       /* a required parameter */
+    group = parm.group_name->answer; /* a required parameter */
     subgroup = parm.subgroup_name->answer; /* required */
 
     /* check all the inputs */

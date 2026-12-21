@@ -20,14 +20,14 @@
 #include <math.h>
 #include "bspline.h"
 
-#define NDATA_MAX    100
+#define NDATA_MAX 100
 #define PARAM_LAMBDA 6
 #define PARAM_SPLINE 0
-#define SWAP(a, b)    \
-    {                 \
+#define SWAP(a, b) \
+    { \
         double t = a; \
-        a = b;        \
-        b = t;        \
+        a = b; \
+        b = t; \
     }
 
 /* internal functions */
@@ -143,7 +143,7 @@ int cross_correlation(SEGMENT *in_seg, struct Cell_head *src_reg, double passWE,
         0.01,   0.02,  0.05}; /* Fixed values (by the moment) */
 
     double *TN, *Q, *parVect; /* Interpolation and least-square vectors */
-    double **N, **obsVect;    /* Interpolation and least-square matrix */
+    double **N, **obsVect; /* Interpolation and least-square matrix */
 
     struct Point *observ;
     struct Stats stat_vect;
@@ -178,7 +178,7 @@ int cross_correlation(SEGMENT *in_seg, struct Cell_head *src_reg, double passWE,
     else
         G_debug(5, "CrossCorrelation: It shouldn't take too long.");
 
-    if (ndata > 0) {   /* If at least one point is in the region */
+    if (ndata > 0) { /* If at least one point is in the region */
         int i, j, lbd; /* lbd: lambda index */
         int BW;
         double mean_reg, *obs_mean;
@@ -206,11 +206,11 @@ int cross_correlation(SEGMENT *in_seg, struct Cell_head *src_reg, double passWE,
         BW = P_get_BandWidth(bilin, nsply);
         /**/
         /*Least Squares system */
-        N = G_alloc_matrix(nparam_spl, BW);   /* Normal matrix */
-        TN = G_alloc_vector(nparam_spl);      /* vector */
+        N = G_alloc_matrix(nparam_spl, BW); /* Normal matrix */
+        TN = G_alloc_vector(nparam_spl); /* vector */
         parVect = G_alloc_vector(nparam_spl); /* Parameters vector */
-        obsVect = G_alloc_matrix(ndata, 3);   /* Observation vector */
-        Q = G_alloc_vector(ndata);            /* "a priori" var-cov matrix */
+        obsVect = G_alloc_matrix(ndata, 3); /* Observation vector */
+        Q = G_alloc_vector(ndata); /* "a priori" var-cov matrix */
 
         obs_mean = G_alloc_vector(ndata);
         stat_vect = alloc_Stats(ndata);

@@ -31,7 +31,7 @@ struct state {
     const char *pgm_name;
     const char *pgm_path;
 
-    struct Flag first_flag;    /* First flag in a linked list      */
+    struct Flag first_flag; /* First flag in a linked list      */
     struct Flag *current_flag; /* Pointer for traversing list      */
 
     struct Option first_option;

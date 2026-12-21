@@ -262,11 +262,11 @@ void write_skewness(struct BinIndex *bin_index, void *raster_row,
                 Rast_get_c_value(((char *)index_array) + n_offset, CELL_TYPE);
             node_id = head_id;
 
-            n = 0;        /* count */
-            sum = 0.0;    /* sum */
-            sumsq = 0.0;  /* sum of squares */
+            n = 0; /* count */
+            sum = 0.0; /* sum */
+            sumsq = 0.0; /* sum of squares */
             sumdev = 0.0; /* sum of (xi - mean)^3 */
-            skew = 0.0;   /* skewness */
+            skew = 0.0; /* skewness */
 
             while (node_id != -1) {
                 z = ((struct z_node *)bin_index->nodes)[node_id].z;

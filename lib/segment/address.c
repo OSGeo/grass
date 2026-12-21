@@ -16,11 +16,11 @@
 #define SEG_N_ROW_NONZERO(SEG, row, col) \
     (((row) >> (SEG)->srowbits) * (SEG)->spr + ((col) >> (SEG)->scolbits))
 
-#define SEG_INDEX_ROW_NONZERO(SEG, row, col)             \
+#define SEG_INDEX_ROW_NONZERO(SEG, row, col) \
     ((((row) & ((SEG)->srows - 1)) << (SEG)->scolbits) + \
      ((col) & ((SEG)->scols - 1)))
 
-#define SEG_N_ROW_ZERO(SEG, col)     ((col) >> (SEG)->scolbits)
+#define SEG_N_ROW_ZERO(SEG, col) ((col) >> (SEG)->scolbits)
 
 #define SEG_INDEX_ROW_ZERO(SEG, col) ((col) & ((SEG)->scols - 1))
 

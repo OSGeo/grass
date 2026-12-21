@@ -1476,14 +1476,14 @@ dglInt32_t *dglEdgeset_T_Next(dglEdgesetTraverser_s *pT)
  * chunked I/O
  */
 
-#define __CIO_BEGIN        0
-#define __CIO_W_HEADER     1
+#define __CIO_BEGIN 0
+#define __CIO_W_HEADER 1
 #define __CIO_W_NODEBUFFER 2
 #define __CIO_W_EDGEBUFFER 3
-#define __CIO_R_HEADER     4
+#define __CIO_R_HEADER 4
 #define __CIO_R_NODEBUFFER 5
 #define __CIO_R_EDGEBUFFER 6
-#define __CIO_END          7
+#define __CIO_END 7
 
 int dglIOContextInitialize(dglGraph_s *pG, dglIOContext_s *pIO)
 {

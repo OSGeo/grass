@@ -110,17 +110,17 @@ public:
     static int compare(const ijBaseType &a, const ijBaseType &b);
 };
 
-#define SHALLOW_OP_EQ(_cls)                             \
+#define SHALLOW_OP_EQ(_cls) \
     friend int operator==(const _cls &a, const _cls &b) \
-    {                                                   \
-        const int n = sizeof(_cls);                     \
-        const char *ap = (const char *)&a;              \
-        const char *bp = (const char *)&b;              \
-        for (int i = 0; i < n; i++) {                   \
-            if (ap[i] != bp[i])                         \
-                return 0;                               \
-        }                                               \
-        return 1;                                       \
+    { \
+        const int n = sizeof(_cls); \
+        const char *ap = (const char *)&a; \
+        const char *bp = (const char *)&b; \
+        for (int i = 0; i < n; i++) { \
+            if (ap[i] != bp[i]) \
+                return 0; \
+        } \
+        return 1; \
     }
 
 #endif

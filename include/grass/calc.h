@@ -23,9 +23,9 @@ typedef struct func_desc {
     func_t *func;
 } func_desc;
 
-#define IS_NULL_C(x)  (Rast_is_c_null_value((x)))
-#define IS_NULL_F(x)  (Rast_is_f_null_value((x)))
-#define IS_NULL_D(x)  (Rast_is_d_null_value((x)))
+#define IS_NULL_C(x) (Rast_is_c_null_value((x)))
+#define IS_NULL_F(x) (Rast_is_f_null_value((x)))
+#define IS_NULL_D(x) (Rast_is_d_null_value((x)))
 
 #define SET_NULL_C(x) (Rast_set_c_null_value((x), 1))
 #define SET_NULL_F(x) (Rast_set_f_null_value((x), 1))

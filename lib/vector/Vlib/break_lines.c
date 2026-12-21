@@ -407,7 +407,7 @@ int break_lines(struct Map_info *Map, struct ilist *List_break,
                 int centre;
 
                 G_debug(3, "  Check collapsed loop");
-                if (APoints->n_points % 2) {        /* odd number of vertices */
+                if (APoints->n_points % 2) { /* odd number of vertices */
                     centre = APoints->n_points / 2; /* index of centre */
                     if (APoints->x[centre - 1] == APoints->x[centre + 1] &&
                         APoints->y[centre - 1] == APoints->y[centre + 1] &&

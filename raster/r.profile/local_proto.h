@@ -19,9 +19,9 @@ struct profile_output {
     char *null_string;
     const char *unit;
     double factor;
-    int coords;   /* print easting and northing */
+    int coords; /* print easting and northing */
     int with_cat; /* print the category of the vector line being profiled */
-    int cat;      /* category of the current line, -1 when it has none */
+    int cat; /* category of the current line, -1 when it has none */
 };
 
 /* main.c */

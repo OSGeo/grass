@@ -41,8 +41,8 @@
 #include <grass/iostream/ami.h>
 
 #define ENTERING_EVENT 1
-#define EXITING_EVENT  -1
-#define CENTER_EVENT   0
+#define EXITING_EVENT -1
+#define CENTER_EVENT 0
 
 typedef struct event_ {
     dimensionType row, col; // location of the center of cell

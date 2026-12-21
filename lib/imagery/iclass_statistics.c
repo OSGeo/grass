@@ -247,7 +247,7 @@ int make_statistics(IClass_statistics *statistics, IClass_perimeter *perimeter,
                               value, MAX_CATS);
                     return 0;
                 }
-                statistics->band_sum[b] += value;   /* sum for means */
+                statistics->band_sum[b] += value; /* sum for means */
                 statistics->band_histo[b][value]++; /* histogram */
                 if (statistics->band_min[b] > value)
                     statistics->band_min[b] = value; /* absolute min, max */

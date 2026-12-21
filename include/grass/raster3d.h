@@ -6,41 +6,41 @@
 
 /* Second version of the raster 3D map layout. Old maps without version
  information are defined as version == 1 when reading the header. */
-#define RASTER3D_MAP_VERSION            2
+#define RASTER3D_MAP_VERSION 2
 
-#define RASTER3D_TILE_SAME_AS_FILE      2
+#define RASTER3D_TILE_SAME_AS_FILE 2
 
-#define RASTER3D_NO_COMPRESSION         0
-#define RASTER3D_COMPRESSION            1
+#define RASTER3D_NO_COMPRESSION 0
+#define RASTER3D_COMPRESSION 1
 
-#define RASTER3D_MAX_PRECISION          -1
+#define RASTER3D_MAX_PRECISION -1
 
-#define RASTER3D_NO_CACHE               0
-#define RASTER3D_USE_CACHE_DEFAULT      -1
-#define RASTER3D_USE_CACHE_X            -2
-#define RASTER3D_USE_CACHE_Y            -3
-#define RASTER3D_USE_CACHE_Z            -4
-#define RASTER3D_USE_CACHE_XY           -5
-#define RASTER3D_USE_CACHE_XZ           -6
-#define RASTER3D_USE_CACHE_YZ           -7
-#define RASTER3D_USE_CACHE_XYZ          -8
+#define RASTER3D_NO_CACHE 0
+#define RASTER3D_USE_CACHE_DEFAULT -1
+#define RASTER3D_USE_CACHE_X -2
+#define RASTER3D_USE_CACHE_Y -3
+#define RASTER3D_USE_CACHE_Z -4
+#define RASTER3D_USE_CACHE_XY -5
+#define RASTER3D_USE_CACHE_XZ -6
+#define RASTER3D_USE_CACHE_YZ -7
+#define RASTER3D_USE_CACHE_XYZ -8
 
 /* NULL pointer, now (int)0 because issues with ctypesgen */
-#define RASTER3D_DEFAULT_WINDOW         0
+#define RASTER3D_DEFAULT_WINDOW 0
 
-#define RASTER3D_DIRECTORY              "grid3"
-#define RASTER3D_CELL_ELEMENT           "cell"
-#define RASTER3D_CATS_ELEMENT           "cats"
-#define RASTER3D_RANGE_ELEMENT          "range"
-#define RASTER3D_HEADER_ELEMENT         "cellhd"
-#define RASTER3D_HISTORY_ELEMENT        "hist"
-#define RASTER3D_COLOR_ELEMENT          "color"
-#define RASTER3D_COLOR2_DIRECTORY       "colr2"
-#define RASTER3D_MASK_MAP               "RASTER3D_MASK"
-#define RASTER3D_WINDOW_ELEMENT         "WIND3"
+#define RASTER3D_DIRECTORY "grid3"
+#define RASTER3D_CELL_ELEMENT "cell"
+#define RASTER3D_CATS_ELEMENT "cats"
+#define RASTER3D_RANGE_ELEMENT "range"
+#define RASTER3D_HEADER_ELEMENT "cellhd"
+#define RASTER3D_HISTORY_ELEMENT "hist"
+#define RASTER3D_COLOR_ELEMENT "color"
+#define RASTER3D_COLOR2_DIRECTORY "colr2"
+#define RASTER3D_MASK_MAP "RASTER3D_MASK"
+#define RASTER3D_WINDOW_ELEMENT "WIND3"
 #define RASTER3D_DEFAULT_WINDOW_ELEMENT "DEFAULT_WIND3"
-#define RASTER3D_WINDOW_DATABASE        "windows3d"
-#define RASTER3D_PERMANENT_MAPSET       "PERMANENT"
+#define RASTER3D_WINDOW_DATABASE "windows3d"
+#define RASTER3D_PERMANENT_MAPSET "PERMANENT"
 
 /*---------------------------------------------------------------------------*/
 
@@ -88,7 +88,7 @@ typedef struct RASTER3D_Map {
     resample_fn *resampleFun;
 
     /* units */
-    char *unit;        /* space (U_METER, ...) */
+    char *unit; /* space (U_METER, ...) */
     int vertical_unit; /* space or time (U_METER, ..., U_YEAR, ...) */
 
     /* dimension of a single tile in "cells" */
@@ -106,15 +106,15 @@ typedef struct RASTER3D_Map {
     int type; /* DCELL_TYPE or FCELL_TYPE */
 
     /* data concerning the compression */
-    int precision;   /* RASTER3D_MAX_PRECISION or, 0 .. 23 for float,
-                        0 .. 52 for double */
+    int precision; /* RASTER3D_MAX_PRECISION or, 0 .. 23 for float,
+                      0 .. 52 for double */
     int compression; /* RASTER3D_NO_COMPRESSION or RASTER3D_COMPRESSION */
-    int useLzw;      /* RASTER3D_USE_LZW or RASTER3D_NO_LZW !!! only kept for
-                        backward compatibility */
-    int useRle;      /* RASTER3D_USE_RLE or RASTER3D_NO_RLE !!! only kept for
-                        backward compatibility */
-    int useXdr;      /* RASTER3D_USE_XDR or RASTER3D_NO_XDR !!! only kept for
-                        backward compatibility */
+    int useLzw; /* RASTER3D_USE_LZW or RASTER3D_NO_LZW !!! only kept for
+                   backward compatibility */
+    int useRle; /* RASTER3D_USE_RLE or RASTER3D_NO_RLE !!! only kept for
+                   backward compatibility */
+    int useXdr; /* RASTER3D_USE_XDR or RASTER3D_NO_XDR !!! only kept for
+                   backward compatibility */
 
     /* pointer to first tile in file */
     int offset;
@@ -157,11 +157,11 @@ typedef struct RASTER3D_Map {
 
     /* cache related variables */
 
-    int useCache;        /* 1 if cache is used */
-    void *cache;         /* pointer to cache structure */
-    int cacheFD;         /* file descriptor of cache file -- write mode only */
+    int useCache; /* 1 if cache is used */
+    void *cache; /* pointer to cache structure */
+    int cacheFD; /* file descriptor of cache file -- write mode only */
     char *cacheFileName; /* filename of cache file -- write mode only */
-    long cachePosLast;   /* position of last entry in cache file -- write */
+    long cachePosLast; /* position of last entry in cache file -- write */
     /* mode only */
 
     /* range info */
@@ -190,31 +190,31 @@ typedef struct RASTER3D_Map {
 
 typedef struct {
 
-    char *elts;  /* ptr to array of elts */
+    char *elts; /* ptr to array of elts */
     int nofElts; /* size of "elts" */
     int eltSize; /* size of elt in "elts" */
 
     int *names; /* name[i] is the name of elts[i] */
 
-    char *locks;     /* lock[i] == 1 iff elts[i] is locked
-                        lock[i] == 0 iff elts[i] is unlocked but active
-                        lock[i] == 2 iff elts[i] doesn't contain valid data */
-    int autoLock;    /* 1 if auto locking is turned on */
+    char *locks; /* lock[i] == 1 iff elts[i] is locked
+                    lock[i] == 0 iff elts[i] is unlocked but active
+                    lock[i] == 2 iff elts[i] doesn't contain valid data */
+    int autoLock; /* 1 if auto locking is turned on */
     int nofUnlocked; /* nof tiles which are unlocked */
     int minUnlocked; /* min nof elts which have to remain unlocked. min = 1 */
 
     int *next, *prev; /* prev/next pointers for fifo */
-    int first, last;  /* index (into next) of first and last elt in fifo */
+    int first, last; /* index (into next) of first and last elt in fifo */
     /* first == -1 iff fifo is empty */
 
     int (*eltRemoveFun)(int, const void *,
                         void *); /* callback activated if the contents of an elt
                                     needs to be removed */
-    void *eltRemoveFunData;      /* pointer to user data passed along with
-                                    eltRemoveFun */
+    void *eltRemoveFunData; /* pointer to user data passed along with
+                               eltRemoveFun */
     int (*eltLoadFun)(
         int, void *,
-        void *);          /* callback activated to load contents of an elt */
+        void *); /* callback activated to load contents of an elt */
     void *eltLoadFunData; /* pointer to user data passed along with
                              eltLoadFun */
 

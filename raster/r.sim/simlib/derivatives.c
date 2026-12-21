@@ -22,7 +22,7 @@ void derivatives(const Geometry *geometry, float **elevation, double **dx,
 
 #if defined(_OPENMP)
 #pragma omp parallel for default(none) schedule(static) \
-    shared(geometry, elevation, dx, dy, H, V)           \
+    shared(geometry, elevation, dx, dy, H, V) \
     private(col, c1, c2, c3, c4, c5, c6, c7, c8, c9)
 #endif
     for (row = 0; row < geometry->my; row++) {

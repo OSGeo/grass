@@ -23,12 +23,12 @@
 
 #include "crs.h"
 
-#define MSUCCESS    1  /* SUCCESS */
-#define MNPTERR     0  /* NOT ENOUGH POINTS */
+#define MSUCCESS 1 /* SUCCESS */
+#define MNPTERR 0 /* NOT ENOUGH POINTS */
 #define MUNSOLVABLE -1 /* NOT SOLVABLE */
-#define MMEMERR     -2 /* NOT ENOUGH MEMORY */
-#define MPARMERR    -3 /* PARAMETER ERROR */
-#define MINTERR     -4 /* INTERNAL ERROR */
+#define MMEMERR -2 /* NOT ENOUGH MEMORY */
+#define MPARMERR -3 /* PARAMETER ERROR */
+#define MINTERR -4 /* INTERNAL ERROR */
 
 /***********************************************************************
 
@@ -54,12 +54,12 @@ double trace(int, int, double **);
 
 ************************************************************************/
 
-int CRS_georef_or(double e1,  /* EASTING TO BE TRANSFORMED */
-                  double n1,  /* NORTHING TO BE TRANSFORMED */
-                  double z1,  /* HEIGHT TO BE TRANSFORMED */
-                  double *e,  /* EASTING, TRANSFORMED */
-                  double *n,  /* NORTHING, TRANSFORMED */
-                  double *z,  /* HEIGHT, TRANSFORMED */
+int CRS_georef_or(double e1, /* EASTING TO BE TRANSFORMED */
+                  double n1, /* NORTHING TO BE TRANSFORMED */
+                  double z1, /* HEIGHT TO BE TRANSFORMED */
+                  double *e, /* EASTING, TRANSFORMED */
+                  double *n, /* NORTHING, TRANSFORMED */
+                  double *z, /* HEIGHT, TRANSFORMED */
                   double OR[] /* TRANSFORMATION COEFFICIENTS */
 )
 {
@@ -98,7 +98,7 @@ int CRS_compute_georef_equations_or(struct Control_Points_3D *cp, double OR12[],
     double *tempptr, *OR;
     int status, i, numactive;
     struct Control_Points_3D cpc, /* center points */
-        cpr;                      /* reduced to center */
+        cpr; /* reduced to center */
 
     cpc.count = 1;
     cpc.e1 = (double *)G_calloc(cpc.count, sizeof(double));

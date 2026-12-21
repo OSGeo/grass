@@ -18,13 +18,13 @@
 
 #include "e_intersect.h"
 
-#define SWAP(a, b)    \
-    {                 \
+#define SWAP(a, b) \
+    { \
         double t = a; \
-        a = b;        \
-        b = t;        \
+        a = b; \
+        b = t; \
     }
-#define D  ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
+#define D ((ax2 - ax1) * (by1 - by2) - (ay2 - ay1) * (bx1 - bx2))
 #define DA ((bx1 - ax1) * (by1 - by2) - (by1 - ay1) * (bx1 - bx2))
 #define DB ((ax2 - ax1) * (by1 - ay1) - (ay2 - ay1) * (bx1 - ax1))
 

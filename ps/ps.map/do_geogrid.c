@@ -13,14 +13,14 @@
 
 #include "local_proto.h"
 
-#define LEFT   0
-#define RIGHT  1
-#define LOWER  0
-#define UPPER  1
+#define LEFT 0
+#define RIGHT 1
+#define LOWER 0
+#define UPPER 1
 #define CENTER 2
 
 /* number of segments in curved geographic lines */
-#define SEGS   10
+#define SEGS 10
 
 static void init_proj(void);
 static struct pj_info info_in, info_out, info_trans;

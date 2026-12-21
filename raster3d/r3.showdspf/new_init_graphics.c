@@ -332,9 +332,9 @@ int dumprect(char *name)
   -------------------------------------------------------------------
 */
 #define CPACKTORGBA(l, r, g, b, a) \
-    (r) = ((l) >> 0) & 0xff;       \
-    (g) = ((l) >> 8) & 0xff;       \
-    (b) = ((l) >> 16) & 0xff;      \
+    (r) = ((l) >> 0) & 0xff; \
+    (g) = ((l) >> 8) & 0xff; \
+    (b) = ((l) >> 16) & 0xff; \
     (a) = ((l) >> 24) & 0xff;
 
 #include "togif.h"

@@ -16,8 +16,8 @@
 /* prototypes for GRASS library calls.  */
 
 #define SWAP(a, b) \
-    tempr = (a);   \
-    (a) = (b);     \
+    tempr = (a); \
+    (a) = (b); \
     (b) = tempr
 
 #define TWOPI 6.283185307179590 /* Constant value of 2 pi */
@@ -28,7 +28,7 @@ extern const char *rast_out_name, /* Name of the raster output file.      */
     *mapset_out;
 
 extern int fd_out, /* File descriptor of output raster     */
-    Steps;         /* Number of intermediate images.       */
+    Steps; /* Number of intermediate images.       */
 
 extern double H; /* Hausdorff-Besickovitch dimension.    */
 

@@ -8,12 +8,12 @@
 #include <grass/vector.h>
 #include <grass/glocale.h>
 
-#define WDTH    5
+#define WDTH 5
 
 #define M_START 1
-#define M_ADD   2
-#define M_DEL   3
-#define M_END   4
+#define M_ADD 2
+#define M_DEL 3
+#define M_END 4
 
 int display(struct Map_info *Map, struct boxlist *List,
             const struct color_rgb *color);

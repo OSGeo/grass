@@ -23,7 +23,7 @@
 #include "driver.h"
 #include "path.h"
 
-#define FILE_NAME   "map.png"
+#define FILE_NAME "map.png"
 
 #define HEADER_SIZE 64
 

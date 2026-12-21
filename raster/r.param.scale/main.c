@@ -11,20 +11,20 @@
 #include <grass/glocale.h>
 #include "param.h"
 
-const char *rast_in_name;  /* Name of the raster file to process.  */
+const char *rast_in_name; /* Name of the raster file to process.  */
 const char *rast_out_name; /* Name of the raster output file.      */
-int constrained;           /* Flag that forces quadtratic through  */
+int constrained; /* Flag that forces quadtratic through  */
 
 /* the central cell of the window.      */
 int fd_out, /* File descriptor for output raster.   */
-    wsize,  /* Size of local processing window.     */
+    wsize, /* Size of local processing window.     */
     mparam, /* Morphometric parameter to calculate. */
     nprocs, /* Number of threads in process.        */
     memory; /* Memory cap in MB for row buffering.  */
 
 double resoln, /* Planimetric resolution.              */
-    exponent,  /* Distance weighting exponent.         */
-    zscale,    /* Vertical scaling factor.             */
+    exponent, /* Distance weighting exponent.         */
+    zscale, /* Vertical scaling factor.             */
     slope_tol, /* Vertical tolerances for surface      */
     curve_tol; /* feature identification.              */
 

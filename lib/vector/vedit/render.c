@@ -333,7 +333,7 @@ struct robject *draw_line_vertices(void)
 int draw_line_dir(struct robject_list *list, int line)
 {
     int narrows;
-    int size;  /* arrow length in pixels */
+    int size; /* arrow length in pixels */
     int limit; /* segment length limit for drawing symbol (in pixels) */
     double dist, angle, pos;
     double e, n;

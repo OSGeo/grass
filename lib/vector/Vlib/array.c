@@ -122,7 +122,7 @@ int Vect_set_varray_from_cat_list(struct Map_info *Map, int field,
 {
     int i, n, centr, cat;
     int ni = 0; /* number of items set */
-    int ltype;  /* line type */
+    int ltype; /* line type */
     struct line_cats *Cats;
 
     G_debug(4, "Vect_set_varray_from_cat_list(): field = %d", field);
@@ -242,7 +242,7 @@ int Vect_set_varray_from_db(struct Map_info *Map, int field, const char *where,
     int i, n, c, centr, *cats;
     int ncats;
     int ni = 0; /* number of items set */
-    int ltype;  /* line type */
+    int ltype; /* line type */
     struct line_cats *Cats;
     struct field_info *Fi;
     dbDriver *driver;

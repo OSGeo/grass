@@ -14,7 +14,7 @@
 
 #include <math.h>
 
-#define ZERO(x)   ((x) < tolerance && (x) > -tolerance)
+#define ZERO(x) ((x) < tolerance && (x) > -tolerance)
 #define TOLERANCE 1.0e-10
 static double tolerance = TOLERANCE;
 
@@ -41,12 +41,12 @@ int dig_set_distance_to_line_tolerance(double t)
  */
 
 double
-dig_distance2_point_to_line(double x, double y, double z,    /* point */
+dig_distance2_point_to_line(double x, double y, double z, /* point */
                             double x1, double y1, double z1, /* line segment */
                             double x2, double y2, double z2,
                             int with_z, /* use z coordinate, (3D calculation) */
                             double *px, double *py,
-                            double *pz,    /* point on segment */
+                            double *pz, /* point on segment */
                             double *pdist, /* distance of point on segment from
                                               the first point of segment */
                             int *status)

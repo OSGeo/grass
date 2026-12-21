@@ -25,7 +25,7 @@ void read_side_cats(struct line_cats *ACats, int *val, int *count)
     for (i = 0; i < ACats->n_cats; i++) {
         if (ACats->field[i] == options.qfield) {
             found = 1;
-            if (*count == 0) {        /* first */
+            if (*count == 0) { /* first */
                 *val = ACats->cat[i]; /* set value to first found cat */
                 (*count)++;
             }
@@ -38,7 +38,7 @@ void read_side_cats(struct line_cats *ACats, int *val, int *count)
             }
         }
     }
-    if (!found) {          /* i.e. area cat is NULL (-1) */
+    if (!found) { /* i.e. area cat is NULL (-1) */
         if (*count == 0) { /* first */
             *val = -1;
             (*count)++;

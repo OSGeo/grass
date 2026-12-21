@@ -28,26 +28,26 @@ int main(int argc, char *argv[])
     /* TODO: replace most of these flags with an option to select the
      * output format */
     struct Flag *printinfo, /* Print contents of PROJ_INFO & PROJ_UNITS */
-        *shellinfo,         /* Print in shell script style              */
-        *printproj4,        /* Print projection in PROJ.4 format        */
-        *datuminfo,         /* Check if datum information is present    */
-        *create,            /* Create new projection files              */
-        *printwkt,          /* Print projection in WKT format           */
-        *esristyle,         /* Use ESRI-style WKT format                */
-        *dontprettify,      /* Print 'flat' output (no linebreaks)      */
-        *forcedatumtrans;   /* Force override of datumtrans parameters  */
+        *shellinfo, /* Print in shell script style              */
+        *printproj4, /* Print projection in PROJ.4 format        */
+        *datuminfo, /* Check if datum information is present    */
+        *create, /* Create new projection files              */
+        *printwkt, /* Print projection in WKT format           */
+        *esristyle, /* Use ESRI-style WKT format                */
+        *dontprettify, /* Print 'flat' output (no linebreaks)      */
+        *forcedatumtrans; /* Force override of datumtrans parameters  */
 
     struct Option *location, /* Name of new location to create           */
-        *insrid,             /* spatial reference id (auth name + code   */
-        *inepsg,             /* EPSG projection code                     */
-        *inwkt,              /* Input file with projection in WKT format */
-        *inproj4,            /* Projection in PROJ.4 format              */
-        *ingeo,              /* Input geo-referenced file readable by
-                              * GDAL or OGR                              */
-        *listcodes,          /* list codes of given authority */
-        *datum,              /* datum to add (or replace existing datum) */
-        *dtrans,             /* index to datum transform option          */
-        *format;             /* output format */
+        *insrid, /* spatial reference id (auth name + code   */
+        *inepsg, /* EPSG projection code                     */
+        *inwkt, /* Input file with projection in WKT format */
+        *inproj4, /* Projection in PROJ.4 format              */
+        *ingeo, /* Input geo-referenced file readable by
+                 * GDAL or OGR                              */
+        *listcodes, /* list codes of given authority */
+        *datum, /* datum to add (or replace existing datum) */
+        *dtrans, /* index to datum transform option          */
+        *format; /* output format */
     struct GModule *module;
 
     int formats;

@@ -4,7 +4,7 @@
                                    double by a double */
 #endif
 
-Sixs_aer sixs_aer;     /* will be initialized in AerosolModel */
+Sixs_aer sixs_aer; /* will be initialized in AerosolModel */
 Sixs_trunc sixs_trunc; /* initialized in discom global routine */
 
 Sixs_disc sixs_disc = {{{0}},

@@ -113,7 +113,7 @@ int main(int argc, char *argv[])
     void *raster_row, *ptr;
     struct Cell_head region = {0};
     int rows, last_rows, row0, cols; /* scan box size */
-    int row, col;                    /* counters */
+    int row, col; /* counters */
 
     int pass, npasses;
     char buff[BUFFSIZE];
@@ -912,8 +912,8 @@ int main(int argc, char *argv[])
                 }
                 break;
 
-            case METHOD_STDDEV:    /*  sqrt(variance)        */
-            case METHOD_VARIANCE:  /*  (sumsq - sum*sum/n)/n */
+            case METHOD_STDDEV: /*  sqrt(variance)        */
+            case METHOD_VARIANCE: /*  (sumsq - sum*sum/n)/n */
             case METHOD_COEFF_VAR: /*  100 * stdev / mean    */
                 ptr = raster_row;
                 for (col = 0; col < cols; col++) {
@@ -1052,11 +1052,11 @@ int main(int argc, char *argv[])
                             Rast_get_c_value(index_array + n_offset, CELL_TYPE);
                         node_id = head_id;
 
-                        n = 0;        /* count */
-                        sum = 0.0;    /* sum */
-                        sumsq = 0.0;  /* sum of squares */
+                        n = 0; /* count */
+                        sum = 0.0; /* sum */
+                        sumsq = 0.0; /* sum of squares */
                         sumdev = 0.0; /* sum of (xi - mean)^3 */
-                        skew = 0.0;   /* skewness */
+                        skew = 0.0; /* skewness */
 
                         while (node_id != -1) {
                             z = nodes[node_id].z;

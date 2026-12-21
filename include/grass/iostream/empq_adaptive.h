@@ -65,10 +65,10 @@ public:
     void makeExternal();
     void makeExternalDebug();
 
-    long maxlen() const;   // return the maximum nb of elts that can fit
+    long maxlen() const; // return the maximum nb of elts that can fit
     bool is_empty() const; // return true if empty
-    bool is_full() const;  // return true if full
-    bool min(T &elt);      // return the element with min priority XXX
+    bool is_full() const; // return true if full
+    bool min(T &elt); // return the element with min priority XXX
     // delete the element with minimum priority in the structure;
     // return false if pq is empty
     bool extract_min(T &elt);

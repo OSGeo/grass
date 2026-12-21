@@ -181,7 +181,7 @@ void detectPlateaus::processWindow(dimension_type row, dimension_type col,
 
     /* compute direction; pits should have been filled */
     dir = encodeDirection(win, nrows, ncols, row, col);
-    dirQueue->enqueue(dir);          /* write dir to dir stream */
+    dirQueue->enqueue(dir); /* write dir to dir stream */
     ae = dirStream->write_item(dir); /* save to file for later use */
     assert(ae == AMI_ERROR_NO_ERROR);
 

@@ -5,6 +5,6 @@
 #include <../ucrt/string.h>
 
 #define strncasecmp _strnicmp
-#define strcasecmp  _stricmp
+#define strcasecmp _stricmp
 
 #endif

@@ -55,7 +55,7 @@ extern "C" {
 
 /* if the user does not specify how much memory is available for the
    program, this is the default value used (in bytes) */
-#define DEFAULT_MEMORY        500 << 20
+#define DEFAULT_MEMORY 500 << 20
 
 /* observer elevation above the terrain */
 #define DEFAULT_OBS_ELEVATION 0

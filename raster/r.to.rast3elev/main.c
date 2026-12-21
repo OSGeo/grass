@@ -31,14 +31,14 @@ typedef struct {
 /*Data to be used */
 typedef struct {
     int mapnum; /*The umber of input maps */
-    int count;  /*3d raster map access counter */
-    void *map;  /*The 3d voxel output map */
-    int input;  /*The current raster value map pointer */
-    int elev;   /*The current raster elevation map pointer */
+    int count; /*3d raster map access counter */
+    void *map; /*The 3d voxel output map */
+    int input; /*The current raster value map pointer */
+    int elev; /*The current raster elevation map pointer */
     int inputmaptype;
     int elevmaptype;
-    double upper;    /*The upper value */
-    double lower;    /*The lower value */
+    double upper; /*The upper value */
+    double lower; /*The lower value */
     int useUpperVal; /*0 = use upper value, 1 = use map value to fill upper
                         cells */
     int useLowerVal; /*0 = use lower value, 1 = use map value to fill lower
@@ -49,11 +49,11 @@ paramType param; /*params */
 
 /*- prototypes --------------------------------------------------------------*/
 void fatal_error(Database db, char *errorMsg); /*Simple Error message */
-void set_params(void);                         /*Fill the paramType structure */
+void set_params(void); /*Fill the paramType structure */
 void elev_raster_to_g3d(Database db,
                         RASTER3D_Region region); /*Write the raster */
-int open_input_raster_map(const char *name);     /*opens the outputmap */
-void close_input_raster_map(int fd);             /*close the map */
+int open_input_raster_map(const char *name); /*opens the outputmap */
+void close_input_raster_map(int fd); /*close the map */
 double get_raster_value_as_double(int maptype, void *ptr, double nullval);
 void check_input_maps(Database *db); /*Check input maps */
 

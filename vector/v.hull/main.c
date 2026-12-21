@@ -37,7 +37,7 @@ int main(int argc, char **argv)
 
     struct Map_info Map;
     struct Point *points; /* point loaded from site file */
-    int *hull;            /* index of points located on the convex hull */
+    int *hull; /* index of points located on the convex hull */
     int numSitePoints, numHullPoints;
 
     int MODE2D;

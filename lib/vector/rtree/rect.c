@@ -21,7 +21,7 @@
 #include <math.h>
 #include <grass/gis.h>
 
-#define BIG_NUM         (FLT_MAX / 4.0)
+#define BIG_NUM (FLT_MAX / 4.0)
 
 #define Undefined(x, t) ((x)->boundary[0] > (x)->boundary[t->ndims_alloc])
 

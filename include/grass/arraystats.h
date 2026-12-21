@@ -22,10 +22,10 @@ struct GASTATS {
 };
 
 #define CLASS_INTERVAL 1
-#define CLASS_STDEV    2
-#define CLASS_QUANT    3
+#define CLASS_STDEV 2
+#define CLASS_QUANT 3
 #define CLASS_EQUIPROB 4
-#define CLASS_DISCONT  5
+#define CLASS_DISCONT 5
 
 #include <grass/defs/arraystats.h>
 

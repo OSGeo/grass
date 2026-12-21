@@ -1,8 +1,8 @@
-#define TOOL_NODES     0
-#define TOOL_CONNECT   1
-#define TOOL_REPORT    2
-#define TOOL_NREPORT   3
-#define TOOL_ARCS      4
+#define TOOL_NODES 0
+#define TOOL_CONNECT 1
+#define TOOL_REPORT 2
+#define TOOL_NREPORT 3
+#define TOOL_ARCS 4
 #define TOOL_TURNTABLE 5
 
 struct opt {

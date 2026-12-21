@@ -20,7 +20,7 @@ int plot_border(double grid_size, double east, double north, int direction)
      */
 
     steps = grid_size / 10.; /* tick marks number */
-    shortmark = 180.;        /* tick marks length */
+    shortmark = 180.; /* tick marks length */
     middlemark = 90.;
     longmark = 45.;
 

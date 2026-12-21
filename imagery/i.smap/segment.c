@@ -25,19 +25,19 @@ int segment(struct SigSet *S, /* class parameters */
             struct parms *parms, struct files *files)
 {
     int block_size; /* size of subregion blocks */
-    int ml;         /* max likelihood? */
+    int ml; /* max likelihood? */
 
     DCELL ***img; /* multispectral image, img[band][i][j] */
     int last_row;
-    int wd, ht;              /* image width and height */
-    struct Region region;    /* specifies image subregion */
-    int nbands;              /* number of bands */
-    int nclasses;            /* number of classes */
-    LIKELIHOOD ****ll_pym;   /* pyramid of log likelihoods */
+    int wd, ht; /* image width and height */
+    struct Region region; /* specifies image subregion */
+    int nbands; /* number of bands */
+    int nclasses; /* number of classes */
+    LIKELIHOOD ****ll_pym; /* pyramid of log likelihoods */
     unsigned char ***sf_pym; /* pyramid of segmentations */
-    int D;                   /* number of levels in pyramid */
-    float **goodness;        /* goodness of fit */
-    double *alpha_dec;       /* class transition probabilities */
+    int D; /* number of levels in pyramid */
+    float **goodness; /* goodness of fit */
+    double *alpha_dec; /* class transition probabilities */
     int i;
 
     ml = parms->ml; /* use maxl? */

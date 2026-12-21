@@ -68,48 +68,48 @@ static const char cases[256][2] = {
 /************************************************************************/
 /* case, subcase tiling offset in tiling table */
 
-#define OFFSET_T1         0
-#define OFFSET_T2         16
-#define OFFSET_T3_1       64
-#define OFFSET_T3_2       40
-#define OFFSET_T4_1       88
-#define OFFSET_T4_2       96
-#define OFFSET_T5         104
-#define OFFSET_T6_1_1     200
-#define OFFSET_T6_1_2     248
-#define OFFSET_T6_2       152
-#define OFFSET_T7_1       424
-#define OFFSET_T7_2_S1    376
-#define OFFSET_T7_2_S2    392
-#define OFFSET_T7_2_S3    408
-#define OFFSET_T7_3_S1    328
-#define OFFSET_T7_3_S2    344
-#define OFFSET_T7_3_S3    360
-#define OFFSET_T7_4_1     296
-#define OFFSET_T7_4_2     312
-#define OFFSET_T8         440
-#define OFFSET_T9         446
+#define OFFSET_T1 0
+#define OFFSET_T2 16
+#define OFFSET_T3_1 64
+#define OFFSET_T3_2 40
+#define OFFSET_T4_1 88
+#define OFFSET_T4_2 96
+#define OFFSET_T5 104
+#define OFFSET_T6_1_1 200
+#define OFFSET_T6_1_2 248
+#define OFFSET_T6_2 152
+#define OFFSET_T7_1 424
+#define OFFSET_T7_2_S1 376
+#define OFFSET_T7_2_S2 392
+#define OFFSET_T7_2_S3 408
+#define OFFSET_T7_3_S1 328
+#define OFFSET_T7_3_S2 344
+#define OFFSET_T7_3_S3 360
+#define OFFSET_T7_4_1 296
+#define OFFSET_T7_4_2 312
+#define OFFSET_T8 440
+#define OFFSET_T9 446
 #define OFFSET_T10_1_1_S1 466
 #define OFFSET_T10_1_1_S2 472
-#define OFFSET_T10_1_2    478
-#define OFFSET_T10_2_S1   454
-#define OFFSET_T10_2_S2   460
-#define OFFSET_T11        484
+#define OFFSET_T10_1_2 478
+#define OFFSET_T10_2_S1 454
+#define OFFSET_T10_2_S2 460
+#define OFFSET_T11 484
 #define OFFSET_T12_1_1_S1 544
 #define OFFSET_T12_1_1_S2 568
-#define OFFSET_T12_1_2    592
-#define OFFSET_T12_2_S1   496
-#define OFFSET_T12_2_S2   520
-#define OFFSET_T13_1_S1   616
-#define OFFSET_T13_1_S2   714
-#define OFFSET_T13_2_S1   618
-#define OFFSET_T13_2_S2   702
-#define OFFSET_T13_3_S1   630
-#define OFFSET_T13_3_S2   678
-#define OFFSET_T13_4      654
-#define OFFSET_T13_5_1    662
-#define OFFSET_T13_5_2    670
-#define OFFSET_T14        716
+#define OFFSET_T12_1_2 592
+#define OFFSET_T12_2_S1 496
+#define OFFSET_T12_2_S2 520
+#define OFFSET_T13_1_S1 616
+#define OFFSET_T13_1_S2 714
+#define OFFSET_T13_2_S1 618
+#define OFFSET_T13_2_S2 702
+#define OFFSET_T13_3_S1 630
+#define OFFSET_T13_3_S2 678
+#define OFFSET_T13_4 654
+#define OFFSET_T13_5_1 662
+#define OFFSET_T13_5_2 670
+#define OFFSET_T14 716
 
 /************************************************************************/
 /* lookup table for mc 33 - all possible cube tilings */
@@ -16863,10 +16863,10 @@ static const CELL_ENTRY cell_table[] = {
 /************************************************************************/
 /* case offset in test table */
 
-#define OFFSET_TEST3  0
-#define OFFSET_TEST4  24
-#define OFFSET_TEST6  32
-#define OFFSET_TEST7  80
+#define OFFSET_TEST3 0
+#define OFFSET_TEST4 24
+#define OFFSET_TEST6 32
+#define OFFSET_TEST7 80
 #define OFFSET_TEST10 96
 #define OFFSET_TEST12 102
 #define OFFSET_TEST13 126

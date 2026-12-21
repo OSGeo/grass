@@ -25,15 +25,15 @@ void interface(int argc, char **argv)
     /*-----------------------------------------------------------------------*/
 
     struct Option *rast_in, /* Name of input file from command line. */
-        *rast_out,          /* Holds name of output file.           */
-        *tol1_val,          /* Tolerance values for feature         */
-        *tol2_val,          /* detection (slope and curvature).     */
-        *win_size,          /* Size of side of local window.        */
-        *parameter,         /* Morphometric parameter to calculate. */
-        *expon,             /* Inverse distance exponent for weight. */
-        *vert_sc,           /* Vertical scaling factor.             */
-        *nprocs_opt,        /* Number of threads.                   */
-        *mem_opt;           /* Memory limit in MB.                  */
+        *rast_out, /* Holds name of output file.           */
+        *tol1_val, /* Tolerance values for feature         */
+        *tol2_val, /* detection (slope and curvature).     */
+        *win_size, /* Size of side of local window.        */
+        *parameter, /* Morphometric parameter to calculate. */
+        *expon, /* Inverse distance exponent for weight. */
+        *vert_sc, /* Vertical scaling factor.             */
+        *nprocs_opt, /* Number of threads.                   */
+        *mem_opt; /* Memory limit in MB.                  */
 
     struct Flag *constr; /* Forces quadratic through the central */
 
@@ -130,9 +130,9 @@ void interface(int argc, char **argv)
     constr->description = _("Constrain model through central window cell");
 
     if (G_parser(argc, argv)) /* Actually performs the prompting for      */
-        exit(EXIT_FAILURE);   /* keyboard input.                      */
+        exit(EXIT_FAILURE); /* keyboard input.                      */
 
-    rast_in_name = rast_in->answer;   /* Now  keyboard input has been parsed, */
+    rast_in_name = rast_in->answer; /* Now  keyboard input has been parsed, */
     rast_out_name = rast_out->answer; /* can place the contents into strings  */
     wsize = atoi(win_size->answer);
     nprocs = G_set_omp_num_threads(nprocs_opt);

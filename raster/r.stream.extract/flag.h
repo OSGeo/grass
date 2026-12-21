@@ -20,17 +20,17 @@
  */
 
 /* flag positions */
-#define NULLFLAG                0 /* elevation is NULL */
-#define EDGEFLAG                1 /* edge cell */
-#define INLISTFLAG              2 /* in open A* list */
-#define WORKEDFLAG              3 /* in closed A* list/ accumulation done */
-#define STREAMFLAG              4 /* stream */
-#define DEPRFLAG                5 /* real depression */
-#define WORKED2FLAG             6 /* extraction done */
+#define NULLFLAG 0 /* elevation is NULL */
+#define EDGEFLAG 1 /* edge cell */
+#define INLISTFLAG 2 /* in open A* list */
+#define WORKEDFLAG 3 /* in closed A* list/ accumulation done */
+#define STREAMFLAG 4 /* stream */
+#define DEPRFLAG 5 /* real depression */
+#define WORKED2FLAG 6 /* extraction done */
 /* last bit is unused */
 
-#define FLAG_SET(flag, bitno)   ((flag) |= (1 << (bitno)))
+#define FLAG_SET(flag, bitno) ((flag) |= (1 << (bitno)))
 #define FLAG_UNSET(flag, bitno) ((flag) &= ~(1 << (bitno)))
-#define FLAG_GET(flag, bitno)   ((flag) & (1 << (bitno)))
+#define FLAG_GET(flag, bitno) ((flag) & (1 << (bitno)))
 
 #endif /* __FLAG_H__ */

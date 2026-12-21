@@ -5,7 +5,7 @@
 #include <grass/gis.h>
 #include <grass/dbmi.h>
 
-#define TGISDB_DEFAULT_DRIVER      "sqlite"
+#define TGISDB_DEFAULT_DRIVER "sqlite"
 /* Default path in the current location */
 #define TGISDB_DEFAULT_SQLITE_PATH "tgis/sqlite.db"
 
@@ -25,15 +25,15 @@ int tgis_set_default_connection(void);
  * AND NOT YET IMPLEMENTED
  */
 
-#define TGIS_TYPE_MAP      0
-#define TGIS_TYPE_STDS     1
+#define TGIS_TYPE_MAP 0
+#define TGIS_TYPE_STDS 1
 
-#define TGIS_RASTER_MAP    1
-#define TGIS_RASTER3D_MAP  2
-#define TGIS_VECTOR_MAP    3
-#define TGIS_STRDS         4
-#define TGIS_STR3DS        5
-#define TGIS_STVDS         6
+#define TGIS_RASTER_MAP 1
+#define TGIS_RASTER3D_MAP 2
+#define TGIS_VECTOR_MAP 3
+#define TGIS_STRDS 4
+#define TGIS_STR3DS 5
+#define TGIS_STVDS 6
 
 #define TGIS_ABSOLUTE_TIME 0
 #define TGIS_RELATIVE_TIME 1
@@ -90,7 +90,7 @@ void tgis_map_list_add(tgisMapList *list, tgisMap *map);
  */
 typedef struct _tgisExtent {
     double start; /*Start time as double value */
-    double end;   /*End time as double value */
+    double end; /*End time as double value */
     char has_end; /*Set to 1 if the end time exists, 0 otherwise */
     double north;
     double south;
@@ -128,15 +128,15 @@ typedef struct _tgisDatasetList {
    and their spatio-temporal topological relations.
  */
 typedef struct _tgisDataset {
-    char *name;             /* The name of this dataset */
-    char *mapset;           /* The mapset of this dataset */
-    char *creator;          /* The creator of this dataset */
+    char *name; /* The name of this dataset */
+    char *mapset; /* The mapset of this dataset */
+    char *creator; /* The creator of this dataset */
     DateTime creation_time; /* The creation time of this dataset */
-    char temporal_type;     /* The temporal type of this dataset:
-                               TGIS_ABSOLUTE_TIME,     TGIS_RELATIVE_TIME */
-    struct TimeStamp ts;    /* The timestamp of this dataset */
-    tgisExtent extent;      /* This is the spatio-temporal extent represented as
-                               double values */
+    char temporal_type; /* The temporal type of this dataset:
+                           TGIS_ABSOLUTE_TIME,     TGIS_RELATIVE_TIME */
+    struct TimeStamp ts; /* The timestamp of this dataset */
+    tgisExtent extent; /* This is the spatio-temporal extent represented as
+                          double values */
 
     void *metadata; /* A pointer to the dataset specific metadata (not used yet)
                      */

@@ -36,14 +36,14 @@
 typedef int (*ifunc)(void);
 
 struct menu {
-    stat_func *method;     /* routine to compute new value */
+    stat_func *method; /* routine to compute new value */
     stat_func_w *method_w; /* routine to compute new value (weighted) */
-    ifunc cat_names;       /* routine to make category names */
-    int copycolr;          /* flag if color table can be copied */
-    int half;              /* whether to add 0.5 to result (redundant) */
-    int otype;             /* output type */
-    char *name;            /* method name */
-    char *text;            /* menu display - full description */
+    ifunc cat_names; /* routine to make category names */
+    int copycolr; /* flag if color table can be copied */
+    int half; /* whether to add 0.5 to result (redundant) */
+    int otype; /* output type */
+    char *name; /* method name */
+    char *text; /* menu display - full description */
 };
 
 struct weight_functions {
@@ -53,7 +53,7 @@ struct weight_functions {
 
 enum out_type { T_FLOAT = 1, T_INT = 2, T_COUNT = 3, T_COPY = 4, T_SUM = 5 };
 
-#define NO_CATS      0
+#define NO_CATS 0
 #define FIRST_THREAD 0
 
 /* modify this table to add new methods */
@@ -166,10 +166,10 @@ int main(int argc, char *argv[])
         struct Flag *align, *circle, *nulls;
     } flag;
 
-    DCELL **values;     /* list of neighborhood values */
+    DCELL **values; /* list of neighborhood values */
     DCELL **values_tmp; /* list of neighborhood values */
 
-    DCELL(**values_w)[2];     /* list of neighborhood values and weights */
+    DCELL(**values_w)[2]; /* list of neighborhood values and weights */
     DCELL(**values_w_tmp)[2]; /* list of neighborhood values and weights */
 
     G_gisinit(argv[0]);

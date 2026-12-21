@@ -488,9 +488,9 @@ N_data_star *N_callback_gwflow_2d(void *gwdata, N_geom_data *geom, int col,
     N_gwflow_data2d *data;
     N_data_star *mat_pos;
     double river_vect = 0; /*entry in vector */
-    double river_mat = 0;  /*entry in matrix */
+    double river_mat = 0; /*entry in matrix */
     double drain_vect = 0; /*entry in vector */
-    double drain_mat = 0;  /*entry in matrix */
+    double drain_mat = 0; /*entry in matrix */
 
     /*cast the void pointer to the right data structure */
     data = (N_gwflow_data2d *)gwdata;

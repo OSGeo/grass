@@ -26,7 +26,7 @@
 #include <limits.h>
 #include <string.h>
 
-#define INCR      1024
+#define INCR 1024
 
 /* Clump IDs are stored as CELL, a 32 bit signed integer, so the number of
  * clumps cannot exceed the largest CELL value. Stopping INCR short of that

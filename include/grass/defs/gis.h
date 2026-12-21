@@ -52,7 +52,7 @@
 #define G_freea(p)
 #else
 #define G_alloca(n) G_malloc(n)
-#define G_freea(p)  G_free(p)
+#define G_freea(p) G_free(p)
 #endif
 
 #include <stdarg.h>
@@ -99,7 +99,7 @@ int G_adjust_window_ll(struct Cell_head *cellhd);
 #endif
 
 #if __has_attribute(alloc_size)
-#define G_ATTR_ALLOC_SIZE1(N)    __attribute__((alloc_size(N)))
+#define G_ATTR_ALLOC_SIZE1(N) __attribute__((alloc_size(N)))
 #define G_ATTR_ALLOC_SIZE2(N, M) __attribute__((alloc_size(N, M)))
 #else
 #define G_ATTR_ALLOC_SIZE1(N)
@@ -109,7 +109,7 @@ int G_adjust_window_ll(struct Cell_head *cellhd);
 // Clang Static Analyzer ownership annotations
 #if defined(__clang__) && __has_attribute(ownership_returns) && \
     __has_attribute(ownership_takes)
-#define G_ATTR_OWNSHIP_RET  __attribute__((ownership_returns(malloc)))
+#define G_ATTR_OWNSHIP_RET __attribute__((ownership_returns(malloc)))
 #define G_ATTR_OWNSHIP_TAKE __attribute__((ownership_takes(malloc, 1)))
 #else
 #define G_ATTR_OWNSHIP_RET
@@ -121,7 +121,7 @@ int G_adjust_window_ll(struct Cell_head *cellhd);
 #define G_CALLOC_ATTR \
     G_ATTR_MALLOC G_ATTR_ALLOC_SIZE2(3, 4) G_ATTR_OWNSHIP_RET G_ATTR_RET_NONNULL
 #define G_REALLOC_ATTR G_ATTR_ALLOC_SIZE1(4) G_ATTR_RET_NONNULL
-#define G_FREE_ATTR    G_ATTR_OWNSHIP_TAKE
+#define G_FREE_ATTR G_ATTR_OWNSHIP_TAKE
 
 void G_free(void *) G_FREE_ATTR;
 void *G__malloc(const char *, int, size_t) G_MALLOC_ATTR;
@@ -133,12 +133,12 @@ void *G_incr_void_ptr(const void *, size_t);
 #endif
 
 #ifndef CTYPESGEN
-#define G_malloc(n)     G__malloc(RELDIR "/" __FILE__, __LINE__, (n))
-#define G_calloc(m, n)  G__calloc(RELDIR "/" __FILE__, __LINE__, (m), (n))
+#define G_malloc(n) G__malloc(RELDIR "/" __FILE__, __LINE__, (n))
+#define G_calloc(m, n) G__calloc(RELDIR "/" __FILE__, __LINE__, (m), (n))
 #define G_realloc(p, n) G__realloc(RELDIR "/" __FILE__, __LINE__, (p), (n))
 #else
-#define G_malloc(n)     G__malloc("<ctypesgen>", 0, (n))
-#define G_calloc(m, n)  G__calloc("<ctypesgen>", 0, (m), (n))
+#define G_malloc(n) G__malloc("<ctypesgen>", 0, (n))
+#define G_calloc(m, n) G__calloc("<ctypesgen>", 0, (m), (n))
 #define G_realloc(p, n) G__realloc("<ctypesgen>", 0, (p), (n))
 #endif
 

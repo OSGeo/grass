@@ -1172,7 +1172,7 @@ void what(struct Map_info *Map, int nvects, char **vect, double east,
         if (format == LEGACY_JSON) {
             if (multiple)
                 fprintf(stdout, "]"); /* for features */
-            fprintf(stdout, "}");     /* for map */
+            fprintf(stdout, "}"); /* for map */
         }
         if (format == JSON) {
             if (multiple)

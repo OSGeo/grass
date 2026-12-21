@@ -48,7 +48,7 @@
 #include <grass/glocale.h>
 
 file_info Headfax; /* contains info about command line */
-Cube_data CUBE;    /* and the data for a single cube */
+Cube_data CUBE; /* and the data for a single cube */
 int NTHRESH;
 
 int main(int argc, char *argv[])

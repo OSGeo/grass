@@ -13,7 +13,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <stdbool.h>
 
-#define EPS       1.e-4
+#define EPS 1.e-4
 #define HOURANGLE M_PI / 12.
 
 struct SunGeometryConstDay {
