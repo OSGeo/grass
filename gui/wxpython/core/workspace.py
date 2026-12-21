@@ -863,17 +863,17 @@ class WriteWorkspaceFile:
         self.indent += 4
         file.write(
             "{indent}<database>{database}</database>\n".format(
-                indent=" " * self.indent, database=database
+                indent=" " * self.indent, database=self.__filterValue(database)
             )
         )
         file.write(
             "{indent}<location>{location}</location>\n".format(
-                indent=" " * self.indent, location=location
+                indent=" " * self.indent, location=self.__filterValue(location)
             )
         )
         file.write(
             "{indent}<mapset>{mapset}</mapset>\n".format(
-                indent=" " * self.indent, mapset=mapset
+                indent=" " * self.indent, mapset=self.__filterValue(mapset)
             )
         )
         self.indent -= 4
@@ -895,7 +895,9 @@ class WriteWorkspaceFile:
         self.indent += 4
         cwdPath = self.lmgr.GetCwdPath()
         if cwdPath:
-            file.write("%s<cwd>%s</cwd>\n" % (" " * self.indent, cwdPath))
+            file.write(
+                "%s<cwd>%s</cwd>\n" % (" " * self.indent, self.__filterValue(cwdPath))
+            )
         self.indent -= 4
         file.write("%s</layer_manager>\n" % (" " * self.indent))
 
@@ -1025,9 +1027,9 @@ class WriteWorkspaceFile:
 
     def __filterValue(self, value):
         """Make value XML-valid"""
+        value = value.replace("&", "&amp;")
         value = value.replace("<", "&lt;")
-        value = value.replace(">", "&gt;")
-        return value.replace("&", "&amp;")
+        return value.replace(">", "&gt;")
 
     def __writeLayer(self, mapTree, item):
         """Write bunch of layers to GRASS Workspace XML file"""
