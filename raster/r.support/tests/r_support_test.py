@@ -146,3 +146,29 @@ def test_delete_null_file_restores_null_cells(session):
     tools.r_support(map="with_null", flags="d")
     after = tools.r_univar(map="with_null", format="json")
     assert after["null_cells"] == 1
+
+
+@pytest.mark.parametrize("name_length", [34, 35, 103])
+def test_long_command_history_split(session, tmp_path, name_length):
+    """A command too long for one history line is split into lines of 68
+    characters ending with a backslash and a last line with the rest.
+
+    With the r.neighbors defaults at the time of writing, the map names give
+    two lines with 70 characters on the last one, the longest possible rest,
+    and three and four lines with 3 characters on the last one, the shortest.
+    """
+    tools = Tools(session=session)
+    name = "b" * name_length
+    tools.r_neighbors(input="test", output=name, size=3)
+
+    history_file = tmp_path / "history.txt"
+    tools.r_support(map=name, savehistory=str(history_file))
+    lines = history_file.read_text().splitlines()
+    *split_lines, last_line = lines
+
+    assert split_lines
+    assert all(len(line) == 69 and line.endswith("\\") for line in split_lines)
+    assert 3 <= len(last_line) <= 70
+    assert not last_line.endswith("\\")
+    command = "".join(line[:-1] for line in split_lines) + last_line
+    assert command.startswith(f'r.neighbors input="test" output="{name}"')
