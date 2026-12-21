@@ -336,6 +336,27 @@ endforeach()
 
 if(WITH_GUI)
     add_subdirectory(gui)
+else()
+    # g.search.modules needs the list of tools also without the GUI. With the
+    # GUI, the list is built in gui/wxpython with dependencies on GUI targets.
+    set(module_items_xml
+        "${OUTDIR}/${GRASS_INSTALL_GUIDIR}/wxpython/xml/module_items.xml"
+    )
+    add_custom_command(
+        OUTPUT "${module_items_xml}"
+        COMMAND
+            ${grass_env_command} ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/gui/wxpython/tools/build_modules_xml.py >
+            "${module_items_xml}"
+        DEPENDS ${CMAKE_SOURCE_DIR}/gui/wxpython/tools/build_modules_xml.py
+        COMMENT "Generating the list of tools..."
+    )
+    add_custom_target(build_modules_items_xml ALL DEPENDS "${module_items_xml}")
+    add_dependencies(build_modules_items_xml ALL_MODULES)
+    install(
+        FILES "${module_items_xml}"
+        DESTINATION "${GRASS_INSTALL_GUIDIR}/wxpython/xml"
+    )
 endif()
 
 add_custom_target(
