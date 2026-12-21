@@ -3,9 +3,21 @@ name: Binder test
 
 # Build the Binder image the way mybinder.org does and run the example
 # notebooks in it. Runs for changes of the Binder configuration and on
-# demand, optionally for a pull request and with a build on mybinder.org.
+# demand, optionally for a pull request.
+#
+# Weekly on main and for pushes to release branches, it also builds the
+# image on mybinder.org, which is the only way to see problems specific to
+# mybinder.org, and which caches the image there for the users. Releases are
+# tagged on these branches. A build on mybinder.org also starts a session
+# there, so it does not run more often (see the guidelines of mybinder.org).
 
 on:
+  push:
+    branches:
+      - releasebranch_*
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
   pull_request:
     paths:
       - .github/workflows/binder.yml
@@ -122,7 +134,11 @@ jobs:
   mybinder:
     name: Build on mybinder.org
     needs: [source, build]
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mybinder }}
+    # Only the main repository builds on mybinder.org on its own, not forks.
+    if: >-
+      ${{ (github.event_name == 'workflow_dispatch' && inputs.mybinder)
+      || (contains(fromJSON('["push", "schedule"]'), github.event_name)
+      && github.repository == 'OSGeo/grass') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions: {}
