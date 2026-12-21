@@ -62,7 +62,7 @@ find_package(Iconv)
 if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
     if(Iconv_FOUND)
         # LIBICONV_PLUG makes libiconv iconv.h act like libc iconv.h
-        add_compile_definitions(LIBICONV_PLUG)
+        target_compile_definitions(Iconv::Iconv INTERFACE LIBICONV_PLUG)
 
         # Use CMAKE_PREFIX_PATH to locate iconv (typically /usr/local on FreeBSD)
         if(NOT Iconv_INCLUDE_DIR AND CMAKE_PREFIX_PATH)

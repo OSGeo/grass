@@ -601,7 +601,7 @@ mean, Wikipedia article), [OpenTopography](http://opentopography.org/)
   Archives](https://doi.org/10.5194/isprs-archives-XLI-B7-945-2016),
   [ResearchGate](https://www.researchgate.net/publication/304340172_Processing_UAV_and_lidar_point_clouds_in_GRASS_GIS)\]
 - [ASPRS LAS
-  format](http://www.asprs.org/Committee-General/LASer-LAS-File-Format-Exchange-Activities.html)
+  format](https://github.com/ASPRSorg/LAS)
 - [PDAL - Point Data Abstraction Library](https://pdal.io/)
 
 ## AUTHORS

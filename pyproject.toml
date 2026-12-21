@@ -876,7 +876,7 @@ min-similarity-lines = 50
 # should avoid defining new builtins when possible.
 # *GRASS modified: default '# additional-builtins ='*
 # *GRASS justification: Translation function is (unfortunately) defined as a builtin.*
-# *GRASS TODO: Find another pattern for translation that allows to use _ as a discard variable and other*
+# *GRASS TODO: Find another pattern for translation that allows using _ as a discard variable and other*
 additional-builtins = ["_"]
 
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_ru\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-05 23:12+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Russian <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ru/>\n"
@@ -936,6 +936,11 @@ msgstr "Система не инициализирована. Разработч
 msgid "Unable to determine user's home directory"
 msgstr "Не удалось определить расположение домашнего каталога пользователя"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Не удалось определить расположение домашнего каталога пользователя"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "Не удалось создать каталог [%s]"
@@ -1107,6 +1112,10 @@ msgid "Option is NULL."
 msgstr "Опции"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, fuzzy, c-format
@@ -3294,7 +3303,7 @@ msgid "use temporary mapset"
 msgstr "используйте временный набор"
 
 #, fuzzy, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "используйте временную область с %(metavar)s (EPSG, файл географической привязки, …)"
 
 #, fuzzy
