@@ -59,15 +59,12 @@ jobs:
                 zip
               pacboy: >-
                 bzip2
-                ccache
-                fftw
                 gcc
                 gettext
                 libiconv
                 libsystre
                 libtre
                 libwinpthread-git
-                openblas
                 pkgconf
                 toolchain
                 zlib
@@ -100,6 +97,15 @@ jobs:
                 python3-wxpython
                 sqlite3-devel
                 zstd-devel
+
+      # MSYS2 no longer builds these packages for MINGW64, so install the
+      # last builds from the archive of the repository.
+      - name: Install fftw and openblas for MINGW64 from the MSYS2 archive
+        shell: msys2 {0}
+        run: |
+          pacman --noconfirm -U --needed \
+            https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-fftw-3.3.11-2-any.pkg.tar.zst \
+            https://repo.msys2.org/mingw/mingw64/mingw-w64-x86_64-openblas-0.3.34-1-any.pkg.tar.zst
 
       - name: Set number of cores for compilation
         run: |
