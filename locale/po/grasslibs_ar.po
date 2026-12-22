@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_ar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-25 21:39+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Arabic <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ar/>\n"
@@ -904,6 +904,10 @@ msgstr " خطأ: لم يبدأ النظام. معد البرنامج نسي إس
 msgid "Unable to determine user's home directory"
 msgstr "لم يمكن تحديد مكان ملفات المستخدم"
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "لم يمكن تحديد مكان ملفات المستخدم"
+
 #, fuzzy, c-format
 msgid "Failed to create directory [%s]"
 msgstr " [%s] غير قادر على أنشاء ملف عنوان رئيسى ل"
@@ -1077,6 +1081,10 @@ msgid "Option is NULL."
 msgstr ""
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3307,7 +3315,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 msgid "mapset locking timeout in seconds"
@@ -7494,6 +7502,10 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+msgid "Invalid color: {}"
+msgstr " [%s] غير قادر على أنشاء ملف عنوان رئيسى ل"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7584,10 +7596,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr "غير موجود'%s' الفيكتور"
 
-#, fuzzy, python-brace-format
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "موجود ولايمكن تغييره '%s' الفيكتور"
-
 #, fuzzy
 msgid "Raster type not defined"
 msgstr "غير موجود'%s' الفيكتور"
@@ -7599,10 +7607,6 @@ msgstr "غير موجود'%s' الفيكتور"
 #, fuzzy, python-format
 msgid "Index out of range: %r."
 msgstr "دليل الخواص المضاعفة القيمة خارج النطاق"
-
-#, fuzzy, python-brace-format
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "موجود ولايمكن تغييره '%s' الفيكتور"
 
 #, fuzzy, python-brace-format
 msgid "Raster map <{0}> does not exist"
@@ -7623,6 +7627,10 @@ msgstr "غير موجود'%s' الفيكتور"
 #, python-brace-format
 msgid "Map name {0} not valid"
 msgstr ""
+
+#, fuzzy, python-brace-format
+msgid "Raster map <{0}> already exists and will be not overwritten"
+msgstr "موجود ولايمكن تغييره '%s' الفيكتور"
 
 #, fuzzy, python-brace-format
 msgid "Raster type: {0} not supported"
@@ -8823,6 +8831,10 @@ msgstr ""
 #, fuzzy
 msgid "Unknown format '{}'."
 msgstr "مسقط غير معروف"
+
+#, fuzzy, python-brace-format
+#~ msgid "Raster map <{0}> already exists. Use overwrite."
+#~ msgstr "موجود ولايمكن تغييره '%s' الفيكتور"
 
 #, fuzzy, c-format
 #~ msgid "Unable to create latlong equivalent for '%s'"

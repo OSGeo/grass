@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_el\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Greek <https://weblate.osgeo.org/projects/grass-gis/grasslibs/el/>\n"
@@ -907,6 +907,10 @@ msgstr "Το σύστημα δεν έχει αρχικοποιηθεί. Ο πρ�
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Αδυναμία δημιουργίας πίνακα <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1077,6 +1081,10 @@ msgid "Option is NULL."
 msgstr "Επιλογές"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3157,7 +3165,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7167,6 +7175,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "Εσφαλμένο όνομα χρώματος"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7258,11 +7271,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr ""
 
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "Ο διανυσματικός χάρτης <%s> υπάρχει ήδη και θα αντικατασταθεί (overwritten)"
-
 #, fuzzy
 #| msgid "Raster map <%s> not found"
 msgid "Raster type not defined"
@@ -7276,11 +7284,6 @@ msgstr "OGR χαρακτηριστικό χωρίς ID αγνοείται"
 #| msgid "Row/column out of range"
 msgid "Index out of range: %r."
 msgstr "Γραμμή/στήλη έξω από τα όρια"
-
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "Ο διανυσματικός χάρτης <%s> υπάρχει ήδη και θα αντικατασταθεί (overwritten)"
 
 #, fuzzy, python-brace-format
 #| msgid "%s: Area %d does not exist"
@@ -7301,6 +7304,11 @@ msgstr "OGR χαρακτηριστικό χωρίς ID αγνοείται"
 #, python-brace-format
 msgid "Map name {0} not valid"
 msgstr ""
+
+#, fuzzy, python-brace-format
+#| msgid "Vector map <%s> already exists and will be overwritten"
+msgid "Raster map <{0}> already exists and will be not overwritten"
+msgstr "Ο διανυσματικός χάρτης <%s> υπάρχει ήδη και θα αντικατασταθεί (overwritten)"
 
 #, fuzzy, python-brace-format
 msgid "Raster type: {0} not supported"
@@ -8541,6 +8549,11 @@ msgstr ""
 msgid "Unknown format '{}'."
 msgstr "Άγνωστος τελεστής"
 
+#, fuzzy, python-brace-format
+#~| msgid "Vector map <%s> already exists and will be overwritten"
+#~ msgid "Raster map <{0}> already exists. Use overwrite."
+#~ msgstr "Ο διανυσματικός χάρτης <%s> υπάρχει ήδη και θα αντικατασταθεί (overwritten)"
+
 #, c-format
 #~ msgid "pj_transform() failed: %s"
 #~ msgstr "pj_transform() απέτυχε: %s"
@@ -8679,9 +8692,6 @@ msgstr "Άγνωστος τελεστής"
 #, fuzzy
 #~ msgid "Vector map <%s> is not opened on topology level"
 #~ msgstr "Ο διανυσματικός χάρτης <%s> δεν είναι ανοικτός σε επίπεδο >= 2"
-
-#~ msgid "invalid color name"
-#~ msgstr "Εσφαλμένο όνομα χρώματος"
 
 #~ msgid "which is missing."
 #~ msgstr "το οποίο λείπει"

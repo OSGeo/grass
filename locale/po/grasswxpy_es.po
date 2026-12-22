@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_es\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-31 16:26+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Spanish <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/es/>\n"
@@ -1194,6 +1194,10 @@ msgstr ""
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Error al leer los directorios de mapas de la localización <{l}>."
 
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
 #, fuzzy, python-brace-format
 #| msgid "Map of type {elem} <{name}> already exists in mapset <{mapset}>. Do you want to overwrite it?"
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
@@ -1324,6 +1328,11 @@ msgstr "g.remove ha finalizado"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr "La reproyección no ha sido implementada aun para mapas ráster 3D"
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "No se puede crear el mapa vectorial <%s>."
+
 msgid "g.remove completed"
 msgstr "g.remove ha finalizado"
 
@@ -1393,9 +1402,6 @@ msgstr "Eliminando {name}..."
 #| msgid "g.remove completed"
 msgid "t.remove completed"
 msgstr "g.remove ha finalizado"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr "Para mover o copiar mapas a otros directorios de mapas, desbloquear la edición de dichos directorios"
 
 #, fuzzy
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
@@ -15650,6 +15656,9 @@ msgid ""
 msgstr ""
 "Ecuación de regresión de mapa ráster <%(rast1)s> vs. <%(rast2)s>:\n"
 "\n"
+
+#~ msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
+#~ msgstr "Para mover o copiar mapas a otros directorios de mapas, desbloquear la edición de dichos directorios"
 
 #~ msgid "Downloading data "
 #~ msgstr "Descargando datos"

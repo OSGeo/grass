@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_pl\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-31 18:55+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Polish <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/pl/>\n"
@@ -1184,6 +1184,10 @@ msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Nie można przeczytać Mapsetów z Lokacji <{l}>."
 
 #, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
+#, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
 msgstr ""
 
@@ -1312,6 +1316,11 @@ msgstr "Przenoszenie map nie jest zaimplementowane"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Nie można utworzyć mapy wektorowej <%s>."
+
 msgid "g.remove completed"
 msgstr ""
 
@@ -1375,9 +1384,6 @@ msgstr "Usuwanie {name}..."
 #| msgid "Moving maps not implemented"
 msgid "t.remove completed"
 msgstr "Przenoszenie map nie jest zaimplementowane"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr ""
 
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""

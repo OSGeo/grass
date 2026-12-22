@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_ja\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-26 14:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Japanese <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/ja/>\n"
@@ -1184,6 +1184,10 @@ msgstr ""
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "ロケーション <{l}> からマップセットの読み込みに失敗しました."
 
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
 #, fuzzy, python-brace-format
 #| msgid "Map of type {elem} <{name}> already exists in mapset <{mapset}>. Do you want to overwrite it?"
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
@@ -1314,6 +1318,11 @@ msgstr "g.remove が完了しました"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "ベクトルマップを作れません <%s>"
+
 msgid "g.remove completed"
 msgstr "g.remove が完了しました"
 
@@ -1377,9 +1386,6 @@ msgstr "削除中 {name}..."
 #| msgid "g.remove completed"
 msgid "t.remove completed"
 msgstr "g.remove が完了しました"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr ""
 
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""

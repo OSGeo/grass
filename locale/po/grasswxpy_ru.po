@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_ru\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2023-06-28 19:08+0000\n"
 "Last-Translator: Sergey Kazorin <kazorin@basealt.ru>\n"
 "Language-Team: Russian <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/ru/>\n"
@@ -1207,6 +1207,10 @@ msgstr ""
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Не удалось прочитать наборы из области <{l}>."
 
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
 #, fuzzy, python-brace-format
 #| msgid "Map of type {elem} <{name}> already exists in mapset <{mapset}>. Do you want to overwrite it?"
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
@@ -1341,6 +1345,11 @@ msgstr "Работа g.remove завершена"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr "Репроекция для трёхмерных растров не выполнена"
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Не удалось создать векторную карту <%s>."
+
 msgid "g.remove completed"
 msgstr "Работа g.remove завершена"
 
@@ -1410,9 +1419,6 @@ msgstr "Удаление {name}…"
 #| msgid "g.remove completed"
 msgid "t.remove completed"
 msgstr "Работа g.remove завершена"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr "Для перемещения или копирования карт в другие наборы, необходимо разблокировать возможность изменения других наборов"
 
 #, fuzzy
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
@@ -15743,6 +15749,9 @@ msgid ""
 msgstr ""
 "Уравнение регрессии для растровых карт <%(rast1)s> и <%(rast2)s>:\n"
 "\n"
+
+#~ msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
+#~ msgstr "Для перемещения или копирования карт в другие наборы, необходимо разблокировать возможность изменения других наборов"
 
 #~ msgid "Downloading data "
 #~ msgstr "Загрузка данных "

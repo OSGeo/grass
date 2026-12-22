@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-31 18:56+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Hindi <https://weblate.osgeo.org/projects/grass-gis/grasslibs/hi/>\n"
@@ -915,6 +915,11 @@ msgstr "सिस्टम प्रारंभ नहीं हुआ. प्�
 msgid "Unable to determine user's home directory"
 msgstr "उपयोगकर्ता की होम निर्देशिका निर्धारित करने में असमर्थ"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "उपयोगकर्ता की होम निर्देशिका निर्धारित करने में असमर्थ"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "निर्देशिका बनाने में विफल [%s]"
@@ -1084,6 +1089,10 @@ msgstr "विकल्प शून्य है।"
 
 msgid "Option key is NULL."
 msgstr "विकल्प कुंजी शून्य है।"
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
+msgstr ""
 
 #, c-format
 msgid "One thread is set up for parallel computing."
@@ -3221,8 +3230,9 @@ msgstr "मैपसेट का पथ (या यदि कोई प्र�
 msgid "use temporary mapset"
 msgstr "अस्थायी मैपसेट का उपयोग करें"
 
-#, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+#, fuzzy, python-format
+#| msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "%(metavar)s (EPSG, भू-संदर्भित फ़ाइल, ...) के साथ अस्थायी प्रोजेक्ट का उपयोग करें"
 
 msgid "mapset locking timeout in seconds"
@@ -7278,6 +7288,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "Invalid polygon"
+msgid "Invalid color: {}"
+msgstr "अमान्य बहुभुज"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7372,11 +7387,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr "वेक्टर मानचित्र <%s> लेखन मोड में नहीं खोला गया है"
 
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "वेक्टर मानचित्र <%s> पहले से मौजूद है और इसे अधिलेखित कर दिया जाएगा"
-
 #, fuzzy
 #| msgid "OGR layer not defined"
 msgid "Raster type not defined"
@@ -7390,11 +7400,6 @@ msgstr ""
 #| msgid "Index out of range in"
 msgid "Index out of range: %r."
 msgstr "सूचकांक सीमा से बाहर है"
-
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "वेक्टर मानचित्र <%s> पहले से मौजूद है और इसे अधिलेखित कर दिया जाएगा"
 
 #, fuzzy, python-brace-format
 #| msgid "Mapset <%s> does not exist."
@@ -7419,6 +7424,11 @@ msgstr "सुविधा प्रकार %d समर्थित नही
 #, python-brace-format
 msgid "Map name {0} not valid"
 msgstr ""
+
+#, fuzzy, python-brace-format
+#| msgid "Vector map <%s> already exists and will be overwritten"
+msgid "Raster map <{0}> already exists and will be not overwritten"
+msgstr "वेक्टर मानचित्र <%s> पहले से मौजूद है और इसे अधिलेखित कर दिया जाएगा"
 
 #, fuzzy, python-brace-format
 #| msgid "Feature type %d not supported"
@@ -8734,6 +8744,11 @@ msgstr ""
 #| msgid "Unknown format"
 msgid "Unknown format '{}'."
 msgstr "अज्ञात स्वरूप"
+
+#, fuzzy, python-brace-format
+#~| msgid "Vector map <%s> already exists and will be overwritten"
+#~ msgid "Raster map <{0}> already exists. Use overwrite."
+#~ msgstr "वेक्टर मानचित्र <%s> पहले से मौजूद है और इसे अधिलेखित कर दिया जाएगा"
 
 #~ msgid "Please install the GRASS development package"
 #~ msgstr "कृपया GRASS डेवलपमेंट पैकेज स्थापित करें"

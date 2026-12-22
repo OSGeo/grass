@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_ru\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Russian <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ru/>\n"
@@ -936,6 +936,11 @@ msgstr "Система не инициализирована. Разработч
 msgid "Unable to determine user's home directory"
 msgstr "Не удалось определить расположение домашнего каталога пользователя"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Не удалось определить расположение домашнего каталога пользователя"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "Не удалось создать каталог [%s]"
@@ -1107,6 +1112,10 @@ msgid "Option is NULL."
 msgstr "Опции"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, fuzzy, c-format
@@ -3294,7 +3303,7 @@ msgid "use temporary mapset"
 msgstr "используйте временный набор"
 
 #, fuzzy, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "используйте временную область с %(metavar)s (EPSG, файл географической привязки, …)"
 
 #, fuzzy
@@ -7418,6 +7427,11 @@ msgstr "Работа модуля %s %s завершена с ошибкой"
 msgid "Cannot find GRASS module {}"
 msgstr "Не удалось найти исполняемый файл {0}"
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "неверное имя цвета"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7512,10 +7526,6 @@ msgstr "Неудачное выполнение подпроцессов"
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr "Карта не существует, не удалось открыть в режиме «r»"
 
-#, python-brace-format
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "Растровая карта <{0}> уже существует и не будет перезаписана"
-
 msgid "Raster type not defined"
 msgstr "Тип растра не определён"
 
@@ -7526,10 +7536,6 @@ msgstr "Тип режима: {0} не поддерживается («r», «w»
 #, python-format
 msgid "Index out of range: %r."
 msgstr "Индекс вне диапазона: %r."
-
-#, python-brace-format
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "Растровая карта <{0}> уже существует. Воспользуйтесь перезаписью."
 
 #, python-brace-format
 msgid "Raster map <{0}> does not exist"
@@ -7551,6 +7557,10 @@ msgstr "Тип перезаписи: {0} не поддерживается (Ис
 #, python-brace-format
 msgid "Map name {0} not valid"
 msgstr "Недопустимое имя карты {0}"
+
+#, python-brace-format
+msgid "Raster map <{0}> already exists and will be not overwritten"
+msgstr "Растровая карта <{0}> уже существует и не будет перезаписана"
 
 #, python-brace-format
 msgid "Raster type: {0} not supported"
@@ -8844,6 +8854,10 @@ msgstr ""
 msgid "Unknown format '{}'."
 msgstr "Неизвестный формат"
 
+#, python-brace-format
+#~ msgid "Raster map <{0}> already exists. Use overwrite."
+#~ msgstr "Растровая карта <{0}> уже существует. Воспользуйтесь перезаписью."
+
 #, fuzzy
 #~| msgid "Please install the GRASS GIS development package"
 #~ msgid "Please install the GRASS development package"
@@ -9265,9 +9279,6 @@ msgstr "Неизвестный формат"
 
 #~ msgid "grass.script.array3d.read is deprecated and does not work on MS Windows, pass 3D raster name in the constructor"
 #~ msgstr "Модуль grass.script.array3d.read устарел и не работает на MS Windows, необходимо передать в конструктор имя трёхмерной растровой карты"
-
-#~ msgid "invalid color name"
-#~ msgstr "неверное имя цвета"
 
 #~ msgid "syntax error"
 #~ msgstr "синтаксическая ошибка"

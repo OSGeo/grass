@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_ko\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:18+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Korean <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ko/>\n"
@@ -915,6 +915,10 @@ msgstr "시스템이 초기화되지 않았습니다. 프로그래머가 G_gisin
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "<%s>를 위한 범위 파일을 열 수 없습니다"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1081,6 +1085,10 @@ msgid "Option is NULL."
 msgstr ""
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3189,7 +3197,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 msgid "mapset locking timeout in seconds"
@@ -7208,6 +7216,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr "실행 파일 {0}를 찾을 수 없습니다"
 
+#, fuzzy
+#| msgid "Invalid polygon"
+msgid "Invalid color: {}"
+msgstr "무효한 다각형"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7299,10 +7312,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr "지도가 존재하지 않습니다, 'r' 모드에서 열 수 없습니다"
 
-#, python-brace-format
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr ""
-
 #, fuzzy
 #| msgid "Raster map <%s> not found"
 msgid "Raster type not defined"
@@ -7314,10 +7323,6 @@ msgstr ""
 
 #, python-format
 msgid "Index out of range: %r."
-msgstr ""
-
-#, python-brace-format
-msgid "Raster map <{0}> already exists. Use overwrite."
 msgstr ""
 
 #, fuzzy, python-brace-format
@@ -7340,6 +7345,10 @@ msgstr ""
 
 #, python-brace-format
 msgid "Map name {0} not valid"
+msgstr ""
+
+#, python-brace-format
+msgid "Raster map <{0}> already exists and will be not overwritten"
 msgstr ""
 
 #, fuzzy, python-brace-format

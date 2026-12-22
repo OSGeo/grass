@@ -19,11 +19,12 @@ struct ppa_result *f_function(struct kdtree *tree, int num_random_points,
         G_malloc(num_random_points * sizeof(struct ppa_point));
     double *distances = G_malloc(num_random_points * sizeof(double));
     double max_distance = 0.0;
+    int i;
 
     G_message(_("Computing F function..."));
 
     /* G_drand48() keeps global state, so generate sequentially. */
-    for (int i = 0; i < num_random_points; i++) {
+    for (i = 0; i < num_random_points; i++) {
         sample[i].x =
             window->west + (window->east - window->west) * G_drand48();
         sample[i].y =
@@ -31,7 +32,7 @@ struct ppa_result *f_function(struct kdtree *tree, int num_random_points,
     }
 
 #pragma omp parallel for reduction(max : max_distance)
-    for (int i = 0; i < num_random_points; i++) {
+    for (i = 0; i < num_random_points; i++) {
         double coords[2] = {sample[i].x, sample[i].y};
         int uid;
         double sqdist = 0.0;

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_lv\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-11-07 16:46+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Latvian <https://weblate.osgeo.org/projects/grass-gis/grassmods/lv/>\n"
@@ -3610,7 +3610,7 @@ msgstr ""
 msgid "Unknown operation '%s'"
 msgstr ""
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr ""
 
@@ -9671,7 +9671,14 @@ msgstr ""
 msgid "Name of an existing space time dataset or map"
 msgstr ""
 
-msgid "Print history information in human readable shell style for space time datasets"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr ""
+
+#, fuzzy
+msgid "Print in shell script style (deprecated)"
+msgstr "Drukāt statistiku komandrindas skripta stilā"
+
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr ""
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16783,6 +16790,14 @@ msgstr ""
 msgid "The minimum number of input raster maps is two"
 msgstr ""
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr ""
 
@@ -18657,27 +18672,12 @@ msgstr ""
 msgid "Water diffusion constant"
 msgstr ""
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Drukājamo kopiju sakits"
-
 msgid "Print run summary to standard output"
 msgstr ""
 
 #, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, fuzzy, c-format
-msgid "Number of threads: %d"
-msgstr "Punktu skaits: %d"
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr ""
@@ -19816,10 +19816,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr ""
 
-#, fuzzy
-msgid "Number of threads which will be used for parallel computing"
-msgstr "Drukājamo kopiju sakits"
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -19831,14 +19827,6 @@ msgstr ""
 
 msgid "Use the low-memory version of the program"
 msgstr ""
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, fuzzy, c-format
-msgid "Number of threads <%d>"
-msgstr "Punktu skaits: %d"
 
 msgid "You must give the longitude raster if you use civil time"
 msgstr ""
@@ -23361,6 +23349,10 @@ msgid "No addon named <{}> found in the repository."
 msgstr ""
 
 #, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr ""
+
+#, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
@@ -23481,6 +23473,21 @@ msgstr "neiespējami atvērt <%s>"
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+msgid "Using addon server directory <{}>"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
@@ -23585,24 +23592,8 @@ msgstr ""
 msgid "Extension <%s> not found"
 msgstr "reģions <%s> nav atrasts"
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr ""
-
 #, fuzzy, python-format
 msgid "Unable to create '%s': %s"
-msgstr "Nav iespēju atvērt šūnu failu priekš[%s]"
-
-#, fuzzy, python-format
-msgid "Manual page for <%s> updated"
-msgstr "Krāsu tabula [%s] uzstādīta uz %s"
-
-#, fuzzy, python-format
-msgid "Unable to read manual page: %s"
-msgstr "neiespējami atvērt <%s>"
-
-#, fuzzy, python-format
-msgid "Unable for write manual page: %s"
 msgstr "Nav iespēju atvērt šūnu failu priekš[%s]"
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
@@ -23625,7 +23616,7 @@ msgid "Will use the following URL for download: {0}"
 msgstr ""
 
 #, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr ""
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
@@ -23638,8 +23629,14 @@ msgstr ""
 msgid "Browser '%s' not found"
 msgstr "reģions <%s> nav atrasts"
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+#, fuzzy
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr "3d skata fails <%s> nav atrasts"
+
+msgid "No HTML manual page for '{}' locally or online"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
 msgstr ""
 
 #, python-format
@@ -25455,12 +25452,26 @@ msgstr "vektora karte <%s> nav atrasta"
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "vektora karte <%s> nav atrasta"
 
-#, python-format
-msgid "Please specify %s="
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
 msgstr ""
+
+msgid "No temporal database found in available mapsets."
+msgstr ""
+
+#, fuzzy, python-format
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "Rastra karte kura tiks pārkodēta"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 msgid "A standard CSV separator (delimiter) is only one character long"
@@ -25764,24 +25775,30 @@ msgstr ""
 msgid "Unable to temporally shift the space time %s dataset <%s>"
 msgstr "neiespējami atvērt <%s>"
 
-#, c-format, python-format
-msgid "%s= or %s= must be specified"
+msgid "Unable to connect to a temporal database in the current mapset. Nothing to unregister"
 msgstr ""
 
-#, fuzzy
-msgid "Unregister maps"
-msgstr "Rastrs"
+#, python-brace-format
+msgid "Maps can only be unregistered from a space time dataset in the current mapset, but <{mapid}> is in mapset <{mapset}>"
+msgstr ""
 
-#, fuzzy, python-format
-msgid "Unable to find %s map <%s> in temporal database"
+#, fuzzy, python-brace-format
+msgid "Unable to read map list from file <{filename}>: {error}"
+msgstr "Nebija iespējams atvērt failu <%s>"
+
+msgid "Collecting SQL statements to unregister {} maps"
+msgstr ""
+
+#, fuzzy, python-brace-format
+msgid "Unable to find {map_type} map <{map_id}> in temporal database"
 msgstr "Datu bāzes faila nosaukums"
 
-#, fuzzy, python-format
-msgid "Unregister maps from space time dataset <%s>"
+#, fuzzy
+msgid "Unregistering maps from space time dataset <{}>"
 msgstr "Izejas rastra kartes nosaukums"
 
 #, fuzzy
-msgid "Unregister maps from the temporal database"
+msgid "Unregistering maps from the temporal database"
 msgstr "Datu bāzes faila nosaukums"
 
 #, fuzzy
@@ -27648,6 +27665,10 @@ msgid "Native"
 msgstr ""
 
 msgid "Print current status in shell script style"
+msgstr ""
+
+#, c-format
+msgid "%s= or %s= must be specified"
 msgstr ""
 
 #, c-format
@@ -33436,10 +33457,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-#, fuzzy
-msgid "Number of threads for parallel computing"
-msgstr "Drukājamo kopiju sakits"
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -33462,9 +33479,6 @@ msgid "Maximum distance between points on isoline (to insert additional points)"
 msgstr ""
 
 msgid "Conversion factor for values used for approximation"
-msgstr ""
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
 msgstr ""
 
 #, c-format
@@ -34962,6 +34976,42 @@ msgstr ""
 
 msgid "Image file"
 msgstr ""
+
+#, fuzzy, python-format
+#~ msgid "Manual page for <%s> updated"
+#~ msgstr "Krāsu tabula [%s] uzstādīta uz %s"
+
+#, fuzzy, python-format
+#~ msgid "Unable to read manual page: %s"
+#~ msgstr "neiespējami atvērt <%s>"
+
+#, fuzzy, python-format
+#~ msgid "Unable for write manual page: %s"
+#~ msgstr "Nav iespēju atvērt šūnu failu priekš[%s]"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Drukājamo kopiju sakits"
+
+#, fuzzy, c-format
+#~ msgid "Number of threads: %d"
+#~ msgstr "Punktu skaits: %d"
+
+#, fuzzy
+#~ msgid "Number of threads which will be used for parallel computing"
+#~ msgstr "Drukājamo kopiju sakits"
+
+#, fuzzy, c-format
+#~ msgid "Number of threads <%d>"
+#~ msgstr "Punktu skaits: %d"
+
+#, fuzzy
+#~ msgid "Number of threads for parallel computing"
+#~ msgstr "Drukājamo kopiju sakits"
+
+#, fuzzy
+#~ msgid "Unregister maps"
+#~ msgstr "Rastrs"
 
 #, fuzzy, c-format
 #~ msgid "Invalid random seed <%s>"
