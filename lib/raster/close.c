@@ -3,11 +3,8 @@
  *
  * \brief Raster Library - Close raster file
  *
- * (C) 1999-2009 by the GRASS Development Team
- *
- * This program is free software under the GNU General Public
- * License (>=v2). Read the file COPYING that comes with GRASS
- * for details.
+ * SPDX-FileCopyrightText: 1999-2009 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * \author USACERL and many others
  */
@@ -317,7 +314,7 @@ static int close_new_gdal(int fd, int ok)
         /* write 0-length cell file */
         G_make_mapset_object_group("cell");
         G_file_name(path, "cell", fcb->name, fcb->mapset);
-        cell_fd = creat(path, 0666);
+        cell_fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
         close(cell_fd);
 
         if (fcb->map_type != CELL_TYPE) { /* floating point map */
@@ -326,7 +323,7 @@ static int close_new_gdal(int fd, int ok)
             /* write 0-length fcell file */
             G_make_mapset_object_group("fcell");
             G_file_name(path, "fcell", fcb->name, fcb->mapset);
-            cell_fd = creat(path, 0666);
+            cell_fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
             close(cell_fd);
         }
         else {
@@ -396,6 +393,11 @@ static int close_new(int fd, int ok)
         if (fcb->null_row_ptr) { /* compressed nulls */
             fcb->null_row_ptr[fcb->cellhd.rows] =
                 lseek(fcb->null_fd, 0L, SEEK_CUR);
+            if (fcb->null_row_ptr[fcb->cellhd.rows] == -1) {
+                int err = errno;
+                G_fatal_error(_("File read/write operation failed: %s (%d)"),
+                              strerror(err), err);
+            }
             Rast__write_null_row_ptrs(fd, fcb->null_fd);
         }
 
@@ -437,6 +439,11 @@ static int close_new(int fd, int ok)
 
         if (fcb->open_mode == OPEN_NEW_COMPRESSED) { /* auto compression */
             fcb->row_ptr[fcb->cellhd.rows] = lseek(fcb->data_fd, 0L, SEEK_CUR);
+            if (fcb->row_ptr[fcb->cellhd.rows] == -1) {
+                int err = errno;
+                G_fatal_error(_("File read/write operation failed: %s (%d)"),
+                              strerror(err), err);
+            }
             Rast__write_row_ptrs(fd);
         }
 
@@ -447,8 +454,8 @@ static int close_new(int fd, int ok)
 
             /* now write 0-length cell file */
             G_make_mapset_object_group("cell");
-            cell_fd =
-                creat(G_file_name(path, "cell", fcb->name, fcb->mapset), 0666);
+            cell_fd = open(G_file_name(path, "cell", fcb->name, fcb->mapset),
+                           O_WRONLY | O_CREAT | O_TRUNC, 0666);
             close(cell_fd);
             CELL_DIR = "fcell";
         }
@@ -531,6 +538,11 @@ void Rast__close_null(int fd)
 
     if (fcb->null_row_ptr) { /* compressed nulls */
         fcb->null_row_ptr[fcb->cellhd.rows] = lseek(fcb->null_fd, 0L, SEEK_CUR);
+        if (fcb->null_row_ptr[fcb->cellhd.rows] == -1) {
+            int err = errno;
+            G_fatal_error(_("File read/write operation failed: %s (%d)"),
+                          strerror(err), err);
+        }
         Rast__write_null_row_ptrs(fd, fcb->null_fd);
         G_free(fcb->null_row_ptr);
     }

@@ -14,6 +14,9 @@ permissions: {}
 
 jobs:
   ubuntu:
+    permissions:
+      contents: read
+      actions: read
     concurrency:
       group: >-
         ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}-${{
@@ -62,7 +65,7 @@ jobs:
       fail-fast: false
 
     steps:
-      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Invert inclusion list to an exclusion list
@@ -104,7 +107,16 @@ jobs:
         env:
           STEPS_GET_EXCLUDE_OUTPUTS_EXTRA_EXCLUDE: ${{ steps.get-exclude.outputs.extra-exclude }}
 
+      - name: Set up Python
+        if: ${{ matrix.config == 'ubuntu-24.04' }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.13
+          cache: pip # zizmor: ignore[cache-poisoning] This workflow is not used for release artifacts
+          allow-prereleases: true
+
       - name: Get dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils
@@ -112,6 +124,14 @@ jobs:
           sudo apt-get update -y
           xargs -a <(awk '! /^ *(#|$)/' ".github/workflows/apt.txt") -r -- \
               sudo apt-get install -y --no-install-recommends --no-install-suggests
+
+      - name: Install Python dependencies
+        timeout-minutes: 10
+        if: ${{ matrix.config == 'ubuntu-24.04' }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r .github/workflows/python_requirements.txt
+          pip install -r .github/workflows/optional_requirements.txt
 
       - name: Create installation directory
         run: |
@@ -155,37 +175,39 @@ jobs:
 
       - name: Cache GRASS Sample Dataset
         id: cached-data
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: sample-data/nc_spm_full_v2alpha2.tar.gz
-          key: nc_spm_full_v2alpha2.tar.gz
+          path: sample-data/nc_spm_full_v2beta1.tar.gz
+          key: nc_spm_full_v2beta1.tar.gz
           enableCrossOsArchive: true
 
       - name: Download GRASS Sample Dataset
         if: steps.cached-data.outputs.cache-hit != 'true'
         run: |
           mkdir -p sample-data
-          curl -L "${SAMPLE_DATA}" -o sample-data/nc_spm_full_v2alpha2.tar.gz
+          curl -L "${SAMPLE_DATA}" -o sample-data/nc_spm_full_v2beta1.tar.gz
         env:
           SAMPLE_DATA: "https://grass.osgeo.org/sampledata/north_carolina/\
-            nc_spm_full_v2alpha2.tar.gz"
+            nc_spm_full_v2beta1.tar.gz"
 
       - name: Save GRASS Sample Dataset to cache
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        if: steps.cached-data.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        # Fix: do not write to cache on pull_request events to prevent cache poisoning.
+        # Fork PRs can otherwise overwrite shared cache keys used by main branch runs.
+        if: steps.cached-data.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
         with:
-          path: sample-data/nc_spm_full_v2alpha2.tar.gz
-          key: nc_spm_full_v2alpha2.tar.gz
+          path: sample-data/nc_spm_full_v2beta1.tar.gz
+          key: nc_spm_full_v2beta1.tar.gz
 
       - name: Run tests
         run: .github/workflows/test_thorough.sh --config .gunittest.extra.cfg
         env:
           SAMPLE_DATA_URL: "file://${{ github.workspace }}/sample-data/\
-            nc_spm_full_v2alpha2.tar.gz"
+            nc_spm_full_v2beta1.tar.gz"
 
       - name: Make HTML test report available
         if: ${{ always() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: testreport-${{ matrix.os }}-${{ matrix.config }}-${{ matrix.extra-include }}
           path: testreport
@@ -196,6 +218,6 @@ jobs:
     needs:
       - ubuntu
     if: ${{ always() }}
-    uses: ./.github/workflows/verify-success.yml
+    uses: $/.github/workflows/verify-success.yml
     with:
       needs_context: ${{ toJson(needs) }}

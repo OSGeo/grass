@@ -1,10 +1,8 @@
 """Provides functions for the main GRASS executable
 
-(C) 2024-2025 by Vaclav Petras and the GRASS Development Team
-
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2024-2025 Vaclav Petras
+SPDX-FileCopyrightText: GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 .. sectionauthor:: Vaclav Petras <wenzeslaus gmail com>
 
@@ -44,6 +42,18 @@ class RuntimePaths:
     # Mapping of attribute names to environment variable name except the prefix.
     _env_vars = {
         "gisbase": "GISBASE",
+        "colors_dir": "GRASS_COLORSDIR",
+        "doc_dir": "GRASS_DOCDIR",
+        "etc_dir": "GRASS_ETCDIR",
+        "etcbin_dir": "GRASS_ETCBINDIR",
+        "fonts_dir": "GRASS_FONTSDIR",
+        "graphics_dir": "GRASS_GRAPHICSDIR",
+        "guires_dir": "GRASS_GUIRESDIR",
+        "guiscript_dir": "GRASS_GUISCRIPTDIR",
+        "guiwx_dir": "GRASS_GUIWXDIR",
+        "locale_dir": "GRASS_LOCALEDIR",
+        "misc_dir": "GRASS_MISCDIR",
+        "mkdocs_dir": "GRASS_MKDOCSDIR",
     }
 
     def __init__(self, *, env=None, set_env_variables=False, prefix=None):
@@ -51,20 +61,41 @@ class RuntimePaths:
             env = os.environ
         self.env = env
         if prefix:
-            self._custom_prefix = os.path.normpath(prefix)
-            self._custom_prefix = self._custom_prefix.removesuffix(
-                resource_paths.GISBASE
-            )
+            self._custom_prefix = self._strip_gisbase(os.path.normpath(prefix))
         else:
             self._custom_prefix = None
         if set_env_variables:
             self.set_env_variables()
+
+    @staticmethod
+    def _strip_gisbase(prefix):
+        """Return the installation prefix for a path which may be GISBASE
+
+        GISBASE is the installation prefix with the GISBASE subdirectory
+        appended, which is empty for some builds. The build writes the
+        subdirectory with forward slashes even on Windows, so the components
+        are compared rather than the strings, ignoring case where the
+        file system does.
+        """
+        suffix = Path(resource_paths.GISBASE).parts
+        parts = Path(prefix).parts
+        if not suffix or len(parts) < len(suffix):
+            return prefix
+        tail = parts[len(parts) - len(suffix) :]
+        if list(map(os.path.normcase, tail)) != list(map(os.path.normcase, suffix)):
+            return prefix
+        return str(Path(*parts[: len(parts) - len(suffix)]))
 
     def set_env_variables(self):
         """Populate all GRASS-related environment variables."""
         self.env["GRASS_PREFIX"] = self.prefix
         for env_var in self._env_vars.values():
             self.env[env_var] = self.__get_dir(env_var, use_env_values=False)
+
+    @classmethod
+    def env_variable_names(cls):
+        """Return names of the environment variables holding the resource paths."""
+        return list(cls._env_vars.values())
 
     @property
     def version(self):
@@ -91,8 +122,62 @@ class RuntimePaths:
         return resource_paths.GRASS_VERSION_GIT
 
     @property
+    def grass_headers_version(self):
+        return resource_paths.GRASS_HEADERS_VERSION
+
+    @property
+    def grass_headers_date(self):
+        return resource_paths.GRASS_HEADERS_DATE
+
+    @property
+    def grass_arch(self):
+        return resource_paths.GRASS_ARCH
+
+    @property
     def config_projshare(self):
         return self.env.get("GRASS_PROJSHARE", resource_paths.CONFIG_PROJSHARE)
+
+    @property
+    def grass_cmake_config_dir(self):
+        return (
+            str(Path(self.prefix, resource_paths.GRASS_CMAKE_CONFIG))
+            if self.is_cmake_build
+            else ""
+        )
+
+    @property
+    def grass_cmake_module_dir(self):
+        return (
+            str(Path(self.prefix, resource_paths.GRASS_CMAKE_MODULES))
+            if self.is_cmake_build
+            else ""
+        )
+
+    @property
+    def grass_cmake_prefix_path(self):
+        return resource_paths.GRASS_CMAKE_PREFIX_PATH
+
+    @property
+    def grass_cmake_c_compiler(self):
+        return (
+            str(Path(resource_paths.GRASS_CMAKE_C_COMPILER))
+            if Path(resource_paths.GRASS_CMAKE_C_COMPILER).exists()
+            and self.is_cmake_build
+            else ""
+        )
+
+    @property
+    def grass_cmake_cxx_compiler(self):
+        return (
+            str(Path(resource_paths.GRASS_CMAKE_CXX_COMPILER))
+            if Path(resource_paths.GRASS_CMAKE_CXX_COMPILER).exists()
+            and self.is_cmake_build
+            else ""
+        )
+
+    @property
+    def is_cmake_build(self):
+        return resource_paths.GRASS_CMAKE_MODULES != ""
 
     @property
     def prefix(self):
@@ -157,7 +242,7 @@ def get_grass_config_dir_for_version(major_version, minor_version, *, env):
         )
         raise RuntimeError(msg)
 
-    if not os.path.isdir(config_dir):
+    if not Path(config_dir).is_dir():
         msg = (
             f"The {env_dirname} variable points to directory which does"
             " not exist, ask your operating system support"
@@ -167,9 +252,7 @@ def get_grass_config_dir_for_version(major_version, minor_version, *, env):
     if WINDOWS:
         config_dirname = f"GRASS{major_version}"
     elif MACOS:
-        config_dirname = os.path.join(
-            "Library", "GRASS", f"{major_version}.{minor_version}"
-        )
+        config_dirname = os.path.join("Library", "GRASS", f"GRASS{major_version}")
     else:
         config_dirname = f".grass{major_version}"
 
@@ -184,11 +267,11 @@ def append_left_main_executable_paths(paths, install_path):
         path = os.path.join(install_path, "extrabin")
         if Path(path).exists():
             paths.appendleft(path)
-    else:
-        # Without FHS, scripts are separated like in the source code.
-        path = os.path.join(install_path, "scripts")
-        if Path(path).exists():
-            paths.appendleft(path)
+
+    # Without FHS, scripts are separated like in the source code.
+    path = os.path.join(install_path, "scripts")
+    if Path(path).exists():
+        paths.appendleft(path)
 
 
 def append_left_addon_paths(paths, config_dir, env):
@@ -196,14 +279,20 @@ def append_left_addon_paths(paths, config_dir, env):
     # addons (base)
     addon_base = env.get("GRASS_ADDON_BASE")
     if not addon_base:
-        name = "addons" if not MACOS else "Addons"
+        name = (
+            "addons"
+            if not MACOS
+            else f"Addons{resource_paths.GRASS_VERSION_MAJOR}.{resource_paths.GRASS_VERSION_MINOR}"
+        )
         addon_base = os.path.join(config_dir, name)
         env["GRASS_ADDON_BASE"] = addon_base
 
+    # Adding the paths is platform-dependent, but we add them regardless of their
+    # existence, because they might be created later after the setup is done
+    # when installing addons.
     if not WINDOWS:
         script_path = os.path.join(addon_base, "scripts")
-        if Path(script_path).exists():
-            paths.appendleft(script_path)
+        paths.appendleft(script_path)
     paths.appendleft(os.path.join(addon_base, "bin"))
 
     # addons (path)
@@ -243,6 +332,44 @@ def set_paths(install_path, grass_config_dir):
     addon_base = os.getenv("GRASS_ADDON_BASE")
     set_man_path(install_path=install_path, addon_base=addon_base, env=os.environ)
     set_isis()
+    set_proj_data_for_conda(install_path=install_path, env=os.environ)
+
+
+def _find_conda_prefix(install_path):
+    """Return the prefix of the conda environment GRASS is installed in, or None"""
+    install_path = Path(install_path).resolve()
+    for path in (install_path, *install_path.parents):
+        if (path / "conda-meta").is_dir():
+            return path
+    return None
+
+
+def set_proj_data_for_conda(install_path, env):
+    """Set PROJ_DATA as activation of the conda environment would
+
+    Without that activation, PROJ may not find its database (proj.db) in a
+    conda environment. This sets PROJ_DATA to the PROJ directory of the conda
+    environment GRASS is installed in. Nothing is changed when PROJ_DATA or
+    PROJ_LIB is set, when GRASS is not in a conda environment, or when the
+    directory has no proj.db.
+
+    Like activation of the conda environment, this affects all PROJ users in
+    the process when *env* is os.environ.
+
+    :param install_path: GRASS installation path (GISBASE)
+    :param env: environment to modify (e.g., os.environ)
+    """
+    if env.get("PROJ_DATA") or env.get("PROJ_LIB"):
+        return
+    prefix = _find_conda_prefix(install_path)
+    if not prefix:
+        return
+    # Directories used by the activation script of the proj conda package
+    # (Unix, then Windows layout)
+    for proj_data in (prefix / "share" / "proj", prefix / "Library" / "share" / "proj"):
+        if (proj_data / "proj.db").is_file():
+            env["PROJ_DATA"] = os.fspath(proj_data)
+            return
 
 
 def set_man_path(install_path, addon_base, env):

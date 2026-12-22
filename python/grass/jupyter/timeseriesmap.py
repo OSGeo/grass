@@ -6,28 +6,30 @@
 # PURPOSE:   This module contains functions for visualizing raster and vector
 #            space-time datasets in Jupyter Notebooks
 #
-# COPYRIGHT: (C) 2022-2024 Caitlin Haedrich, and by the GRASS Development Team
-#
-#           This program is free software under the GNU General Public
-#           License (>=v2). Read the file COPYING that comes with GRASS
-#           for details.
+# SPDX-FileCopyrightText: 2022-2024 Caitlin Haedrich
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Create and display visualizations for space-time datasets."""
 
 import grass.script as gs
+from grass.tools import Tools
 
 from .region import RegionManagerForTimeSeries
 from .baseseriesmap import BaseSeriesMap
 
 
 def fill_none_values(names):
-    """Replace `None` values in array with previous item"""
+    """Replace `None` values in array with previous item
+
+    A leading `None` has no previous item and is left as is.
+    """
     for i, name in enumerate(names):
-        if name == "None":
+        if name is None and i > 0:
             names[i] = names[i - 1]
     return names
 
 
-def collect_layers(timeseries, element_type, fill_gaps):
+def collect_layers(timeseries, element_type, fill_gaps, env=None):
     """Create lists of layer names and start_times for a
     space-time raster or vector dataset.
 
@@ -38,55 +40,20 @@ def collect_layers(timeseries, element_type, fill_gaps):
     :param str timeseries: name of space-time dataset
     :param str element_type: element type, "stvds" or "strds"
     :param bool fill_gaps: fill empty time steps with data from previous step
+    :param env: environment of the session to query
     """
-    # NEW WAY: Comment in after json output for t.rast.list and t.vect.list is merged
-    # import json
-    # if element_type == "strds":
-    #     result = json.loads(
-    #         gs.read_command(
-    #             "t.rast.list", method="gran", input=timeseries, format="json"
-    #         )
-    #     )
-    # elif element_type == "stvds":
-    #     result = json.loads(
-    #         gs.read_command(
-    #             "t.vect.list", method="gran", input=timeseries, format="json"
-    #         )
-    #     )
-    # else:
-    #     raise NameError(
-    #         _("Dataset {} must be element type 'strds' or 'stvds'").format(timeseries)
-    #     )
-    #
-    # # Get layer names and start time from json
-    # names = [item["name"] for item in result["data"]]
-    # dates = [item["start_time"] for item in result["data"]]
-
+    tools = Tools(env=env)
     if element_type == "strds":
-        rows = gs.read_command(
-            "t.rast.list", method="gran", input=timeseries
-        ).splitlines()
+        result = tools.t_rast_list(method="gran", input=timeseries, format="json")
     elif element_type == "stvds":
-        rows = gs.read_command(
-            "t.vect.list", method="gran", input=timeseries
-        ).splitlines()
+        result = tools.t_vect_list(method="gran", input=timeseries, format="json")
     else:
         raise NameError(
             _("Dataset {} must be element type 'strds' or 'stvds'").format(timeseries)
         )
-
-    # Parse string
-    # Create list of list
-    new_rows = [row.split("|") for row in rows]
-    # Transpose into columns where the first value is the name of the column
-    new_array = [list(row) for row in zip(*new_rows, strict=False)]
-
-    # Collect layer name and start time
-    for column in new_array:
-        if column[0] == "name":
-            names = column[1:]
-        if column[0] == "start_time":
-            dates = column[1:]
+    # Get layer names and start time from json
+    names = [item["name"] for item in result["data"]]
+    dates = [item["start_time"] for item in result["data"]]
 
     # For datasets with variable time steps, fill in gaps with
     # previous time step value, if fill_gaps==True.
@@ -96,9 +63,16 @@ def collect_layers(timeseries, element_type, fill_gaps):
     return names, dates
 
 
-def check_timeseries_exists(timeseries, element_type):
-    """Check that timeseries is time space dataset"""
-    test = gs.read_command("t.list", type=element_type, where=f"name='{timeseries}'")
+def check_timeseries_exists(timeseries, element_type, env=None):
+    """Check that timeseries is time space dataset
+
+    :param str timeseries: name of space-time dataset
+    :param str element_type: element type, "stvds" or "strds"
+    :param env: environment of the session to query
+    """
+    test = gs.read_command(
+        "t.list", type=element_type, where=f"name='{timeseries}'", env=env
+    )
     if not test:
         raise NameError(
             _("Could not find space time dataset named {} of type {}").format(
@@ -148,8 +122,7 @@ class TimeSeriesMap(BaseSeriesMap):
         super().__init__(width, height, env)
 
         self._element_type = None
-        self._fill_gaps = None
-        self._legend = None
+        self._fill_gaps = False
         self._layers = None
         self._date_layer_dict = {}
         self._slider_description = _("Date/Time")
@@ -169,18 +142,18 @@ class TimeSeriesMap(BaseSeriesMap):
             msg = "Cannot add more than one space time dataset"
             raise AttributeError(msg)
         self._element_type = "strds"
-        check_timeseries_exists(baseseries, self._element_type)
+        check_timeseries_exists(baseseries, self._element_type, env=self._env)
         self._baseseries = baseseries
         self._fill_gaps = fill_gaps
         self._baseseries_added = True
 
         # create list of layers to render and date/times
         self._layers, self._labels = collect_layers(
-            self._baseseries, self._element_type, self._fill_gaps
+            self._baseseries, self._element_type, self._fill_gaps, env=self._env
         )
         for raster in self._layers:
             kwargs["map"] = raster
-            if raster == "None":
+            if raster is None:
                 self._calls.append([(None, None)])
             else:
                 self._calls.append([("d.rast", kwargs.copy())])
@@ -200,18 +173,18 @@ class TimeSeriesMap(BaseSeriesMap):
             msg = "Cannot add more than one space time dataset"
             raise AttributeError(msg)
         self._element_type = "stvds"
-        check_timeseries_exists(baseseries, self._element_type)
+        check_timeseries_exists(baseseries, self._element_type, env=self._env)
         self._baseseries = baseseries
         self._fill_gaps = fill_gaps
         self._baseseries_added = True
 
         # create list of layers to render and date/times
         self._layers, self._labels = collect_layers(
-            self._baseseries, self._element_type, self._fill_gaps
+            self._baseseries, self._element_type, self._fill_gaps, env=self._env
         )
         for vector in self._layers:
             kwargs["map"] = vector
-            if vector == "None":
+            if vector is None:
                 self._calls.append([(None, None)])
             else:
                 self._calls.append([("d.vect", kwargs.copy())])
@@ -227,11 +200,12 @@ class TimeSeriesMap(BaseSeriesMap):
     def d_legend(self, **kwargs):
         """Display legend.
 
-        Wraps d.legend and uses same keyword arguments.
+        Wraps d.legend and uses same keyword arguments. Without the *raster*
+        argument, the legend covers the value range of the added raster series.
         """
         if "raster" in kwargs and not self._baseseries_added:
             self._base_layer_calls.append(("d.legend", kwargs))
-        if "raster" in kwargs and self._baseseries_added:
+        elif "raster" in kwargs:
             for i in range(len(self._layers)):
                 self._calls[i].append(("d.legend", kwargs))
         else:

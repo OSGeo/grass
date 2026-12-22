@@ -101,7 +101,7 @@ the number of columns.
 The **-p** (or **-g**) option is recognized last. This means that all
 changes are applied to the region settings before printing occurs.
 
-The ****format=shell** parameter prints the current region settings in shell
+The **format=shell** parameter prints the current region settings in shell
 script style. This format can be given back to *g.region* on its command line.
 This may also be used to save region settings as shell environment
 variables with the UNIX eval command, "`` eval `g.region -p format=shell` ``".
@@ -461,7 +461,7 @@ print(f"Region bbox to wgs84 decimal degrees bbox: {bbox}")
 *[g.access](g.access.md), [g.mapsets](g.mapsets.md),
 [g.proj](g.proj.md)  
 Environment variables: [GRASS_REGION and
-WIND_OVERRIDE](variables.md#list-of-selected-internal-grass-environment-variables)*
+WIND_OVERRIDE](variables.md#list-of-selected-internal-and-low-level-environment-variables)*
 
 ## AUTHOR
 

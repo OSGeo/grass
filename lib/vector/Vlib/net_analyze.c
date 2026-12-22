@@ -5,10 +5,8 @@
  *
  * Higher level functions for reading/writing/manipulating vectors.
  *
- * (C) 2001-2009, 2014 by the GRASS Development Team
- *
- * This program is free software under the GNU General Public License
- * (>=v2).  Read the file COPYING that comes with GRASS for details.
+ * SPDX-FileCopyrightText: 2001-2009, 2014 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * \author Radim Blazek
  * \author Stepan Turek stepan.turek seznam.cz (turns support)
@@ -22,7 +20,7 @@ static int
     From_node; /* from node set in SP and used by clipper for first arc */
 
 static int clipper(dglGraph_s *pgraph, dglSPClipInput_s *pargIn,
-                   dglSPClipOutput_s *pargOut, void *pvarg UNUSED)
+                   dglSPClipOutput_s *pargOut, void *pvarg G_UNUSED)
 { /* caller's pointer */
     dglInt32_t cost;
     dglInt32_t from;
@@ -73,7 +71,7 @@ static int convert_dgl_shortest_path_result(struct Map_info *Map,
     for (i = 0; i < pSPReport->cArc; i++) {
         line = dglEdgeGet_Id(&(Map->dgraph.graph_s), pSPReport->pArc[i].pnEdge);
         G_debug(
-            2, "From %ld to %ld - cost %ld user %d distance %ld",
+            2, "From %d to %d - cost %d user %d distance %d",
             pSPReport->pArc[i].nFrom, pSPReport->pArc[i].nTo,
             dglEdgeGet_Cost(&(Map->dgraph.graph_s), pSPReport->pArc[i].pnEdge) /
                 Map->dgraph.cost_multip, /* this is the cost from clip() */
@@ -123,7 +121,7 @@ static int ttb_convert_dgl_shortest_path_result(struct Map_info *Map,
             line_id *= -1;
 
         G_debug(
-            2, "From %ld to %ld - cost %ld user %d distance %ld",
+            2, "From %d to %d - cost %d user %d distance %d",
             pSPReport->pArc[i].nFrom, pSPReport->pArc[i].nTo,
             dglEdgeGet_Cost(&(Map->dgraph.graph_s), pSPReport->pArc[i].pnEdge) /
                 Map->dgraph.cost_multip, /* this is the cost from clip() */

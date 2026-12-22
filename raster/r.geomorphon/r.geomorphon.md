@@ -195,6 +195,35 @@ elevation difference of at least 136 m is required to be noticed as
 non-flat. Flatness distance threshold may be helpful to avoid this
 problem.
 
+### Performance
+
+*r.geomorphon* processes the raster in horizontal bands, and the threads
+share the rows of each band. The **memory** option (default 300 MB)
+limits the buffers. A larger value means fewer passes over the input,
+and the result does not depend on it. Memory use can slightly exceed the
+value. Peak memory changes little with the number of threads (201 to
+224 MB in the runs below). When a raster mask is active, *r.geomorphon*
+runs on one thread.
+
+![Run time, speedup, and memory of r.geomorphon by number of threads. With
+a radius of 50 cells, one thread takes 2.4 minutes and 64 threads take
+3.5 seconds. 8 threads give about 6.6 to 7.5 times the speed of one. On
+one thread, the run time grows with the radius, from 36 seconds for
+10 cells to 2.4 minutes for 50. Peak memory is about 224 MB, a little
+more than the 180 MB of the rasters.](r_geomorphon_benchmark_threads.png)
+
+**Larger search radii gain more from threads, up to 41 times with
+64 threads for a radius of 50 cells.**
+*Run time, speedup, and peak memory of landforms (forms output) with
+search radii of 10, 25, and 50 cells on the elevation of the North
+Carolina sample dataset interpolated from 10 m to 3 m (23 million
+cells), with the default **memory** value. The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with 2×
+Intel Xeon Platinum 8462Y+ (64 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## EXAMPLES
 
 ### Geomorphon calculation: extraction of terrestrial landforms

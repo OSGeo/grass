@@ -3,11 +3,8 @@
  *
  * \brief DBMI Library (driver) - drivers
  *
- * (C) 1999-2008 by the GRASS Development Team
- *
- * This program is free software under the GNU General Public
- * License (>=v2). Read the file COPYING that comes with GRASS
- * for details.
+ * SPDX-FileCopyrightText: 1999-2008 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * \author Joel Jones (CERL/UIUC), Radim Blazek
  * \author Modified by Glynn Clements <glynn gclements.plus.com>,
@@ -60,6 +57,8 @@ int db_driver(int argc, char *argv[])
     }
 
 #ifdef __MINGW32__
+    /* Only with MinGW: the MSVC C runtime terminates the process when
+     * close() gets a descriptor which is not open. */
     /* TODO: */
     /* We should close everything except stdin, stdout but _fcloseall()
      * closes open streams not file descriptors. _getmaxstdio too big number.
@@ -87,7 +86,9 @@ int db_driver(int argc, char *argv[])
             cfd++;
         }
     }
+#endif
 
+#ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif

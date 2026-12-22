@@ -32,6 +32,9 @@ int cmp(const void *pa, const void *pb)
 /* check if cat is in list */
 static int in_list(int cat)
 {
+    if (ncats_array <= 0 || !cats_array)
+        return 0;
+
     if (bsearch(&cat, cats_array, ncats_array, sizeof(int), cmp))
         return 1;
 
@@ -166,7 +169,8 @@ static int areas_new_cats_match(struct Map_info *In, int area1, int area2,
                     break;
                 }
                 case DB_C_TYPE_DOUBLE: {
-                    if (db_get_value_int(&val1) == db_get_value_double(&val2))
+                    if (db_get_value_double(&val1) ==
+                        db_get_value_double(&val2))
                         found = 1;
                     break;
                 }
@@ -281,7 +285,8 @@ int extract_line(int num_index, int *num_array, struct Map_info *In,
     }
 
     /* sort list */
-    qsort(cats_array, ncats_array, sizeof(int), cmp);
+    if (ncats_array > 1 && cats_array)
+        qsort(cats_array, ncats_array, sizeof(int), cmp);
 
     /* writing OGR layers directly */
     native = Vect_maptype(Out) == GV_FORMAT_NATIVE;

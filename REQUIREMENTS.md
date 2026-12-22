@@ -29,14 +29,18 @@ for other platforms you may have to install some of them.
   flex: [https://github.com/westes/flex](https://github.com/westes/flex)
 - **parser generator** (yacc, bison)
   bison: [https://www.gnu.org/software/bison/bison.html](https://www.gnu.org/software/bison/bison.html)
-- **PROJ** - Cartographic Projection Library
+- **PROJ >= 9.0** - Cartographic Projection Library
   PROJ: [https://proj.org/](https://proj.org/)
-- **GDAL/OGR** for import and export of most external raster and vector map formats
+- **GDAL/OGR >= 3.7** for import and export of most external raster and
+  vector map formats
   GDAL: [https://gdal.org](https://gdal.org)
-- **Python >= 3.10** (for temporal framework, scripts, wxGUI, and ctypes interface)
+- **Python >= 3.11** (for temporal framework, scripts, wxGUI, and ctypes interface)
   [https://www.python.org](https://www.python.org)
-- **MkDocs** with "Material" theme Python packages for the manual pages:
-  See `man/mkdocs/requirements.txt`.
+- **Zensical** Python package for the documentation site built and
+  installed with GRASS: See `man/mkdocs/requirements.txt`. When Zensical is
+  not available, GRASS is built and installed without the site. To build
+  without the site when Zensical is available, use `--without-docs-site`
+  with Autotools or `-DWITH_DOCS_SITE=OFF` with CMake.
 
 ## Optional packages
 
@@ -88,10 +92,11 @@ Note: also the respective development packages (commonly named `xxx-dev` or
   [https://cran.r-project.org](https://cran.r-project.org)
 - **FreeType2** (for TrueType font support and `d.text.freetype`)
   [https://freetype.org/](https://freetype.org/)
-- **wxPython >= 2.8.10.1** (for wxGUI)
+- **wxPython >= 4.2.0** (for wxGUI)
   [https://www.wxpython.org](https://www.wxpython.org)
 - **NumPy >= 1.0.4** (for various wxGUI components and pyGRASS)
   [https://numpy.org](https://numpy.org)
+<!-- markdownlint-disable-next-line line-length -->
 - **Python dateutil Library** (`python-dateutil`, needed for the tgrass modules `t.*`)
   [https://pypi.org/project/python-dateutil/](https://pypi.org/project/python-dateutil/)
   [https://github.com/dateutil/dateutil](https://github.com/dateutil/dateutil)
@@ -134,7 +139,7 @@ MacOSX users may go here to download precompiled libraries etc.:
 
 ---
 
-© _GRASS Development Team 1997-2025_
+© _GRASS Development Team 1997-2026_
 
 Please report bugs here:
 [https://grass.osgeo.org/contribute/](https://grass.osgeo.org/contribute/)
