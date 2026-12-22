@@ -108,7 +108,8 @@ git commit -m "version: ..."
 git push origin HEAD:branch-name
 ```
 
-Release branches from 8.6 on accept changes only through PRs, like main.
+Release branches accept changes only through PRs, like main (branches older
+than 8.6 also accept direct pushes).
 
 ### Create in Command Line
 

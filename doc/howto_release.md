@@ -141,10 +141,11 @@ git show
 ```
 
 Push the commit to your fork, then create a PR for `$BRANCH` and merge it.
-Main and the release branches from 8.6 on accept changes only through PRs.
+Main and the release branches accept changes only through PRs (release
+branches older than 8.6 also accept direct pushes).
 
 ```bash
-git push origin HEAD:update-version
+git push origin HEAD:version-$VERSION
 ```
 
 The squash merge creates a new commit, so after the merge, drop your local
@@ -253,7 +254,7 @@ output of the script.
 #### Micro releases
 
 For micro releases (x.y.Z), GitHub API does not give good results because it uses
-PRs while many backports were direct commits without PRs (cherry-picks).
+PRs while the backports are usually direct commits without PRs (cherry-picks).
 The _git log_ command operates on commits, so use the _log_ backend. The notes
 are relative to the previous final release on the branch (e.g., 3.4.1 for 3.4.2):
 
@@ -359,8 +360,11 @@ eval $(./utils/update_version.py status --bash)
 ./utils/update_version.py suggest
 git commit include/VERSION -m "..."
 git show
-git push origin HEAD:update-version
+git push origin HEAD:version-$VERSION
 ```
+
+After the merge, reset your local branch to the merged commit as above
+(`git fetch upstream` and `git reset --hard upstream/$BRANCH`).
 
 A precise message was suggested by the script when switching the version,
 but if you lost that output, the _suggest_ subcommand can get the same or
