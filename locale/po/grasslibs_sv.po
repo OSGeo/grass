@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-05 10:33+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grasslibs/sv/>\n"
@@ -7282,6 +7282,11 @@ msgstr ""
 
 msgid "Cannot find GRASS module {}"
 msgstr ""
+
+#, fuzzy
+#| msgid "Invalid polygon"
+msgid "Invalid color: {}"
+msgstr "Ogiltig polygon"
 
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
