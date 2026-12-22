@@ -179,9 +179,8 @@ requests does not show their problems.
        --jq '.[] | [.databaseId, .headSha[0:10], .name, .status, .conclusion] | @tsv'
    ```
 
-   Runs of the last commits are often still queued. When these commits are
-   small, such as the version change, the results of the commit before them
-   are enough.
+   A newer push cancels the unfinished runs of the previous one, so cancelled
+   runs of older commits are expected. Wait for the runs of the last commit.
 
 2. The last runs of the macOS app and the Binder workflows on the branch
    pass. They run weekly on main, and for main, the last weekly runs are

@@ -29,7 +29,7 @@ jobs:
 
     concurrency:
       group: >-
-        ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}-${{
+        ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}-${{
         matrix.c }}-${{ matrix.cpp }}
       cancel-in-progress: true
 
