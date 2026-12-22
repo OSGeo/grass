@@ -64,10 +64,13 @@ def ring(with_z=False):
 
 def create(session, name, text, flags="n"):
     """Create a map from features in standard format"""
-    gs.write_command(
-        "v.in.ascii", input="-", output=name, format="standard", flags=flags,
-        stdin=text, overwrite=True, env=session.env,
-    )  # fmt: skip
+    tools = Tools(session=session, overwrite=True)  # or as a parameter
+    tools.v_in_ascii(
+        input=io.StringIO(text),
+        output=name,
+        format="standard",
+        flags=flags,
+    )
     return name
 
 
