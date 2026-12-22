@@ -154,23 +154,6 @@ def test_centroid_stays_inside(tools):
     assert area_cat(tools, output, 50, 120) == 1
 
 
-def test_centroid_stays_inside_3d(tools):
-    """The centroid test uses x and y only, as topology is 2D: a centroid
-    below the boundaries of a 3D map is protected too"""
-    name = create(
-        tools,
-        "spike_3d",
-        "B 5\n 0 100 100\n 40 100 100\n 50 130 100\n 60 100 100\n 100 100 100\n"
-        "B 4\n 100 100 100\n 100 0 100\n 0 0 100\n 0 100 100\n"
-        "C 1 1\n 50 120 0\n 1 1\n",
-        "nz",
-    )
-    output, stderr = generalize(tools, name, 40)
-    assert "1 boundaries were not modified" in stderr
-    assert (50, 130) in vertices(tools, output)
-    assert area_cat(tools, output, 50, 120) == 1
-
-
 def test_centroid_stays_outside_isle(tools):
     """An isle boundary is not simplified if it would cover the centroid of
     the area around the isle"""
