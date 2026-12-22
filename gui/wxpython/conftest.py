@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: 2026 GRASS Development Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 """pytest fixtures for the wxPython GUI tests
