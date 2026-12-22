@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_tr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Turkish <https://weblate.osgeo.org/projects/grass-gis/grasslibs/tr/>\n"
@@ -888,6 +888,10 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "<%s> için aralık dosyası açılamıyor"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1058,6 +1062,10 @@ msgid "Option is NULL."
 msgstr "Seçenekler"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3131,7 +3139,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 msgid "mapset locking timeout in seconds"
@@ -7132,6 +7140,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "Geçersiz renk adı"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -8625,9 +8638,6 @@ msgstr "bilinmeyen işletmen"
 #, fuzzy
 #~ msgid "Vector map <%s> is not opened on topology level"
 #~ msgstr "Veritabanı bağlantısı eklenemiyor, harita WRITE modunda açılmadı"
-
-#~ msgid "invalid color name"
-#~ msgstr "Geçersiz renk adı"
 
 #~ msgid "which is missing."
 #~ msgstr "kayıp olan"

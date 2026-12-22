@@ -22,7 +22,7 @@ build_library_in_subdir(
     r.li.daemon
     NAME grass_rli
     DEPENDS grass_gis grass_raster
-    HTML_FILE_NAME "r.li.daemon"
+    DOC_FILE_NAME "r.li.daemon"
 )
 
 if(WITH_DOCS)
