@@ -108,11 +108,6 @@
                 <langSet xml:lang="bn"><tig><term>face</term></tig></langSet>
                 <descrip>Feature type</descrip>
             </termEntry>
-            <termEntry id="1">
-                <langSet xml:lang="en"><tig><term>line</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-                <descrip>Line of a file</descrip>
-            </termEntry>
             <termEntry id="Feature type">
                 <langSet xml:lang="en"><tig><term>line</term></tig></langSet>
                 <langSet xml:lang="bn"><tig><term/></tig></langSet>
@@ -130,11 +125,6 @@
             <termEntry>
                 <langSet xml:lang="en"><tig><term>CRS</term></tig></langSet>
                 <langSet xml:lang="bn"><tig><term/></tig></langSet>
-            </termEntry>
-            <termEntry>
-                <langSet xml:lang="en"><tig><term>line</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-                <descrip>Feature type</descrip>
             </termEntry>
             <termEntry>
                 <langSet xml:lang="en"><tig><term>quantile</term></tig></langSet>
@@ -246,18 +236,6 @@
                 <langSet xml:lang="bn"><tig><term/></tig></langSet>
             </termEntry>
             <termEntry>
-                <langSet xml:lang="en"><tig><term>space-time</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-            </termEntry>
-            <termEntry>
-                <langSet xml:lang="en"><tig><term>dataset</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-            </termEntry>
-            <termEntry>
-                <langSet xml:lang="en"><tig><term>layers</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-            </termEntry>
-            <termEntry>
                 <langSet xml:lang="en"><tig><term>MySQL</term></tig></langSet>
                 <langSet xml:lang="bn"><tig><term>MySQL</term></tig></langSet>
                 <note from="translator">Name of a relational database management system</note>
@@ -336,10 +314,6 @@
                 <langSet xml:lang="bn"><tig><term/></tig></langSet>
             </termEntry>
             <termEntry id="hydrology">
-                <langSet xml:lang="en"><tig><term>flow direction</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term/></tig></langSet>
-            </termEntry>
-            <termEntry id="hydrology">
                 <langSet xml:lang="en"><tig><term>watershed</term></tig></langSet>
                 <langSet xml:lang="bn"><tig><term/></tig></langSet>
                 <descrip>hydrology</descrip>
@@ -407,7 +381,7 @@ https://en.wikipedia.org/wiki/Aspect_(geography)</descrip>
             </termEntry>
             <termEntry>
                 <langSet xml:lang="en"><tig><term>timestamp</term></tig></langSet>
-                <langSet xml:lang="bn"><tig><term></term></tig></langSet>
+                <langSet xml:lang="bn"><tig><term/></tig></langSet>
             </termEntry>
         </body>
     </text>

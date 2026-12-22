@@ -12,6 +12,7 @@ import pytest
 
 import grass.script as gs
 from grass.exceptions import CalledModuleError
+from grass.app import resource_paths
 from grass.app.data import MapsetLockingException
 
 RUNTIME_GISBASE_SHOULD_BE_PRESENT = "Runtime (GISBASE) should be present"
@@ -467,6 +468,20 @@ def test_grass_path_types_in_setup(tmp_path, path_type):
     gs.setup.setup_runtime_env(grass_path, env=env)
     # At least before FHS, GISBASE is the way to detect an active runtime.
     assert "GISBASE" in env
+
+
+@pytest.mark.usefixtures("mock_no_session")
+def test_setup_runtime_env_of_moved_installation(tmp_path, monkeypatch):
+    """Check that only the provided environment is modified
+
+    The path recorded by the build does not exist when the installation was
+    moved, so the path to the installation is determined in another way.
+    """
+    monkeypatch.setattr(resource_paths, "GRASS_PREFIX", str(tmp_path / "missing"))
+    env = os.environ.copy()
+    gs.setup.setup_runtime_env(env=env)
+    assert Path(env["GISBASE"]).is_dir()
+    assert "GISBASE" not in os.environ
 
 
 @pytest.mark.parametrize("variable", ["GRASS_REGION", "WIND_OVERRIDE", "GRASS_MASK"])

@@ -499,7 +499,6 @@ known-first-party = ["grass"]
 "scripts/v.db.addcolumn/v.db.addcolumn.py" = ["PLW1514"]
 "scripts/v.db.addtable/v.db.addtable.py" = ["PLW1514"]
 "scripts/v.db.droptable/v.db.droptable.py" = ["PLW1514"]
-"scripts/v.db.reconnect.all/v.db.reconnect.all.py" = ["PLW1514"]
 "scripts/v.import/v.import.py" = ["PLW1514"]
 "scripts/v.in.e00/v.in.e00.py" = ["PLW1514"]
 "scripts/v.in.lines/v.in.lines.py" = ["PLW1514"]
@@ -875,7 +874,7 @@ min-similarity-lines = 50
 # should avoid defining new builtins when possible.
 # *GRASS modified: default '# additional-builtins ='*
 # *GRASS justification: Translation function is (unfortunately) defined as a builtin.*
-# *GRASS TODO: Find another pattern for translation that allows to use _ as a discard variable and other*
+# *GRASS TODO: Find another pattern for translation that allows using _ as a discard variable and other*
 additional-builtins = ["_"]
 
 
