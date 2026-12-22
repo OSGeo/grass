@@ -45,7 +45,7 @@ class SuccessTest(TestCase):
         cls.use_temp_region()
         cls.runModule("g.region", n=5, s=0, e=5, w=0, res=1)
         if os.name == "nt":
-            cls.libc = ctypes.cdll.LoadLibrary(ctypes.util.find_library("msvcrt"))
+            cls.libc = ctypes.cdll.LoadLibrary("ucrtbase")
         else:
             cls.libc = ctypes.cdll.LoadLibrary(ctypes.util.find_library("c"))
         cls.mpath = utils.decode(G_mapset_path())
