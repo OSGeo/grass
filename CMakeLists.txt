@@ -350,6 +350,7 @@ else()
             "${module_items_xml}"
         DEPENDS ${CMAKE_SOURCE_DIR}/gui/wxpython/tools/build_modules_xml.py
         COMMENT "Generating the list of tools..."
+        VERBATIM
     )
     add_custom_target(build_modules_items_xml ALL DEPENDS "${module_items_xml}")
     add_dependencies(build_modules_items_xml ALL_MODULES)
