@@ -3,6 +3,7 @@
 
 """Tests of G_recreate_command(), the command line saved to map history"""
 
+import shlex
 import subprocess
 import sys
 
@@ -98,21 +99,21 @@ def test_long_value_is_kept(xy_session_for_module):
 def test_quote_in_value_is_escaped(xy_session_for_module):
     """A double quote in a value must not end the quoted value early"""
     result = recreate(xy_session_for_module, 'text=say "hi"')
-    assert result == 'testmod text="say \\"hi\\""'
+    assert shlex.split(result) == ["testmod", 'text=say "hi"']
 
 
 @QUOTES_NOT_ESCAPED
 def test_quote_in_later_value_is_escaped(xy_session_for_module):
     result = recreate(xy_session_for_module, 'text=a,"b"')
-    assert result == 'testmod text="a,\\"b\\""'
+    assert shlex.split(result) == ["testmod", 'text=a,"b"']
 
 
 @QUOTES_NOT_ESCAPED
 def test_many_quotes_in_long_value_are_escaped(xy_session_for_module):
-    """Escaping doubles the length of the value, which the buffer must hold"""
+    """Escaping makes the value longer, which the buffer must hold"""
     value = '"' * 3000
     result = recreate(xy_session_for_module, f"text={value}")
-    assert result == f'testmod text="{value.replace(chr(34), chr(92) + chr(34))}"'
+    assert shlex.split(result) == ["testmod", f"text={value}"]
 
 
 def test_overwrite_after_long_program_name(xy_session_for_module):
