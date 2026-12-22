@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_id_ID\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:17+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Indonesian <https://weblate.osgeo.org/projects/grass-gis/grasslibs/id/>\n"
@@ -886,6 +886,10 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Tidak dapat membuka basis data <%s> menggunakan driver <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1052,6 +1056,10 @@ msgid "Option is NULL."
 msgstr ""
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3117,7 +3125,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 msgid "mapset locking timeout in seconds"
@@ -7110,6 +7118,9 @@ msgid "Module must begin with 'd_'"
 msgstr ""
 
 msgid "Cannot find GRASS module {}"
+msgstr ""
+
+msgid "Invalid color: {}"
 msgstr ""
 
 msgid "Neither ipyleaflet nor folium found."

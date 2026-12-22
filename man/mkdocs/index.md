@@ -12,7 +12,7 @@ advance analysis and visualization of geospatial data.
 GRASS is a free and open source software, released under the [GNU GPL](https://www.gnu.org/licenses/gpl.html).
 
 <!-- markdownlint-disable-next-line MD013 -->
-[:material-download: Download GRASS](https://grass.osgeo.org/download/){ .md-button }[Grow GRASS :octicons-heart-fill-24:](https://opencollective.com/grass/contribute){ .md-button .gs-support-button}
+[:material-download: Download GRASS](https://grass.osgeo.org/download/){ .md-button }[Grow GRASS :octicons-heart-fill-24:](https://numfocus.org/donate-to-grass){ .md-button .gs-support-button}
 
 ## Tools
 

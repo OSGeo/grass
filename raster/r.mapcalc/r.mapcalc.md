@@ -862,22 +862,30 @@ X (map) values supplied and y (newmap) values returned:
 
 ### Performance
 
-r.mapcalc is parallelized using OpenMP. The number of threads can be controlled
-with the **nprocs** parameter. Note that more complex expressions can benefit
-from more threads. By default (**nprocs=0**), r.mapcalc uses all available threads.
-Use the **--verbose** flag to display the number of threads in use.
-If you observe reduced performance when using many threads, try lowering the number.
+*r.mapcalc* computes the rows of the output in parallel and writes them
+one at a time, so the gain from threads depends on how much the
+expression computes per cell. The best speedup is with 4 to 8 threads,
+so on machines with many cores, set **nprocs** to 8 or less. Memory
+grows with the number of threads but stays far below the size of the
+rasters. When a raster mask is active, *r.mapcalc* runs on one thread.
 
-Note: r.mapcalc may disable parallelization in certain cases, even when requested:
+![Run time, speedup, and memory of r.mapcalc by number of threads. With
+six math functions, one thread takes 46 seconds and 8 threads take 17
+seconds, 2.8 times faster. A single operation is 1.8 times faster at
+best. Peak memory is up to 73 MB, far below the 4.8 to 6.4 GB of the
+rasters.](r_mapcalc_benchmark_threads.png)
 
-- When a mask is active, because the current parallel implementation
- does not support it.
+**A single operation gains the least from threads, and longer
+expressions are about 3 times faster with 8 threads.**
+*Run time, speedup, and peak memory for three expressions on two rasters
+of 400 million cells: one operation, eight arithmetic operations, and
+six math functions. The gray bars show the uncompressed size of the
+rasters. Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+
+(64 cores), with the data on an SSD. The lines end at 8 threads, where
+the speedup is highest.*
 
-![Benchmark of r.mapcalc](r_mapcalc_benchmark_time.png)  
-*Figure: Benchmark shows execution time for different number of cells
-and different complexity of expressions.
-See benchmark script in the source code.
-(Intel Core i9-10940X CPU @ 3.30GHz x 28)*
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## KNOWN ISSUES
 
