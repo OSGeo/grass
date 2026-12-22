@@ -7,11 +7,8 @@
  *               Sunnyale, California, Modification date: March 2000
  * PURPOSE:      Visualization program which loads the isosurfaces previously
  *               calculated using r3.mkdspf
- * COPYRIGHT:    (C) 2000 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2000 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 
@@ -114,11 +111,8 @@ int main(int argc, char **argv)
 
     G_gisinit(argv[0]);
 
-    g3 = G_define_option();
+    g3 = G_define_standard_option(G_OPT_R3_INPUT);
     g3->key = "grid3";
-    g3->type = TYPE_STRING;
-    g3->required = YES;
-    g3->gisprompt = "old,grid3,3d-raster";
     g3->description = "Name of an existing 3D raster map";
 
     dspf = G_define_option();

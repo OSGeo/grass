@@ -60,12 +60,7 @@ void fatalError(char *errorMsg)
  */
 void setParams(void)
 {
-    param.input = G_define_option();
-    param.input->key = "input";
-    param.input->type = TYPE_STRING;
-    param.input->required = YES;
-    param.input->gisprompt = "old,grid3,3d-raster";
-    param.input->multiple = NO;
+    param.input = G_define_standard_option(G_OPT_R3_INPUT);
     param.input->description =
         _("3D raster map to be converted to Vis5D (V5D) file");
 
@@ -195,7 +190,7 @@ void convert(char *fileout, int rows, int cols, int depths, int trueCoords)
 
     /****************/
 
-    g = (float *)G_malloc(rows * cols * Nl[0] * sizeof(float));
+    g = (float *)G_malloc((size_t)rows * cols * Nl[0] * sizeof(float));
     d1p = &d1;
     f1p = (float *)&d1;
     cnt = 0;

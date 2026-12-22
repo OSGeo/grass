@@ -8,11 +8,8 @@
 #
 # PURPOSE:	Wrapper for wxGUI to add 3D raster map into layer tree
 #
-# COPYRIGHT:	(C) 2008, 2010 by the GRASS Development Team
-#
-# 		This program is free software under the GNU General
-# 		Public License (>=v2). Read the file COPYING that
-# 		comes with GRASS for details.
+# SPDX-FileCopyrightText: 2008, 2010 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 #############################################################################
 
@@ -22,12 +19,8 @@
 # % keyword: raster3d
 # %end
 
-# %option
-# % key: map
-# % type: string
-# % gisprompt: old,grid3,3d-raster
+# %option G_OPT_R3_MAP
 # % description: 3D raster map to be displayed
-# % required : yes
 # %end
 
 import grass.script as gs

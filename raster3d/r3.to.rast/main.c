@@ -7,11 +7,8 @@
  *                 08 01 2005 Berlin
  * PURPOSE:      Converts 3D raster maps to 2D raster maps
  *
- * COPYRIGHT:    (C) 2005 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2005 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 
@@ -90,11 +87,7 @@ void fatal_error(void *map, int *fd, int depths, char *errorMsg)
 /* ************************************************************************* */
 void set_params(void)
 {
-    param.input = G_define_option();
-    param.input->key = "input";
-    param.input->type = TYPE_STRING;
-    param.input->required = YES;
-    param.input->gisprompt = "old,grid3,3d-raster";
+    param.input = G_define_standard_option(G_OPT_R3_INPUT);
     param.input->description =
         _("3D raster map(s) to be converted to 2D raster slices");
 

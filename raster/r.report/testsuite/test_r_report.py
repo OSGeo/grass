@@ -3,10 +3,9 @@ Name:       r.report test
 Purpose:    Tests r.report and its flags/options.
 
 Author:     Sunveer Singh, Google Code-in 2017
-Copyright:  (C) 2017 by Sunveer Singh and the GRASS Development Team
-Licence:    This program is free software under the GNU General Public
-            License (>=v2). Read the file COPYING that comes with GRASS
-            for details.
+SPDX-FileCopyrightText: 2017 Sunveer Singh
+SPDX-FileCopyrightText: GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 """
 
 import json
@@ -17,7 +16,6 @@ from pathlib import Path
 from grass.gunittest.case import TestCase
 
 from grass.gunittest.gmodules import SimpleModule
-from grass.gunittest.utils import xfail_windows
 
 
 class TestRasterreport(TestCase):
@@ -294,7 +292,6 @@ class TestRasterreport(TestCase):
         data = json.loads(module.outputs.stdout)
         self._assert_report_equal(reference, data)
 
-    @xfail_windows
     def test_json2(self):
         """Test JSON format with more options"""
         reference = {

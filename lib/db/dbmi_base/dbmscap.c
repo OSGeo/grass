@@ -3,11 +3,8 @@
 
    \brief DBMI Library (base) - DBmscap management
 
-   (C) 1999-2009 by the GRASS Development Team
-
-   This program is free software under the GNU General Public
-   License (>=v2). Read the file COPYING that comes with GRASS
-   for details.
+   SPDX-FileCopyrightText: 1999-2009 GRASS Development Team
+   SPDX-License-Identifier: GPL-2.0-or-later
 
    \author Joel Jones (CERL/UIUC), Radim Blazek
  */
@@ -232,9 +229,9 @@ static void add_entry(dbDbmscap **list, char *name, char *startup,
     cur->next = NULL;
 
     /* copy each item to the dbmscap structure */
-    strcpy(cur->driverName, name);
-    strcpy(cur->startup, startup);
-    strcpy(cur->comment, comment);
+    G_strlcpy(cur->driverName, name, sizeof(cur->driverName));
+    G_strlcpy(cur->startup, startup, sizeof(cur->startup));
+    G_strlcpy(cur->comment, comment, sizeof(cur->comment));
 
     /* find the last entry that is less than cur */
     tail = head = *list;

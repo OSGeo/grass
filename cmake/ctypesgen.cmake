@@ -1,8 +1,7 @@
 #[[
 AUTHOR(S):  Rashad Kanavath <rashad km gmail>
 PURPOSE:    Generation of Python interface to GRASS API
-COPYRIGHT:  (c) 2020-2025 by the GRASS Development Team
-
+SPDX-FileCopyrightText: 2020-2025 GRASS Development Team
 SPDX-License-Identifier: GPL-2.0-or-later
 #]]
 
@@ -12,6 +11,7 @@ foreach(
     HDRS
     LIBS
     CTYPESGEN_PY
+    Python3_EXECUTABLE
     COMPILER
 )
     if(NOT DEFINED ${req} OR "${${req}}" STREQUAL "")
@@ -68,7 +68,7 @@ endforeach()
 message(STATUS "Generating ${OUT_FILE}")
 execute_process(
     COMMAND
-        ${PYTHON_EXECUTABLE} ${CTYPESGEN_PY} --cpp ${CTYPESFLAGS}
+        ${Python3_EXECUTABLE} ${CTYPESGEN_PY} --cpp ${CTYPESFLAGS}
         --no-embed-preamble --strip-build-path ${RUNTIME_GISBASE} ${INC_HEADERS}
         ${LIBRARIES} ${DEFINES} -o ${OUT_FILE} ${HEADERS}
     OUTPUT_VARIABLE ctypesgen_OV
@@ -78,5 +78,8 @@ execute_process(
 )
 
 if(ctypesgen_RV)
-    message(FATAL_ERROR "${CTYPESGEN_PY}: ${ctypesgen_EV} \n ${ctypesgen_OV}")
+    message(
+        FATAL_ERROR
+        "${Python3_EXECUTABLE} ${CTYPESGEN_PY} failed (${ctypesgen_RV}): ${ctypesgen_EV} \n ${ctypesgen_OV}"
+    )
 endif()

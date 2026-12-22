@@ -4,11 +4,9 @@
 #
 # PURPOSE:   This module contains utility functions for InteractiveMap.
 #
-# COPYRIGHT: (C) 2021-2024 Caitlin Haedrich, and by the GRASS Development Team
-#
-#            This program is free software under the GNU General Public
-#            License (>=v2). Read the file COPYING that comes with GRASS
-#            for details.
+# SPDX-FileCopyrightText: 2021-2024 Caitlin Haedrich
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 """Utility functions wrapping existing processes in a suitable way"""
 
@@ -413,16 +411,13 @@ def save_vector(name, geo_json):
 def get_number_of_cores(requested, env=None):
     """Get the number of cores to use for multiprocessing.
 
-    :param int requested: Desired number of cores.
+    :param int requested: Largest useful number, such as the number of tasks.
     :param dict env: Optional process environment.
 
-    :return int: Number of cores to use, constrained by system availability.
+    :return int: NPROCS resolved like nprocs, or the default number when
+        NPROCS is not set, but at most the requested number.
     """
-    nprocs = gs.gisenv(env).get("NPROCS")
-    if nprocs is not None:
-        return int(nprocs)
-
-    return min(requested, max(1, gs.available_cpus() - 1))
+    return min(requested, gs.resolve_nprocs(env=env))
 
 
 def get_region_bounds_latlon():

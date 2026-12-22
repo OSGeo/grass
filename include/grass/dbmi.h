@@ -3,10 +3,8 @@
 
    \brief Main header of \ref dbmilib
 
-   (C) 1999-2009, 2011 by the GRASS Development Team
-
-   This program is free software under the GNU General Public License
-   (>=v2). Read the file COPYING that comes with GRASS for details.
+   SPDX-FileCopyrightText: 1999-2009, 2011 GRASS Development Team
+   SPDX-License-Identifier: GPL-2.0-or-later
  */
 
 #ifndef GRASS_DBMI_H
@@ -150,10 +148,10 @@ typedef struct _db_string {
 } dbString;
 
 typedef struct _dbmscap {
-    char driverName[256];  /* symbolic name for the dbms system */
-    char startup[256];     /* command to run the driver */
-    char comment[256];     /* comment field             */
-    struct _dbmscap *next; /* linked list               */
+    char driverName[256];    /* symbolic name for the dbms system */
+    char startup[GPATH_MAX]; /* command to run the driver */
+    char comment[256];       /* comment field             */
+    struct _dbmscap *next;   /* linked list               */
 } dbDbmscap;
 
 typedef struct _db_dirent {

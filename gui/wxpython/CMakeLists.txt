@@ -27,6 +27,13 @@ foreach(gui_lib_DIR ${gui_lib_DIRS})
         DIRECTORY "${OUTDIR}/${WXPYTHON_DIR}/${gui_lib_DIR}"
         DESTINATION "${WXPYTHON_DIR}"
     )
+    if(gui_lib_DIR MATCHES "jupyter_notebook")
+        install(
+            DIRECTORY
+                "${CMAKE_CURRENT_SOURCE_DIR}/${gui_lib_DIR}/template_notebooks"
+            DESTINATION "${WXPYTHON_DIR}/${gui_lib_DIR}"
+        )
+    endif()
 endforeach()
 add_custom_target(
     GUI_WXPYTHON
@@ -83,8 +90,8 @@ set_target_properties(copy_wxpython_xml PROPERTIES FOLDER GUI)
 add_custom_target(
     compile_python_files
     COMMAND
-        ${PYTHON_EXECUTABLE} -m compileall ${OUTDIR}/${GRASS_INSTALL_SCRIPTDIR}
-    COMMAND ${PYTHON_EXECUTABLE} -m compileall ${OUTDIR}/${WXPYTHON_DIR}
+        ${Python3_EXECUTABLE} -m compileall ${OUTDIR}/${GRASS_INSTALL_SCRIPTDIR}
+    COMMAND ${Python3_EXECUTABLE} -m compileall ${OUTDIR}/${WXPYTHON_DIR}
 )
 
 add_dependencies(compile_python_files ALL_MODULES)
@@ -98,7 +105,7 @@ add_custom_command(
         ${CMAKE_COMMAND} -E copy
         ${CMAKE_CURRENT_SOURCE_DIR}/tools/build_modules_xml.py tools
     COMMAND
-        ${grass_env_command} ${PYTHON_EXECUTABLE} tools/build_modules_xml.py >
+        ${grass_env_command} ${Python3_EXECUTABLE} tools/build_modules_xml.py >
         "${OUTDIR}/${WXPYTHON_DIR}/xml/module_items.xml"
     COMMENT "Generating interface description for all modules..."
 )
@@ -122,11 +129,11 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_xml_menudata
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/toolboxes.py >
             ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/menudata.xml
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/toolboxes.py "validate"
             ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/menudata.xml
         COMMAND
@@ -141,11 +148,11 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_module_tree_menudata
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/toolboxes.py "module_tree" >
             ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/module_tree_menudata.xml
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/toolboxes.py "validate"
             ${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/module_tree_menudata.xml
         COMMAND
@@ -161,18 +168,18 @@ if(NOT WITH_FHS)
         build_menustrings
         ALL
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/menutree.py "manager" >>
             ${CMAKE_CURRENT_SOURCE_DIR}/menustrings.py
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/menutree.py "module_tree" >>
             ${CMAKE_CURRENT_SOURCE_DIR}/menustrings.py
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/core/menutree.py "psmap" >>
             ${CMAKE_CURRENT_SOURCE_DIR}/menustrings.py
-        DEPENDS build_module_tree_menudata gui_images
+        DEPENDS build_module_tree_menudata
     )
 
     set_target_properties(build_menustrings PROPERTIES FOLDER GUI)

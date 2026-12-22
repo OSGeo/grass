@@ -19,10 +19,8 @@ List of classes:
  - :class:`QuitDialog`
  - :class:`DefaultFontDialog`
 
-(C) 2008-2016 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2008-2016 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Martin Landa <landa.martin gmail.com>
 @author Anna Kratochvilova <kratochanna gmail.com> (GroupDialog, SymbolDialog)
@@ -484,7 +482,7 @@ def CreateNewVector(
         GError(parent=parent, message=_("Unable to create vector map <%s>.") % outmap)
         dlg.Destroy()
         return None
-    if dlg.table.IsEnabled() and not key:
+    if dlg.table.IsEnabled() and dlg.table.IsChecked() and not key:
         GError(
             parent=parent,
             message=_("Invalid or empty key column.\nUnable to create vector map <%s>.")

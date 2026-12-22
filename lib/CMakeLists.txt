@@ -57,7 +57,7 @@ build_library_in_subdir(
 
 build_library_in_subdir(linkm)
 
-file(GLOB pngdriver_SRCS "./pngdriver/*.c")
+file(GLOB pngdriver_SRCS CONFIGURE_DEPENDS "./pngdriver/*.c")
 if(NOT WITH_LIBPNG)
     list(FILTER pngdriver_SRCS EXCLUDE REGEX [[./pngdriver/.*_png\.c$]])
 endif()
@@ -146,10 +146,13 @@ add_subdirectory(vector)
 
 build_library_in_subdir(
     imagery
-    DEPENDS GDAL::GDAL grass_gis grass_raster grass_vector
+    DEPENDS ${LIBM} GDAL::GDAL grass_gis grass_raster grass_vector
 )
 
-build_library_in_subdir(cluster DEPENDS grass_imagery grass_gis grass_raster)
+build_library_in_subdir(
+    cluster
+    DEPENDS ${LIBM} grass_gis grass_imagery grass_raster
+)
 
 build_library_in_subdir(rowio DEPENDS grass_gis)
 

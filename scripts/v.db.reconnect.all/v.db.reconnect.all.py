@@ -6,11 +6,8 @@
 #               Converted to Python by Glynn Clements
 #               Update for GRASS 7 by Markus Metz
 # PURPOSE:      Reconnect all vector maps from the current mapset
-# COPYRIGHT:    (C) 2004, 2012 by the GRASS Development Team
-#
-#               This program is free software under the GNU General
-#               Public License (>=v2). Read the file COPYING that
-#               comes with GRASS for details.
+# SPDX-FileCopyrightText: 2004, 2012 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 #############################################################################
 
@@ -52,7 +49,7 @@
 # %end
 
 import sys
-import os
+import subprocess
 import string
 from pathlib import Path
 
@@ -125,7 +122,7 @@ def copy_tab(from_driver, from_database, from_table, to_driver, to_database, to_
             quiet=True,
             driver=to_driver,
             database=to_database,
-            stderr=nuldev,
+            stderr=subprocess.DEVNULL,
         ).splitlines()
     ):
         return False
@@ -241,7 +238,7 @@ def main():
             _("%s\nReconnecting vector map <%s> (%d of %d)...\n%s")
             % ("-" * 80, vect, i, num_vectors, "-" * 80)
         )
-        for f in gs.vector_db(vect, stderr=nuldev).values():
+        for f in gs.vector_db(vect, stderr=subprocess.DEVNULL).values():
             layer = f["layer"]
             schema_table = f["table"]
             key = f["key"]
@@ -324,5 +321,4 @@ def main():
 
 if __name__ == "__main__":
     options, flags = gs.parser()
-    nuldev = open(os.devnull, "w")
     sys.exit(main())

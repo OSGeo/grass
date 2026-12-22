@@ -8,11 +8,8 @@
  *               Jan-Oliver Wagner <jan intevation.de>,
  *               Martin Landa <landa.martin gmail.com>
  * PURPOSE:
- * COPYRIGHT:    (C) 1999-2006, 2011 by the GRASS Development Team
- *
- *               This program is free software under the GNU General
- *               Public License (>=v2). Read the file COPYING that
- *               comes with GRASS for details.
+ * SPDX-FileCopyrightText: 1999-2006, 2011 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 
@@ -64,7 +61,7 @@ int main(int argc, char *argv[])
 
     /* create tempfile so next run of this program will create a unique name */
     if (!dry_run->answer)
-        close(creat(tempfile, 0666));
+        close(open(tempfile, O_WRONLY | O_CREAT | O_TRUNC, 0666));
     fprintf(stdout, "%s\n", tempfile);
 
     exit(EXIT_SUCCESS);

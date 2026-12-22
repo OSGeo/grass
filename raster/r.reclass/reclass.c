@@ -54,6 +54,11 @@ static void compose(struct Reclass *new, const struct Reclass *mid,
     new->num = num;
     new->table = (CELL *)G_calloc(new->num, sizeof(CELL));
 
+    if (first) {
+        Rast_set_c_null_value(&new->table[0], 1);
+        return;
+    }
+
     for (i = new->min; i <= new->max; i++) {
         j = old->table[i - old->min];
         if (Rast_is_c_null_value(&j) || j < mid->min || j > mid->max) {
