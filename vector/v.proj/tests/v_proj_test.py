@@ -21,7 +21,7 @@ P 1 1
 """
 
 # Three vertices about 1 km apart, starting at the point above, so that
-# the default smax (10000 m) adds no vertices.
+# the default densification adds no vertices.
 NAD83_LINE_ASCII = """\
 L 3 1
  -78.00 35.00
@@ -32,8 +32,8 @@ L 3 1
 
 # The point above in ITRF2014 at the reference epoch of the transformation
 # (cs2cs and GDAL without a coordinate epoch).
-ITRF_X = -78.000004542
-ITRF_Y = 35.000007465
+ITRF_X = -78.0000045
+ITRF_Y = 35.0000075
 
 # 1e-7 degrees is about 1 cm here.
 DEGREE_TOLERANCE = 1e-7
