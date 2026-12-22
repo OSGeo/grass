@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_pt\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:16+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Portuguese <https://weblate.osgeo.org/projects/grass-gis/grasslibs/pt/>\n"
@@ -909,6 +909,10 @@ msgstr "Sistema não iniciado. O programador esqueceu-se de chamar a função G_
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Não foi possível criar a tabela <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1079,6 +1083,10 @@ msgid "Option is NULL."
 msgstr "Opções"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3158,7 +3166,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7174,6 +7182,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "nome de cor inválido"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -8719,9 +8732,6 @@ msgstr "operador desconhecido"
 #, fuzzy
 #~ msgid "Vector map <%s> is not opened on topology level"
 #~ msgstr "Vetor de entrada '%s' não encontrado"
-
-#~ msgid "invalid color name"
-#~ msgstr "nome de cor inválido"
 
 #~ msgid "which is missing."
 #~ msgstr "que está faltando."

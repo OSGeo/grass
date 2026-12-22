@@ -148,10 +148,10 @@ typedef struct _db_string {
 } dbString;
 
 typedef struct _dbmscap {
-    char driverName[256];  /* symbolic name for the dbms system */
-    char startup[256];     /* command to run the driver */
-    char comment[256];     /* comment field             */
-    struct _dbmscap *next; /* linked list               */
+    char driverName[256];    /* symbolic name for the dbms system */
+    char startup[GPATH_MAX]; /* command to run the driver */
+    char comment[256];       /* comment field             */
+    struct _dbmscap *next;   /* linked list               */
 } dbDbmscap;
 
 typedef struct _db_dirent {
