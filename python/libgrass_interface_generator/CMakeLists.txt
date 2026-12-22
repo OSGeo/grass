@@ -64,7 +64,9 @@ set(proj_INCHDRS ${PROJ_INCLUDE_DIRS} ${GDAL_INCLUDE_DIRS})
 set(vector_INCHDRS ${PostgreSQL_INCLUDE_DIRS} ${GDAL_INCLUDE_DIRS})
 set(vedit_INCHDRS ${PostgreSQL_INCLUDE_DIRS} ${GDAL_INCLUDE_DIRS})
 
-set(_c_flags ${CMAKE_C_FLAGS})
+# ctypesgen runs the preprocessor directly, so it needs the definitions as flags.
+list(TRANSFORM GRASS_COMPILE_DEFINITIONS PREPEND -D OUTPUT_VARIABLE _defs)
+string(JOIN " " _c_flags ${CMAKE_C_FLAGS} ${_defs})
 if(MSVC)
     string(APPEND _c_flags " -I${CMAKE_SOURCE_DIR}/msvc")
 elseif(APPLE AND CMAKE_OSX_SYSROOT)
@@ -111,7 +113,7 @@ foreach(module ${MODULES})
         DEPENDS ${${module}_LIBS}
         COMMAND
             ${CMAKE_COMMAND} -DCTYPESGEN_PY=${CMAKE_CURRENT_SOURCE_DIR}/run.py
-            -DPYTHON_EXECUTABLE=${PYTHON_EXECUTABLE}
+            -DPython3_EXECUTABLE=${Python3_EXECUTABLE}
             -DCOMPILER=${CMAKE_C_COMPILER} "-DHDRS=${${module}_HDRS}"
             "-DLIBS=${${module}_LIBS}" -DOUTDIR=${OUTDIR}
             "-DINCHDRS=${${module}_INCHDRS}" -DC_FLAGS=${_c_flags}
@@ -137,9 +139,11 @@ foreach(module ${MODULES})
     install(FILES ${output_file} DESTINATION ${GRASS_INSTALL_PYDIR}/grass/lib)
 endforeach()
 
-file(
-    COPY_FILE libgrass__init__.py
+list(GET gis_LIBS 0 GRASS_CORE_LIBRARY_NAME)
+configure_file(
+    libgrass__init__.py
     ${OUTDIR}/${GRASS_INSTALL_PYDIR}/grass/lib/__init__.py
+    @ONLY
 )
 install(
     FILES ${OUTDIR}/${GRASS_INSTALL_PYDIR}/grass/lib/__init__.py
@@ -147,3 +151,4 @@ install(
 )
 
 unset(_c_flags)
+unset(_defs)

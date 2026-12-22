@@ -44,7 +44,9 @@ class Rect2D(wx.Rect2D):
     """
 
     def __init__(self, x=0, y=0, width=0, height=0):
-        wx.Rect2D.__init__(self, x=x, y=y, w=width, h=height)
+        # By position because the size keywords are w, h in wxPython 4.2 but
+        # width, height in 4.3.
+        wx.Rect2D.__init__(self, x, y, width, height)
 
     def GetX(self):
         return self.x

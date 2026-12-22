@@ -27,7 +27,6 @@ import platform
 import uuid
 import random
 import string
-import sys
 
 from pathlib import Path
 from typing import TYPE_CHECKING, AnyStr, TypeVar, cast, overload
@@ -35,8 +34,9 @@ from typing import TYPE_CHECKING, AnyStr, TypeVar, cast, overload
 
 if TYPE_CHECKING:
     from _typeshed import FileDescriptorOrPath, StrOrBytesPath, StrPath
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable, Mapping
     from multiprocessing.context import BaseContext
+    from multiprocessing.process import BaseProcess
 
 
 # Type variables
@@ -107,10 +107,11 @@ def separator(sep: str) -> str:
 
 
 def available_cpus() -> int:
-    """Number of CPUs this process may actually use.
+    """Number of CPUs this process may use, from its affinity mask if available.
 
-    Prefers affinity-aware sources over ``os.cpu_count()``, which reports
-    the host total and overcounts in containers and cgroup-limited jobs.
+    This follows CPU pinning and cpusets (taskset, Slurm, docker
+    --cpuset-cpus), but not a CPU quota (docker --cpus, Kubernetes CPU
+    limits).
 
     .. versionadded:: 8.6
     """
@@ -121,16 +122,34 @@ def available_cpus() -> int:
     return os.cpu_count() or 1
 
 
-def resolve_nprocs(nprocs: int | str) -> int:
-    """Resolve G_OPT_M_NPROCS into a worker count.
+def resolve_nprocs(nprocs: int | str | None = None, env=None) -> int:
+    """Resolve nprocs into a number of workers.
 
-    Mirrors the semantics of ``G_set_omp_num_threads()`` in
-    ``lib/gis/omp_threads.c``: 0 means use all available cores, a positive
-    number is used as-is, a negative number means cpu_count + nprocs
-    (clamped to at least 1).
+    A positive number is used as is. 0 means all CPUs available to this
+    process, as given by available_cpus(). A negative number tells how many
+    CPUs to leave free (-1 on 8 CPUs gives 7), but at least 1 worker is
+    used.
+
+    When *nprocs* is None, it is NPROCS set with g.gisenv, which tools take
+    as the default of their nprocs option, or 0 when NPROCS is not set. This
+    needs a session, the current one or the one of *env*.
+
+    The function does not read or set OpenMP settings such as
+    OMP_NUM_THREADS. It mirrors G_nprocs_from_option() in
+    lib/gis/omp_threads.c, which C tools use for their nprocs option.
+
+    :raises ValueError: when *nprocs* is not an integer, or when it is None
+        and NPROCS is not an integer
 
     .. versionadded:: 8.6
     """
+    if nprocs is None:
+        from .core import gisenv  # core imports this module
+
+        nprocs = gisenv(env=env).get("NPROCS") or 0
+    if isinstance(nprocs, float):
+        msg = f"nprocs must be an integer, not {nprocs}"
+        raise ValueError(msg)
     n = int(nprocs)
     if n > 0:
         return n
@@ -140,27 +159,59 @@ def resolve_nprocs(nprocs: int | str) -> int:
     return max(1, available + n)
 
 
+def _run_with_environ(
+    environ: Mapping[str, str], target: Callable[..., object], args: Iterable[object]
+) -> None:
+    """Run target in a worker process after setting its environment"""
+    os.environ.clear()
+    os.environ.update(environ)
+    target(*args)
+
+
 def _get_multiprocessing_context() -> BaseContext:
-    """Return the multiprocessing context to use for GRASS worker processes.
+    """Return the multiprocessing context with the default start method.
 
-    Python 3.14 changed the default multiprocessing start method from "fork"
-    to "forkserver" (on platforms where "fork" is available, except macOS).
-    GRASS worker processes rely on "fork" semantics: they inherit the
-    initialized C library state and the session environment from the parent.
-    Use "fork" wherever it is available, i.e. the default before 3.14, except
-    on macOS, which has defaulted to "spawn" since Python 3.8 and where
-    "fork" is unsafe. Everywhere else (Windows) keep the platform default.
-
-    This is a workaround until GRASS supports the "spawn" and "forkserver"
-    start methods.
+    Unlike using the multiprocessing module directly (e.g., multiprocessing.Lock()),
+    this does not fix the default start method, so the application can still
+    set it later.
     """
     # Imported here because grass.script is imported by every Python tool
     # and only a few callers need multiprocessing.
     import multiprocessing
 
-    if sys.platform != "darwin" and "fork" in multiprocessing.get_all_start_methods():
-        return multiprocessing.get_context("fork")
-    return multiprocessing.get_context()
+    method = multiprocessing.get_start_method(allow_none=True)
+    # The first of the available methods is the platform default.
+    return multiprocessing.get_context(
+        method or multiprocessing.get_all_start_methods()[0]
+    )
+
+
+def _environ_process(
+    target: Callable[..., object],
+    args: Iterable[object] = (),
+    ctx: BaseContext | None = None,
+) -> BaseProcess:
+    """Create a worker process which runs with the environment of this process.
+
+    Workers need the GRASS session environment (e.g., GISRC) of the parent.
+    With the "fork" and "spawn" start methods the worker gets it automatically,
+    but with "forkserver", the default on Linux since Python 3.14, it gets
+    the environment from the time the fork server was started. Passing the
+    environment explicitly makes the worker independent of the start method.
+
+    The target and its arguments need to be picklable, which is required by
+    the "spawn" and "forkserver" start methods.
+
+    Locks, pipes, and queues given to the process need to be created in the same
+    context, so pass it as *ctx*. The context from _get_multiprocessing_context()
+    is used by default.
+    """
+    if ctx is None:
+        ctx = _get_multiprocessing_context()
+    # The type stubs miss Process in BaseContext, but all contexts have it.
+    return ctx.Process(  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+        target=_run_with_environ, args=(os.environ.copy(), target, args)
+    )
 
 
 def diff_files(
@@ -671,7 +722,7 @@ def legalize_vector_name(name, fallback_prefix: str | None = "x") -> str:
         name = "{fallback_prefix}{name}".format(**locals())
     name = re.sub(r"[^A-Za-z0-9_]", "_", name, flags=re.ASCII)
     keywords = ["and", "or", "not"]
-    if name in keywords:
+    if name.lower() in keywords:
         name = "{name}_".format(**locals())
     return name
 
