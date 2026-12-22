@@ -219,6 +219,10 @@ jobs:
           report_type: test_results
 
       - name: Run tests
+        # The timeout of the test runner does not end a test which leaves
+        # a process behind, so the step is limited to about twice its usual
+        # duration.
+        timeout-minutes: 120
         run: .github/workflows/test_thorough.bat '%O4WROOT%\bin\grass%GRASS_POSTFIX%.bat' '%O4WROOT%\bin\python3'
         env:
           O4WROOT: ${{ steps.osgeo4w.outputs.root }}
