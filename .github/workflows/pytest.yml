@@ -224,12 +224,3 @@ jobs:
           name: python-codecoverage-report-${{ matrix.os }}-${{ matrix.config }}-${{ matrix.python-version }}
           path: coverage_html_report
           retention-days: 1
-
-  pytest-success:
-    name: pytest Result
-    needs:
-      - pytest
-    if: ${{ always() }}
-    uses: $/.github/workflows/verify-success.yml
-    with:
-      needs_context: ${{ toJson(needs) }}
