@@ -142,19 +142,48 @@ The tag is created locally, while the release draft is created automatically by
 GitHub Actions and can be later edited on GitHub. For background on GitHub releases,
 see: <https://help.github.com/en/articles/creating-releases>.
 
+### Check before the tag
+
+A pushed tag is never moved, so check the commit which will be tagged (the
+version change at the head of `$BRANCH`) before creating the tag. Some
+workflows run only for pushes, on schedule, or by hand, so the CI of pull
+requests does not show their problems.
+
+1. The workflows on the branch pass. Not all workflows are required
+   checks of pull requests, so look at all which run for pushes to the
+   branch:
+
+   ```bash
+   gh run list --repo OSGeo/grass --branch "$BRANCH" --event push --limit 50 \
+       --json databaseId,headSha,name,status,conclusion \
+       --jq '.[] | [.databaseId, .headSha[0:10], .name, .status, .conclusion] | @tsv'
+   ```
+
+   Runs of the last commits are often still queued. When these commits are
+   small, such as the version change, the results of the commit before them
+   are enough.
+
+2. The last runs of the macOS app and the Binder workflows on the branch
+   pass. They run weekly on main, and for main, the last weekly runs are
+   enough. The Binder one also runs for pushes to release branches. On a
+   release branch, start the macOS app workflow first and wait for it
+   (about an hour of runtime):
+
+   ```bash
+   gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
+   ```
+
+   Then list the last runs:
+
+   ```bash
+   for workflow in macos_distribute_app.yml binder.yml; do
+       gh run list --repo OSGeo/grass --workflow "$workflow" --branch "$BRANCH" \
+           --limit 1 --json databaseId,headSha,createdAt,conclusion \
+           --jq '.[] | [.databaseId, .headSha[0:10], .createdAt[0:10], .conclusion] | @tsv'
+   done
+   ```
+
 ### Tag release
-
-Before creating the tag, it is a good idea to see if the CI jobs are not failing.
-Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
-or [GitHub Branches](https://github.com/OSGeo/grass/branches).
-
-Also check that [Binder](https://mybinder.org) can build and start the branch,
-because its configuration can't be fixed for the release after the tag is created.
-Open the following link in a web browser:
-
-```bash
-echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-```
 
 Get the merged version change and check that it is the last commit on the
 branch:
