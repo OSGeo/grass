@@ -94,6 +94,9 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: read
+    env:
+      # renovate: datasource=pypi depName=jupyter-repo2docker
+      REPO2DOCKER_VERSION: "2026.4.0"
     outputs:
       built: ${{ steps.image.outputs.built }}
     steps:
@@ -108,7 +111,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install repo2docker
-        run: pip install jupyter-repo2docker==2026.4.0
+        run: pip install "jupyter-repo2docker==${REPO2DOCKER_VERSION}"
       - name: Build the image
         id: image
         run: |
