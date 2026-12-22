@@ -325,25 +325,28 @@ threads. Use **nprocs=1** when results must be reproducible.
 
 ### Performance
 
-The user can specify the number of
-threads to be used with the **nprocs** parameter. Figures
-below show benchmark results for the `elevation` raster map of the
-SECREF North Carolina dataset at 4 m, 2 m and 1 m resolution with the
-default number of walkers, as the mean of 3 runs on Intel® Xeon® W-2295
-CPU @ 3.00GHz × 18. See the benchmark script in the source code for
-more details.
+*r.sim.water* simulates the walkers in parallel, with each thread moving
+its share of the walkers. The run time grows with the number of walkers
+(by default twice the number of cells) and with the number of
+iterations, which is the **duration** divided by the time step. The time
+step is derived from the cell size and the mean flow velocity, which
+depends on the terrain and on Manning's n (**man** or **man_value**).
+Other study areas and parameters may therefore give other times. Peak
+memory does not depend on **nprocs**.
 
-The time step is derived from the cell size and the mean flow velocity,
-so the number of iterations, and with it the run time, depends on the
-terrain as well as on the number of cells. As a result, the benchmark
-results may vary depending on the study area.
+![Run time, speedup, and memory of r.sim.water by number of threads. On 23
+million cells, one thread takes 22 minutes and 64 threads take 42
+seconds. 16 threads give 8.3 to 14 times the speed of one. Memory is
+about 205 bytes per cell
+(4.6 GB for 23 million cells).](r_sim_water_benchmark_threads.png)
 
-![time for r.sim.water with different numbers of cells](r_sim_water_benchmark_time.png)
-![speedup for r.sim.water with different numbers of cells](r_sim_water_benchmark_speedup.png)
-![efficiency for r.sim.water with different numbers of cells](r_sim_water_benchmark_efficiency.png)  
-*Figure: Benchmark shows execution time, parallel speedup and efficiency
-for different numbers of cells (33k, 131k and 525k); shading shows the
-range of the 3 runs.*
+***r.sim.water* runs 32 times faster with 64 threads on 23 million
+cells.**
+*Run time, speedup, and peak memory of the overland flow simulation with
+default settings on the elevation of the North Carolina sample dataset
+at 12, 6, and 3 m (1.4, 5.6, and 23 million cells, interpolated from
+10 m). The gray bars show the uncompressed size of the rasters. Median
+of 3 to 5 runs on a node with 2× Intel Xeon Platinum 8462Y+ (64 cores).*
 
 ## EXAMPLE
 

@@ -17,11 +17,12 @@ struct ppa_result *g_function(struct kdtree *tree,
     struct ppa_result *result;
     double *distances = G_malloc(n * sizeof(double));
     double max_distance = 0.0;
+    int i;
 
     G_message(_("Computing G function..."));
 
 #pragma omp parallel for reduction(max : max_distance)
-    for (int i = 0; i < n; i++) {
+    for (i = 0; i < n; i++) {
         double coords[2] = {points[i].x, points[i].y};
         int self = i;
         int uid;

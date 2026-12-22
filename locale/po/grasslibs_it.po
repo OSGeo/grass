@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_it\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Italian <https://weblate.osgeo.org/projects/grass-gis/grasslibs/it/>\n"
@@ -938,6 +938,10 @@ msgstr "Sistema non inizializzato. Il programmatore si è scordato di usare la f
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Impossibile scrivere il file di intervallo per <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1108,6 +1112,10 @@ msgid "Option is NULL."
 msgstr "Opzioni"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3204,7 +3212,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7252,6 +7260,11 @@ msgstr "L'esecuzione del modulo %s %s è terminata con errori"
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "Nome del colore non valido"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -9054,9 +9067,6 @@ msgstr "Algoritmo sconosciuto '%s'"
 
 #~ msgid "initial database (path to GIS data)"
 #~ msgstr "database iniziale (percorso ai dati GIS)"
-
-#~ msgid "invalid color name"
-#~ msgstr "Nome del colore non valido"
 
 #~ msgid "shell script to be processed as batch job"
 #~ msgstr "script di shell da eseguire come batch job"

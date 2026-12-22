@@ -7,6 +7,7 @@ set(web_only_doc_files
     interfaces_overview
     jupyter_intro
     migration_to_grass_tools_python_api
+    performance_large_data
     python_intro
 )
 
@@ -35,6 +36,7 @@ set(img_files
     jupyter_map.png
     jupyter_series_map.png
     jupyter_timeseries_map.png
+    performance_side_by_side.png
     project.png
 )
 

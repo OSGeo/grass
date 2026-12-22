@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-05 10:33+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grasslibs/sv/>\n"
@@ -914,6 +914,11 @@ msgstr "Systemet är inte initialiserat. Programmeraren glömde att anropa G_gis
 msgid "Unable to determine user's home directory"
 msgstr "Det går inte att fastställa användarens hemkatalog"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Det går inte att fastställa användarens hemkatalog"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "Misslyckades med att skapa katalog [%s]"
@@ -1083,6 +1088,10 @@ msgstr "Alternativet är NULL."
 
 msgid "Option key is NULL."
 msgstr "Alternativnyckeln är NULL."
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
+msgstr ""
 
 #, c-format
 msgid "One thread is set up for parallel computing."
@@ -3218,8 +3227,9 @@ msgstr "sökväg till mapset (eller projekt om ett sådant skapas)"
 msgid "use temporary mapset"
 msgstr "använda tillfällig mapset"
 
-#, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+#, fuzzy, python-format
+#| msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "använd tillfälligt projekt med %(metavar)s (EPSG, georefererad fil, ...)"
 
 msgid "mapset locking timeout in seconds"
@@ -7272,6 +7282,11 @@ msgstr ""
 
 msgid "Cannot find GRASS module {}"
 msgstr ""
+
+#, fuzzy
+#| msgid "Invalid polygon"
+msgid "Invalid color: {}"
+msgstr "Ogiltig polygon"
 
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
