@@ -50,7 +50,7 @@ def elevation_session(tmp_path_factory):
         gs.setup.init(project, env=os.environ.copy()) as session,
         Tools(session=session) as tools,
     ):
-        tools.g_region(s=0, n=80, w=0, e=100, b=0, t=50, res=10, res3=10, flags="3")
+        tools.g_region(s=0, n=80, w=0, e=100, b=0, t=50, res=10, res3=10)
         for value in ELEVATIONS:
             tools.r_mapcalc(expression=f"elev_{value}_float = float({value})")
             tools.r_mapcalc(expression=f"elev_{value}_double = double({value})")
