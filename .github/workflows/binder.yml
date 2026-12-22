@@ -166,7 +166,9 @@ jobs:
           SHA: ${{ needs.source.outputs.sha }}
         # The build API sends the progress as server-sent events and ends
         # with the phase "ready" or "failed". When ready, it has started a
-        # session, which is stopped right away.
+        # session, which is stopped right away. The phase "failed" after
+        # "built" means that only the session did not start, for example
+        # because mybinder.org was full, which is not a problem of the image.
         run: |
           curl --silent --show-error --location --no-buffer --max-time 5000 \
             "https://mybinder.org/build/gh/${REPO}/${SHA}" \
@@ -183,6 +185,7 @@ jobs:
                   print("Stopped the session")
               except Exception as error:
                   print(f"Could not stop the session: {type(error).__name__}")
+          built = False
           for line in sys.stdin:
               if not line.startswith("data:"):
                   continue
@@ -191,10 +194,15 @@ jobs:
               if message:
                   print(message)
               phase = event.get("phase")
+              if phase in {"built", "launching"}:
+                  built = True
               if phase == "ready":
                   stop_session(event)
                   sys.exit(0)
               if phase == "failed":
+                  if built:
+                      print("::warning::The image was built, but the session did not start")
+                      sys.exit(0)
                   sys.exit(1)
           print("The build ended without a result")
           sys.exit(1)
