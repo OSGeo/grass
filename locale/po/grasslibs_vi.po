@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_vi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Vietnamese <https://weblate.osgeo.org/projects/grass-gis/grasslibs/vi/>\n"
@@ -7166,6 +7166,10 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+msgid "Invalid color: {}"
+msgstr "không thể đổi thư mục đến %s"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -8549,10 +8553,6 @@ msgstr ""
 
 #~ msgid "Illegal TimeStamp string"
 #~ msgstr "Chuỗi đánh dấu thời gian không hợp lệ"
-
-#, fuzzy
-#~ msgid "Invalid type {0}"
-#~ msgstr "không thể đổi thư mục đến %s"
 
 #~ msgid "Memory error in writing timestamp"
 #~ msgstr "Lõi bộ nhớ khi ghi đánh dấu thời gian"

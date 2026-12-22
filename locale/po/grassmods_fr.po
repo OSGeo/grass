@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-11-28 10:53+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: French <https://weblate.osgeo.org/projects/grass-gis/grassmods/fr/>\n"
@@ -3601,7 +3601,7 @@ msgstr "Lancer l'interface de sélection de jeux de cartes"
 msgid "Unknown operation '%s'"
 msgstr "Opération '%s' inconnue"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "Jeu de cartes <%s> non trouvé"
 
@@ -9589,7 +9589,17 @@ msgstr "métadonnées"
 msgid "Name of an existing space time dataset or map"
 msgstr ""
 
-msgid "Print history information in human readable shell style for space time datasets"
+#, fuzzy
+#| msgid "plain;Plain text with pipe separator by default;csv;CSV (Comma Separated Values);json;JSON (JavaScript Object Notation)"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr "plain;Texte brut avec séparateur « | » par défaut;csv;CSV (valeurs séparées par des virgules);json;JSON (JavaScript Object Notation)"
+
+#, fuzzy
+#| msgid "Print in shell script style [deprecated]"
+msgid "Print in shell script style (deprecated)"
+msgstr "Afficher en style script shell [obsolète]"
+
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr ""
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16614,6 +16624,14 @@ msgstr ""
 msgid "The minimum number of input raster maps is two"
 msgstr ""
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr "Pourcentage complété ..."
 
@@ -23149,6 +23167,10 @@ msgid "No addon named <{}> found in the repository."
 msgstr ""
 
 #, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr ""
+
+#, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
@@ -23259,6 +23281,21 @@ msgstr ""
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+msgid "Using addon server directory <{}>"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
@@ -23356,25 +23393,9 @@ msgstr ""
 msgid "Extension <%s> not found"
 msgstr "Extension <%s> non trouvée"
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr "Impossible de créer '{filename}' : {error}. Le paquet de documentation de GRASS est-il installé ? L'installation se poursuit, mais la documentation pourrait ne pas s’afficher correctement."
-
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr "Impossible de créer '%s' : %s"
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr ""
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr ""
-
-#, python-format
-msgid "Unable for write manual page: %s"
-msgstr ""
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr "GRASS_ADDON_BASE n'est pas défini, installation à l’emplacement {}"
@@ -23395,9 +23416,10 @@ msgstr ""
 msgid "Will use the following URL for download: {0}"
 msgstr ""
 
-#, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
-msgstr ""
+#, fuzzy, python-brace-format
+#| msgid "Directory '{path}' does not exist"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
+msgstr "Le répertoire '{path}' n'existe pas"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
 msgstr ""
@@ -23409,8 +23431,13 @@ msgstr ""
 msgid "Browser '%s' not found"
 msgstr ""
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
 msgstr ""
 
 #, python-format
@@ -25155,13 +25182,29 @@ msgstr "La carte raster <%s> n'est pas dans le jeu de cartes courant"
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "La carte raster <%s> n'est pas dans le jeu de cartes courant"
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "Pas de table d'entité trouvée dans la base de données."
+
 #, fuzzy, python-format
-#| msgid "Please specify %s= or %s="
-msgid "Please specify %s="
-msgstr "Merci de spécifier %s= ou %s="
+#| msgid "Unable to open vector map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "Impossible d'ouvrir la carte vecteur <%s>"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 #, fuzzy
@@ -34582,6 +34625,15 @@ msgstr "Visionner des images BMP avec le pilote PNG."
 
 msgid "Image file"
 msgstr ""
+
+#, python-brace-format
+#~ msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
+#~ msgstr "Impossible de créer '{filename}' : {error}. Le paquet de documentation de GRASS est-il installé ? L'installation se poursuit, mais la documentation pourrait ne pas s’afficher correctement."
+
+#, fuzzy, python-format
+#~| msgid "Please specify %s= or %s="
+#~ msgid "Please specify %s="
+#~ msgstr "Merci de spécifier %s= ou %s="
 
 #~ msgid "Number of threads which will be used for parallel computation."
 #~ msgstr "Nombre de threads qui seront utilisés pour le calcul en parallèle."

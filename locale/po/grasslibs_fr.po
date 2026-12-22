@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-11-28 10:53+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: French <https://weblate.osgeo.org/projects/grass-gis/grasslibs/fr/>\n"
@@ -7293,6 +7293,11 @@ msgstr "Module %s : %s s'est terminée avec une erreur"
 msgid "Cannot find GRASS module {}"
 msgstr "Exécutable {0} introuvable"
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "nom de couleur invalide"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -9476,9 +9481,6 @@ msgstr "Format inconnu"
 
 #~ msgid "initial mapset"
 #~ msgstr "jeu de cartes initial"
-
-#~ msgid "invalid color name"
-#~ msgstr "nom de couleur invalide"
 
 #~ msgid "options: arch,build,compiler,path,revision"
 #~ msgstr "options : architecture, compilation, compilateur, chemin, révision"

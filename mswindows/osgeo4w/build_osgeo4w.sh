@@ -16,8 +16,8 @@ set -e
 
 
 # compile
-export PATH=${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/mingw64/bin
-export C_INCLUDE_PATH=".:${OSGEO4W_ROOT_MSYS}/include:${SRC}/dist.${ARCH}/include:/c/msys64/mingw64/include"
+export PATH=${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/ucrt64/bin
+export C_INCLUDE_PATH=".:${OSGEO4W_ROOT_MSYS}/include:${SRC}/dist.${ARCH}/include:/c/msys64/ucrt64/include"
 export PYTHONHOME=${OSGEO4W_ROOT_MSYS}/apps/Python312
 export ARCH=x86_64-w64-mingw32
 export MSYS2_LOCATION="${MSYS2_LOCATION:-C:/msys64}"
@@ -110,7 +110,7 @@ dist_esc="$src_esc\\\\$dist"
     cat <<EOT
 
 
-set PATH=%PATH%;C:\\msys64\\mingw64\\bin;C:\\msys64\\usr\\bin
+set PATH=%PATH%;C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin
 
 if not exist %GISBASE%\\etc\\fontcap (
 	REM Keep GISRC and the resource paths out of the caller's environment.
@@ -142,7 +142,7 @@ opt_path=${OSGEO4W_ROOT_MSYS}/opt
 grass_path=$opt_path/grass
 
 if [ "$UNITTEST" ]; then
-    msys_path=";$(cygpath -m ${MSYS2_LOCATION})/usr/bin;$(cygpath -m ${MSYS2_LOCATION})/mingw64/bin"
+    msys_path=";$(cygpath -m ${MSYS2_LOCATION})/usr/bin;$(cygpath -m ${MSYS2_LOCATION})/ucrt64/bin"
 fi
 
 mkdir -p $opt_path
@@ -150,7 +150,7 @@ cp -a $dist $grass_path
 # have a versionless and versioned startup script
 cp -a $bin/grass.py $bin/grass$ver.py
 cp -a $bin/grass$ver.py $grass_path/etc
-cp -a $(ldd $dist/lib/*.dll | awk '/mingw64/{print $3}' |
+cp -a $(ldd $dist/lib/*.dll | awk '/ucrt64/{print $3}' |
     sort -u | grep -v 'lib\(crypto\|ssl\)') $grass_path/lib
 
 (
@@ -197,8 +197,8 @@ if [ "$UNITTEST" ]; then
     src_esc=$(sed 's/[\/\*\.]/\\&/g' <<<"${SRC}")
     osgeo4w_esc=$(sed 's/[\/\*\.]/\\&/g' <<<"${OSGEO4W_ROOT_MSYS}")
     pythonhome_esc=$(sed 's/[\/\*\.]/\\&/g' <<<"${PYTHONHOME}")
-    sed -i "5s/^/export PATH=\"${osgeo4w_esc}\/bin:\/usr\/bin:\/mingw64\/bin:$src_esc\/dist\.$arch_esc\/bin:$src_esc\/dist\.$arch_esc\/$bash_bin\"\nexport PYTHONHOME=\"${pythonhome_esc}\"/" ${SRC}/.github/workflows/test_simple.sh
-    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/mingw64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.bash_profile
-    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/mingw64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.profile
-    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/mingw64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.bashrc
+    sed -i "5s/^/export PATH=\"${osgeo4w_esc}\/bin:\/usr\/bin:\/ucrt64\/bin:$src_esc\/dist\.$arch_esc\/bin:$src_esc\/dist\.$arch_esc\/$bash_bin\"\nexport PYTHONHOME=\"${pythonhome_esc}\"/" ${SRC}/.github/workflows/test_simple.sh
+    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/ucrt64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.bash_profile
+    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/ucrt64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.profile
+    printf "export PATH=\"${OSGEO4W_ROOT_MSYS}/bin:/usr/bin:/ucrt64/bin:${SRC}/dist.${ARCH}/bin:${SRC}/dist.${ARCH}/$bash_bin\"\nexport PYTHONHOME=\"${PYTHONHOME}\"\nexport PYTHONUTF8=1" > $HOME/.bashrc
 fi
