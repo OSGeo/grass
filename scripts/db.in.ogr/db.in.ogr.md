@@ -9,16 +9,26 @@ column can be added to the table.
 
 ### Import CSV file
 
-Limited type recognition can be done for Integer, Real, String, Date,
-Time and DateTime columns through a descriptive file with same name as
-the CSV file, but .csvt extension ([see details about the .csvt extension](https://gdal.org/en/stable/drivers/vector/csv.html)).
+By default, all columns of a CSV file are imported as text. Use the **-a**
+flag to let GDAL detect the column types from the data:
 
 ```sh
-# NOTE: create koeppen_gridcode.csvt first for automated type recognition
-db.in.ogr input=koeppen_gridcode.csv output=koeppen_gridcode gdal_doo="AUTODETECT_TYPE=YES"
-db.describe koeppen_gridcode -c
+db.in.ogr -a input=koeppen_gridcode.csv output=koeppen_gridcode
+db.describe -c koeppen_gridcode
 db.select table=koeppen_gridcode
 ```
+
+The flag is equivalent to `gdal_doo="AUTODETECT_TYPE=YES"`. GDAL inspects only
+the beginning of the file (1 MB by default), and later values which do not match
+the detected type are imported as NULL. For larger files, the inspected size (in
+bytes) can be increased using the `AUTODETECT_SIZE_LIMIT` open option in
+**gdal_doo**.
+
+Alternatively, the column types (Integer, Real, String, Date, Time, and
+DateTime) can be specified in a descriptive file with the same name as the CSV
+file, but with the .csvt extension
+([see details about the .csvt extension](https://gdal.org/en/stable/drivers/vector/csv.html)).
+When this file exists, it is always used and the **-a** flag has no effect.
 
 ### Import DBF table
 
