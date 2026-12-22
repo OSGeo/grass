@@ -115,17 +115,13 @@ def test_many_quotes_in_long_value_are_escaped(xy_session_for_module):
     assert result == f'testmod text="{value.replace(chr(34), chr(92) + chr(34))}"'
 
 
-# Not strict: the stale pointer is only written to freed memory when realloc
-# moves the buffer, so the test can pass by luck before the fix.
-@pytest.mark.xfail(
-    reason="G_recreate_command() writes --overwrite to the buffer it just freed",
-)
 def test_overwrite_after_long_program_name(xy_session_for_module):
     """Adding --overwrite after the buffer grows keeps it in the result
 
     The program name is long enough that adding --overwrite reallocates the
-    buffer. A stale pointer to the old buffer would be reliably noticed only
-    by a memory checker such as AddressSanitizer.
+    buffer. A stale pointer to the old buffer only matters when realloc moves
+    it, so a regular build can pass with such a bug; a memory checker such as
+    AddressSanitizer reliably notices it.
     """
     program = "m" * 1015
     result = recreate(xy_session_for_module, "text=abc", "--overwrite", program=program)
