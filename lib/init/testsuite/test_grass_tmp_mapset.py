@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from pathlib import Path
 
 # Note that unlike rest of GRASS, here we are using unittest package
 # directly. The grass.gunittest machinery for mapsets is not needed here.
@@ -26,9 +27,15 @@ import unittest
 class TestTmpMapset(unittest.TestCase):
     """Tests --tmp-mapset option of grass command"""
 
-    # On Windows, the launcher is a batch file, which is found on PATH only
-    # when called with its extension.
-    executable = "grass.bat" if os.name == "nt" else "grass"
+    executable = "grass"
+    if os.name == "nt":
+        # The launcher is a batch file, which is found on PATH only when
+        # called with its extension. Some builds have it directly in GISBASE,
+        # which is not on PATH.
+        executable = "grass.bat"
+        launcher_in_gisbase = Path(os.environ.get("GISBASE", ""), executable)
+        if launcher_in_gisbase.is_file():
+            executable = str(launcher_in_gisbase)
     # an arbitrary, but identifiable and fairly unique name
     location = "test_tmp_mapset_xy"
 
