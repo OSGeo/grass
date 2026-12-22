@@ -42,7 +42,9 @@ concurrency:
     ${{ github.workflow }}-${{ github.event_name == 'pull_request'
     && github.event.pull_request.number || inputs.pull_request
     || github.ref }}
-  cancel-in-progress: true
+  # A new push to a release branch should not cancel the run for a tagged
+  # commit, which may not have reached mybinder.org yet.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions: {}
 
