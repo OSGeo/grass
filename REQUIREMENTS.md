@@ -101,7 +101,8 @@ Note: also the respective development packages (commonly named `xxx-dev` or
   [https://pypi.org/project/python-dateutil/](https://pypi.org/project/python-dateutil/)
   [https://github.com/dateutil/dateutil](https://github.com/dateutil/dateutil)
 - **GDAL Python bindings** (Python package `osgeo`, for `r.in.wms` and some
-  wxGUI dialogs)
+  wxGUI dialogs; package `gdal` in conda and Homebrew, `GDAL` on PyPI,
+  `python3-gdal` in Debian, Ubuntu, and Fedora)
   [https://gdal.org/en/stable/api/python/](https://gdal.org/en/stable/api/python/)
 - **Pillow (Python Imaging Library)** (highly recommended for wxGUI and
   necessary for wxGUI Cartographic Composer)

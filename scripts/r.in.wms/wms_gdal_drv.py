@@ -21,7 +21,8 @@ except ImportError as error:
     gs.fatal(
         _(
             "Unable to load the GDAL Python bindings (Python package osgeo), "
-            "which r.in.wms requires: {}"
+            "which r.in.wms requires: {}. The bindings are, for example, in the "
+            "package gdal or python3-gdal."
         ).format(error)
     )
 
