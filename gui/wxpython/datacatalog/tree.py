@@ -222,17 +222,35 @@ def getLocationTree(gisdbase, location, queue, mapsets=None, lazy=False):
 
 
 class NameEntryDialog(TextEntryDialog):
-    def __init__(self, element, mapset, env, **kwargs):
+    def __init__(self, element, mapset, env, pending=(), **kwargs):
+        """
+        :param pending: names of maps reprojected to the mapset by
+                        the same paste, which cannot be chosen
+        """
         TextEntryDialog.__init__(self, **kwargs)
         self._element = element
         self._mapset = mapset
         self._env = env
+        self._pending = pending
         id_OK = self.GetAffirmativeId()
         self.Bind(wx.EVT_BUTTON, self.OnOK, self.FindWindowById(id_OK))
 
     def OnOK(self, event):
         new = self.GetValue()
         if not new:
+            return
+        if new in self._pending:
+            dlg = wx.MessageDialog(
+                self,
+                message=_(
+                    "The name <{name}> is already used by another map pasted to "
+                    "mapset <{mapset}>. Please choose another name."
+                ).format(name=new, mapset=self._mapset),
+                caption=_("Error"),
+                style=wx.OK | wx.ICON_ERROR,
+            )
+            dlg.ShowModal()
+            dlg.Destroy()
             return
         exists = False
         if self._element in STDS_TYPES:
@@ -1678,24 +1696,56 @@ class DataCatalogTree(TreeView):
                 GMessage(_("No map selected for moving."), parent=self)
             return
 
+        pasted = False
+        reprojected = set()
         for i in range(len(self.copy_layer)):
-            gisrc, env = gs.create_environment(
-                self.selected_grassdb[0].data["name"],
-                self.selected_location[0].data["name"],
-                self.selected_mapset[0].data["name"],
-            )
-            gisrc2, env2 = gs.create_environment(
-                self.copy_grassdb[i].data["name"],
-                self.copy_location[i].data["name"],
-                self.copy_mapset[i].data["name"],
-            )
+            if self._pasteMap(i, reprojected):
+                pasted = True
+        if pasted:
+            self.ExpandNode(self.selected_mapset[0], recursive=False)
+            self._resetCopyVariables()
+
+    def _pasteMap(self, i, reprojected):
+        """Copy or move the i-th marked map to the selected mapset
+
+        :param reprojected: set of (map type, name) of the maps of
+                            this paste which are reprojected to the mapset
+        :return: False if the map was skipped, True otherwise
+        """
+        gisrc, env = gs.create_environment(
+            self.selected_grassdb[0].data["name"],
+            self.selected_location[0].data["name"],
+            self.selected_mapset[0].data["name"],
+        )
+        gisrc2, env2 = gs.create_environment(
+            self.copy_grassdb[i].data["name"],
+            self.copy_location[i].data["name"],
+            self.copy_mapset[i].data["name"],
+        )
+        source = os.path.join(
+            self.copy_grassdb[i].data["name"],
+            self.copy_location[i].data["name"],
+            self.copy_mapset[i].data["name"],
+        )
+        target = os.path.join(
+            self.selected_grassdb[0].data["name"],
+            self.selected_location[0].data["name"],
+            self.selected_mapset[0].data["name"],
+        )
+        pending = {
+            name
+            for element, name in reprojected
+            if element == self.copy_layer[i].data["type"]
+        }
+        reprojecting = False
+        try:
             new_name = self.copy_layer[i].data["name"]
-            if self.selected_location[0] == self.copy_location[i]:
+            if os.path.dirname(source) == os.path.dirname(target):
                 # within one mapset
-                if self.selected_mapset[0] == self.copy_mapset[i]:
+                if source == target:
                     # ignore when just moves map
                     if self.copy_mode is False:
-                        return
+                        return False
                     new_name = self._getNewMapName(
                         _("New name for <{n}>").format(
                             n=self.copy_layer[i].data["name"]
@@ -1705,11 +1755,12 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        return
+                        return False
                 # within one location, different mapsets
-                elif map_exists(
+                elif new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1724,9 +1775,10 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        return
+                        return False
 
                 string = (
                     self.copy_layer[i].data["name"]
@@ -1768,17 +1820,15 @@ class DataCatalogTree(TreeView):
                         element=node,
                         action="new",
                     )
-
-                gs.try_remove(gisrc)
-                gs.try_remove(gisrc2)
-                # expand selected mapset
+                else:
+                    return False
             else:
                 if self.copy_layer[i].data["type"] == "raster_3d":
                     GError(
                         _("Reprojection is not implemented for 3D rasters"), parent=self
                     )
-                    return
-                if map_exists(
+                    return False
+                if new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1791,12 +1841,15 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        continue
+                        return False
 
                 def callback(
+                    event,
                     env2=env2,
+                    env=env,
                     gisrc2=gisrc2,
                     gisrc=gisrc,
                     cLayer=self.copy_layer[i],
@@ -1806,7 +1859,16 @@ class DataCatalogTree(TreeView):
                     name=new_name,
                 ):
                     self._onDoneReprojection(
-                        env2, gisrc2, gisrc, cLayer, cMapset, cMode, sMapset, name
+                        event,
+                        env2,
+                        env,
+                        gisrc2,
+                        gisrc,
+                        cLayer,
+                        cMapset,
+                        cMode,
+                        sMapset,
+                        name,
                     )
 
                 dlg = CatalogReprojectionDialog(
@@ -1825,27 +1887,57 @@ class DataCatalogTree(TreeView):
                     env,
                     callback,
                 )
-                if dlg.ShowModal() == wx.ID_CANCEL:
-                    return
-        self.ExpandNode(self.selected_mapset[0], recursive=False)
-        self._resetCopyVariables()
+                reprojecting = dlg.ShowModal() == wx.ID_OK
+                dlg.Destroy()
+                if not reprojecting:
+                    return False
+                reprojected.add((self.copy_layer[i].data["type"], new_name))
+            return True
+        finally:
+            if not reprojecting:
+                gs.try_remove(gisrc)
+                gs.try_remove(gisrc2)
 
     def _onDoneReprojection(
-        self, iEnv, iGisrc, oGisrc, cLayer, cMapset, cMode, sMapset, name
+        self, event, iEnv, oEnv, iGisrc, oGisrc, cLayer, cMapset, cMode, sMapset, name
     ):
-        self._giface.grassdbChanged.emit(
-            grassdb=sMapset.parent.parent.data["name"],
-            location=sMapset.parent.data["name"],
-            mapset=sMapset.data["name"],
-            element=cLayer.data["type"],
-            map=name,
-            action="new",
-        )
-        if not cMode:
-            self._removeMapAfterCopy(cLayer, cMapset, iEnv)
+        if (
+            event.returncode == 0
+            and not event.aborted
+            and map_exists(
+                name, element=cLayer.data["type"], env=oEnv, mapset=sMapset.data["name"]
+            )
+        ):
+            self._giface.grassdbChanged.emit(
+                grassdb=sMapset.parent.parent.data["name"],
+                location=sMapset.parent.data["name"],
+                mapset=sMapset.data["name"],
+                element=cLayer.data["type"],
+                map=name,
+                action="new",
+            )
+            if not cMode and self._canRemoveMap(cLayer, cMapset, iEnv):
+                self._removeMapAfterCopy(cLayer, cMapset, iEnv)
         gs.try_remove(iGisrc)
         gs.try_remove(oGisrc)
         self.ExpandNode(sMapset, recursive=False)
+
+    def _canRemoveMap(self, cLayer, cMapset, env):
+        """Check that the source map can be removed after its reprojection"""
+        if cLayer.data["type"] != "vector":
+            return True
+        # v.proj exits successfully without creating the map for an empty
+        # input, so a map of the same name in the target is not its output.
+        source = f"{cLayer.data['name']}@{cMapset.data['name']}"
+        try:
+            return bool(gs.vector_info_topo(source, env=env)["primitives"])
+        except CalledModuleError:
+            self._giface.WriteWarning(
+                _("Unable to read vector map <{}>, so it was not removed.").format(
+                    source
+                )
+            )
+            return False
 
     def _removeMapAfterCopy(self, cLayer, cMapset, env):
         removed, cmd = self._runCommand(
@@ -2817,7 +2909,7 @@ class DataCatalogTree(TreeView):
         self.RefreshNode(event.userdata["node"], recursive=True)
         self.ExpandNode(event.userdata["node"], recursive=False)
 
-    def _getNewMapName(self, message, title, value, element, mapset, env):
+    def _getNewMapName(self, message, title, value, element, mapset, env, pending=()):
         """Dialog for simple text entry"""
         dlg = NameEntryDialog(
             parent=self,
@@ -2826,6 +2918,7 @@ class DataCatalogTree(TreeView):
             element=element,
             env=env,
             mapset=mapset,
+            pending=pending,
         )
         dlg.SetValue(value)
         name = dlg.GetValue() if dlg.ShowModal() == wx.ID_OK else None

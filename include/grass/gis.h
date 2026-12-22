@@ -135,7 +135,7 @@ static const char *GRASS_copyright G_UNUSED = "GRASS GNU GPL licensed Software";
 #define WKT_FILE         "PROJ_WKT"
 #define SRID_FILE        "PROJ_SRID"
 
-#if defined(__MINGW32__) || defined(__APPLE__)
+#if defined(_WIN32) || defined(__APPLE__)
 #define CONFIG_DIR "GRASS8"
 #else
 #define CONFIG_DIR ".grass8"
@@ -232,7 +232,7 @@ static const char *GRASS_copyright G_UNUSED = "GRASS GNU GPL licensed Software";
 
 /* Cross-platform Directory Separator Character and null device stuff */
 #define GRASS_DIRSEP '/'
-#ifdef __MINGW32__
+#ifdef _WIN32
 #define HOST_DIRSEP '\\'
 #define G_DEV_NULL  "NUL:"
 #else

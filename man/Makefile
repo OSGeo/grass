@@ -75,13 +75,22 @@ ifneq (@(type sphinx-build > /dev/null),)
 SPHINXBUILD   = sphinx-build
 endif
 
+# The documentation site is part of the default build when configure finds
+# zensical, so that the installation, which only copies the built tree,
+# includes it. Otherwise, or when configured using --without-docs-site, the
+# site is built only on demand with the build-mkdocs target, which then uses
+# zensical available at that time.
+ZENSICAL_COMMAND := $(or $(ZENSICAL),zensical)
+
 default: $(DSTFILES)
 	@echo "Generating manual pages index (help system)..."
 	$(MAKE) $(INDICES)
 	$(call build,check)
 	$(MAKE) $(INDICES_MD)
 	$(MAKE) manpages
-# $(MAKE) build-mkdocs
+ifneq ($(ZENSICAL),)
+	$(MAKE) build-mkdocs
+endif
 
 # The sweep script is shared with the CMake build, so both builds convert
 # the same set of pages. It skips pages whose man page is up to date, so
@@ -327,14 +336,16 @@ $(MDDIR)/overrides/fragments/tags/default:
 $(MDDIR)/overrides/fragments/tags/default/listing.html: mkdocs/overrides/fragments/tags/default/listing.html | $(MDDIR)/overrides/fragments/tags/default
 	$(INSTALL_DATA) $< $@
 
+# A failed build leaves an incomplete site, which is removed because the help
+# system uses the site whenever its directory exists.
 build-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	zensical build
+	"$(ZENSICAL_COMMAND)" build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
 	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
-	zensical serve
+	"$(ZENSICAL_COMMAND)" serve

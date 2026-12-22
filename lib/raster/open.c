@@ -623,7 +623,7 @@ static int open_raster_new(const char *name, int open_mode,
 
     /* open a tempfile name */
     tempname = G_tempfile();
-    cell_fd = creat(tempname, 0666);
+    cell_fd = open(tempname, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (cell_fd < 0) {
         int err = errno;
 
@@ -704,7 +704,7 @@ static int open_raster_new(const char *name, int open_mode,
 
     /* open a null tempfile name */
     tempname = G_tempfile();
-    fcb->null_fd = creat(tempname, 0666);
+    fcb->null_fd = open(tempname, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fcb->null_fd < 0) {
         int err = errno;
 
@@ -784,7 +784,7 @@ int Rast__open_null_write(const char *name)
 
     /* open a null tempfile name */
     tempname = G_tempfile();
-    fcb->null_fd = creat(tempname, 0666);
+    fcb->null_fd = open(tempname, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fcb->null_fd < 0) {
         int err = errno;
 
