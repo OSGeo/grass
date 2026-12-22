@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Test r3.out.ascii and r3.in.ascii
 
 The reference files in the data directory come from the former shell test.
@@ -121,5 +124,7 @@ def test_large_export_import(tmp_path):
         tools.r3_in_ascii(
             input=output, output="test_double_nsbt_null_large", null_value="*"
         )
-        info = tools.r3_info(map="test_double_nsbt_null_large", flags="g").keyval
+        info = tools.r3_info(
+            map="test_double_nsbt_null_large", flags="g", format="json"
+        )
         assert (info["rows"], info["cols"], info["depths"]) == (533, 800, 33)
