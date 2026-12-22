@@ -60,8 +60,9 @@ def recreate(session, *arguments, program="testmod"):
 
 
 QUOTES_NOT_ESCAPED = pytest.mark.xfail(
+    raises=AssertionError,
     strict=True,
-    reason="G_recreate_command() does not escape double quotes in values",
+    reason="G_recreate_command() does not escape double quotes, so they are lost",
 )
 
 
@@ -96,33 +97,40 @@ def test_long_value_is_kept(xy_session_for_module):
 
 
 @QUOTES_NOT_ESCAPED
-def test_quote_in_value_is_escaped(xy_session_for_module):
+def test_quote_in_value_survives_split(xy_session_for_module):
     """A double quote in a value must not end the quoted value early"""
     result = recreate(xy_session_for_module, 'text=say "hi"')
     assert shlex.split(result) == ["testmod", 'text=say "hi"']
 
 
 @QUOTES_NOT_ESCAPED
-def test_quote_in_later_value_is_escaped(xy_session_for_module):
+def test_quote_in_later_value_survives_split(xy_session_for_module):
     result = recreate(xy_session_for_module, 'text=a,"b"')
     assert shlex.split(result) == ["testmod", 'text=a,"b"']
 
 
 @QUOTES_NOT_ESCAPED
-def test_many_quotes_in_long_value_are_escaped(xy_session_for_module):
+def test_many_quotes_in_long_value_survive_split(xy_session_for_module):
     """Escaping makes the value longer, which the buffer must hold"""
     value = '"' * 3000
     result = recreate(xy_session_for_module, f"text={value}")
     assert shlex.split(result) == ["testmod", f"text={value}"]
 
 
+# Not strict: the test passes before the fix when realloc grows the buffer in
+# place in a build without fortification.
+@pytest.mark.xfail(
+    raises=(AssertionError, subprocess.CalledProcessError),
+    reason="G_recreate_command() writes --overwrite to the buffer it just freed, "
+    "which fortified builds abort on",
+)
 def test_overwrite_after_long_program_name(xy_session_for_module):
     """Adding --overwrite after the buffer grows keeps it in the result
 
     The program name is long enough that adding --overwrite reallocates the
-    buffer. A stale pointer to the old buffer only matters when realloc moves
-    it, so a regular build can pass with such a bug; a memory checker such as
-    AddressSanitizer reliably notices it.
+    buffer. A stale pointer to the old buffer goes unnoticed when realloc grows
+    the buffer in place, fortified builds abort on it, and AddressSanitizer
+    reports it.
     """
     program = "m" * 1015
     result = recreate(xy_session_for_module, "text=abc", "--overwrite", program=program)

@@ -41,6 +41,7 @@ def test_join_one():
 
 
 @pytest.mark.xfail(
+    raises=(AssertionError, subprocess.CalledProcessError),
     strict=True,
     reason="G_join_basename_strings() reads strings[0] when len is 0",
 )
