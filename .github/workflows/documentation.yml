@@ -86,7 +86,7 @@ jobs:
           persist-credentials: false
 
       - name: ccache (do not use for release artifacts)
-        uses: hendrikmuhs/ccache-action@dbeefd73e8e2ffc1bbc412570072735eb4db3607 # v1.2.25
+        uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
         if: ${{ !contains(fromJSON('["push", "pull_request"]'), github.event_name) }}
         with:
           create-symlink: true
