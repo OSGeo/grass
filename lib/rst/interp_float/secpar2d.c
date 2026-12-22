@@ -55,7 +55,7 @@ int IL_secpar_loop_2d(
 
     for (i = ngstc; i <= nszc; i++) {
         if (bitmask != NULL) {
-            bmask = BM_get(bitmask, i, k);
+            bmask = BM_get(bitmask, i - 1, k - 1);
         }
         got = 0;
         if (bmask == 1) {
