@@ -37,3 +37,21 @@ def test_interface_tabs(r_univar_md):
         positions = [part.index(tab) for tab in TABS]
         assert positions == sorted(positions)
         assert all(part.count(tab) == 1 for tab in TABS)
+
+
+@pytest.mark.parametrize(
+    ("tool", "join"),
+    [
+        # Label without a period at the end
+        ("g.copy", "elements. Copies"),
+        # Label with a period at the end
+        ("r.univar", "raster map. Statistics"),
+    ],
+)
+def test_description_from_label_and_description(tools, tool, join):
+    """Check that label and description are joined as two sentences"""
+    text = tools.call_cmd([tool, "--md-description"]).text
+    line = text.splitlines()[2]
+    assert line.startswith('description: "')
+    assert join in line
+    assert ".." not in line

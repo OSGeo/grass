@@ -9,6 +9,7 @@
    \author Martin Landa
    \author Vaclav Petras
  */
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -51,8 +52,18 @@ void G__usage_markdown(void)
     fprintf(stdout, "description: \"");
     if (st->module_info.label)
         print_yaml_escaped(st->module_info.label);
-    if (st->module_info.label && st->module_info.description)
+    if (st->module_info.label && st->module_info.description) {
+        /* A label may lack the sentence-ending period. Only a label which
+           ends with an ASCII letter or digit gets one, so that other
+           punctuation, including that of translated labels, is kept. */
+        size_t length = strlen(st->module_info.label);
+        if (length) {
+            unsigned char last = st->module_info.label[length - 1];
+            if (last < 128 && isalnum(last))
+                fprintf(stdout, ".");
+        }
         fprintf(stdout, " ");
+    }
     if (st->module_info.description)
         print_yaml_escaped(st->module_info.description);
     fprintf(stdout, "\"\n");

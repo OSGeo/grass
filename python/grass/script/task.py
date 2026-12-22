@@ -104,9 +104,14 @@ class grassTask:
         """
         if not self.label:
             return self.description
-        if full:
-            return self.label + " " + self.description
-        return self.label
+        if not full or not self.description:
+            return self.label
+        # A label may lack the sentence-ending period. Only a label which
+        # ends with an ASCII letter or digit gets one, so that other
+        # punctuation, including that of translated labels, is kept.
+        last = self.label[-1]
+        separator = ". " if last.isascii() and last.isalnum() else " "
+        return self.label + separator + self.description
 
     def get_keywords(self):
         """Get module's keywords"""
