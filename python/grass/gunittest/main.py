@@ -142,6 +142,23 @@ def discovery():
 CONFIG_FILENAME = ".gunittest.cfg"
 
 
+def jobs_type(value: str) -> int:
+    """Convert command line value to number of jobs
+
+    :raises argparse.ArgumentTypeError: if value is not a positive integer or auto
+    """
+    if value == "auto":
+        return os.cpu_count() or 1
+    try:
+        jobs = int(value)
+    except ValueError:
+        jobs = 0
+    if jobs < 1:
+        msg = f"must be a positive integer or 'auto', not '{value}'"
+        raise argparse.ArgumentTypeError(msg)
+    return jobs
+
+
 def get_config(start_directory, config_file):
     """Read configuration if available, return empty section proxy if not
 
@@ -220,6 +237,17 @@ def main():
         type=str,
         help=f"Path to a configuration file (default: {CONFIG_FILENAME})",
     )
+    parser.add_argument(
+        "--jobs",
+        dest="jobs",
+        action="store",
+        default=1,
+        type=jobs_type,
+        help=(
+            "Number of test files to run in parallel"
+            " or 'auto' for the number of CPUs (default: 1)"
+        ),
+    )
     args = parser.parse_args()
     gisdbase = args.gisdbase
     if gisdbase is None:
@@ -252,6 +280,7 @@ def main():
         start_dir=start_dir,
         file_anonymizer=FileAnonymizer(paths_to_remove=[abs_start_dir]),
         timeout=config.getfloat("timeout", None),
+        jobs=args.jobs,
     )
     # TODO: remove also results dir from files
     # as an enhancement
@@ -263,6 +292,7 @@ def main():
         location_type=location_type,
         results_dir=results_dir,
         exclude=config.get("exclude", "").split(),
+        serial=config.get("serial", "").split(),
     )
     if not reporter.test_files:
         return "No tests found or executed"

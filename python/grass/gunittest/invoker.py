@@ -10,17 +10,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
 from __future__ import annotations
 
 import collections
+import concurrent.futures
+import datetime
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
-from typing import TYPE_CHECKING
+import time
+from typing import TYPE_CHECKING, NamedTuple
 
 
 from .checkers import text_to_keyvalue
 
-from .loader import GrassTestLoader, discover_modules
+from .loader import GrassTestLoader, discover_modules, fnmatch_exclude_with_base
 from .reporters import (
     GrassTestFilesMultiReporter,
     GrassTestFilesTextReporter,
@@ -68,6 +71,18 @@ def update_keyval_file(filename, module, returncode):
     return keyval
 
 
+class TestFileResult(NamedTuple):
+    """Outcome of the execution of one test file"""
+
+    cwd: str
+    returncode: int
+    stdout_path: str
+    stderr_path: str
+    test_summary: dict
+    timed_out: float | None
+    duration: datetime.timedelta
+
+
 class GrassTestFilesInvoker:
     """A class used to invoke test files and create the main report"""
 
@@ -84,6 +99,7 @@ class GrassTestFilesInvoker:
         testsuite_dir: str = "testsuite",
         file_anonymizer=None,
         timeout: float | None = None,
+        jobs: int = 1,
     ):
         """
 
@@ -94,6 +110,7 @@ class GrassTestFilesInvoker:
             should be removed before the tests start
             (advantageous when the previous run left everything behind)
         :param float timeout: maximum duration of one test in seconds
+        :param int jobs: number of test files to run at the same time
         """
         self.start_dir = start_dir
         self.clean_mapsets: bool = clean_mapsets
@@ -110,6 +127,11 @@ class GrassTestFilesInvoker:
             self._file_anonymizer = file_anonymizer
 
         self.timeout: float | None = timeout
+
+        if jobs < 1:
+            msg = f"Number of jobs must be at least 1, not {jobs}"
+            raise ValueError(msg)
+        self.jobs: int = jobs
 
     def _create_mapset(self, gisdbase, location, module) -> tuple[str, str]:
         """Create mapset according to information in module.
@@ -137,10 +159,19 @@ class GrassTestFilesInvoker:
         return mapset, mapset_dir
 
     def _run_test_module(
-        self, module, results_dir: StrPath, gisdbase, location, timeout: float | None
-    ) -> None:
-        """Run one test file."""
-        self.testsuite_dirs[module.tested_dir].append(module.name)
+        self,
+        module,
+        results_dir: StrPath,
+        gisdbase,
+        location,
+        timeout: float | None,
+        extra_env: dict[str, str] | None = None,
+    ) -> TestFileResult:
+        """Run one test file.
+
+        This method is called from multiple threads when tests run in parallel,
+        so it must not use the reporter or modify the state of this object.
+        """
         cwd: str = os.path.join(results_dir, module.tested_dir, module.name)
         data_dir: str = os.path.join(module.file_dir, "data")
         if Path(data_dir).exists():
@@ -155,6 +186,8 @@ class GrassTestFilesInvoker:
         ensure_dir(os.path.abspath(cwd))
         # TODO: put this to constructor and copy here again
         env = os.environ.copy()
+        if extra_env:
+            env.update(extra_env)
         mapset, mapset_dir = self._create_mapset(gisdbase, location, module)
         gisrc = gs.setup.write_gisrc(gisdbase, location, mapset)
 
@@ -170,7 +203,6 @@ class GrassTestFilesInvoker:
         stdout_path = os.path.join(cwd, "stdout.txt")
         stderr_path = os.path.join(cwd, "stderr.txt")
 
-        self.reporter.start_file_test(module)
         # TODO: we might clean the directory here before test if non-empty
 
         if module.file_type == "py":
@@ -193,6 +225,7 @@ class GrassTestFilesInvoker:
             args = ["sh", "-e", "-x", module.abs_file_path]
         else:
             args = [module.abs_file_path]
+        start_time = time.monotonic()
         try:
             p = subprocess.run(
                 args,
@@ -224,6 +257,8 @@ class GrassTestFilesInvoker:
             # In any case, we treat the timeout case as a failure.
             returncode = 1
             timed_out = timeout
+
+        duration = datetime.timedelta(seconds=time.monotonic() - start_time)
 
         encodings = [_get_encoding(), "utf8", "latin-1", "ascii"]
 
@@ -260,15 +295,6 @@ class GrassTestFilesInvoker:
             module=module,
             returncode=returncode,
         )
-        self.reporter.end_file_test(
-            module=module,
-            cwd=cwd,
-            returncode=returncode,
-            stdout=stdout_path,
-            stderr=stderr_path,
-            test_summary=test_summary,
-            timed_out=timed_out,
-        )
         # TODO: add some try-except or with for better error handling
         os.remove(gisrc)
         # TODO: only if clean up
@@ -283,10 +309,76 @@ class GrassTestFilesInvoker:
                 # later on if the processes are still running.)
                 shutil.rmtree(mapset_dir, ignore_errors=True)
 
+        return TestFileResult(
+            cwd=cwd,
+            returncode=returncode,
+            stdout_path=stdout_path,
+            stderr_path=stderr_path,
+            test_summary=test_summary,
+            timed_out=timed_out,
+            duration=duration,
+        )
+
+    def _report_result(self, module, result: TestFileResult) -> None:
+        """Pass result of one test file to the reporter."""
+        self.reporter.end_file_test(
+            module=module,
+            cwd=result.cwd,
+            returncode=result.returncode,
+            stdout=result.stdout_path,
+            stderr=result.stderr_path,
+            test_summary=result.test_summary,
+            timed_out=result.timed_out,
+            duration=result.duration,
+        )
+
+    def _run_sequentially(self, modules, **kwargs) -> None:
+        """Run test files one by one."""
+        for module in modules:
+            self.reporter.start_file_test(module)
+            self._report_result(module, self._run_test_module(module, **kwargs))
+
+    def _run_in_parallel(self, modules, **kwargs) -> None:
+        """Run several test files at the same time.
+
+        Each test file is a separate process with its own mapset, so threads are
+        sufficient here. Reporters are not thread-safe and they expect the start
+        and the end of one file to follow each other, so they are called only from
+        this thread and only after the test file finished.
+        """
+        # The parallelization is over the files, so avoid using all cores in each
+        # of them. This does not influence tests which set nprocs explicitly.
+        extra_env = {"OMP_NUM_THREADS": "1"}
+        executor = concurrent.futures.ThreadPoolExecutor(max_workers=self.jobs)
+        try:
+            futures = {
+                executor.submit(
+                    self._run_test_module, module, extra_env=extra_env, **kwargs
+                ): module
+                for module in modules
+            }
+            for future in concurrent.futures.as_completed(futures):
+                module = futures[future]
+                result = future.result()
+                self.reporter.start_file_test(module)
+                self._report_result(module, result)
+        finally:
+            # Do not start the remaining files in case of an error or interrupt.
+            executor.shutdown(cancel_futures=True)
+
     def run_in_location(
-        self, gisdbase, location, location_type, results_dir: StrPath, exclude
+        self,
+        gisdbase,
+        location,
+        location_type,
+        results_dir: StrPath,
+        exclude,
+        serial=(),
     ) -> GrassTestFilesMultiReporter:
         """Run tests in a given location
+
+        When more than one job is used, files matching patterns in *serial* (same
+        syntax as for *exclude*) run one by one after all the other files.
 
         Returns an object with counting attributes of GrassTestFilesCountingReporter,
         i.e., a file-oriented reporter as opposed to testsuite-oriented one.
@@ -329,13 +421,33 @@ class GrassTestFilesInvoker:
 
         self.reporter.start(results_dir)
         for module in modules:
-            self._run_test_module(
-                module=module,
-                results_dir=results_dir,
-                gisdbase=gisdbase,
-                location=location,
-                timeout=self.timeout,
+            self.testsuite_dirs[module.tested_dir].append(module.name)
+        kwargs = {
+            "results_dir": results_dir,
+            "gisdbase": gisdbase,
+            "location": location,
+            "timeout": self.timeout,
+        }
+        if self.jobs > 1:
+            parallel_paths = set(
+                fnmatch_exclude_with_base(
+                    [module.file_path for module in modules], base="", exclude=serial
+                )
             )
+            self._run_in_parallel(
+                [module for module in modules if module.file_path in parallel_paths],
+                **kwargs,
+            )
+            self._run_sequentially(
+                [
+                    module
+                    for module in modules
+                    if module.file_path not in parallel_paths
+                ],
+                **kwargs,
+            )
+        else:
+            self._run_sequentially(modules, **kwargs)
         self.reporter.finish()
 
         # TODO: move this to some (new?) reporter

@@ -428,10 +428,19 @@ class GrassTestFilesCountingReporter:
         self._start_file_test_called = True
         self.test_files += 1
 
-    def end_file_test(self, returncode, **kwargs) -> None:
+    def end_file_test(
+        self, returncode, duration: datetime.timedelta | None = None, **kwargs
+    ) -> None:
+        """Register end of a test file
+
+        The *duration* needs to be provided when the test file was not executed
+        between the calls of start_file_test() and this method.
+        """
         assert self._start_file_test_called
         self.file_end_time = datetime.datetime.now()
-        self.file_time = self.file_end_time - self.file_start_time
+        if duration is None:
+            duration = self.file_end_time - self.file_start_time
+        self.file_time = duration
         if returncode:
             self.files_fail += 1
         else:
@@ -651,7 +660,15 @@ class GrassTestFilesHtmlReporter(GrassTestFilesCountingReporter):
         self.main_index.flush()  # to get previous lines to the report
 
     def end_file_test(
-        self, module, cwd, returncode, stdout, stderr, test_summary, timed_out=None
+        self,
+        module,
+        cwd,
+        returncode,
+        stdout,
+        stderr,
+        test_summary,
+        timed_out=None,
+        duration=None,
     ):
         super().end_file_test(
             module=module,
@@ -660,6 +677,7 @@ class GrassTestFilesHtmlReporter(GrassTestFilesCountingReporter):
             stdout=stdout,
             stderr=stderr,
             timed_out=timed_out,
+            duration=duration,
         )
         # considering others according to total is OK when we more or less
         # know that input data make sense (total >= errors + failures)
@@ -898,7 +916,15 @@ class GrassTestFilesKeyValueReporter(GrassTestFilesCountingReporter):
         Path(summary_filename).write_text(text, encoding="utf-8")
 
     def end_file_test(
-        self, module, cwd, returncode, stdout, stderr, test_summary, timed_out=None
+        self,
+        module,
+        cwd,
+        returncode,
+        stdout,
+        stderr,
+        test_summary,
+        timed_out=None,
+        duration=None,
     ):
         super().end_file_test(
             module=module,
@@ -907,6 +933,7 @@ class GrassTestFilesKeyValueReporter(GrassTestFilesCountingReporter):
             stdout=stdout,
             stderr=stderr,
             timed_out=timed_out,
+            duration=duration,
         )
         # TODO: considering others according to total, OK?
         # here we are using 0 for total but HTML reporter is using None
@@ -959,12 +986,22 @@ class GrassTestFilesKeyValueReporter(GrassTestFilesCountingReporter):
 
 
 class GrassTestFilesTextReporter(GrassTestFilesCountingReporter):
-    def __init__(self, stream):
+    def __init__(self, stream, num_slowest: int = 20):
         super().__init__()
         self._stream = stream
+        self._num_slowest = num_slowest
+        self._durations: list[tuple[float, str]] = []
 
     def finish(self):
         super().finish()
+
+        slowest = sorted(self._durations, reverse=True)[: self._num_slowest]
+        if slowest:
+            self._stream.write(f"\nSlowest {len(slowest)} test files:\n")
+            for seconds, file_path in slowest:
+                self._stream.write(f"{seconds:8.1f}s {file_path}\n")
+            total = sum(seconds for seconds, unused in self._durations)
+            self._stream.write(f"{total:8.1f}s total for all test files\n")
 
         summary_sentence = (
             "\nExecuted {nfiles} test files in {time:}."
@@ -988,7 +1025,15 @@ class GrassTestFilesTextReporter(GrassTestFilesCountingReporter):
         self._stream.flush()
 
     def end_file_test(
-        self, module, cwd, returncode, stdout, stderr, test_summary, timed_out=None
+        self,
+        module,
+        cwd,
+        returncode,
+        stdout,
+        stderr,
+        test_summary,
+        timed_out=None,
+        duration=None,
     ):
         super().end_file_test(
             module=module,
@@ -997,7 +1042,10 @@ class GrassTestFilesTextReporter(GrassTestFilesCountingReporter):
             stdout=stdout,
             stderr=stderr,
             timed_out=timed_out,
+            duration=duration,
         )
+
+        self._durations.append((self.file_time.total_seconds(), module.file_path))
 
         if returncode:
             width = 72

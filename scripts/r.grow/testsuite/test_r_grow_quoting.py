@@ -19,7 +19,8 @@ class TestRGrow(TestCase):
     temp1 = "grown"
     mapsets_to_remove = []
     # mapset with a name is also a valid mathematical expression
-    mapset_name = "1234-56-78"
+    # (different from the one used for r.blend, so that both tests can run in parallel)
+    mapset_name = "1234-56-79"
 
     @classmethod
     def setUpClass(cls):

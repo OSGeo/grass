@@ -103,6 +103,31 @@ you would use::
         raster/r.contour/testsuite/test_broken.py
 
 
+Running test files in parallel
+------------------------------
+
+By default, test files are executed one by one. Use ``--jobs`` to run several
+test files at the same time, either with a number or with ``auto`` to use
+the number of available CPUs::
+
+    python -m grass.gunittest.main ... --jobs 4
+
+Each test file runs in its own process and in its own mapset, but all of them
+share one project. Tests which create additional mapsets or files outside of
+the current directory need to use names which no other test uses.
+``OMP_NUM_THREADS`` is set to 1 for the test files which run in parallel.
+
+Test files which can't run at the same time as others can be listed under
+the ``serial`` key in the configuration file using the same syntax as for
+``exclude``. They are executed one by one after all other test files::
+
+    [gunittest]
+    serial =
+        raster/r.example/testsuite/test_timing.py
+
+The time limit for one test file is not adjusted for the number of jobs.
+
+
 Running tests and creating report
 ---------------------------------
 
