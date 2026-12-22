@@ -304,10 +304,8 @@ def extract_dataset(
                 # Wait for the tools when the maximum number of them is running
                 if proc_count == nprocs:
                     proc_count = 0
-                    exitcodes = 0
-                    for proc in proc_list:
-                        exitcodes += proc.wait()
-                    if exitcodes != 0:
+                    exitcodes = [proc.wait() for proc in proc_list]
+                    if any(exitcodes):
                         dbif.close()
                         msgr.fatal(_("Error in computation process"))
 
@@ -319,8 +317,8 @@ def extract_dataset(
         finally:
             # Wait for the last batch, which may be incomplete or follow skipped
             # rows, and for the started tools if an exception is raised
-            exitcodes = sum(proc.wait() for proc in proc_list)
-        if exitcodes != 0:
+            exitcodes = [proc.wait() for proc in proc_list]
+        if any(exitcodes):
             dbif.close()
             msgr.fatal(_("Error in computation process"))
 

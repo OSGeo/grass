@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-11-28 10:53+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: French <https://weblate.osgeo.org/projects/grass-gis/grasslibs/fr/>\n"
@@ -919,6 +919,11 @@ msgstr "Système non initialisé. Le développeur a oublié d'appeler G_gisinit(
 msgid "Unable to determine user's home directory"
 msgstr "Impossible d'obtenir le répertoire de l'utilisateur"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Impossible d'obtenir le répertoire de l'utilisateur"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "Impossible de créer le répertoire [%s]"
@@ -1086,6 +1091,10 @@ msgid "Option is NULL."
 msgstr "L'option est NULL."
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3220,8 +3229,9 @@ msgstr "chemin d'accès au jeu de cartes (ou au projet s’il est créé)"
 msgid "use temporary mapset"
 msgstr "utiliser un jeu de cartes temporaire"
 
-#, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+#, fuzzy, python-format
+#| msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr "utiliser un projet temporaire avec %(metavar)s (EPSG, fichier géo-référencé, ...)"
 
 msgid "mapset locking timeout in seconds"
@@ -7283,6 +7293,11 @@ msgstr "Module %s : %s s'est terminée avec une erreur"
 msgid "Cannot find GRASS module {}"
 msgstr "Exécutable {0} introuvable"
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "nom de couleur invalide"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -9466,9 +9481,6 @@ msgstr "Format inconnu"
 
 #~ msgid "initial mapset"
 #~ msgstr "jeu de cartes initial"
-
-#~ msgid "invalid color name"
-#~ msgstr "nom de couleur invalide"
 
 #~ msgid "options: arch,build,compiler,path,revision"
 #~ msgstr "options : architecture, compilation, compilateur, chemin, révision"

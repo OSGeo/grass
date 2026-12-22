@@ -56,7 +56,7 @@ int db__driver_open_database(dbHandle *handle)
         db_init_string(&sql);
         db_set_string(&sql, "SET SQL_MODE=ANSI_QUOTES;");
 
-        /* Set SQL ANSI_QUOTES MODE which allow to use double quotes instead of
+        /* Set SQL ANSI_QUOTES MODE which allows using double quotes instead of
          * backticks */
         ret = SQLExecDirect(c->stmt, (SQLCHAR *)db_get_string(&sql), SQL_NTS);
 

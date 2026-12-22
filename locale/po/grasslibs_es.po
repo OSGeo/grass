@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_es\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 21:02+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-10 21:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Spanish <https://weblate.osgeo.org/projects/grass-gis/grasslibs/es/>\n"
@@ -944,6 +944,11 @@ msgstr "El sistema no ha sido inicializado. EL programador olvidó llamar G_gisi
 msgid "Unable to determine user's home directory"
 msgstr "No ha sido posible determinar el directorio home del usuario"
 
+#, fuzzy
+#| msgid "Unable to determine user's home directory"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "No ha sido posible determinar el directorio home del usuario"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr "Ha fallado la creación de directorio [%s]"
@@ -1114,6 +1119,10 @@ msgid "Option is NULL."
 msgstr "Opciones"
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3237,7 +3246,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7309,6 +7318,11 @@ msgstr "Ejecución de módulo %s %s finalizó de manera incorrecta"
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "Nombre de color incorrecto."
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -9297,9 +9311,6 @@ msgstr "Formato desconocido"
 
 #~ msgid "initial mapset"
 #~ msgstr "Directorio de mapas inicial"
-
-#~ msgid "invalid color name"
-#~ msgstr "Nombre de color incorrecto."
 
 #~ msgid "select GUI (text, gui)"
 #~ msgstr "seleccionar GUI (texto, gui)"
