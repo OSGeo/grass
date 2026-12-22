@@ -3,7 +3,6 @@ import unittest
 
 from grass.gunittest.case import TestCase
 from grass.gunittest.main import test
-from grass.gunittest.utils import xfail_windows
 
 from grass.pygrass.raster import raster2numpy_img
 from grass.pygrass.gis.region import Region
@@ -150,7 +149,6 @@ class RasterRowImgTestCase(TestCase):
 
         self.assertEqual(len(a), region.rows * region.cols * 4)
 
-    @xfail_windows
     def test_resampling_to_numpy_img_2(self):
         region = Region()
         region.ewres = 1
@@ -161,7 +159,6 @@ class RasterRowImgTestCase(TestCase):
 
         self.assertEqual(len(a), region.rows * region.cols * 4)
 
-    @xfail_windows
     def test_resampling_to_numpy_img_3(self):
         region = Region()
         region.ewres = 0.4
@@ -172,7 +169,6 @@ class RasterRowImgTestCase(TestCase):
 
         self.assertEqual(len(a), region.rows * region.cols * 1)
 
-    @xfail_windows
     def test_resampling_to_numpy_img_4(self):
         region = Region()
         region.ewres = 0.1

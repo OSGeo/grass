@@ -32,6 +32,23 @@ SQLite help page:
 
 All SQL operators supported by SQLite.
 
+<h2>Parallel processing</h2>
+
+SQLite lets only one process write to a database at a time. By default,
+each mapset has its own database. When several processes write to one
+database at the same time, updates can be lost with only a warning. Run
+tools that write attribute data in parallel in separate mapsets, one per
+process, or give each vector map its own database before creating the
+maps:
+
+<div class="code"><pre>
+db.connect driver=sqlite database='$GISDBASE/$LOCATION_NAME/$MAPSET/vector/$MAP/sqlite.db'
+</pre></div>
+
+Then tools that write to different maps can run in parallel in one
+mapset. Maps created before this change keep using the database of the
+mapset.
+
 <h2>Browsing table data in DB</h2>
 
 A convenient SQLite front-end is <a href="https://sqlitebrowser.org/">sqlitebrowser</a>.
