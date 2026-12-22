@@ -30,7 +30,9 @@ permissions: {}
 jobs:
   build:
     name: Package and create release draft
-    runs-on: ubuntu-slim
+    # Not ubuntu-slim, which limits a job to 15 minutes, while the run for a
+    # release takes about 10 minutes and other runs took up to 15.
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
