@@ -531,6 +531,9 @@ for the published release.
 
 For all releases, the _Binder test_ workflow builds and caches the Binder image
 on mybinder.org for each push to the release branch and weekly for main.
+mybinder.org caches the image of one commit, so for a major or minor release,
+which is tagged on main, run the workflow by hand for the tag with the option
+to build on mybinder.org.
 Add more links to (or badges for) more notebooks if there are any which show
 well specific features added or updated in the release.
 
