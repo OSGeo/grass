@@ -112,6 +112,8 @@ cmake --install build
 ldconfig
 
 # Remove tarball, sources and build tree to keep the layer small.
-rm -rf /src/*"${LIB_VERSION}"*
+SRC_DIR=$PWD
+cd ..
+rm -rf "${SRC_DIR}" "${SRC_DIR}".tar.*
 
 echo "${LIB_NAME_UPPER} ${LIB_VERSION} has been successfully installed."

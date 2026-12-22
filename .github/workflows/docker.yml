@@ -72,7 +72,6 @@ jobs:
           - name: ubuntu
             os: ubuntu
             dockerfile: docker/ubuntu/Dockerfile
-            deps_target: build_grass_without_gui
             build_args: |-
               GUI=without
           - name: ubuntu_wxgui
@@ -178,8 +177,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN  }}
       # Cache only the dependency stages: GRASS layers change with every commit.
+      # The ubuntu job has no deps_target: it only reads the cache written by
+      # ubuntu_wxgui, whose stages include all of its own. Exporting from both
+      # would overwrite the index of their shared scope.
       - name: Build and cache dependencies
-        if: ${{ !contains(fromJSON('["tag", "release"]'), github.event_name) }}
+        if: >-
+          ${{ matrix.deps_target
+            && !contains(fromJSON('["tag", "release"]'), github.event_name) }}
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           push: false
