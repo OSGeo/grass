@@ -1049,7 +1049,7 @@ programming practice (e.g. always checking if memory was allocated) and/or
 improves portability.
 
 - Memory management: `G_malloc()`, `G_calloc()`, `G_realloc()`, `G_free()`
-- Environmental variables: `G_getenv()`, `G_setenv()`, `G_unsetenv()`
+- GRASS session variables: `G_getenv()`, `G_setenv()`, `G_unsetenv()`
 - File seek: `G_fseek()`, `G_ftell()`
 - Printing: `G_asprintf()`, `G_vsaprintf()`, `G_vfaprintf()`, ...
 
@@ -1089,6 +1089,22 @@ the stdout stream as follows:
       fflush(stdout);
 
       fflush(stdout) /* always required when using fprintf(stdout, ...). */
+```
+
+#### OpenMP loops
+
+Declare the loop variable of an OpenMP `for` loop before the loop, not in the
+`for` statement. MSVC compiles OpenMP in C only with the variable assigned
+there, so `for (int i = 0; ...)` after `#pragma omp parallel for` breaks the
+Windows build:
+
+```c
+    int i;
+
+#pragma omp parallel for
+    for (i = 0; i < n; i++) {
+        ...
+    }
 ```
 
 #### Header section
