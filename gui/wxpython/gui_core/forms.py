@@ -557,7 +557,7 @@ class TaskFrame(wx.Frame):
         guisizer.Add(self.notebookpanel, proportion=1, flag=wx.EXPAND)
 
         # status bar
-        status_text = _("Enter parameters for '") + self.task.name + "'"
+        status_text = _("Enter parameters for '{tool}'").format(tool=self.task.name)
         try:
             self.task.get_cmd()
             self.updateValuesHook()
@@ -688,9 +688,6 @@ class TaskFrame(wx.Frame):
         self.btn_help.Bind(wx.EVT_BUTTON, self.OnHelp)
         self.Bind(wx.EVT_MENU, self.OnHelp, id=wx.ID_HELP)
         accelTableList.append((wx.ACCEL_CTRL, ord("H"), wx.ID_HELP))
-
-        if self.notebookpanel.notebook.GetPageIndexByName("manual") < 0:
-            self.btn_help.Hide()
 
         # add help button
         btnsizer.Add(
@@ -1320,10 +1317,19 @@ class TaskFrame(wx.Frame):
             self._Destroy()
 
     def OnHelp(self, event):
-        """Show manual page (switch to the 'Manual' notebook page)"""
+        """Show manual page
+
+        The 'Manual' notebook page is there only when the local
+        documentation site has the page. Otherwise, g.manual is used,
+        which can show the page from the online manual.
+        """
         if self.notebookpanel.notebook.GetPageIndexByName("manual") > -1:
             self.notebookpanel.notebook.SetSelectionByName("manual")
             self.notebookpanel.OnPageChange(None)
+        elif self._giface:
+            self._giface.Help(self.task.get_name())
+        else:
+            gcmd.RunCommand("g.manual", parent=self, entry=self.task.get_name())
 
         if event:
             event.Skip()
@@ -3115,7 +3121,7 @@ class CmdPanel(wx.Panel):
     def OnPageChange(self, event):
         sel = self.notebook.GetSelection() if not event else event.GetSelection()
         idx = self.notebook.GetPageIndexByName("manual")
-        if idx > -1 and sel == idx:
+        if -1 < idx == sel:
             # calling LoadPage() is strangely time-consuming (only first call)
             # FIXME: move to helpPage.__init__()
             if not self.manualTab.IsLoaded():

@@ -45,6 +45,8 @@ LOC_CHECK_USE(cxx,C++,USE_CXX)
 
 if test -n "$USE_CXX"; then
 	AC_PROG_CXX
+	m4_include([m4/ax_cxx_compile_stdcxx.m4])
+	AX_CXX_COMPILE_STDCXX([17], [ext], [mandatory])
 else
 	CXX=
 	CXXFLAGS=
@@ -321,6 +323,9 @@ LOC_ARG_WITH(opencl, OpenCL, no)
 LOC_ARG_WITH(bzlib, BZIP2, no)
 LOC_ARG_WITH(zstd, Zstandard)
 LOC_ARG_WITH(pdal, PDAL)
+AC_ARG_WITH(docs-site,
+[  --with-docs-site        build the documentation site if zensical is
+                          available (default: yes)],, with_docs_site="yes")
 
 
 AC_ARG_WITH([blas],
@@ -1961,6 +1966,18 @@ AC_SUBST(USE_OPENCL)
 
 # Done checking OpenCL
 
+# Enable documentation site option
+
+AC_MSG_CHECKING(whether to build the documentation site)
+AC_MSG_RESULT("$with_docs_site")
+case "$with_docs_site" in
+	"no")	ZENSICAL=	;;
+	"yes")	AC_PATH_PROG(ZENSICAL, zensical)	;;
+	*)	AC_MSG_ERROR([*** You must answer yes or no.])	;;
+esac
+
+# Done checking documentation site
+
 # Check for large file support. AC_SYS_LARGEFILE is the modern, portable
 # way to handle this. It sets the appropriate CFLAGS and defines necessary
 # preprocessor macros (e.g., _FILE_OFFSET_BITS=64) for the compiler.
@@ -2019,6 +2036,7 @@ LOC_MSG_USE(BLAS support,USE_BLAS)
 LOC_MSG_USE(BZIP2 support,USE_BZIP2)
 LOC_MSG_USE(C++ support,USE_CXX)
 LOC_MSG_USE(Cairo support,USE_CAIRO)
+LOC_MSG_USE(Documentation site,ZENSICAL)
 LOC_MSG_USE(FFTW support,USE_FFTW)
 LOC_MSG_USE(FreeType support,USE_FREETYPE)
 LOC_MSG_USE(GEOS support,USE_GEOS)

@@ -272,7 +272,7 @@ void Rast_short_history(const char *name, const char *type,
 int Rast_command_history(struct History *hist)
 {
     char *cmdlin;
-    int cmdlen;
+    size_t cmdlen;
 
     cmdlin = G_recreate_command();
     cmdlen = strlen(cmdlin);
@@ -282,8 +282,8 @@ int Rast_command_history(struct History *hist)
 
     if (cmdlen < 70) /* ie if it will fit on a single line */
         Rast_append_history(hist, cmdlin);
-    else {     /* multi-line required */
-        int j; /* j is the current position in the command line string */
+    else {        /* multi-line required */
+        size_t j; /* j is the current position in the command line string */
 
         for (j = 0; cmdlen - j > 70; j += 68) {
             char buf[80];
@@ -293,7 +293,7 @@ int Rast_command_history(struct History *hist)
             buf[69] = '\0';
             Rast_append_history(hist, buf);
         }
-        if (cmdlen - j > 0) /* ie anything left */
+        if (j < cmdlen) /* ie anything left */
             Rast_append_history(hist, &cmdlin[j]);
     }
 
