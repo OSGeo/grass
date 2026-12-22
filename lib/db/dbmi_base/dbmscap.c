@@ -229,9 +229,9 @@ static void add_entry(dbDbmscap **list, char *name, char *startup,
     cur->next = NULL;
 
     /* copy each item to the dbmscap structure */
-    strcpy(cur->driverName, name);
-    strcpy(cur->startup, startup);
-    strcpy(cur->comment, comment);
+    G_strlcpy(cur->driverName, name, sizeof(cur->driverName));
+    G_strlcpy(cur->startup, startup, sizeof(cur->startup));
+    G_strlcpy(cur->comment, comment, sizeof(cur->comment));
 
     /* find the last entry that is less than cur */
     tail = head = *list;

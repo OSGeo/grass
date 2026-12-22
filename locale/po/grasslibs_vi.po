@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_vi\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Vietnamese <https://weblate.osgeo.org/projects/grass-gis/grasslibs/vi/>\n"
@@ -913,6 +913,10 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "Không thể tạo tập tin đề mục cho bản đồ vector <%s>"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1080,6 +1084,10 @@ msgid "Option is NULL."
 msgstr ""
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3146,7 +3154,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7158,6 +7166,10 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+msgid "Invalid color: {}"
+msgstr "không thể đổi thư mục đến %s"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7244,11 +7256,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr ""
 
-#, fuzzy, python-brace-format
-#| msgid "PostGIS layer <%s.%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "Lớp PostGIS <%s.%s> đã có và sẽ bị ghi đè"
-
 #, fuzzy
 #| msgid "PostGIS feature table not defined"
 msgid "Raster type not defined"
@@ -7261,11 +7268,6 @@ msgstr "Kiểu đối tượng OGR %d không được hỗ trợ"
 #, python-format
 msgid "Index out of range: %r."
 msgstr ""
-
-#, fuzzy, python-brace-format
-#| msgid "PostGIS layer <%s.%s> already exists and will be overwritten"
-msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "Lớp PostGIS <%s.%s> đã có và sẽ bị ghi đè"
 
 #, fuzzy, python-brace-format
 #| msgid "Raster map <%s> not found"
@@ -7286,6 +7288,11 @@ msgstr "Kiểu đối tượng OGR %d không được hỗ trợ"
 #, python-brace-format
 msgid "Map name {0} not valid"
 msgstr ""
+
+#, fuzzy, python-brace-format
+#| msgid "PostGIS layer <%s.%s> already exists and will be overwritten"
+msgid "Raster map <{0}> already exists and will be not overwritten"
+msgstr "Lớp PostGIS <%s.%s> đã có và sẽ bị ghi đè"
 
 #, fuzzy, python-brace-format
 msgid "Raster type: {0} not supported"
@@ -8507,6 +8514,11 @@ msgstr ""
 msgid "Unknown format '{}'."
 msgstr ""
 
+#, fuzzy, python-brace-format
+#~| msgid "PostGIS layer <%s.%s> already exists and will be overwritten"
+#~ msgid "Raster map <{0}> already exists. Use overwrite."
+#~ msgstr "Lớp PostGIS <%s.%s> đã có và sẽ bị ghi đè"
+
 #~ msgid "Attributes for category %d not found"
 #~ msgstr "Không tìm thấy các thuộc tính cho phạm trù %d"
 
@@ -8541,10 +8553,6 @@ msgstr ""
 
 #~ msgid "Illegal TimeStamp string"
 #~ msgstr "Chuỗi đánh dấu thời gian không hợp lệ"
-
-#, fuzzy
-#~ msgid "Invalid type {0}"
-#~ msgstr "không thể đổi thư mục đến %s"
 
 #~ msgid "Memory error in writing timestamp"
 #~ msgstr "Lõi bộ nhớ khi ghi đánh dấu thời gian"

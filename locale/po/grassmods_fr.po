@@ -14,8 +14,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_fr\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
-"PO-Revision-Date: 2026-11-14 00:18+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"PO-Revision-Date: 2026-11-28 10:53+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: French <https://weblate.osgeo.org/projects/grass-gis/grassmods/fr/>\n"
 "Language: fr\n"
@@ -3601,7 +3601,7 @@ msgstr "Lancer l'interface de sélection de jeux de cartes"
 msgid "Unknown operation '%s'"
 msgstr "Opération '%s' inconnue"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "Jeu de cartes <%s> non trouvé"
 
@@ -9589,7 +9589,17 @@ msgstr "métadonnées"
 msgid "Name of an existing space time dataset or map"
 msgstr ""
 
-msgid "Print history information in human readable shell style for space time datasets"
+#, fuzzy
+#| msgid "plain;Plain text with pipe separator by default;csv;CSV (Comma Separated Values);json;JSON (JavaScript Object Notation)"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr "plain;Texte brut avec séparateur « | » par défaut;csv;CSV (valeurs séparées par des virgules);json;JSON (JavaScript Object Notation)"
+
+#, fuzzy
+#| msgid "Print in shell script style [deprecated]"
+msgid "Print in shell script style (deprecated)"
+msgstr "Afficher en style script shell [obsolète]"
+
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr ""
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16614,6 +16624,14 @@ msgstr ""
 msgid "The minimum number of input raster maps is two"
 msgstr ""
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr "Pourcentage complété ..."
 
@@ -18478,26 +18496,12 @@ msgstr ""
 msgid "Water diffusion constant"
 msgstr ""
 
-msgid "Number of threads which will be used for parallel computation."
-msgstr "Nombre de threads qui seront utilisés pour le calcul en parallèle."
-
 msgid "Print run summary to standard output"
 msgstr "Afficher le résumé de l'exécution sur la sortie standard"
 
 #, c-format
 msgid "Lat/Long project is not supported by %s. Please reproject the data to a projected coordinate system."
 msgstr "Le projet Lat/Long n'est pas pris en charge par %s. Veuillez reprojeter les données dans un système de coordonnées projetées."
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set on <%d>"
-msgstr ""
-
-msgid "Parallel processing disabled due to active mask."
-msgstr ""
-
-#, c-format
-msgid "Number of threads: %d"
-msgstr ""
 
 msgid "More than 100 files are going to be created !!!!!"
 msgstr ""
@@ -19622,9 +19626,6 @@ msgstr ""
 msgid "Local (solar) time (to be set for mode 1 only) [decimal hours]"
 msgstr "Temps (solaire) local (à indiquer pour le mode 1 seulement) [heures décimales]"
 
-msgid "Number of threads which will be used for parallel computing"
-msgstr ""
-
 msgid "Read the input files in this number of chunks"
 msgstr ""
 
@@ -19636,14 +19637,6 @@ msgstr ""
 
 msgid "Use the low-memory version of the program"
 msgstr "Utiliser la version faible-mémoire du programme"
-
-#, c-format
-msgid "<%d> is not valid number of threads. Number of threads will be set to <%d>"
-msgstr ""
-
-#, c-format
-msgid "Number of threads <%d>"
-msgstr ""
 
 msgid "You must give the longitude raster if you use civil time"
 msgstr ""
@@ -23174,6 +23167,10 @@ msgid "No addon named <{}> found in the repository."
 msgstr ""
 
 #, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr ""
+
+#, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
@@ -23284,6 +23281,21 @@ msgstr ""
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+msgid "Using addon server directory <{}>"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
@@ -23381,25 +23393,9 @@ msgstr ""
 msgid "Extension <%s> not found"
 msgstr "Extension <%s> non trouvée"
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr "Impossible de créer '{filename}' : {error}. Le paquet de documentation de GRASS est-il installé ? L'installation se poursuit, mais la documentation pourrait ne pas s’afficher correctement."
-
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr "Impossible de créer '%s' : %s"
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr ""
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr ""
-
-#, python-format
-msgid "Unable for write manual page: %s"
-msgstr ""
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr "GRASS_ADDON_BASE n'est pas défini, installation à l’emplacement {}"
@@ -23420,9 +23416,10 @@ msgstr ""
 msgid "Will use the following URL for download: {0}"
 msgstr ""
 
-#, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
-msgstr ""
+#, fuzzy, python-brace-format
+#| msgid "Directory '{path}' does not exist"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
+msgstr "Le répertoire '{path}' n'existe pas"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
 msgstr ""
@@ -23434,8 +23431,13 @@ msgstr ""
 msgid "Browser '%s' not found"
 msgstr ""
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
 msgstr ""
 
 #, python-format
@@ -24328,10 +24330,9 @@ msgid "Generating a reclass map with area size smaller than {lower} hectares..."
 msgstr "Génération d'une carte de reclassification avec des surfaces d'une taille inférieure ou égale à {upper} hectares..."
 
 # c-format
-#, fuzzy, python-brace-format
-#| msgid "Generating a reclass map with area size smaller than or equal to {upper} hectares..."
+#, python-brace-format
 msgid "No areas of size smaller than {lower} hectares"
-msgstr "Génération d'une carte de reclassification avec des surfaces d'une taille inférieure ou égale à {upper} hectares..."
+msgstr "Aucune surface de taille inférieure à {lower} hectares"
 
 # c-format
 #, python-brace-format
@@ -25181,13 +25182,29 @@ msgstr "La carte raster <%s> n'est pas dans le jeu de cartes courant"
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "La carte raster <%s> n'est pas dans le jeu de cartes courant"
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "Pas de table d'entité trouvée dans la base de données."
+
 #, fuzzy, python-format
-#| msgid "Please specify %s= or %s="
-msgid "Please specify %s="
-msgstr "Merci de spécifier %s= ou %s="
+#| msgid "Unable to open vector map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "Impossible d'ouvrir la carte vecteur <%s>"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 #, fuzzy
@@ -25227,13 +25244,13 @@ msgstr "Type de colonne non géré"
 msgid "No temporal database found in the requested mapset(s). No datasets to list."
 msgstr ""
 
-#, fuzzy, python-format
+#, python-format
 msgid "Time stamped %s maps with %s available in mapset <%s>:\n"
-msgstr "Lister les formats disponibles et quitter"
+msgstr "Cartes %s dotées d'une estampille temporelle (%s) disponibles dans le jeu de cartes <%s> :\n"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Space time %s datasets with %s available in mapset <%s>:\n"
-msgstr "Lister les formats disponibles et quitter"
+msgstr "Jeux de données spatiotemporels %s (%s) disponibles dans le jeu de cartes <%s> :\n"
 
 #, fuzzy, python-format
 #| msgid "Lists space time datasets and maps registered in the temporal database."
@@ -25517,10 +25534,9 @@ msgstr ""
 msgid "- %s"
 msgstr ""
 
-#, fuzzy, python-brace-format
-#| msgid "Nothing removed. You must use the force flag (-%c) to actually remove them. Exiting."
+#, python-brace-format
 msgid "Nothing removed. You must use the force flag (-{flag}) to actually remove them."
-msgstr "Rien de supprimé. Vous devez utiliser l'option forcer (-%c) pour les supprimer réellement."
+msgstr "Rien n'a été supprimé. Vous devez utiliser l'option « force » (-{flag}) pour les supprimer réellement."
 
 #, python-format
 msgid "Space time %s dataset <%s> can not be renamed. Mapset of the new identifier differs from the current mapset."
@@ -25535,46 +25551,49 @@ msgstr ""
 msgid "Unable to temporally shift the space time %s dataset <%s>"
 msgstr "Déplacer temporellement les cartes d'un jeu de données temporel."
 
-#, c-format, python-format
-msgid "%s= or %s= must be specified"
+msgid "Unable to connect to a temporal database in the current mapset. Nothing to unregister"
 msgstr ""
 
+#, python-brace-format
+msgid "Maps can only be unregistered from a space time dataset in the current mapset, but <{mapid}> is in mapset <{mapset}>"
+msgstr ""
+
+#, python-brace-format
+msgid "Unable to read map list from file <{filename}>: {error}"
+msgstr "Impossible de lire la liste des cartes à partir du fichier <{filename}> : {error}"
+
+msgid "Collecting SQL statements to unregister {} maps"
+msgstr ""
+
+#, python-brace-format
+msgid "Unable to find {map_type} map <{map_id}> in temporal database"
+msgstr "Impossible de trouver la carte {map_type} <{map_id}> dans la base de données temporelle"
+
 #, fuzzy
-msgid "Unregister maps"
-msgstr "Raster"
-
-#, fuzzy, python-format
-#| msgid "Unable to open vector map <%s> on topological level"
-msgid "Unable to find %s map <%s> in temporal database"
-msgstr "Impossible d'ouvrir la carte vecteur <%s> au niveau topologique"
-
-#, fuzzy, python-format
 #| msgid "Lists registered maps of a space time raster dataset."
-msgid "Unregister maps from space time dataset <%s>"
+msgid "Unregistering maps from space time dataset <{}>"
 msgstr "Lister les cartes enregistrées dans le jeu de données raster temporel."
 
 #, fuzzy
 #| msgid "Upgrades the version of the temporal database."
-msgid "Unregister maps from the temporal database"
+msgid "Unregistering maps from the temporal database"
 msgstr "Met à jour la version de la base de données temporelle."
 
 #, fuzzy
 msgid "The number of columns must be equal to the number of space time raster datasets"
 msgstr "Importer un jeu de données raster temporel."
 
-#, fuzzy, python-format
-#| msgid "Unable to create vector map <%s>"
+#, python-format
 msgid "Unable to create new layers for vector map <%s>"
-msgstr "Impossible de créer la carte vecteur <%s>"
+msgstr "Impossible de créer de nouvelles couches pour la carte vecteur <%s>"
 
-#, fuzzy, python-format
+#, python-format
 msgid "Observaion of space time raster dataset(s) <%s>"
-msgstr "Exporter un jeux de données raster temporel."
+msgstr "Observation du ou des jeux de données raster spatiotemporels <%s>"
 
-#, fuzzy, python-format
-#| msgid "Converts a space time raster dataset into a space time vector dataset"
+#, python-format
 msgid "Observation of space time raster dataset(s) <%s> with vector map <%s>"
-msgstr "Converti un jeunde données raster temporel vers un jeu de données vecteur temporel"
+msgstr "Observation d'un ou plusieurs jeux de données raster spatiotemporels <%s> à l'aide d'une carte vecteur <%s>"
 
 msgid "The number of raster maps in a granule must be equal to the number of column names"
 msgstr ""
@@ -25584,30 +25603,25 @@ msgstr ""
 msgid "Unable to add column %s to vector map <%s> with layer %i"
 msgstr "Impossible d'ajouter la colonne {column} à la carte vecteur <{vector}>"
 
-#, fuzzy, python-format
-#| msgid "Unable to add database link for vector map <%s>"
+#, python-format
 msgid "Unable to add table to vector map <%s> with layer %i"
-msgstr "Impossible d'ajouter un lien vers la base de données pour la carte vectorielle <%s>"
+msgstr "Impossible d’ajouter une table à la carte vecteur <%s> avec la couche %i"
 
 #, fuzzy, python-format
 #| msgid "Unable to find reclass information for <%s> in base map <%s@%s>"
 msgid "Unable to run v.what.rast for vector map <%s> with layer %i and raster map <%s>"
 msgstr "Impossible de trouver les informations de reclassement pour <%s> dans la carte de base <%s@%s>"
 
-#, fuzzy
-#| msgid "Lists registered maps of a space time vector dataset."
 msgid "All registered maps of the space time vector dataset must have time intervals"
-msgstr "Lister les cartes enregistrées dans le jeux de données vecteur temporel."
+msgstr "Toutes les cartes enregistrées du jeu de données vecteur spatiotemporel doivent avoir des intervalles de temps"
 
-#, fuzzy, python-format
-#| msgid "Input vector map <%s> is empty"
+#, python-format
 msgid "Space time vector dataset <%s> is empty"
-msgstr "La carte vectorielle d'entrée <%s> est vide"
+msgstr "Le jeu de données vecteur spatiotemporel <%s> est vide"
 
-#, fuzzy, python-format
-#| msgid "Unable to create raster map <%s>"
+#, python-format
 msgid "Unable to remove raster map <%s>"
-msgstr "Impossible de créer la couche raster <%s>"
+msgstr "Impossible de supprimer la carte raster <%s>"
 
 msgid "Invalid GEOS geometry!"
 msgstr ""
@@ -27414,6 +27428,10 @@ msgid "Native"
 msgstr "Natif"
 
 msgid "Print current status in shell script style"
+msgstr ""
+
+#, c-format
+msgid "%s= or %s= must be specified"
 msgstr ""
 
 #, c-format
@@ -33109,9 +33127,6 @@ msgstr ""
 msgid "Name for output vector map showing overlapping windows"
 msgstr ""
 
-msgid "Number of threads for parallel computing"
-msgstr "Nombre de threads pour le calcul parallèle"
-
 msgid "Name of raster map used as mask"
 msgstr ""
 
@@ -33135,9 +33150,6 @@ msgstr "Distance maximum entre les points des courbes de niveau en unités carte
 
 msgid "Conversion factor for values used for approximation"
 msgstr "Facteur de conversion pour les valeurs Z approchées"
-
-msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
-msgstr "GRASS n'est pas compilé avec le support OpenMP, le calcul parallèle est désactivé."
 
 #, c-format
 msgid "Output vector map name <%s> is not valid map name"
@@ -34613,6 +34625,27 @@ msgstr "Visionner des images BMP avec le pilote PNG."
 
 msgid "Image file"
 msgstr ""
+
+#, python-brace-format
+#~ msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
+#~ msgstr "Impossible de créer '{filename}' : {error}. Le paquet de documentation de GRASS est-il installé ? L'installation se poursuit, mais la documentation pourrait ne pas s’afficher correctement."
+
+#, fuzzy, python-format
+#~| msgid "Please specify %s= or %s="
+#~ msgid "Please specify %s="
+#~ msgstr "Merci de spécifier %s= ou %s="
+
+#~ msgid "Number of threads which will be used for parallel computation."
+#~ msgstr "Nombre de threads qui seront utilisés pour le calcul en parallèle."
+
+#~ msgid "Number of threads for parallel computing"
+#~ msgstr "Nombre de threads pour le calcul parallèle"
+
+#~ msgid "GRASS is not compiled with OpenMP support, parallel computation is disabled."
+#~ msgstr "GRASS n'est pas compilé avec le support OpenMP, le calcul parallèle est désactivé."
+
+#~ msgid "Unregister maps"
+#~ msgstr "Unregister Cartes"
 
 #~ msgid "Either use profile option or coordinate_file  option, but not both"
 #~ msgstr "Utiliser soit l'option profil soit l'option fichier de coordonnées, mais pas les deux"

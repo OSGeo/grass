@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -248,8 +248,8 @@ msgstr ""
 #: ../gui/wxpython/animation/dialogs.py:1222
 #: ../gui/wxpython/animation/dialogs.py:1245
 #: ../gui/wxpython/animation/dialogs.py:1276
-#: ../gui/wxpython/gui_core/forms.py:2398
-#: ../gui/wxpython/gui_core/forms.py:2505
+#: ../gui/wxpython/gui_core/forms.py:2404
+#: ../gui/wxpython/gui_core/forms.py:2511
 #: ../gui/wxpython/gui_core/gselect.py:1248
 #: ../gui/wxpython/gui_core/gselect.py:1564
 #: ../gui/wxpython/gui_core/gselect.py:1581
@@ -555,7 +555,7 @@ msgid "Exported animation file <{file}> exists. Do you want to overwrite it?"
 msgstr ""
 
 #: ../gui/wxpython/animation/dialogs.py:1572
-#: ../gui/wxpython/datacatalog/tree.py:263 ../gui/wxpython/gcp/manager.py:1738
+#: ../gui/wxpython/datacatalog/tree.py:281 ../gui/wxpython/gcp/manager.py:1738
 #: ../gui/wxpython/gui_core/dialogs.py:529
 #: ../gui/wxpython/lmgr/layertree.py:1158
 #: ../gui/wxpython/modules/colorrules.py:673
@@ -843,7 +843,8 @@ msgid "WARNING: Ignoring unsupported wx debug level (must be >=0 and <=5). {0}\n
 msgstr ""
 
 #: ../gui/wxpython/core/gcmd.py:121 ../gui/wxpython/core/workspace.py:1740
-#: ../gui/wxpython/datacatalog/tree.py:251
+#: ../gui/wxpython/datacatalog/tree.py:249
+#: ../gui/wxpython/datacatalog/tree.py:269
 #: ../gui/wxpython/gmodeler/panels.py:704
 #: ../gui/wxpython/gui_core/preferences.py:234
 #: ../gui/wxpython/gui_core/preferences.py:2070
@@ -908,12 +909,12 @@ msgstr ""
 msgid "Unable to execute command: '%s'"
 msgstr ""
 
-#: ../gui/wxpython/core/gcmd.py:780 ../gui/wxpython/gui_core/forms.py:3368
+#: ../gui/wxpython/core/gcmd.py:780 ../gui/wxpython/gui_core/forms.py:3374
 #, python-format
 msgid "Error in %s"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:590
+#: ../gui/wxpython/core/gconsole.py:592
 #, python-format
 msgid ""
 "Unable to run command:\n"
@@ -922,43 +923,43 @@ msgid ""
 "Option <%(opt)s>: read from standard input is not supported by wxGUI"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:627
+#: ../gui/wxpython/core/gconsole.py:629
 #, python-format
 msgid "Module <%s> not found."
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:786 ../gui/wxpython/gmodeler/panels.py:314
+#: ../gui/wxpython/core/gconsole.py:788 ../gui/wxpython/gmodeler/panels.py:314
 #, python-format
 msgid "%d sec"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:789 ../gui/wxpython/gmodeler/panels.py:317
+#: ../gui/wxpython/core/gconsole.py:791 ../gui/wxpython/gmodeler/panels.py:317
 #, python-format
 msgid "%(min)d min %(sec)d sec"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:795
+#: ../gui/wxpython/core/gconsole.py:797
 #: ../gui/wxpython/gmodeler/model_items.py:280
 #: ../gui/wxpython/gmodeler/model_items.py:386
-#: ../gui/wxpython/gmodeler/panels.py:323 ../gui/wxpython/gui_core/ghelp.py:257
+#: ../gui/wxpython/gmodeler/panels.py:323 ../gui/wxpython/gui_core/ghelp.py:258
 #: ../gui/wxpython/startup/guiutils.py:585
 msgid "unknown"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:801
+#: ../gui/wxpython/core/gconsole.py:803
 msgid "Please note that the data are left in inconsistent state and may be corrupted"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:805
+#: ../gui/wxpython/core/gconsole.py:807
 msgid "Command aborted"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:808
+#: ../gui/wxpython/core/gconsole.py:810
 #, python-brace-format
 msgid "Command ended with non-zero return code {returncode}"
 msgstr ""
 
-#: ../gui/wxpython/core/gconsole.py:813 ../gui/wxpython/gmodeler/panels.py:330
+#: ../gui/wxpython/core/gconsole.py:815 ../gui/wxpython/gmodeler/panels.py:330
 msgid "Command finished"
 msgstr ""
 
@@ -1272,19 +1273,19 @@ msgstr ""
 msgid "map units"
 msgstr ""
 
-#: ../gui/wxpython/core/units.py:33 ../gui/wxpython/psmap/utils.py:109
+#: ../gui/wxpython/core/units.py:33 ../gui/wxpython/psmap/utils.py:111
 msgid "meters"
 msgstr ""
 
-#: ../gui/wxpython/core/units.py:34 ../gui/wxpython/psmap/utils.py:110
+#: ../gui/wxpython/core/units.py:34 ../gui/wxpython/psmap/utils.py:112
 msgid "kilometers"
 msgstr ""
 
-#: ../gui/wxpython/core/units.py:35 ../gui/wxpython/psmap/utils.py:112
+#: ../gui/wxpython/core/units.py:35 ../gui/wxpython/psmap/utils.py:114
 msgid "miles"
 msgstr ""
 
-#: ../gui/wxpython/core/units.py:36 ../gui/wxpython/psmap/utils.py:111
+#: ../gui/wxpython/core/units.py:36 ../gui/wxpython/psmap/utils.py:113
 msgid "feet"
 msgstr ""
 
@@ -1340,7 +1341,7 @@ msgstr ""
 msgid "Unable to create file '{name}': {error}\n"
 msgstr ""
 
-#: ../gui/wxpython/core/utils.py:942 ../gui/wxpython/gui_core/forms.py:2306
+#: ../gui/wxpython/core/utils.py:942 ../gui/wxpython/gui_core/forms.py:2312
 msgid "Select Color"
 msgstr ""
 
@@ -1610,46 +1611,51 @@ msgstr ""
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:248
+#: ../gui/wxpython/datacatalog/tree.py:246
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
+#: ../gui/wxpython/datacatalog/tree.py:266
 #, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:260
+#: ../gui/wxpython/datacatalog/tree.py:278
 #, python-brace-format
 msgid "Map of type {elem} <{name}> already exists in mapset <{mapset}>. Do you want to overwrite it?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:316
+#: ../gui/wxpython/datacatalog/tree.py:334
 msgid "name unknown"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:318
+#: ../gui/wxpython/datacatalog/tree.py:336
 #, python-brace-format
 msgid "{name}  (current)"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:320
+#: ../gui/wxpython/datacatalog/tree.py:338
 #, python-brace-format
 msgid "{name}  (in use, owner: {owner})"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:324
+#: ../gui/wxpython/datacatalog/tree.py:342
 #, python-brace-format
 msgid "{name}  (in use)"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:326
+#: ../gui/wxpython/datacatalog/tree.py:344
 #, python-brace-format
 msgid "{name}  (owner: {owner})"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:330
+#: ../gui/wxpython/datacatalog/tree.py:348
 #, python-brace-format
 msgid "{name}"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1195
+#: ../gui/wxpython/datacatalog/tree.py:1213
 #, python-brace-format
 msgid ""
 "Map <{map_name}@{map_mapset}> is not in the current project. To be able to display it you need to switch to <{map_location}> project. Note that if you switch there all current Map Displays will be closed.\n"
@@ -1657,231 +1663,235 @@ msgid ""
 "Do you want to switch anyway?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1205
+#: ../gui/wxpython/datacatalog/tree.py:1223
 msgid "Map in a different project"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1358
+#: ../gui/wxpython/datacatalog/tree.py:1376
 #, python-brace-format
 msgid "{c} maps marked for moving."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1360
+#: ../gui/wxpython/datacatalog/tree.py:1378
 #, python-brace-format
 msgid "Map <{layer}> marked for moving."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1373
+#: ../gui/wxpython/datacatalog/tree.py:1391
 #, python-brace-format
 msgid "{c} maps marked for copying."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1375
+#: ../gui/wxpython/datacatalog/tree.py:1393
 #, python-brace-format
 msgid "Map <{layer}> marked for copying."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1390
-#: ../gui/wxpython/datacatalog/tree.py:1488
-#: ../gui/wxpython/datacatalog/tree.py:1788
+#: ../gui/wxpython/datacatalog/tree.py:1408
+#: ../gui/wxpython/datacatalog/tree.py:1506
+#: ../gui/wxpython/datacatalog/tree.py:1838
 msgid "New name"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1391
+#: ../gui/wxpython/datacatalog/tree.py:1409
 msgid "Rename map"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1489
+#: ../gui/wxpython/datacatalog/tree.py:1507
 msgid "Rename dataset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1497
+#: ../gui/wxpython/datacatalog/tree.py:1515
 #, python-brace-format
 msgid "Renaming dataset <{old}> to <{new}>..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1508
-#: ../gui/wxpython/datacatalog/tree.py:1660
+#: ../gui/wxpython/datacatalog/tree.py:1526
+#: ../gui/wxpython/datacatalog/tree.py:1678
 #, python-brace-format
 msgid "{cmd} -- completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1601
+#: ../gui/wxpython/datacatalog/tree.py:1619
 msgid "Cannot rename mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1614
+#: ../gui/wxpython/datacatalog/tree.py:1632
 #, python-brace-format
 msgid "Renaming mapset <{oldmapset}> to <{newmapset}> completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1626
+#: ../gui/wxpython/datacatalog/tree.py:1644
 msgid "Cannot rename location"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1638
+#: ../gui/wxpython/datacatalog/tree.py:1656
 #, python-brace-format
 msgid "Renaming project <{oldlocation}> to <{newlocation}> completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1650
+#: ../gui/wxpython/datacatalog/tree.py:1668
 #, python-brace-format
 msgid "Renaming map <{name}>..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1676
+#: ../gui/wxpython/datacatalog/tree.py:1694
 msgid "No map selected for copying."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1678
+#: ../gui/wxpython/datacatalog/tree.py:1696
 msgid "No map selected for moving."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1700
-#: ../gui/wxpython/datacatalog/tree.py:1719
+#: ../gui/wxpython/datacatalog/tree.py:1750
+#: ../gui/wxpython/datacatalog/tree.py:1770
 #, python-brace-format
 msgid "New name for <{n}>"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1703
-#: ../gui/wxpython/datacatalog/tree.py:1722
-#: ../gui/wxpython/datacatalog/tree.py:1789
+#: ../gui/wxpython/datacatalog/tree.py:1753
+#: ../gui/wxpython/datacatalog/tree.py:1773
+#: ../gui/wxpython/datacatalog/tree.py:1839
 msgid "Select new name"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1740
+#: ../gui/wxpython/datacatalog/tree.py:1792
 #, python-brace-format
 msgid "Copying <{name}>..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1742
+#: ../gui/wxpython/datacatalog/tree.py:1794
 #, python-brace-format
 msgid "Moving <{name}>..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1756
+#: ../gui/wxpython/datacatalog/tree.py:1808
 msgid "Copying completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1762
+#: ../gui/wxpython/datacatalog/tree.py:1814
 msgid "Moving completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1778
+#: ../gui/wxpython/datacatalog/tree.py:1828
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1860
-#: ../gui/wxpython/datacatalog/tree.py:1992
+#: ../gui/wxpython/datacatalog/tree.py:1936
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr ""
+
+#: ../gui/wxpython/datacatalog/tree.py:1952
+#: ../gui/wxpython/datacatalog/tree.py:2084
 msgid "g.remove completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1946
+#: ../gui/wxpython/datacatalog/tree.py:2038
 #, python-brace-format
 msgid "Do you really want to delete map <{m}>?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1948
+#: ../gui/wxpython/datacatalog/tree.py:2040
 #, python-brace-format
 msgid "Do you really want to delete maps <{m}>?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1952
+#: ../gui/wxpython/datacatalog/tree.py:2044
 #, python-brace-format
 msgid "Do you really want to delete {n} maps?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1954
+#: ../gui/wxpython/datacatalog/tree.py:2046
 msgid "Delete map"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1958
+#: ../gui/wxpython/datacatalog/tree.py:2050
 #, python-brace-format
 msgid "Deleting {name}..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:1960
+#: ../gui/wxpython/datacatalog/tree.py:2052
 #, python-brace-format
 msgid "Deleting {n} maps..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2012
+#: ../gui/wxpython/datacatalog/tree.py:2104
 #, python-brace-format
 msgid "Do you really want to delete dataset <{m}>?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2016
+#: ../gui/wxpython/datacatalog/tree.py:2108
 #, python-brace-format
 msgid "Do you really want to delete datasets <{m}>?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2020
+#: ../gui/wxpython/datacatalog/tree.py:2112
 #, python-brace-format
 msgid "Do you really want to delete {n} datasets?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2025
-#: ../gui/wxpython/datacatalog/tree.py:2924
+#: ../gui/wxpython/datacatalog/tree.py:2117
+#: ../gui/wxpython/datacatalog/tree.py:3017
 msgid "Delete dataset and maps"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2027
+#: ../gui/wxpython/datacatalog/tree.py:2119
 msgid "All maps registered in the dataset will be deleted as well."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2029
+#: ../gui/wxpython/datacatalog/tree.py:2121
 msgid "All maps registered in the datasets will be deleted as well."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2032
+#: ../gui/wxpython/datacatalog/tree.py:2124
 msgid "Delete dataset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2037
+#: ../gui/wxpython/datacatalog/tree.py:2129
 msgid "Deleting datasets..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2084
+#: ../gui/wxpython/datacatalog/tree.py:2176
 msgid "t.remove completed"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2259
+#: ../gui/wxpython/datacatalog/tree.py:2351
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2656
+#: ../gui/wxpython/datacatalog/tree.py:2748
 #, python-brace-format
 msgid "Do you really want to unregister map <{m}>?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2660
+#: ../gui/wxpython/datacatalog/tree.py:2752
 #, python-brace-format
 msgid "Do you really want to unregister {n} maps?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2664
+#: ../gui/wxpython/datacatalog/tree.py:2756
 msgid "Unregister map"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2668
+#: ../gui/wxpython/datacatalog/tree.py:2760
 msgid "Unregistering map..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2670
+#: ../gui/wxpython/datacatalog/tree.py:2762
 #, python-brace-format
 msgid "Unregistering {c} maps..."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2725
+#: ../gui/wxpython/datacatalog/tree.py:2817
 msgid "Successfully unregistered map"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2727
+#: ../gui/wxpython/datacatalog/tree.py:2819
 #, python-brace-format
 msgid "Successfully unregistered {c} maps"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2747
+#: ../gui/wxpython/datacatalog/tree.py:2839
 #, python-brace-format
 msgid ""
 "Dataset <{n}> has {c} maps. All of them are rendered before the animation starts, which can take a long time and a lot of memory.\n"
@@ -1889,222 +1899,222 @@ msgid ""
 "Do you really want to animate it?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2751
+#: ../gui/wxpython/datacatalog/tree.py:2843
 msgid "Display animation"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2789
+#: ../gui/wxpython/datacatalog/tree.py:2881
 msgid "Cannot merge temporal datasets of different types."
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2887
+#: ../gui/wxpython/datacatalog/tree.py:2980
 msgid "&Register maps"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2892
-#: ../gui/wxpython/datacatalog/tree.py:2974
+#: ../gui/wxpython/datacatalog/tree.py:2985
+#: ../gui/wxpython/datacatalog/tree.py:3067
 msgid "&Unregister maps"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2897 ../gui/wxpython/menustrings.py:1054
+#: ../gui/wxpython/datacatalog/tree.py:2990 ../gui/wxpython/menustrings.py:1054
 #: ../gui/wxpython/menustrings.py:2115
 msgid "Update metadata"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2902
-#: ../gui/wxpython/datacatalog/tree.py:3231
+#: ../gui/wxpython/datacatalog/tree.py:2995
+#: ../gui/wxpython/datacatalog/tree.py:3324
 msgid "Display &temporal extent"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2907
+#: ../gui/wxpython/datacatalog/tree.py:3000
 msgid "Display &animation"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2916
+#: ../gui/wxpython/datacatalog/tree.py:3009
 msgid "&Rename dataset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2920
+#: ../gui/wxpython/datacatalog/tree.py:3013
 msgid "&Delete dataset only"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2928
+#: ../gui/wxpython/datacatalog/tree.py:3021
 msgid "&Export dataset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2935
-#: ../gui/wxpython/datacatalog/tree.py:2967
-#: ../gui/wxpython/datacatalog/tree.py:3029
+#: ../gui/wxpython/datacatalog/tree.py:3028
+#: ../gui/wxpython/datacatalog/tree.py:3060
+#: ../gui/wxpython/datacatalog/tree.py:3122
 msgid "Show &metadata"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2947
-#: ../gui/wxpython/datacatalog/tree.py:2992 ../gui/wxpython/history/tree.py:217
+#: ../gui/wxpython/datacatalog/tree.py:3040
+#: ../gui/wxpython/datacatalog/tree.py:3085 ../gui/wxpython/history/tree.py:217
 msgid "&Copy"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2951
-#: ../gui/wxpython/datacatalog/tree.py:2996
+#: ../gui/wxpython/datacatalog/tree.py:3044
+#: ../gui/wxpython/datacatalog/tree.py:3089
 msgid "Copy &name"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2961
-#: ../gui/wxpython/datacatalog/tree.py:3023
+#: ../gui/wxpython/datacatalog/tree.py:3054
+#: ../gui/wxpython/datacatalog/tree.py:3116
 msgid "&Display layers"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2963
-#: ../gui/wxpython/datacatalog/tree.py:3025
+#: ../gui/wxpython/datacatalog/tree.py:3056
+#: ../gui/wxpython/datacatalog/tree.py:3118
 msgid "&Display layer"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2976
+#: ../gui/wxpython/datacatalog/tree.py:3069
 msgid "&Unregister map"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:2988
+#: ../gui/wxpython/datacatalog/tree.py:3081
 msgid "&Cut"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3000
-#: ../gui/wxpython/datacatalog/tree.py:3047
-#: ../gui/wxpython/datacatalog/tree.py:3179
+#: ../gui/wxpython/datacatalog/tree.py:3093
+#: ../gui/wxpython/datacatalog/tree.py:3140
+#: ../gui/wxpython/datacatalog/tree.py:3272
 msgid "&Paste"
 msgstr ""
 
 #. GTC Delete mapset
-#: ../gui/wxpython/datacatalog/tree.py:3006
+#: ../gui/wxpython/datacatalog/tree.py:3099
 #: ../gui/wxpython/image2target/ii2t_gis_set.py:238
 msgid "&Delete"
 msgstr ""
 
 #. GTC Rename mapset
-#: ../gui/wxpython/datacatalog/tree.py:3010 ../gui/wxpython/dbmgr/base.py:2484
+#: ../gui/wxpython/datacatalog/tree.py:3103 ../gui/wxpython/dbmgr/base.py:2484
 #: ../gui/wxpython/image2target/ii2t_gis_set.py:231
 msgid "&Rename"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3041
+#: ../gui/wxpython/datacatalog/tree.py:3134
 msgid "Create &temporal dataset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3053
+#: ../gui/wxpython/datacatalog/tree.py:3146
 msgid "&Switch mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3063
+#: ../gui/wxpython/datacatalog/tree.py:3156
 msgid "&Delete mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3067
+#: ../gui/wxpython/datacatalog/tree.py:3160
 msgid "&Rename mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3071
+#: ../gui/wxpython/datacatalog/tree.py:3164
 msgid "Re&load mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3076
+#: ../gui/wxpython/datacatalog/tree.py:3169
 msgid "Show computational region"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3080
+#: ../gui/wxpython/datacatalog/tree.py:3173
 msgid "&Copy path"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3091
+#: ../gui/wxpython/datacatalog/tree.py:3184
 msgid "&Create mapset"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3095
+#: ../gui/wxpython/datacatalog/tree.py:3188
 msgid "&Delete project"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3099
+#: ../gui/wxpython/datacatalog/tree.py:3192
 msgid "&Rename project"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3103
+#: ../gui/wxpython/datacatalog/tree.py:3196
 msgid "Re&load project"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3108
+#: ../gui/wxpython/datacatalog/tree.py:3201
 msgid "Show projection info"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3112
-#: ../gui/wxpython/datacatalog/tree.py:3137
+#: ../gui/wxpython/datacatalog/tree.py:3205
+#: ../gui/wxpython/datacatalog/tree.py:3230
 msgid "Copy path"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3130
+#: ../gui/wxpython/datacatalog/tree.py:3223
 msgid "Change Label"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3130
+#: ../gui/wxpython/datacatalog/tree.py:3223
 msgid "Set Label"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3143
-#: ../gui/wxpython/datacatalog/tree.py:3266
+#: ../gui/wxpython/datacatalog/tree.py:3236
+#: ../gui/wxpython/datacatalog/tree.py:3359
 msgid "Remove Label"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3149
+#: ../gui/wxpython/datacatalog/tree.py:3242
 msgid "&Create new project (location)"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3153
+#: ../gui/wxpython/datacatalog/tree.py:3246
 msgid "&Download sample project (location)"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3158
+#: ../gui/wxpython/datacatalog/tree.py:3251
 msgid "&Remove GRASS database from data catalog"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3165
+#: ../gui/wxpython/datacatalog/tree.py:3258
 msgid "&Delete GRASS database from disk"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3169
+#: ../gui/wxpython/datacatalog/tree.py:3262
 msgid "Re&load database"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3191
+#: ../gui/wxpython/datacatalog/tree.py:3284
 msgid "&Delete projects (locations)"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3195
-#: ../gui/wxpython/datacatalog/tree.py:3205
+#: ../gui/wxpython/datacatalog/tree.py:3288
+#: ../gui/wxpython/datacatalog/tree.py:3298
 msgid "Copy paths"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3214
+#: ../gui/wxpython/datacatalog/tree.py:3307
 msgid "&Delete mapsets"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3218
+#: ../gui/wxpython/datacatalog/tree.py:3311
 msgid "&Copy paths"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3236
+#: ../gui/wxpython/datacatalog/tree.py:3329
 msgid "&Merge datasets"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3241
+#: ../gui/wxpython/datacatalog/tree.py:3334
 msgid "&Delete datasets only"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3245
+#: ../gui/wxpython/datacatalog/tree.py:3338
 msgid "Delete datasets and maps"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3263
+#: ../gui/wxpython/datacatalog/tree.py:3356
 #, python-brace-format
 msgid "Remove label '{label}' for this database?"
 msgstr ""
 
-#: ../gui/wxpython/datacatalog/tree.py:3285 ../gui/wxpython/history/tree.py:231
+#: ../gui/wxpython/datacatalog/tree.py:3378 ../gui/wxpython/history/tree.py:231
 msgid "No available options"
 msgstr ""
 
@@ -3904,7 +3914,7 @@ msgid "Variables"
 msgstr ""
 
 #: ../gui/wxpython/gmodeler/frame.py:29 ../gui/wxpython/gmodeler/panels.py:106
-#: ../gui/wxpython/gui_core/forms.py:1885
+#: ../gui/wxpython/gui_core/forms.py:1891
 #: ../gui/wxpython/main_window/frame.py:902
 msgid "Graphical Modeler"
 msgstr ""
@@ -4011,7 +4021,7 @@ msgid "Script editor"
 msgstr ""
 
 #: ../gui/wxpython/gmodeler/panels.py:194
-#: ../gui/wxpython/gui_core/forms.py:2896
+#: ../gui/wxpython/gui_core/forms.py:2902
 msgid "Command output"
 msgstr ""
 
@@ -4190,8 +4200,8 @@ msgstr ""
 
 #: ../gui/wxpython/gmodeler/panels.py:1365
 #: ../gui/wxpython/gmodeler/panels.py:1415
-#: ../gui/wxpython/gui_core/ghelp.py:435 ../gui/wxpython/gui_core/ghelp.py:438
-#: ../gui/wxpython/gui_core/ghelp.py:510
+#: ../gui/wxpython/gui_core/ghelp.py:436 ../gui/wxpython/gui_core/ghelp.py:439
+#: ../gui/wxpython/gui_core/ghelp.py:511
 #: ../gui/wxpython/location_wizard/wizard.py:229
 msgid "Name"
 msgstr ""
@@ -4221,7 +4231,7 @@ msgid "mapset"
 msgstr ""
 
 #: ../gui/wxpython/gmodeler/panels.py:1386
-#: ../gui/wxpython/gui_core/forms.py:2397
+#: ../gui/wxpython/gui_core/forms.py:2403
 msgid "file"
 msgstr ""
 
@@ -4876,7 +4886,7 @@ msgstr ""
 msgid "Run the command (Ctrl+R)"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:615 ../gui/wxpython/gui_core/forms.py:960
+#: ../gui/wxpython/gui_core/forms.py:615 ../gui/wxpython/gui_core/forms.py:957
 msgid "Copy as Shell command"
 msgstr ""
 
@@ -4884,7 +4894,7 @@ msgstr ""
 msgid "Copy as Python"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:617 ../gui/wxpython/gui_core/forms.py:969
+#: ../gui/wxpython/gui_core/forms.py:617 ../gui/wxpython/gui_core/forms.py:966
 msgid "Copy as JSON settings"
 msgstr ""
 
@@ -4910,204 +4920,204 @@ msgstr ""
 msgid "Show manual page of the command (Ctrl+H)"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:725
+#: ../gui/wxpython/gui_core/forms.py:722
 msgid "Add created map(s) into layer tree"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:747
+#: ../gui/wxpython/gui_core/forms.py:744
 #: ../gui/wxpython/modules/import_export.py:117
 msgid "Close dialog on finish"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:754
+#: ../gui/wxpython/gui_core/forms.py:751
 msgid "Close dialog when command is successfully finished. Change this settings in Preferences dialog ('Command' tab)."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:963
+#: ../gui/wxpython/gui_core/forms.py:960
 msgid "Copy as Python (Tools API)"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:965
+#: ../gui/wxpython/gui_core/forms.py:962
 msgid "Copy as Python (Script API)"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:967
+#: ../gui/wxpython/gui_core/forms.py:964
 msgid "Copy as Python (PyGRASS API)"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1024
+#: ../gui/wxpython/gui_core/forms.py:1021
 #, python-format
 msgid "'%s' copied to clipboard"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1097
+#: ../gui/wxpython/gui_core/forms.py:1094
 msgid "Python code copied to clipboard"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1116
+#: ../gui/wxpython/gui_core/forms.py:1113
 msgid "JSON copied to clipboard"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1130
+#: ../gui/wxpython/gui_core/forms.py:1127
 msgid "Pasted data is not a valid JSON object."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1138
+#: ../gui/wxpython/gui_core/forms.py:1135
 #, python-format
 msgid "You are pasting settings from module '%(pasted)s' into module '%(current)s'. Only matching parameters will be updated. Continue?"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1142
+#: ../gui/wxpython/gui_core/forms.py:1139
 msgid "Module Mismatch"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1150
+#: ../gui/wxpython/gui_core/forms.py:1147
 msgid "Pasted parameters are not a valid JSON object."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1257
+#: ../gui/wxpython/gui_core/forms.py:1254
 msgid "Parameters pasted from clipboard."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1259
+#: ../gui/wxpython/gui_core/forms.py:1256
 msgid "No matching parameters found in clipboard."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1264
+#: ../gui/wxpython/gui_core/forms.py:1261
 msgid "The clipboard does not contain valid JSON data. Please ensure you have copied the settings correctly."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1267
+#: ../gui/wxpython/gui_core/forms.py:1264
 msgid "Invalid Data"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1271
+#: ../gui/wxpython/gui_core/forms.py:1268
 msgid "Paste Error"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1279
+#: ../gui/wxpython/gui_core/forms.py:1276
 #, python-format
 msgid "%s copied to clipboard"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1379
-#: ../gui/wxpython/gui_core/forms.py:1394
+#: ../gui/wxpython/gui_core/forms.py:1385
+#: ../gui/wxpython/gui_core/forms.py:1400
 msgid "Required"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1382
-#: ../gui/wxpython/gui_core/forms.py:1395
+#: ../gui/wxpython/gui_core/forms.py:1388
+#: ../gui/wxpython/gui_core/forms.py:1401
 msgid "Optional"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1469
-#: ../gui/wxpython/gui_core/forms.py:2700
+#: ../gui/wxpython/gui_core/forms.py:1475
+#: ../gui/wxpython/gui_core/forms.py:2706
 msgid "Parameterized in model"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1535
+#: ../gui/wxpython/gui_core/forms.py:1541
 #: ../gui/wxpython/location_wizard/wizard.py:216
 msgid "This option is required"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1553
+#: ../gui/wxpython/gui_core/forms.py:1559
 msgid "[multiple]"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1615
+#: ../gui/wxpython/gui_core/forms.py:1621
 msgid "valid range"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1764
-#: ../gui/wxpython/gui_core/forms.py:3329
+#: ../gui/wxpython/gui_core/forms.py:1770
+#: ../gui/wxpython/gui_core/forms.py:3335
 #: ../gui/wxpython/gui_core/toolbars.py:69
 msgid "Select font"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:1893
+#: ../gui/wxpython/gui_core/forms.py:1899
 #: ../gui/wxpython/gui_core/preferences.py:871
 #: ../gui/wxpython/mapdisp/frame.py:81
 msgid "Map Display"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2049
+#: ../gui/wxpython/gui_core/forms.py:2055
 msgid "Show graphical representation of temporal extent of dataset(s)."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2358
+#: ../gui/wxpython/gui_core/forms.py:2364
 #: ../gui/wxpython/gui_core/preferences.py:1492
 #: ../gui/wxpython/gui_core/preferences.py:1526
 msgid "Transparent"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2396
-#: ../gui/wxpython/gui_core/forms.py:2503
+#: ../gui/wxpython/gui_core/forms.py:2402
+#: ../gui/wxpython/gui_core/forms.py:2509
 #, python-format
 msgid "Choose %s"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2448
+#: ../gui/wxpython/gui_core/forms.py:2454
 #: ../gui/wxpython/modules/mcalc_builder.py:173
 msgid "&Load"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2450
+#: ../gui/wxpython/gui_core/forms.py:2456
 msgid "Load and edit content of a file"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2453
+#: ../gui/wxpython/gui_core/forms.py:2459
 msgid "&Save as"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2455
+#: ../gui/wxpython/gui_core/forms.py:2461
 msgid "Save content to a file for further use"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2461
+#: ../gui/wxpython/gui_core/forms.py:2467
 msgid "or enter values directly:"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2465
+#: ../gui/wxpython/gui_core/forms.py:2471
 msgid "Enter file content directly instead of specifying a file. Temporary file will be automatically created."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2504
+#: ../gui/wxpython/gui_core/forms.py:2510
 #: ../gui/wxpython/gui_core/gselect.py:1478
 msgid "Directory"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2640
+#: ../gui/wxpython/gui_core/forms.py:2646
 #: ../gui/wxpython/modules/import_export.py:84
 #: ../gui/wxpython/modules/import_export.py:979
 msgid "Layer id"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2641
+#: ../gui/wxpython/gui_core/forms.py:2647
 #: ../gui/wxpython/modules/import_export.py:85
 msgid "Layer name"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2642
+#: ../gui/wxpython/gui_core/forms.py:2648
 #: ../gui/wxpython/modules/import_export.py:89
 #: ../gui/wxpython/psmap/dialogs.py:2271
 msgid "Feature type"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2643
+#: ../gui/wxpython/gui_core/forms.py:2649
 #: ../gui/wxpython/modules/import_export.py:90
 #: ../gui/wxpython/modules/import_export.py:92
 msgid "Projection match"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2906
+#: ../gui/wxpython/gui_core/forms.py:2912
 msgid "Manual"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2946
+#: ../gui/wxpython/gui_core/forms.py:2952
 msgid "Nothing to load."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2955
+#: ../gui/wxpython/gui_core/forms.py:2961
 #, python-format
 msgid ""
 "Unable to load file.\n"
@@ -5115,173 +5125,173 @@ msgid ""
 "Reason: %s"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2976
+#: ../gui/wxpython/gui_core/forms.py:2982
 #: ../gui/wxpython/modules/colorrules.py:685
 msgid "Nothing to save."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:2981
+#: ../gui/wxpython/gui_core/forms.py:2987
 msgid "Save input as..."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:3312
+#: ../gui/wxpython/gui_core/forms.py:3318
 msgid "No dataset given."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:3480
-#: ../gui/wxpython/gui_core/forms.py:3499
+#: ../gui/wxpython/gui_core/forms.py:3486
+#: ../gui/wxpython/gui_core/forms.py:3505
 #, python-format
 msgid "Unable to parse command '%s'"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:3507
+#: ../gui/wxpython/gui_core/forms.py:3513
 #, python-format
 msgid "%(cmd)s: parameter '%(key)s' not available"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/forms.py:3593
+#: ../gui/wxpython/gui_core/forms.py:3599
 msgid "Try to set up GRASS_ADDON_PATH or GRASS_ADDON_BASE variable."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:63 ../gui/wxpython/menustrings.py:1169
+#: ../gui/wxpython/gui_core/ghelp.py:64 ../gui/wxpython/menustrings.py:1169
 #: ../gui/wxpython/menustrings.py:1170
 msgid "About GRASS"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:79
+#: ../gui/wxpython/gui_core/ghelp.py:80
 msgid "Info"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:80
+#: ../gui/wxpython/gui_core/ghelp.py:81
 msgid "Copyright"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:81
+#: ../gui/wxpython/gui_core/ghelp.py:82
 msgid "License"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:82
+#: ../gui/wxpython/gui_core/ghelp.py:83
 msgid "Citation"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:83
+#: ../gui/wxpython/gui_core/ghelp.py:84
 msgid "Authors"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:84
+#: ../gui/wxpython/gui_core/ghelp.py:85
 msgid "Contributors"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:85
+#: ../gui/wxpython/gui_core/ghelp.py:86
 msgid "Extra contributors"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:86
+#: ../gui/wxpython/gui_core/ghelp.py:87
 msgid "Translators"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:87
+#: ../gui/wxpython/gui_core/ghelp.py:88
 msgid "Translation status"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:119 ../gui/wxpython/gui_core/ghelp.py:945
+#: ../gui/wxpython/gui_core/ghelp.py:120 ../gui/wxpython/gui_core/ghelp.py:1008
 #: ../gui/wxpython/lmgr/frame.py:1542 ../gui/wxpython/main_window/frame.py:1774
 msgid "Unable to get GRASS version\n"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:133 ../gui/wxpython/lmgr/frame.py:1570
+#: ../gui/wxpython/gui_core/ghelp.py:134 ../gui/wxpython/lmgr/frame.py:1570
 #: ../gui/wxpython/main_window/frame.py:1802
 msgid "unknown version"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:146
+#: ../gui/wxpython/gui_core/ghelp.py:147
 msgid "Official GRASS site:"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:161
+#: ../gui/wxpython/gui_core/ghelp.py:162
 msgid "Code Revision"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:179
+#: ../gui/wxpython/gui_core/ghelp.py:180
 msgid "Build Date"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:247 ../gui/wxpython/gui_core/ghelp.py:516
+#: ../gui/wxpython/gui_core/ghelp.py:248 ../gui/wxpython/gui_core/ghelp.py:517
 msgid "Language"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:277 ../gui/wxpython/gui_core/ghelp.py:305
-#: ../gui/wxpython/gui_core/ghelp.py:358 ../gui/wxpython/gui_core/ghelp.py:428
-#: ../gui/wxpython/gui_core/ghelp.py:502 ../gui/wxpython/gui_core/ghelp.py:660
+#: ../gui/wxpython/gui_core/ghelp.py:278 ../gui/wxpython/gui_core/ghelp.py:306
+#: ../gui/wxpython/gui_core/ghelp.py:359 ../gui/wxpython/gui_core/ghelp.py:429
+#: ../gui/wxpython/gui_core/ghelp.py:503 ../gui/wxpython/gui_core/ghelp.py:661
 #, python-format
 msgid "%s file missing"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:331
+#: ../gui/wxpython/gui_core/ghelp.py:332
 #, python-brace-format
 msgid "Unable to provide citation suggestion, see GRASS website instead. The error was: {0}"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:413 ../gui/wxpython/gui_core/ghelp.py:485
+#: ../gui/wxpython/gui_core/ghelp.py:414 ../gui/wxpython/gui_core/ghelp.py:486
 #, python-format
 msgid "Error when reading file '%s'."
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:415 ../gui/wxpython/gui_core/ghelp.py:487
+#: ../gui/wxpython/gui_core/ghelp.py:416 ../gui/wxpython/gui_core/ghelp.py:488
 msgid "Lines:"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:435 ../gui/wxpython/gui_core/ghelp.py:440
+#: ../gui/wxpython/gui_core/ghelp.py:436 ../gui/wxpython/gui_core/ghelp.py:441
 msgid "Country"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:435 ../gui/wxpython/gui_core/ghelp.py:439
-#: ../gui/wxpython/gui_core/ghelp.py:513
+#: ../gui/wxpython/gui_core/ghelp.py:436 ../gui/wxpython/gui_core/ghelp.py:440
+#: ../gui/wxpython/gui_core/ghelp.py:514
 msgid "E-mail"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:441
+#: ../gui/wxpython/gui_core/ghelp.py:442
 msgid "OSGeo_ID"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:442
+#: ../gui/wxpython/gui_core/ghelp.py:443
 msgid "ORCID"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:519
+#: ../gui/wxpython/gui_core/ghelp.py:520
 msgid "Nation"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:562
+#: ../gui/wxpython/gui_core/ghelp.py:563
 #, python-format
 msgid "   %d translated"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:566 ../gui/wxpython/gui_core/ghelp.py:591
+#: ../gui/wxpython/gui_core/ghelp.py:567 ../gui/wxpython/gui_core/ghelp.py:592
 #, python-format
 msgid "   %d fuzzy"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:570 ../gui/wxpython/gui_core/ghelp.py:600
+#: ../gui/wxpython/gui_core/ghelp.py:571 ../gui/wxpython/gui_core/ghelp.py:601
 #, python-format
 msgid "   %d untranslated"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:582
+#: ../gui/wxpython/gui_core/ghelp.py:583
 #, python-format
 msgid "%d translated"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:657
+#: ../gui/wxpython/gui_core/ghelp.py:658
 #, python-format
 msgid "File <%s> not found"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:829
+#: ../gui/wxpython/gui_core/ghelp.py:896
 msgid "&Next"
 msgstr ""
 
-#: ../gui/wxpython/gui_core/ghelp.py:831
+#: ../gui/wxpython/gui_core/ghelp.py:898
 msgid "&Previous"
 msgstr ""
 
@@ -7854,11 +7864,11 @@ msgstr ""
 msgid "Jupyter Notebook"
 msgstr ""
 
-#: ../gui/wxpython/jupyter_notebook/notebook.py:172
+#: ../gui/wxpython/jupyter_notebook/notebook.py:174
 msgid "Really close page '{}'?"
 msgstr ""
 
-#: ../gui/wxpython/jupyter_notebook/notebook.py:173
+#: ../gui/wxpython/jupyter_notebook/notebook.py:175
 msgid "Close page"
 msgstr ""
 
@@ -17230,39 +17240,39 @@ msgstr ""
 msgid "Add simple graphics: rectangles"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:103
+#: ../gui/wxpython/psmap/utils.py:105
 msgid "inch"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:104
+#: ../gui/wxpython/psmap/utils.py:106
 msgid "point"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:105
+#: ../gui/wxpython/psmap/utils.py:107
 msgid "centimeter"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:106
+#: ../gui/wxpython/psmap/utils.py:108
 msgid "millimeter"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:113 ../gui/wxpython/psmap/utils.py:119
+#: ../gui/wxpython/psmap/utils.py:115 ../gui/wxpython/psmap/utils.py:121
 msgid "nautical miles"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:117
+#: ../gui/wxpython/psmap/utils.py:119
 msgid "pixel"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:118
+#: ../gui/wxpython/psmap/utils.py:120
 msgid "meter"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:121
+#: ../gui/wxpython/psmap/utils.py:123
 msgid "degree"
 msgstr ""
 
-#: ../gui/wxpython/psmap/utils.py:395
+#: ../gui/wxpython/psmap/utils.py:397
 msgid "Unable to run `ps.map -b`"
 msgstr ""
 
@@ -18327,7 +18337,7 @@ msgid ""
 "Press Del to dismiss."
 msgstr ""
 
-#: ../gui/wxpython/timeline/g.gui.timeline.py:56
+#: ../gui/wxpython/timeline/g.gui.timeline.py:58
 msgid "Timeline Tool - GRASS"
 msgstr ""
 
@@ -18501,19 +18511,19 @@ msgstr ""
 msgid "Press Del to dismiss."
 msgstr ""
 
-#: ../gui/wxpython/tplot/g.gui.tplot.py:137
+#: ../gui/wxpython/tplot/g.gui.tplot.py:139
 msgid "With stvds you have to set 'attr' option"
 msgstr ""
 
-#: ../gui/wxpython/tplot/g.gui.tplot.py:143
+#: ../gui/wxpython/tplot/g.gui.tplot.py:145
 msgid "With stvds it is not possible to use 'coordinates' and 'cats' options together"
 msgstr ""
 
-#: ../gui/wxpython/tplot/g.gui.tplot.py:148
+#: ../gui/wxpython/tplot/g.gui.tplot.py:150
 msgid "With stvds you have to use 'coordinates' or 'cats' option"
 msgstr ""
 
-#: ../gui/wxpython/tplot/g.gui.tplot.py:165
+#: ../gui/wxpython/tplot/g.gui.tplot.py:167
 msgid "Temporal Plot Tool - GRASS"
 msgstr ""
 
@@ -18599,20 +18609,20 @@ msgstr ""
 msgid "Vector Digitizer - GRASS"
 msgstr ""
 
-#: ../gui/wxpython/vdigit/mapwindow.py:547
+#: ../gui/wxpython/vdigit/mapwindow.py:550
 msgid "Update categories"
 msgstr ""
 
-#: ../gui/wxpython/vdigit/mapwindow.py:689
-#: ../gui/wxpython/vdigit/mapwindow.py:1094
+#: ../gui/wxpython/vdigit/mapwindow.py:692
+#: ../gui/wxpython/vdigit/mapwindow.py:1098
 msgid "No vector map selected for editing."
 msgstr ""
 
-#: ../gui/wxpython/vdigit/mapwindow.py:699
+#: ../gui/wxpython/vdigit/mapwindow.py:702
 msgid "Nothing to do. Choose appropriate tool from digitizer toolbar."
 msgstr ""
 
-#: ../gui/wxpython/vdigit/mapwindow.py:1242
+#: ../gui/wxpython/vdigit/mapwindow.py:1247
 msgid "Z bulk-labeling dialog"
 msgstr ""
 

@@ -30,7 +30,8 @@ int G_rename_file(const char *oldname, const char *newname)
 {
     int ret;
 
-#ifdef __MINGW32__
+    /* On Windows, rename() fails when the target exists. */
+#ifdef _WIN32
     remove(newname);
 #endif
 

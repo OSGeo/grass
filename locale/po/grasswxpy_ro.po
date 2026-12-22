@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_ro\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-26 14:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Romanian <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/ro/>\n"
@@ -1171,6 +1171,10 @@ msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Citirea instrucțiunilor a eșuat %s."
 
 #, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
+#, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
 msgstr ""
 
@@ -1298,6 +1302,11 @@ msgstr "asemănător cu"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Nu se poate crea harta vectorială <%s>."
+
 msgid "g.remove completed"
 msgstr ""
 
@@ -1360,9 +1369,6 @@ msgstr "Încarca data..."
 #| msgid "one's complement"
 msgid "t.remove completed"
 msgstr "asemănător cu"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr ""
 
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""

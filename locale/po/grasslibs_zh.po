@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_zh\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-06-25 11:49+0000\n"
 "Last-Translator: Jietao Wang <quaternary@163.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://weblate.osgeo.org/projects/grass-gis/grasslibs/zh_Hans/>\n"
@@ -909,6 +909,11 @@ msgstr ""
 msgid "Unable to determine user's home directory"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to determine area of interest for '%s'"
+msgid "Unable to determine user's config directory: APPDATA is not set"
+msgstr "无法读取输入文件'%s'"
+
 #, c-format
 msgid "Failed to create directory [%s]"
 msgstr ""
@@ -1078,6 +1083,10 @@ msgid "Option is NULL."
 msgstr "选项："
 
 msgid "Option key is NULL."
+msgstr ""
+
+#, c-format
+msgid "Invalid value <%s> for option <%s>. Use an integer number of threads."
 msgstr ""
 
 #, c-format
@@ -3156,7 +3165,7 @@ msgid "use temporary mapset"
 msgstr ""
 
 #, python-format
-msgid "use temporary project with %(metavar)s (EPSG, georeferenced file, ...)"
+msgid "use temporary project with %(metavar)s (PROJ spatial reference ID, georeferenced file, ...)"
 msgstr ""
 
 #, fuzzy
@@ -7156,6 +7165,9 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+msgid "Invalid color: {}"
+msgstr ""
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -7242,10 +7254,6 @@ msgstr ""
 msgid "The map does not exist, I can't open in 'r' mode"
 msgstr ""
 
-#, python-brace-format
-msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr ""
-
 #, fuzzy
 #| msgid "Raster map <%s> not found"
 msgid "Raster type not defined"
@@ -7257,10 +7265,6 @@ msgstr "不支持的 OGR 要素类型 %d"
 
 #, python-format
 msgid "Index out of range: %r."
-msgstr ""
-
-#, python-brace-format
-msgid "Raster map <{0}> already exists. Use overwrite."
 msgstr ""
 
 #, fuzzy, python-brace-format
@@ -7281,6 +7285,10 @@ msgstr "不支持的 OGR 要素类型 %d"
 
 #, python-brace-format
 msgid "Map name {0} not valid"
+msgstr ""
+
+#, python-brace-format
+msgid "Raster map <{0}> already exists and will be not overwritten"
 msgstr ""
 
 #, fuzzy, python-brace-format

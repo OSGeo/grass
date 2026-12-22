@@ -6,7 +6,7 @@
  *               and Jaroslaw Jasiewicz
  *
  * PURPOSE:      Calculate terrain forms using machine-vison technique called
- *               geomorphons This module allow to calculate standard set of
+ *               geomorphons This module allows calculating standard set of
  *               terrain forms using look-up table proposed by authors,
  *               calculate patterns (binary and ternary) for every pixel as
  *               well as several geomorphometrical parameters This technology
