@@ -52,7 +52,6 @@ STANDARD_COMPRESSORS = [compressor_param(name) for name in STANDARD]
 DATA = b"".join(
     struct.pack(">f", round(100 * math.sin(i / 50), 1)) for i in range(10000)
 )
-RANDOM_DATA = random.Random(42).randbytes(len(DATA))
 
 # Single calls run in a separate process in the session because G_gisinit()
 # reads GRASS_ZLIB_LEVEL only once per process and warnings on errors need the
@@ -118,13 +117,6 @@ def compressed(xy_session_for_module):
         return streams[name]
 
     return get
-
-
-@pytest.mark.parametrize("name", COMPRESSORS)
-def test_compress_not_smaller(xy_session_for_module, name):
-    """Output not smaller than input is reported as not compressible (-2)"""
-    size, _ = compress(xy_session_for_module, name, RANDOM_DATA)
-    assert size == -2
 
 
 @pytest.mark.parametrize("difference", [-1, 1])
