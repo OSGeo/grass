@@ -208,13 +208,26 @@ def make_rows(count):
 def zstd_library():
     """Return the libzstd which the GRASS library is linked with
 
-    Symbols are looked up through the GRASS library, which also searches the
-    libraries it depends on, so that another copy of libzstd with a different
-    output is not used.
+    The library already loaded in the process is used, so that another copy
+    of libzstd with a different output is not used. On Windows, it is the
+    libzstd DLL which is loaded, under one of its usual names. Elsewhere,
+    symbols are looked up through the GRASS library, which also searches the
+    libraries it depends on.
     """
-    # _libs is private to the ctypesgen output, but it is where the bindings
-    # keep the GRASS library they loaded.
-    library = ctypes.CDLL(next(iter(grass.lib.gis._libs.values()))._name)
+    if sys.platform == "win32":
+        get_module_handle = ctypes.windll.kernel32.GetModuleHandleW
+        get_module_handle.restype = ctypes.c_void_p
+        for name in ["zstd.dll", "libzstd.dll"]:
+            handle = get_module_handle(name)
+            if handle:
+                library = ctypes.CDLL(name, handle=handle)
+                break
+        else:
+            pytest.skip("the libzstd DLL of the GRASS library was not found")
+    else:
+        # _libs is private to the ctypesgen output, but it is where the
+        # bindings keep the GRASS library they loaded.
+        library = ctypes.CDLL(next(iter(grass.lib.gis._libs.values()))._name)
     library.ZSTD_compressBound.restype = ctypes.c_size_t
     library.ZSTD_compressBound.argtypes = [ctypes.c_size_t]
     library.ZSTD_compress.restype = ctypes.c_size_t
