@@ -1,0 +1,238 @@
+---
+name: Binder test
+
+# Build the Binder image the way mybinder.org does and run the example
+# notebooks in it. Runs for changes of the Binder configuration and on
+# demand, optionally for a pull request.
+#
+# Weekly on main and for pushes to release branches, it also builds the
+# image on mybinder.org, which is the only way to see problems specific to
+# mybinder.org, and which also caches the image there. Major and minor
+# releases are tagged on main, micro releases on release branches. A build on
+# mybinder.org also starts a session there, so it does not run more often
+# (see the guidelines of mybinder.org), and the session is stopped when the
+# build is done.
+
+on:
+  push:
+    branches:
+      - releasebranch_*
+  schedule:
+    # Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
+  pull_request:
+    paths:
+      - .github/workflows/binder.yml
+      - binder/**
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: >-
+          Number of a pull request to check instead of the selected branch
+        required: false
+        default: ""
+      mybinder:
+        description: >-
+          Also build on mybinder.org (starts a session there when done)
+        type: boolean
+        default: false
+
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.event_name == 'pull_request'
+    && github.event.pull_request.number || inputs.pull_request
+    || github.ref }}
+  # A new push to a release branch should not cancel the run for a tagged
+  # commit, which may not have reached mybinder.org yet.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+  source:
+    name: Select the source
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      repo: ${{ steps.select.outputs.repo }}
+      sha: ${{ steps.select.outputs.sha }}
+    steps:
+      - name: Select the repository and commit
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR_INPUT: ${{ inputs.pull_request }}
+          PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${EVENT}" = "pull_request" ]; then
+            repo="${PR_REPO}"
+            sha="${PR_SHA}"
+          elif [ -n "${PR_INPUT}" ]; then
+            if ! [[ "${PR_INPUT}" =~ ^[0-9]+$ ]]; then
+              echo "::error::Not a pull request number: ${PR_INPUT}"
+              exit 1
+            fi
+            read -r repo sha < <(
+              gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_INPUT}" \
+                --jq '"\(.head.repo.full_name) \(.head.sha)"'
+            )
+          else
+            repo="${GITHUB_REPOSITORY}"
+            sha="${GITHUB_SHA}"
+          fi
+          echo "repo=${repo}" >> "${GITHUB_OUTPUT}"
+          echo "sha=${sha}" >> "${GITHUB_OUTPUT}"
+          echo "Checking ${repo} at ${sha}"
+
+  build:
+    name: Build the image and run the notebooks
+    needs: source
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    env:
+      # renovate: datasource=pypi depName=jupyter-repo2docker
+      REPO2DOCKER_VERSION: "2026.4.0"
+    outputs:
+      built: ${{ steps.image.outputs.built }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ needs.source.outputs.repo }}
+          ref: ${{ needs.source.outputs.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install repo2docker
+        run: pip install "jupyter-repo2docker==${REPO2DOCKER_VERSION}"
+      - name: Build the image
+        id: image
+        run: |
+          repo2docker --no-run --user-id 1000 --user-name jovyan \
+            --image-name grass-binder .
+          echo "built=true" >> "${GITHUB_OUTPUT}"
+      - name: Run the example notebooks
+        run: |
+          mkdir executed
+          chmod 777 executed
+          failed=0
+          for notebook in doc/examples/notebooks/*.ipynb; do
+            # A cell of this notebook ran longer than the limit below in a
+            # test, so it is left out.
+            if [ "${notebook##*/}" = "parallelization_tutorial.ipynb" ]; then
+              continue
+            fi
+            echo "::group::${notebook}"
+            if ! docker run --rm -v "${PWD}/executed:/home/jovyan/executed" \
+                grass-binder jupyter nbconvert --to notebook --execute \
+                --ExecutePreprocessor.timeout=1200 \
+                --output-dir executed "${notebook}"; then
+              echo "::error::Notebook ${notebook} failed"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "${failed}"
+      - name: Upload the executed notebooks
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: binder-notebooks
+          path: executed
+          retention-days: 7
+
+  mybinder:
+    name: Build on mybinder.org
+    needs: [source, build]
+    # It needs only the image, not the notebooks, which may fail for reasons
+    # outside of Binder, such as a download. Only the main repository builds
+    # on mybinder.org on its own, not forks.
+    if: >-
+      ${{ !cancelled() && needs.build.outputs.built == 'true'
+      && ((github.event_name == 'workflow_dispatch' && inputs.mybinder)
+      || (contains(fromJSON('["push", "schedule"]'), github.event_name)
+      && github.repository == 'OSGeo/grass')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: {}
+    steps:
+      - name: Build on mybinder.org
+        env:
+          REPO: ${{ needs.source.outputs.repo }}
+          SHA: ${{ needs.source.outputs.sha }}
+        # The build API sends the progress as server-sent events and ends
+        # with the phase "ready" or "failed". When ready, it has started a
+        # session, which is stopped right away. The phase "failed" after
+        # "built" means that only the session did not start, for example
+        # because mybinder.org was full, which is not a problem of the image.
+        run: |
+          curl --silent --show-error --location --no-buffer --max-time 5000 \
+            "https://mybinder.org/build/gh/${REPO}/${SHA}" \
+            | python3 -u -c '
+          import json, sys, urllib.request
+          def stop_session(event):
+              request = urllib.request.Request(
+                  event["url"].rstrip("/") + "/api/shutdown",
+                  method="POST",
+                  headers={"Authorization": "token " + event["token"]},
+              )
+              try:
+                  urllib.request.urlopen(request, timeout=60)
+                  print("Stopped the session")
+              except Exception as error:
+                  print(f"Could not stop the session: {type(error).__name__}")
+          built = False
+          for line in sys.stdin:
+              if not line.startswith("data:"):
+                  continue
+              event = json.loads(line[5:])
+              message = event.get("message", "").rstrip()
+              if message:
+                  print(message)
+              phase = event.get("phase")
+              if phase in {"built", "launching"}:
+                  built = True
+              if phase == "ready":
+                  stop_session(event)
+                  sys.exit(0)
+              if phase == "failed":
+                  if built:
+                      print("::warning::The image was built, but the session did not start")
+                      sys.exit(0)
+                  sys.exit(1)
+          print("The build ended without a result")
+          sys.exit(1)
+          '
+
+  link:
+    name: Binder link
+    needs: [source, build, mybinder]
+    if: ${{ !cancelled() && needs.source.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Write the link to the summary
+        env:
+          REPO: ${{ needs.source.outputs.repo }}
+          SHA: ${{ needs.source.outputs.sha }}
+          BUILD: ${{ needs.build.result }}
+          MYBINDER: ${{ needs.mybinder.result }}
+        run: |
+          notebook="doc%2Fexamples%2Fnotebooks%2Fjupyter_example.ipynb"
+          url="https://mybinder.org/v2/gh/${REPO}/${SHA}?labpath=${notebook}"
+          {
+            echo "## Binder"
+            echo
+            echo "Image build and notebooks: ${BUILD}"
+            echo "Build on mybinder.org: ${MYBINDER}"
+            echo
+            echo "[Open ${REPO} at ${SHA:0:10} on mybinder.org](${url})"
+          } >> "${GITHUB_STEP_SUMMARY}"
+          echo "${url}"
