@@ -17,7 +17,10 @@ import grass.script as gs
 def pytest_collection_modifyitems(items):
     """Mark the tests which use the wx.App to run them in their own process"""
     for item in items:
-        if "wx_app" in getattr(item, "fixturenames", ()):
+        fixtures = getattr(item, "fixturenames", ())
+        if "gui_session" in fixtures:
+            item.add_marker(pytest.mark.needs_solo_run)
+        if "wx_app" in fixtures:
             item.add_marker(pytest.mark.needs_wx_app)
 
 
