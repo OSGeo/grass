@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-04 16:57+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/sv/>\n"
@@ -1172,6 +1172,10 @@ msgstr ""
 #, python-brace-format
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Det gick inte att läsa tidsdatauppsättningar från projektet <{l}>: {e}"
+
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
 
 #, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
