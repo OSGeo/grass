@@ -116,19 +116,27 @@ until the final filter is applied. Then the output cell is written.
 
 ### PERFORMANCE
 
-By specifying the number of parallel processes with **nprocs** option,
-*r.mfilter* can run significantly faster, see benchmarks below.
+*r.mfilter* applies the filter to blocks of rows in parallel. Only
+parallel filters (type P in the filter file) run in parallel. Sequential
+filters run on one thread.
 
-![benchmark for number of cells](r_mfilter_benchmark_1.png)
-![benchmark for window size](r_mfilter_benchmark_2.png)  
-*Figure: Benchmark on the left shows execution time for different number
-of cells for 9x9 matrix, benchmark on the right shows execution time for
-16 billion cells for different matrix sizes. (Intel Core i9-10940X CPU @
-3.30GHz x 28)*
+![Run time, speedup, and memory of r.mfilter by number of threads. For a
+15×15 window, one thread takes 10 seconds and 32 threads take 1.3
+seconds, 7.8 times faster. For a 3×3 window, 1.9 times faster at
+8 threads. For a 9×9 window, 4.3 times faster at 24 threads. Peak memory
+is up to 22 MB.](r_mfilter_benchmark_threads.png)
 
-Note that parallelization is implemented only for the parallel filter,
-not the sequential one. To take advantage of the parallelization, GRASS
-needs to compiled with OpenMP enabled.
+**Larger windows gain more from threads, 7.8 times faster with
+32 threads for the 15×15 window.**
+*Run time, speedup, and peak memory of an averaging filter in 3×3, 9×9,
+and 15×15 windows on the North Carolina sample elevation (10 m)
+interpolated to 3 m (23 million cells). The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with 2× AMD
+EPYC 9654 (192 cores). The lines end at 32 threads, where the speedup
+levels off.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## NOTES
 
