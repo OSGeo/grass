@@ -56,7 +56,9 @@ void G__usage_markdown(void)
         /* A label may lack the sentence-ending period. One is added only
            after an ASCII letter or digit. No assumption is made about other
            characters, so a label ending with punctuation or with a
-           non-ASCII character, as translated labels may, is left as it is. */
+           non-ASCII character, as translated labels may, is left as it is.
+           Keep this in sync with grassTask.get_description in
+           python/grass/script/task.py, which joins the two the same way. */
         size_t length = strlen(st->module_info.label);
         if (length) {
             unsigned char last = st->module_info.label[length - 1];

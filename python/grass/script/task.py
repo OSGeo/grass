@@ -110,6 +110,8 @@ class grassTask:
         # after an ASCII letter or digit. No assumption is made about other
         # characters, so a label ending with punctuation or with a
         # non-ASCII character, as translated labels may, is left as it is.
+        # Keep this in sync with G__usage_markdown in lib/gis/parser_md.c,
+        # which joins the two the same way.
         last = self.label[-1]
         separator = ". " if last.isascii() and last.isalnum() else " "
         return self.label + separator + self.description
