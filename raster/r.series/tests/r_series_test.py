@@ -132,10 +132,10 @@ def test_weighted_methods(series, method, source, nprocs):
 def test_multiple_methods_and_outputs(series, source, nprocs):
     """Several methods can be computed at once into several outputs"""
     if source == "maps":
-        inputs = {"input": MAPS}
+        inputs = {"input": MAPS, "flags": ""}
         number = 3
     else:
-        inputs = {"file": series.file}
+        inputs = {"file": series.file, "flags": "z"}
         number = 4
     outputs = [f"test_{number}_prec_{name}" for name in ("mean", "max", "min")]
     series.tools.r_series(
