@@ -223,23 +223,22 @@ def get_commands(*, env=None):
         dir_path = Path(dir_path)
         if not dir_path.is_dir():
             return
-        with os.scandir(dir_path) as entries:
-            for entry in entries:
-                if not entry.is_file():
-                    continue
-                fname = entry.name
-                if scripts:  # win32
-                    name, ext = os.path.splitext(fname)
-                    ext = ext.lower()
-                    # Tools are executables and Python scripts. The other
-                    # files are not tools, for example, the batch files which
-                    # start the scripts, libraries and manifests.
-                    if ext in {".exe", ".py"}:
-                        cmd.append(name)
-                    if ext in scripts:
-                        scripts[ext].append(name)
-                else:
-                    cmd.append(fname)
+        for entry in dir_path.iterdir():
+            if not entry.is_file():
+                continue
+            fname = entry.name
+            if scripts:  # win32
+                name, ext = os.path.splitext(fname)
+                ext = ext.lower()
+                # Tools are executables and Python scripts. The other
+                # files are not tools, for example, the batch files which
+                # start the scripts, libraries and manifests.
+                if ext in {".exe", ".py"}:
+                    cmd.append(name)
+                if ext in scripts:
+                    scripts[ext].append(name)
+            else:
+                cmd.append(fname)
 
     for directory in ("bin", "scripts"):
         scan(Path(gisbase, directory))
