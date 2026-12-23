@@ -157,26 +157,26 @@ Importantly, the input raster map cannot have more than 255 categories.
 
 ### Performance
 
-To enable parallel processing, the user can specify the number of
-threads to be used with the **nprocs** parameter (default 1). Figures
-below show benchmark results running on Intel® Core™ i9-10940X CPU @
-3.30GHz. See benchmark scripts in the source code for more details.
+*r.texture* computes the rows in parallel. Larger windows compute more per
+cell and gain the most.
 
-![time benchmark for r.texture with different map sizes](r_texture_mapsize_time.png)  
-*Figure 1: Benchmark shows execution time for different number of cells
-(1M, 2M, 4M, and 8M) and the fixed size of window (3×3).*
+![Run time, speedup, and memory of r.texture by number of threads. For a
+11×11 window, one thread takes 27 seconds and 96 threads take under a
+second, 32 times faster. For a 3×3 window, 6.3 times faster at
+32 threads. For a 7×7 window, 15 times faster at 48 threads. Peak memory
+is up to 143 MB.](r_texture_benchmark_threads.png)
 
-![efficiency benchmark for r.texture with different map sizes](r_texture_mapsize_efficiency.png)  
-*Figure 2: Benchmark shows efficiency for different numbers of cells
-(1M, 2M, 4M, and 8M) and the fixed size of window (3×3).*
+**Larger windows gain more from threads, 32 times faster with 96 threads
+for the 11×11 window.**
+*Run time, speedup, and peak memory of contrast in 3×3, 7×7, and 11×11
+windows on the North Carolina sample elevation (10 m) interpolated to
+3 m and averaged to 6 m (5.6 million cells). The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with 2× AMD
+EPYC 9654 (192 cores). The lines end at 96 threads, where the speedup
+levels off.*
 
-![time benchmark for r.texture with different window sizes](r_texture_window_time.png)  
-*Figure 3: Benchmark shows execution time for different sizes of windows
-(3×3, 9×9, 15×15, and 27×27) and the fixed number of cells (1M).*
-
-![efficiency benchmark for r.texture with different window sizes](r_texture_window_efficiency.png)  
-*Figure 4: Benchmark shows efficiency for different sizes of windows
-(3×3, 9×9, 15×15, and 27×27) and the fixed number of cells (1M).*
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLE
 
