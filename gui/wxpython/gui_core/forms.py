@@ -766,7 +766,9 @@ class TaskFrame(wx.Frame):
         self.panel.SetAutoLayout(True)
         self.panel.SetSizerAndFit(guisizer)
 
-        sizeFrame = self.GetBestSize()
+        # Since wxWidgets 3.4, the best size of a window with a single child
+        # does not include the window decorations.
+        sizeFrame = self.ClientToWindowSize(self.panel.GetSize())
         self.SetMinSize(sizeFrame)
 
         scale = 0.33 if hasattr(self, "closebox") else 0.5
