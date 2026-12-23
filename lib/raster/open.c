@@ -446,9 +446,13 @@ void Rast_want_histogram(int flag)
    \brief Sets the format for subsequent opens on new integer cell files
    (uncompressed and random only).
 
-   Warning: subsequent put_row calls will only write n+1 bytes per
-   cell. If the data requires more, the cell file will be written
-   incorrectly (but with n+1 bytes per cell)
+   The format is the number of bytes per cell minus one. Compressed maps
+   ignore it and use as many bytes per row as the values need.
+
+   Warning: cells of fewer than 4 bytes have no sign bit. With a format
+   n below 3, all values must be non-negative and smaller than 256^(n+1).
+   Other values are written incorrectly without an error, e.g., -10 is
+   read back as 32778 with format 1.
 
    When writing float map: format is -1
 
@@ -662,8 +666,9 @@ static int open_raster_new(const char *name, int open_mode,
      */
     fcb->cellhd = R__.wr_window;
 
-    /* change open_mode to OPEN_NEW_UNCOMPRESSED if R__.compression_type == 0 ?
-     */
+    /* Compression type 0 (NONE) means an uncompressed map. */
+    if (open_mode == OPEN_NEW_COMPRESSED && R__.compression_type == 0)
+        open_mode = OPEN_NEW_UNCOMPRESSED;
 
     if (open_mode == OPEN_NEW_COMPRESSED && fcb->map_type == CELL_TYPE) {
         fcb->row_ptr = G_calloc(fcb->cellhd.rows + 1, sizeof(off_t));
