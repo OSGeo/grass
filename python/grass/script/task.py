@@ -106,9 +106,10 @@ class grassTask:
             return self.description
         if not full or not self.description:
             return self.label
-        # A label may lack the sentence-ending period. Only a label which
-        # ends with an ASCII letter or digit gets one, so that other
-        # punctuation, including that of translated labels, is kept.
+        # A label may lack the sentence-ending period. One is added only
+        # after an ASCII letter or digit. No assumption is made about other
+        # characters, so a label ending with punctuation or with a
+        # non-ASCII character, as translated labels may, is left as it is.
         last = self.label[-1]
         separator = ". " if last.isascii() and last.isalnum() else " "
         return self.label + separator + self.description
