@@ -53,19 +53,29 @@ however, if **format=csv** is given, then the default separator will be **comma*
 
 ### PERFORMANCE
 
-*r.univar* supports parallel processing using OpenMP. The user can
-specify the number of threads to be used with the **nprocs** parameter.
-However, parallelization is disabled when the raster mask is set.
+*r.univar* reads and sums blocks of rows in parallel. The extended
+statistics (**-e**) sort all values at the end, which runs on one
+thread. When a raster mask is active, r.univar runs on one thread.
+Because the order of summation depends on the number of threads, results
+on very large rasters can differ slightly between thread counts, but
+they are the same for the same number of threads.
 
-Due to the differences in summation order, users may encounter small
-floating points discrepancies when *r.univar* is run on very large
-raster files when different **nprocs** parameters are used. However,
-since the work allocation among threads is static, users should expect
-to have the same results when run with the same number of threads.
+![Run time, speedup, and memory of r.univar by number of threads. For
+basic statistics, one thread takes 9.3 seconds and 64 threads take under
+a second, 31 times faster. For extended statistics (-e), no faster with
+more threads. Peak memory is 49 MB to 2.2 GB.](r_univar_benchmark_threads.png)
 
-![benchmark for number of cells](r_univar_benchmark_size.png)  
-*Figure: Benchmark shows execution time for different number of cells
-and cores. See benchmark scripts in source code.*
+**Basic statistics are 31 times faster with 64 threads, while extended
+statistics (-e) are slower with more threads than with one.**
+*Run time, speedup, and peak memory of basic and extended statistics
+(-e) of the North Carolina sample elevation (10 m, interpolated to 3 m
+and resampled to 0.75 m, 360 million cells). The gray bars show the
+uncompressed size of the raster. Median of 3 runs on a node with 2× AMD
+EPYC 9654 (192 cores), with the data on an SSD. The lines end at
+64 threads, where the speedup levels off.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 
