@@ -11,14 +11,12 @@ import csv
 import io
 import itertools
 import json
-import random
 import re
 import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-import requests
 import yaml
 
 PRETTY_TEMPLATE = (
@@ -181,17 +179,21 @@ def binder_badge(tag):
 
 
 def print_support(file=None):
-    url = "https://opencollective.com/grass/tiers/supporter/all.json"
-    response = requests.get(url=url, timeout=7)
-    data = response.json()
-    if data:
-        print_section_heading_3("Monthly Financial Supporters", file=file)
-        random.shuffle(data)
-        supporters = []
-        for member in data:
-            supporters.append(f"""[{member["name"]}]({member["profile"]})""")
-        print(", ".join(supporters))
-        print()
+    """Print the section on financial support with a placeholder for sponsors"""
+    print_section_heading_2("Support GRASS", file=file)
+    print(
+        "* _Put here the Partner sponsors to thank "
+        "or delete this line if there are none._\n",
+        file=file,
+    )
+    print(
+        "Thank you to everyone who supports GRASS financially. "
+        "GRASS is fiscally sponsored by [NumFOCUS](https://numfocus.org/), "
+        "which accepts [donations to GRASS](https://numfocus.org/donate-to-grass). "
+        "Organizations can become sponsors through one of the "
+        "[sponsorship tiers](https://grass.osgeo.org/contribute/sponsoring/).\n",
+        file=file,
+    )
 
 
 def adjust_after(lines):
