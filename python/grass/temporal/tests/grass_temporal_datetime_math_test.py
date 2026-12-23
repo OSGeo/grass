@@ -1,15 +1,16 @@
-"""Tests for datetime arithmetic and granularity adjustment
+"""Tests for datetime arithmetic, granularity adjustment, and formatting
 
-Both functions are pure datetime arithmetic, so no GRASS session and no
+The functions work only with datetime objects, so no GRASS session and no
 temporal database are needed here.
 """
 
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from grass.temporal.datetime_math import (
     adjust_datetime_to_granularity,
+    datetime_to_grass_datetime_string,
     increment_datetime_by_string,
 )
 
@@ -63,3 +64,25 @@ def test_adjust_datetime_to_granularity(granularity, expected) -> None:
         adjust_datetime_to_granularity(datetime(2001, 8, 8, 12, 30, 30), granularity)
         == expected
     )
+
+
+def test_datetime_to_grass_datetime_string_without_time_zone() -> None:
+    dt = datetime(2011, 1, 1, 10, 5, 30)
+    assert datetime_to_grass_datetime_string(dt) == "01 jan 2011 10:05:30"
+
+
+@pytest.mark.parametrize(
+    ("offset", "expected"),
+    [
+        (timedelta(0), "+0000"),
+        (timedelta(hours=1), "+0100"),
+        (timedelta(hours=5, minutes=30), "+0530"),
+        (timedelta(hours=12), "+1200"),
+        (-timedelta(hours=3, minutes=30), "-0330"),
+        (-timedelta(hours=8), "-0800"),
+    ],
+)
+def test_datetime_to_grass_datetime_string_with_time_zone(offset, expected) -> None:
+    """The GRASS datetime library reads the time zone as +hhmm or -hhmm"""
+    dt = datetime(2011, 1, 1, 10, 5, 30, tzinfo=timezone(offset))
+    assert datetime_to_grass_datetime_string(dt) == f"01 jan 2011 10:05:30 {expected}"
