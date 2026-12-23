@@ -195,17 +195,17 @@ class TestRSunMode2(TestCase):
         self.assertRasterExists(name=self.glob_rad)
         self.assertRasterExists(name=self.insol_time)
         # beam_rad
-        values = "min=6561.3505859375\nmax=7680.93505859375\nmean=7638.91454059886"
+        values = "min=6561.3505859375\nmax=7680.93505859375\nmean=7638.69882670837"
         self.assertRasterFitsUnivar(
             raster=self.beam_rad, reference=values, precision=1e-8
         )
         # glob_rad
-        values = "min=7829.4921875\nmax=8889.4765625\nmean=8851.4872842213"
+        values = "min=7829.4921875\nmax=8889.4765625\nmean=8851.35099415431"
         self.assertRasterFitsUnivar(
             raster=self.glob_rad, reference=values, precision=1e-8
         )
         # insol_time
-        values = "min=11.5\nmax=14\nmean=13.8521038175691"
+        values = "min=11.5\nmax=14\nmean=13.8426377925495"
         self.assertRasterFitsUnivar(
             raster=self.insol_time, reference=values, precision=1e-8
         )
@@ -373,7 +373,7 @@ class TestRSunHighNorthernSlope(TestCase):
             day=90,
         )
         self.assertRasterExists(name=self.beam_radiation)
-        values = "min=44.05826\nmax=6845.00146\nmean=3425.53184\nstddev=1891.98052"
+        values = "min=44.05821\nmax=6845.00146\nmean=3379.60947\nstddev=1898.43672"
         self.assertRasterFitsUnivar(
             raster=self.beam_radiation, reference=values, precision=1e-5
         )

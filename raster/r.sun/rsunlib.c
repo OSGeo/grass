@@ -256,9 +256,6 @@ int searching(double *length, struct SunGeometryVarDay *sunVarGeom,
     double curvature_diff;
     int succes = 0;
 
-    if (sunVarGeom->zp == UNDEFZ)
-        return 0;
-
     gridGeom->yy0 += sunVarGeom->stepsinangle;
     gridGeom->xx0 += sunVarGeom->stepcosangle;
     if (((gridGeom->xx0 + (0.5 * gridGeom->stepx)) < 0) ||
@@ -280,7 +277,8 @@ int searching(double *length, struct SunGeometryVarDay *sunVarGeom,
 
         z2 = sunVarGeom->z_orig + curvature_diff +
              *length * sunVarGeom->tanSolarAltitude;
-        if (z2 < sunVarGeom->zp)
+        /* NULL cells do not cast shadows */
+        if (sunVarGeom->zp != UNDEFZ && z2 < sunVarGeom->zp)
             succes = 2; /* shadow */
         if (z2 > sunVarGeom->zmax)
             succes = 3; /* no test needed all visible */
