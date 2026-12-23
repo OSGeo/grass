@@ -386,24 +386,43 @@ With the current aggregates, there are 5 cases:
 
 ### Performance
 
-To enable parallel processing, the user can specify the number of
-threads to be used with the **nprocs** parameter (default 1). The
-**memory** parameter (default 300) can also be provided to determine the
-size of the buffer for computation.
+*r.neighbors* computes blocks of rows in parallel, each thread with its
+own buffer of input rows. The **memory** option sets the size of the
+buffers, and `memory=0` uses the minimum.
 
-![benchmark for number of cells](r_neighbors_benchmark_nprocs.png)
-![benchmark for neighborhood size](r_neighbors_benchmark_size.png)
-![benchmark for memory size](r_neighbors_benchmark_memory.png)  
-*Figure: Benchmark on the left shows execution time for different number
-of cells, benchmark in the middle shows execution time for different
-sizes of neighborhood for a 10000x10000 raster and benchmark on the
-right shows execution time for different memory size for a 10000x10000
-raster. See benchmark scripts in source code. (Intel Core i9-10940X CPU
-@ 3.30GHz x 28)*
+![Run time, speedup, and memory of r.neighbors by number of threads. For a
+15×15 window, one thread takes 5.9 seconds and 32 threads take 1.8
+seconds, 3.3 times faster. For a 3×3 window, 1.5 times faster at
+32 threads. For a 9×9 window, 1.9 times faster at 32 threads. Peak
+memory is up to 224 MB.](r_neighbors_benchmark_threads.png)
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to be
-compiled with OpenMP enabled.
+**Larger windows gain more from threads, 3.3 times faster with
+32 threads for the 15×15 window.**
+*Run time, speedup, and peak memory of the average in 3×3, 9×9, and
+15×15 windows on the North Carolina sample elevation (10 m) interpolated
+to 3 m (23 million cells). The gray bars show the uncompressed size of
+the rasters. Median of 3 runs on a node with 2× Intel Xeon Platinum
+8462Y+ (64 cores). The lines end at 32 threads, where the speedup levels
+off.*
+
+![Run time, speedup, and memory of r.neighbors by number of threads for
+five values of the memory option. At 32 threads, memory=0 takes 1.7
+seconds with 33 MB of memory and memory=300 takes 1.6 seconds with
+216 MB.](r_neighbors_benchmark_memory.png)
+
+**At 32 threads, `memory=0` takes 1.7 seconds with 33 MB of peak memory,
+and the default of 300 MB takes 1.6 seconds with 216 MB. Small values in
+between can be slower than `memory=0`, by 43% with 10 MB.**
+*Run time, speedup, and peak memory of the average in a 9×9 window on
+the North Carolina sample elevation interpolated to 3 m (23 million
+cells) with the memory option set to 0, 5, 10, 100, and 300 MB (the
+default). The gray bars show the uncompressed size of the input and the
+output. Median of 3 runs on a node with 2× Intel Xeon Platinum 8462Y+
+(64 cores). With one thread, `memory=0` is slower (4.4 seconds against
+3.0 seconds), which makes its speedup look larger.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 
