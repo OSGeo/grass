@@ -30,13 +30,16 @@ jobs:
       PYTHON_VERSION: "3.14"
       MIN_PYTHON_VERSION: "3.11"
       # renovate: datasource=pypi depName=flake8
-      FLAKE8_VERSION: "7.3.0"
+      FLAKE8_VERSION: "7.5.0"
       # renovate: datasource=pypi depName=pylint
-      PYLINT_VERSION: "4.1.2"
+      PYLINT_VERSION: "4.2.0"
       # renovate: datasource=pypi depName=bandit
       BANDIT_VERSION: "1.9.4"
       # renovate: datasource=pypi depName=ruff
-      RUFF_VERSION: "0.15.17"
+      RUFF_VERSION: "0.17.7"
+      # pipx 1.19.3 refuses to create venvs in the runner image's shared PIPX_HOME.
+      # renovate: datasource=pypi depName=pipx
+      PIPX_VERSION: "1.19.2"
 
     runs-on: ${{ matrix.os }}
     permissions:
@@ -52,6 +55,7 @@ jobs:
           echo "Pylint: ${PYLINT_VERSION}"
           echo "Bandit: ${BANDIT_VERSION}"
           echo "Ruff: ${RUFF_VERSION}"
+          echo "pipx: ${PIPX_VERSION}"
         env:
           MATRIX_OS: ${{ matrix.os }}
 
@@ -60,20 +64,22 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip # zizmor: ignore[cache-poisoning] Not creating release artifacts, less of a concern here
       - name: Upgrade pip
+        timeout-minutes: 5
         run: python -m pip install --break-system-packages --upgrade pip
 
       - name: Install Ruff
+        timeout-minutes: 5
         run: pip install --break-system-packages "ruff==${RUFF_VERSION}"
       - name: Run Ruff (output annotations on fixable errors)
-        run: ruff check --output-format=github . --preview --unsafe-fixes
+        run: ruff check --output-format=github . --unsafe-fixes
         continue-on-error: true
       - name: Run Ruff (apply fixes for suggestions)
-        run: ruff check . --preview --fix --unsafe-fixes
+        run: ruff check . --fix --unsafe-fixes
       - name: Run `ruff format` showing diff without failing
         continue-on-error: true
         if: ${{ !cancelled() }}
@@ -94,6 +100,7 @@ jobs:
           extra-upload-changes: pyproject.toml
 
       - name: Install non-Python dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils
@@ -103,10 +110,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends --no-install-suggests
 
       - name: Install Python dependencies
+        timeout-minutes: 10
         run: |
           pip install --break-system-packages -r .github/workflows/python_requirements.txt
           pip install --break-system-packages -r .github/workflows/optional_requirements.txt
-          pip install --break-system-packages --user pipx
+          pip install --break-system-packages --user "pipx==${PIPX_VERSION}"
           pipx ensurepath
           pipx install "flake8==${FLAKE8_VERSION}"
           pipx install "pylint==${PYLINT_VERSION}"
@@ -126,13 +134,13 @@ jobs:
           bandit -c pyproject.toml -iii -r . -f sarif -o bandit.sarif --exit-zero
 
       - name: Upload Bandit Scan Results
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bandit.sarif
           path: bandit.sarif
 
       - name: Upload SARIF File into Security Tab
-        uses: github/codeql-action/upload-sarif@99df26d4f13ea111d4ec1a7dddef6063f76b97e9 # v4.37.0
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           sarif_file: bandit.sarif
 
@@ -144,7 +152,7 @@ jobs:
         run: |
           echo "MAKEFLAGS=-j$(nproc)" >> "${GITHUB_ENV}"
 
-      - uses: rui314/setup-mold@7e4f20ad28a2e8ca6fd0892ccf72e2abb706b9c3 # v1
+      - uses: rui314/setup-mold@339e96b4ff1f3bd865856ba4cbbe8818a7acb038 # v1
       - name: Build
         run: |
           ".github/workflows/build_${MATRIX_OS}.sh" "${HOME}/install"

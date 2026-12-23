@@ -152,7 +152,8 @@ import zipfile
 import tempfile
 import json
 import xml.etree.ElementTree as ET
-from functools import partial
+from functools import cache, partial
+from http.client import HTTPException
 from pathlib import Path
 from subprocess import PIPE
 from urllib import request as urlrequest
@@ -180,6 +181,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0",
 }
 GIT_URL = "https://github.com/OSGeo/grass-addons/"
+ADDONS_SERVER_URL = "https://grass.osgeo.org/addons"
 
 # MAKE command
 # GRASS Makefile are type of GNU Make and not BSD Make
@@ -492,7 +494,33 @@ def urlopen(url, *args, **kwargs):
     ability to define headers.
     """
     request = urlrequest.Request(url, headers=HEADERS)
-    return urlrequest.urlopen(request, *args, **kwargs)
+    # The URL comes from the user's own options and settings, and file:// is
+    # intended for an addon server on a local or network drive.
+    return urlrequest.urlopen(request, *args, **kwargs)  # nosec B310
+
+
+def url_error(url):
+    """Return None when the file at the URL can be opened, else the error
+
+    The file is requested with GET, because some servers reject HEAD, and the
+    response is closed without reading it. A missing file, which is returned,
+    is HTTP 404 or 410, HTTP 403 since some servers answer it for a file they
+    do not have, or a file not found under a file:// URL. Anything else ends
+    the program, including other HTTP errors such as 503, because a caller
+    which tries several URLs must not take a temporary failure for a missing
+    file.
+    """
+    try:
+        urlopen(url, timeout=30).close()
+    except HTTPError as error:
+        if error.code in {403, 404, 410}:
+            return error
+        gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
+    except (OSError, HTTPException, ValueError) as error:
+        if isinstance(error, URLError) and isinstance(error.reason, FileNotFoundError):
+            return error
+        gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
+    return None
 
 
 def get_version_branch(major_version):
@@ -581,9 +609,12 @@ def etree_fromurl(url):
 
 
 def check_progs():
-    """Check if the necessary programs are available"""
-    # git to be tested once supported instead of `svn`
-    for prog in (MAKE, "gcc", "git"):
+    """Check if the programs for building addons from source are available
+
+    A compiler is not checked because addons without C or C++ code need none.
+    """
+    progs = ["cmake", "git"] if RuntimePaths().is_cmake_build else [MAKE, "git"]
+    for prog in progs:
         if not gs.find_program(prog, "--help"):
             gs.fatal(_("'%s' required. Please install '%s' first.") % (prog, prog))
 
@@ -1186,7 +1217,9 @@ def install_extension(source=None, url=None, xmlurl=None, branch=None):
         ret1 = 0
         new_modules_ext = None
         if sys.platform == "win32":
-            ret1, new_modules_ext, new_files_ext = install_extension_win(extension)
+            ret1, new_modules_ext, new_files_ext = install_extension_win(
+                extension, url=url
+            )
         else:
             (
                 ret1,
@@ -1217,9 +1250,6 @@ def install_extension(source=None, url=None, xmlurl=None, branch=None):
         # update modules metadata file
         gs.message(_("Updating extension modules metadata file..."))
         install_module_xml(new_modules, source=source)
-
-        for module in new_modules:
-            update_manual_page(module, source=source)
 
         gs.message(
             _("Installation of <%s> successfully finished") % options["extension"]
@@ -1590,21 +1620,148 @@ def install_module_xml(mlist, source=None):
     return mlist
 
 
-def install_extension_win(name):
-    """Install extension on MS Windows"""
+def get_addons_base_url_override():
+    """Return the user-configured addon server base URL, or None.
+
+    Precedence (highest first):
+      1. ``GRASS_ADDONS_BASE_URL`` shell environment variable. The more
+         specific, transient setting; wins so that CI jobs, system
+         administrators and one-off shell sessions can override a persistent
+         configuration without having to unset it first.
+      2. ``ADDONS_BASE_URL`` set via ``g.gisenv set="ADDONS_BASE_URL=..."``.
+         Persists across GRASS sessions and is settable from inside GRASS
+         (including the GUI variables panel).
+
+    The URL may use http, https, or file (a local directory or a mapped
+    network drive, with three slashes as in file:///D:/addons). Any trailing
+    slash is removed. Returns None when neither is set.
+    """
+    value = os.environ.get("GRASS_ADDONS_BASE_URL") or gs.gisenv().get(
+        "ADDONS_BASE_URL"
+    )
+    if not value:
+        return None
+    parts = urlparse(value)
+    if parts.scheme not in {"http", "https", "file"}:
+        gs.fatal(
+            _(
+                "Addon server URL <{}> must start with http://, https:// or file://"
+            ).format(value)
+        )
+    # urllib would silently drop the host and look for the path on this computer.
+    if parts.scheme == "file" and parts.netloc:
+        gs.fatal(
+            _(
+                "Addon server URL <{}> must not have a host name after file://,"
+                " use three slashes for a local or mapped drive,"
+                " e.g. file:///D:/grass-addons"
+            ).format(value)
+        )
+    return value.rstrip("/")
+
+
+def in_conda_environment():
+    """Return True when GRASS is installed in a conda environment
+
+    The running Python does not tell, because GRASS from another
+    distribution can be started from the Python of a conda environment.
+    """
+    gisbase = Path(RuntimePaths().gisbase).resolve()
+    return any((path / "conda-meta").is_dir() for path in (gisbase, *gisbase.parents))
+
+
+def windows_addons_platform():
+    """Return name of the platform the precompiled addons are taken for
+
+    For GRASS in a conda environment, the name is ``conda-`` followed by the
+    name conda uses for the platform (``win-64``, ``win-arm64``). Otherwise,
+    it is ``osgeo4w-`` followed by the first part of the build platform
+    (x86_64 of x86_64-w64-mingw32), the same rule the addons CI uses.
+    """
+    cpu = BUILD_PLATFORM.split("-")[0]
+    if in_conda_environment():
+        # The build platform of MSVC builds starts with amd64, which conda
+        # calls 64.
+        conda_cpu = {"amd64": "64"}.get(cpu, cpu)
+        return f"conda-win-{conda_cpu}"
+    return f"osgeo4w-{cpu}"
+
+
+def windows_addons_directory():
+    """Return URL of the directory with precompiled addons for MS-Windows.
+
+    The directory is named by the GRASS version, e.g. ``8.6.0dev``, and holds
+    one ZIP file per addon and the list of addons, ``modules.xml``. On the
+    GRASS project server, it is under the directory for the platform the
+    addons are compiled for, which is the distribution and the CPU
+    architecture, e.g.
+    ``https://grass.osgeo.org/addons/grass8/binaries/osgeo4w-x86_64/8.6.0dev``.
+
+    On an alternative server (see :func:`get_addons_base_url_override`), the
+    directory is found by :func:`alternative_addons_directory`.
+
+    The result has no trailing slash, so a file name is appended with a single
+    separator (e.g. ``f"{url}/{name}.zip"``).
+    """
+    platform = windows_addons_platform()
+    version = f"{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
+    base = get_addons_base_url_override()
+    if not base:
+        return f"{ADDONS_SERVER_URL}/grass{VERSION[0]}/binaries/{platform}/{version}"
+    return alternative_addons_directory(base, platform, version)
+
+
+@cache
+def alternative_addons_directory(base, platform, version):
+    """Return URL of the directory with the addons on an alternative server
+
+    The base URL may point at the directory with the platform directories (a
+    copy of the project server), at the directory with the version
+    directories, or at the directory with the files itself. The first of these
+    which has ``modules.xml`` is returned, or the program ends when none has
+    it. The directory is chosen by the list, not by the file about to be used,
+    and the choice is kept for the rest of the run, so that listing and
+    install use the same directory and the server is asked only once.
+    """
+    tried = []
+    for directory in (f"{base}/{platform}/{version}", f"{base}/{version}", base):
+        url = f"{directory}/modules.xml"
+        error = url_error(url)
+        if error is None:
+            gs.verbose(_("Using addon server directory <{}>").format(directory))
+            return directory
+        tried.append(f"{url} ({error})")
+    gs.fatal(
+        _(
+            "The addon server <{base}> has no list of addons (modules.xml)"
+            " in any of the supported layouts, tried:\n{urls}"
+        ).format(base=base, urls="\n".join(tried))
+    )
+
+
+def install_extension_win(name, url=None):
+    """Install extension on MS Windows."""
     gs.message(
         _("Downloading precompiled GRASS Addons <{}>...").format(options["extension"])
     )
 
-    # build base URL
-    base_url = (
-        "http://wingrass.fsv.cvut.cz/"
-        f"grass{VERSION[0]}{VERSION[1]}/addons/"
-        f"grass-{VERSION[0]}.{VERSION[1]}.{VERSION[2]}"
-    )
+    # Resolve the final ZIP URL.
+    if url:
+        if not url.lower().endswith(".zip"):
+            gs.fatal(
+                _(
+                    "On MS-Windows, the 'url' option must point to a ZIP file "
+                    "(URL ending in '.zip'). To use a different addon server, "
+                    "set the ADDONS_BASE_URL gisenv variable or the "
+                    "GRASS_ADDONS_BASE_URL environment variable instead."
+                )
+            )
+        zip_url = url
+    else:
+        zip_url = f"{windows_addons_directory()}/{name}.zip"
 
     # resolve ZIP URL
-    source, url = resolve_source_code(url="{0}/{1}.zip".format(base_url, name))
+    source, url = resolve_source_code(url=zip_url)
 
     # to hide non-error messages from subprocesses
     outdev = open(os.devnull, "w") if gs.verbosity() <= 2 else sys.stdout
@@ -2083,7 +2240,7 @@ def install_extension_std_platforms(name, source, url, branch):
             f"-DCMAKE_PREFIX_PATH={c_prefix_path}",
             f"-DCMAKE_MODULE_PATH={c_mod_path}",
             f"-DCMAKE_INSTALL_PREFIX={grass_addon_base}",
-            f"-DPYTHON_EXECUTABLE={sys.executable}",
+            f"-DPython3_EXECUTABLE={sys.executable}",
             f"-DSOURCE_URL={url}",
             c_compiler,
             cxx_compiler,
@@ -2416,35 +2573,6 @@ def remove_extension_xml(mlist, edict):
         write_xml_extensions(xml_file, tree)
 
 
-# check links in CSS
-
-
-def check_style_file(name):
-    """Ensures that a specified HTML documentation support file exists
-
-    If the file, e.g. a CSS file does not exist, the file is copied from
-    the distribution.
-
-    If the files are missing, a warning is issued.
-    """
-    dist_file = os.path.join(os.getenv("GISBASE"), "docs", "html", name)
-    addons_file = os.path.join(options["prefix"], "docs", "html", name)
-
-    try:
-        shutil.copyfile(dist_file, addons_file)
-    except shutil.SameFileError:
-        pass
-    except OSError as error:
-        gs.warning(
-            _(
-                "Unable to create '{filename}': {error}."
-                " Is the GRASS documentation package installed?"
-                " Installation continues,"
-                " but documentation may not look right."
-            ).format(filename=addons_file, error=error)
-        )
-
-
 def create_dir(path):
     """Creates the specified directory (with all dirs in between)
 
@@ -2467,81 +2595,9 @@ def check_dirs():
     create_dir(os.path.join(options["prefix"], "docs", "html"))
     create_dir(os.path.join(options["prefix"], "docs", "mkdocs", "source"))
     create_dir(os.path.join(options["prefix"], "docs", "rest"))
-    check_style_file("grass_logo.png")
-    check_style_file("hamburger_menu.svg")
-    check_style_file("hamburger_menu_close.svg")
-    check_style_file("grassdocs.css")
     create_dir(os.path.join(options["prefix"], "etc"))
     create_dir(os.path.join(options["prefix"], "docs", "man", "man1"))
     create_dir(os.path.join(options["prefix"], "scripts"))
-
-
-# fix file URI in manual page
-
-
-def update_manual_page(module, source=None):
-    """Fix manual page for addons which are at different directory
-    than core modules"""
-    if module.split(".", 1)[0] == "wx":
-        return  # skip for GUI modules
-
-    gs.verbose(_("Manual page for <%s> updated") % module)
-    # read original html file
-    htmlfile = os.path.join(options["prefix"], "docs", "html", module + ".html")
-    try:
-        oldfile = open(htmlfile)
-        shtml = oldfile.read()
-    except OSError as error:
-        gs.fatal(_("Unable to read manual page: %s") % error)
-    else:
-        oldfile.close()
-
-    pos = []
-
-    # fix logo URL
-    pattern = r'''<a href="([^"]+)"><img src="grass_logo.png"'''
-    for match in re.finditer(pattern, shtml):
-        if match.group(1)[:4] == "http":
-            continue
-        pos.append(match.start(1))
-
-    # find URIs
-    pattern = r"""<a href="([^"]+)">([^>]+)</a>"""
-    addons = get_installed_extensions(force=True)
-    # Identifying multi-addon addons queries the official repository over
-    # the network, so skip it for other sources (e.g. a local directory).
-    if sys.platform != "win32" and source in {"official", "official_fork"}:
-        # Multi-addon
-        if len(addons) > 1:
-            for a in get_multi_addon_addons_which_install_only_html_man_page():
-                # Add multi-addon addons which install only manual html page
-                addons.append(a)
-
-    for match in re.finditer(pattern, shtml):
-        if match.group(1)[:4] == "http":
-            continue
-        if match.group(1).replace(".html", "") in addons:
-            continue
-        pos.append(match.start(1))
-
-    if not pos:
-        return  # no match
-
-    # replace file URIs
-    prefix = "file://" + "/".join([os.getenv("GISBASE"), "docs", "html"])
-    ohtml = shtml[: pos[0]]
-    for i in range(1, len(pos)):
-        ohtml += prefix + "/" + shtml[pos[i - 1] : pos[i]]
-    ohtml += prefix + "/" + shtml[pos[-1] :]
-
-    # write updated html file
-    try:
-        newfile = open(htmlfile, "w")
-        newfile.write(ohtml)
-    except OSError as error:
-        gs.fatal(_("Unable for write manual page: %s") % error)
-    else:
-        newfile.close()
 
 
 def resolve_install_prefix(path, to_system):
@@ -2594,11 +2650,17 @@ def resolve_xmlurl_prefix(url, source=None):
     """
     gs.debug("resolve_xmlurl_prefix(url={0}, source={1})".format(url, source))
     if source in {"official", "official_fork"}:
-        # use pregenerated modules XML file
-        # Define branch to fetch from (latest or current version)
-        version_branch = get_version_branch(VERSION[0])
-
-        url = "https://grass.osgeo.org/addons/{}/".format(version_branch)
+        # Use the pregenerated modules XML file from the server.
+        if sys.platform == "win32" and get_addons_base_url_override():
+            # On MS-Windows, the user can redirect both listing and install
+            # to an alternative addon server, which lists its addons next to
+            # the ZIP files. The redirection is not implemented for other
+            # systems, where the setting does nothing.
+            url = windows_addons_directory() + "/"
+        else:
+            # Define branch to fetch from (latest or current version)
+            version_branch = get_version_branch(VERSION[0])
+            url = f"{ADDONS_SERVER_URL}/{version_branch}/"
     # else try to get extensions XMl from SVN repository (provided URL)
     # the exact action depends on subsequent code (somewhere)
 
@@ -2793,9 +2855,19 @@ def resolve_source_code(url=None, name=None, branch=None, fork=False):
     if not url or url == GIT_URL:
         return "official", GIT_URL
 
+    # A file:// URL is handled as the local path it names (which may start
+    # with a drive letter on MS-Windows). The check below would try the path
+    # as a web address, so a missing file is reported here.
+    if url.startswith("file://"):
+        path = urlrequest.url2pathname(urlparse(url).path)
+        if not Path(path).exists():
+            gs.fatal(
+                _("Cannot open URL <{url}>: <{path}> does not exist").format(
+                    url=url, path=path
+                )
+            )
+        url = path
     # Check if URL can be found
-    # Catch corner case if local URL is given starting with file://
-    url = url[6:] if url.startswith("file://") else url
     validate_url(url)
 
     # Return validated URL for official fork
@@ -2886,6 +2958,9 @@ def main():
         PROXIES = {}
         for ptype, purl in (p.split("=") for p in options["proxy"].split(",")):
             PROXIES[ptype] = purl
+        # Downloads use HTTPS, but the documented syntax names only HTTP.
+        if "http" in PROXIES and "https" not in PROXIES:
+            PROXIES["https"] = PROXIES["http"]
         proxy = urlrequest.ProxyHandler(PROXIES)
         opener = urlrequest.build_opener(proxy)
         urlrequest.install_opener(opener)
@@ -2927,7 +3002,7 @@ def main():
     if options["operation"] == "add":
         check_dirs()
         if sys.platform == "win32":
-            install_extension()
+            install_extension(url=original_url)
         else:
             if original_url == "" or flags["o"]:
                 # Query GitHub API only if extension will be downloaded
@@ -2959,5 +3034,6 @@ if __name__ == "__main__":
 
     grass_version = gs.version()
     VERSION = grass_version["version"].split(".")
+    BUILD_PLATFORM = grass_version["build_platform"]
 
     sys.exit(main())
