@@ -25,12 +25,29 @@ for more information.
 
 ## Performance
 
-To enable parallel processing, the user can specify the number of
-threads to be used with the **nprocs** parameter (default 1). The
-**memory** parameter (default 300 MB) can also be provided to determine
-the size of the buffer in MB for computation. Both parameters are passed
-to [r.series](r.series.md). To take advantage of the parallelization,
-GRASS needs to be compiled with OpenMP enabled.
+*t.rast.series* passes **nprocs** and **memory** to
+[r.series](r.series.md), which computes blocks of rows in parallel. Each
+thread opens all maps with two files per map, so with the common limit
+of 1024 open files, 32 maps fail at 16 threads (see
+[r.series](r.series.md)).
+
+![Run time, speedup, and memory of t.rast.series by number of threads. For
+32 maps of 16M cells, one thread takes 14 seconds and 12 threads take
+3.3 seconds, 4.3 times faster. For 32 maps of 1M cells, 1.6 times faster
+at 12 threads. For 32 maps of 4M cells, 2.6 times faster at 12 threads.
+Peak memory is 63 MB to 198 MB.](t_rast_series_benchmark_threads.png)
+
+**More cells per map gain more from threads, 4.3 times faster with
+12 threads for 32 maps of 16M cells.**
+*Run time, speedup, and peak memory of the median over a time series of
+32 maps of 1, 4, and 16 million cells each. The gray bars show the
+uncompressed size of the inputs. Median of 3 runs on a node with 2×
+Intel Xeon Gold 6130 (32 cores), with the data on an SSD. The lines end
+at 12 threads, the most that the common limit of 1024 open files allows
+for 32 maps.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 
