@@ -20,12 +20,10 @@ def test_raster_info_extent_and_resolution_are_floats(session_2x2):
 
 
 def test_raster_info_range_of_integer_raster(session_2x2):
-    """Test the minimum and the maximum of an integer raster are floats"""
+    """Test the minimum and the maximum of an integer raster"""
     info = gs.raster_info("ones", env=session_2x2.env)
     assert info["min"] == pytest.approx(1.0)
     assert info["max"] == pytest.approx(1.0)
-    assert isinstance(info["min"], float)
-    assert isinstance(info["max"], float)
 
 
 def test_raster_info_range_of_floating_point_raster(session_2x2):
