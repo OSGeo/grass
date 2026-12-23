@@ -1,7 +1,6 @@
 """Test grass.script.core.get_commands function"""
 
 import os
-import stat
 import sys
 
 import pytest
@@ -68,29 +67,157 @@ def test_in_session(tmp_path):
     common_test_code(executables_set, scripts_dict)
 
 
-def test_addon_path_multiple_dirs(tmp_path):
-    """Test that get_commands scans multiple directories in GRASS_ADDON_PATH"""
+def test_only_tools_listed_on_windows(tmp_path, monkeypatch):
+    """Check that files which are not tools are left out on Windows"""
+    for file_name in [
+        "bin/g.region.exe",
+        "bin/g.region.exe.manifest",
+        "bin/r.shade.bat",
+        "bin/R.bat",
+        "bin/clip2r.js",
+        "bin/libintl-8.dll",
+        "bin/README",
+        "scripts/r.shade.py",
+        "scripts/r.shade.bat",
+    ]:
+        path = tmp_path / file_name
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
+    monkeypatch.setattr(sys, "platform", "win32")
+    executables_set, scripts_dict = gs.get_commands(env={"GISBASE": str(tmp_path)})
+    assert executables_set == {"g.region", "r.shade"}
+    assert scripts_dict == {".py": ["r.shade"]}
 
-    test_dirs = [
-        (tmp_path / "addon_a", "my_custom_cmd_a"),
-        (tmp_path / "addon_b", "my_custom_cmd_b"),
-    ]
 
-    ext = ".py" if sys.platform == "win32" else ""
+def test_addon_base_on_windows(tmp_path, monkeypatch):
+    """Check that bin and scripts in GRASS_ADDON_BASE are listed on Windows"""
+    gisbase = tmp_path / "gisbase"
+    addon_base = tmp_path / "addons"
+    for root, file_names in [
+        (gisbase, ["bin/g.region.exe", "scripts/r.shade.py"]),
+        (
+            addon_base,
+            [
+                "bin/r.stream.distance.exe",
+                "bin/r.stream.distance.exe.manifest",
+                "bin/r.lake.series.bat",
+                "scripts/r.lake.series.py",
+                "scripts/r.lake.series.bat",
+            ],
+        ),
+    ]:
+        for file_name in file_names:
+            path = root / file_name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+    (addon_base / "scripts" / "subdir.py").mkdir()
+    monkeypatch.setattr(sys, "platform", "win32")
+    executables_set, scripts_dict = gs.get_commands(
+        env={"GISBASE": str(gisbase), "GRASS_ADDON_BASE": str(addon_base)}
+    )
+    assert executables_set == {
+        "g.region",
+        "r.shade",
+        "r.stream.distance",
+        "r.lake.series",
+    }
+    assert scripts_dict == {".py": ["r.shade", "r.lake.series"]}
 
-    for path, cmd_name in test_dirs:
-        path.mkdir()
-        file_path = path / f"{cmd_name}{ext}"
-        file_path.write_text(
-            "#!/usr/bin/env python3\nprint('Test ADDON PATH')", encoding="utf-8"
-        )
-        file_path.chmod(stat.S_IRWXU)
 
-    new_path = os.pathsep.join(str(p) for p, _ in test_dirs)
-    env = os.environ.copy()
-    env["GRASS_ADDON_PATH"] = new_path
+def test_addon_base(tmp_path, monkeypatch):
+    """Check that bin and scripts in GRASS_ADDON_BASE are listed on non-Windows"""
+    gisbase = tmp_path / "gisbase"
+    addon_base = tmp_path / "addons"
+    for root, file_names in [
+        (gisbase, ["bin/g.region"]),
+        (addon_base, ["bin/r.stream.distance", "scripts/r.lake.series"]),
+    ]:
+        for file_name in file_names:
+            path = root / file_name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+    (addon_base / "scripts" / "__pycache__").mkdir()
+    monkeypatch.setattr(sys, "platform", "linux")
+    executables_set, scripts_dict = gs.get_commands(
+        env={"GISBASE": str(gisbase), "GRASS_ADDON_BASE": str(addon_base)}
+    )
+    assert executables_set == {"g.region", "r.stream.distance", "r.lake.series"}
+    assert scripts_dict == {}
 
-    executables_set, _ = gs.get_commands(env=env)
 
-    assert "my_custom_cmd_a" in executables_set
-    assert "my_custom_cmd_b" in executables_set
+def test_addon_path_multiple_dirs(tmp_path, monkeypatch):
+    """Check that get_commands scans multiple directories in GRASS_ADDON_PATH"""
+    gisbase = tmp_path / "gisbase"
+    (gisbase / "bin").mkdir(parents=True)
+    (gisbase / "bin" / "g.region").touch()
+
+    addon_a = tmp_path / "addon_a"
+    addon_a.mkdir()
+    (addon_a / "my_custom_cmd_a").touch()
+    (addon_a / "docs").mkdir()
+
+    addon_b = tmp_path / "addon_b"
+    addon_b.mkdir()
+    (addon_b / "my_custom_cmd_b").touch()
+
+    not_a_dir = tmp_path / "not_a_dir"
+    not_a_dir.touch()
+    missing_dir = tmp_path / "missing_dir"
+
+    addon_path = os.pathsep.join(
+        ["", str(addon_a), "", str(addon_b), str(not_a_dir), str(missing_dir), ""]
+    )
+    monkeypatch.setattr(sys, "platform", "linux")
+    executables_set, scripts_dict = gs.get_commands(
+        env={
+            "GISBASE": str(gisbase),
+            "GRASS_ADDON_BASE": str(tmp_path / "missing_addon_base"),
+            "GRASS_ADDON_PATH": addon_path,
+        }
+    )
+    assert executables_set == {"g.region", "my_custom_cmd_a", "my_custom_cmd_b"}
+    assert scripts_dict == {}
+
+
+def test_addon_path_on_windows(tmp_path, monkeypatch):
+    """Check GRASS_ADDON_PATH filtering, non-dir handling, and deduplication on Windows"""
+    gisbase = tmp_path / "gisbase"
+    for file_name in ["bin/g.region.exe", "scripts/r.shade.py"]:
+        path = gisbase / file_name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+
+    addon_a = tmp_path / "addon_a"
+    addon_a.mkdir()
+    for file_name in ["my_custom_cmd_a.py", "my_custom_cmd_a.bat", "r.shade.py"]:
+        (addon_a / file_name).touch()
+    (addon_a / "subdir.py").mkdir()
+
+    addon_b = tmp_path / "addon_b"
+    addon_b.mkdir()
+    for file_name in [
+        "my_custom_cmd_b.exe",
+        "my_custom_cmd_c.EXE",
+        "my_custom_cmd_d.PY",
+        "my_custom_cmd_b.exe.manifest",
+        "README",
+    ]:
+        (addon_b / file_name).touch()
+
+    not_a_dir = tmp_path / "not_a_dir.py"
+    not_a_dir.touch()
+
+    addon_path = os.pathsep.join(["", str(addon_a), str(addon_b), str(not_a_dir), ""])
+    monkeypatch.setattr(sys, "platform", "win32")
+    executables_set, scripts_dict = gs.get_commands(
+        env={"GISBASE": str(gisbase), "GRASS_ADDON_PATH": addon_path}
+    )
+    assert executables_set == {
+        "g.region",
+        "r.shade",
+        "my_custom_cmd_a",
+        "my_custom_cmd_b",
+        "my_custom_cmd_c",
+        "my_custom_cmd_d",
+    }
+    assert scripts_dict == {".py": ["r.shade", "my_custom_cmd_a", "my_custom_cmd_d"]}

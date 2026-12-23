@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_pt_BR\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-17 19:54+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.osgeo.org/projects/grass-gis/grasslibs/pt_BR/>\n"
@@ -7363,6 +7363,11 @@ msgstr "A execução do módulo %s %s terminou com erro"
 msgid "Cannot find GRASS module {}"
 msgstr "Não é possível encontrar o executável {0}"
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "nome de cor inválido"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -9187,9 +9192,6 @@ msgstr "Formato desconhecido"
 
 #~ msgid "grass.script.array3d.read is deprecated and does not work on MS Windows, pass 3D raster name in the constructor"
 #~ msgstr "grass.script.array3d.read está obsoleto e não funciona no MS Windows, passe o nome raster 3D no construtor"
-
-#~ msgid "invalid color name"
-#~ msgstr "nome de cor inválido"
 
 #~ msgid "shell script to be processed as batch job"
 #~ msgstr "script de shell a ser processado como trabalho em lote"

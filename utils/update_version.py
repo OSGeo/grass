@@ -143,10 +143,10 @@ def update_minor(args):
     micro = version_file.micro
     minor = int(version_file.minor)
     minor += 1
-    if micro.endswith("dev"):
+    if micro.endswith("dev") or is_int(micro):
         micro = "0dev"
     else:
-        sys.exit("Updating version from a non-dev VERSION file is not possible")
+        sys.exit(f"Updating version from micro version '{micro}' is not possible")
     write_version_file(
         major=version_file.major, minor=minor, micro=micro, year=this_year()
     )
@@ -158,10 +158,10 @@ def update_major(_unused):
     version_file = read_version_file()
 
     micro = version_file.micro
-    if micro.endswith("dev"):
+    if micro.endswith("dev") or is_int(micro):
         micro = "0dev"
     else:
-        sys.exit("Updating version from a non-dev VERSION file is not possible")
+        sys.exit(f"Updating version from micro version '{micro}' is not possible")
     minor = 0
     major = int(version_file.major) + 1
     write_version_file(major=major, minor=minor, micro=micro, year=this_year())
