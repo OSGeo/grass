@@ -82,6 +82,15 @@ def test_tiff_input_output(tools):
     }
 
 
+def test_input_with_plus_not_imported(tools):
+    """Only '@' marks a URL to import, so a value with '+' is passed through"""
+    value = "elevation+https://example.com/data/elev_ned_30m.tif"
+    result = tools.call_cmd(
+        ["r.slope.aspect", f"elevation={value}", "slope=slope1", "--json"]
+    )
+    assert result.json["inputs"][0] == {"param": "elevation", "value": value}
+
+
 def test_output_text_file(tools):
     """Check output text file export.
 
