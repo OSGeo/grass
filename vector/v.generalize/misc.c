@@ -201,20 +201,84 @@ static int cmp(const void *a, const void *b)
     return (ai < bi ? -1 : (ai > bi));
 }
 
+/*
+   Check the centroid of the area or isle on one side of a modified boundary
+
+   The centroid of an area must stay inside it, and the centroid of the area
+   around an isle must stay outside the isle. This is tested only for a
+   centroid in the old or new box of the modified boundary, so the
+   boundaries of the area or isle are read only then: reading them for each
+   modified boundary takes O(n^2) reads for areas and isles with n
+   boundaries.
+
+   Returns 0 if the centroid would end up on the wrong side, 1 otherwise.
+ */
+static int check_side(struct Map_info *Out, int line, struct line_pnts *Points,
+                      struct bound_box *box, struct bound_box *abox, int area,
+                      int isle, int centr)
+{
+    static struct line_pnts *BPoints = NULL, *Polygon = NULL;
+    static struct ilist *BList = NULL;
+    double cx, cy, cz;
+    int i, ret;
+
+    if (centr <= 0)
+        return 1;
+
+    if (!BPoints) {
+        BPoints = Vect_new_line_struct();
+        Polygon = Vect_new_line_struct();
+        BList = Vect_new_list();
+    }
+
+    Vect_read_line(Out, BPoints, NULL, centr);
+    cx = BPoints->x[0];
+    cy = BPoints->y[0];
+    cz = BPoints->z[0];
+    if (!Vect_point_in_box(cx, cy, cz, box) &&
+        !Vect_point_in_box(cx, cy, cz, abox))
+        return 1;
+
+    if (isle)
+        Vect_get_isle_boundaries(Out, isle, BList);
+    else
+        Vect_get_area_boundaries(Out, area, BList);
+
+    Vect_reset_line(Polygon);
+    for (i = 0; i < BList->n_values; i++) {
+        int bline = BList->value[i];
+        int dir = bline > 0 ? GV_FORWARD : GV_BACKWARD;
+
+        if (abs(bline) != line) {
+            Vect_read_line(Out, BPoints, NULL, abs(bline));
+            Vect_append_points(Polygon, BPoints, dir);
+        }
+        else
+            Vect_append_points(Polygon, Points, dir);
+
+        Polygon->n_points--; /* skip last point, avoids duplicates */
+    }
+    Polygon->n_points++; /* close polygon */
+
+    ret = Vect_point_in_poly(cx, cy, Polygon);
+    if (!isle)
+        return ret == 1; /* area: centroid must be inside */
+    return ret == 0;     /* isle: centroid must be outside */
+}
+
 /* check topology corruption by boundary modification
  * return 0 on corruption, 1 if modification is ok */
 int check_topo(struct Map_info *Out, int line, struct line_pnts *APoints,
                struct line_pnts *Points, struct line_cats *Cats)
 {
     int i, j, k, intersect, newline;
-    struct bound_box box, abox, tbox;
-    struct bound_box lbox, rbox, areabox;
+    struct bound_box box, abox;
+    struct bound_box areabox;
     struct line_pnts **AXLines, **BXLines;
     int naxlines, nbxlines;
     static struct line_pnts *BPoints = NULL;
     static struct boxlist *List = NULL;
     static struct line_pnts *BPoints2 = NULL;
-    static struct ilist *BList = NULL;
     int area, isle, centr;
     int left_o, left_n, right_o, right_n;
     int node, node_n_lines;
@@ -232,7 +296,6 @@ int check_topo(struct Map_info *Out, int line, struct line_pnts *APoints,
         BPoints = Vect_new_line_struct();
         BPoints2 = Vect_new_line_struct();
         List = Vect_new_boxlist(1);
-        BList = Vect_new_list();
     }
 
     if (APoints->n_points == Points->n_points) {
@@ -396,56 +459,8 @@ int check_topo(struct Map_info *Out, int line, struct line_pnts *APoints,
         centr = Vect_get_area_centroid(Out, area);
     centr_l_o = centr;
     area_l_o = area;
-    lbox = box;
-
-    if (isle)
-        Vect_get_isle_boundaries(Out, isle, BList);
-    else
-        Vect_get_area_boundaries(Out, area, BList);
-
-    Vect_reset_line(BPoints2);
-    for (i = 0; i < BList->n_values; i++) {
-        int bline = BList->value[i];
-        int dir = bline > 0 ? GV_FORWARD : GV_BACKWARD;
-
-        if (abs(bline) != line) {
-            Vect_read_line(Out, BPoints, NULL, abs(bline));
-            Vect_line_box(BPoints, &tbox);
-            Vect_box_extend(&lbox, &tbox);
-            Vect_append_points(BPoints2, BPoints, dir);
-        }
-        else
-            Vect_append_points(BPoints2, Points, dir);
-
-        BPoints2->n_points--; /* skip last point, avoids duplicates */
-    }
-    BPoints2->n_points++; /* close polygon */
-
-    if (centr > 0) {
-        int ret;
-        double cx, cy, cz;
-
-        Vect_read_line(Out, BPoints, NULL, centr);
-        cx = BPoints->x[0];
-        cy = BPoints->y[0];
-        cz = BPoints->z[0];
-
-        if (Vect_point_in_box(cx, cy, cz, &box) ||
-            Vect_point_in_box(cx, cy, cz, &abox)) {
-
-            ret = Vect_point_in_poly(cx, cy, BPoints2);
-            if (!isle) {
-                /* area: centroid must be inside */
-                if (ret != 1)
-                    return 0;
-            }
-            else {
-                /* isle: centroid must be outside */
-                if (ret > 0)
-                    return 0;
-            }
-        }
-    }
+    if (!check_side(Out, line, Points, &box, &abox, area, isle, centr))
+        return 0;
 
     /* centroid on the right side */
     isle = centr = 0;
@@ -458,56 +473,8 @@ int check_topo(struct Map_info *Out, int line, struct line_pnts *APoints,
         centr = Vect_get_area_centroid(Out, area);
     centr_r_o = centr;
     area_r_o = area;
-    rbox = box;
-
-    if (isle)
-        Vect_get_isle_boundaries(Out, isle, BList);
-    else
-        Vect_get_area_boundaries(Out, area, BList);
-
-    Vect_reset_line(BPoints2);
-    for (i = 0; i < BList->n_values; i++) {
-        int bline = BList->value[i];
-        int dir = bline > 0 ? GV_FORWARD : GV_BACKWARD;
-
-        if (abs(bline) != line) {
-            Vect_read_line(Out, BPoints, NULL, abs(bline));
-            Vect_line_box(BPoints, &tbox);
-            Vect_box_extend(&rbox, &tbox);
-            Vect_append_points(BPoints2, BPoints, dir);
-        }
-        else
-            Vect_append_points(BPoints2, Points, dir);
-
-        BPoints2->n_points--; /* skip last point, avoids duplicates */
-    }
-    BPoints2->n_points++; /* close polygon */
-
-    if (centr > 0) {
-        int ret;
-        double cx, cy, cz;
-
-        Vect_read_line(Out, BPoints, NULL, centr);
-        cx = BPoints->x[0];
-        cy = BPoints->y[0];
-        cz = BPoints->z[0];
-
-        if (Vect_point_in_box(cx, cy, cz, &box) ||
-            Vect_point_in_box(cx, cy, cz, &abox)) {
-
-            ret = Vect_point_in_poly(cx, cy, BPoints2);
-            if (!isle) {
-                /* area: centroid must be inside */
-                if (ret != 1)
-                    return 0;
-            }
-            else {
-                /* isle: centroid must be outside */
-                if (ret > 0)
-                    return 0;
-            }
-        }
-    }
+    if (!check_side(Out, line, Points, &box, &abox, area, isle, centr))
+        return 0;
 
     /* all fine:
      * areas/isles can be built
@@ -532,24 +499,10 @@ int check_topo(struct Map_info *Out, int line, struct line_pnts *APoints,
         /* restore line in topo */
         dig_restore_line(&Out->plus, line, GV_BOUNDARY, Points, &box, offset);
 
-        /* update area/isle box to the left */
-        if (left_o < 0) {
-            dig_spidx_del_isle(&Out->plus, -left_o);
-            dig_spidx_add_isle(&Out->plus, -left_o, &lbox);
-        }
-        else if (left_o > 0) {
-            dig_spidx_del_area(&Out->plus, left_o);
-            dig_spidx_add_area(&Out->plus, left_o, &lbox);
-        }
-        /* update area/isle box to the right */
-        if (right_o < 0) {
-            dig_spidx_del_isle(&Out->plus, -right_o);
-            dig_spidx_add_isle(&Out->plus, -right_o, &rbox);
-        }
-        else if (right_o > 0) {
-            dig_spidx_del_area(&Out->plus, right_o);
-            dig_spidx_add_area(&Out->plus, right_o, &rbox);
-        }
+        /* The boxes of the areas and isles on both sides may now be out of
+         * date in the spatial index. Nothing may read them, e.g. with
+         * Vect_get_area_box() or Vect_find_area(), before main() builds
+         * topology again from GV_BUILD_NONE. */
 
         /* done */
         return 1;
