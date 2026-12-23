@@ -137,7 +137,8 @@ def test_normal_shift_around_mean(session):
     are normally distributed.
     """
     mean = 100
-    deviation = 1
+    # A deviation of 1 would give the same shifts when it is not used.
+    deviation = 0.01
     tools = Tools(session=session)
     tools.v_perturb(
         input="points",
