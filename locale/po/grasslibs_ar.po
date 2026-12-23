@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_ar\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-25 21:39+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Arabic <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ar/>\n"
@@ -7501,6 +7501,10 @@ msgstr ""
 
 msgid "Cannot find GRASS module {}"
 msgstr ""
+
+#, fuzzy
+msgid "Invalid color: {}"
+msgstr " [%s] غير قادر على أنشاء ملف عنوان رئيسى ل"
 
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
