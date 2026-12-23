@@ -5,17 +5,15 @@
 
 This file is meant to be executed also standalone (pytest with this file as
 the only argument). The tests run their code in a subprocess without the
-dynamic library search path variable, so finding the libraries depends only
-on the variables init sets in the environment of the running process and on
-the search path recorded in the libraries at build time.
+dynamic library search path variable, so the libraries which a loaded
+library depends on must resolve without it, for example, through the search
+path recorded in the libraries at build time.
 """
 
 import sys
 from textwrap import dedent
 
 import pytest
-
-WINDOWS = sys.platform.startswith("win")
 
 
 @pytest.mark.usefixtures("mock_no_session")
@@ -37,13 +35,6 @@ def test_grass_lib_importable_after_init(
     assert run_code_in_environment(code, env=clean_subprocess_environment)["imported"]
 
 
-@pytest.mark.xfail(
-    WINDOWS,
-    strict=True,
-    reason="On Windows, the C libraries (built with a different C runtime than"
-    " Python) do not see the environment variables set by init in the running"
-    " process, so they do not see the session",
-)
 @pytest.mark.usefixtures("mock_no_session")
 def test_grass_lib_usable_after_init(
     tmp_path, run_code_in_environment, clean_subprocess_environment
@@ -52,13 +43,13 @@ def test_grass_lib_usable_after_init(
     project = tmp_path / "test"
     code = f"""
         import json
+
+        import grass.lib.gis as libgis
+        import grass.lib.raster as libraster
         import grass.script as gs
 
         gs.create_project(r"{project}")
         with gs.setup.init(r"{project}"):
-            import grass.lib.gis as libgis
-            import grass.lib.raster as libraster
-
             libgis.G_gisinit(b"test")
             gs.run_command("g.region", rows=2, cols=2)
             gs.mapcalc("ones = 1")
@@ -78,8 +69,8 @@ def test_grass_lib_usable_in_subprocess_of_init(
     """Check that grass.lib works in a process started from a session of init
 
     The session exists in the environment of the started process from its
-    start, so the C libraries see it on all platforms, including Windows,
-    where they do not see a session set up in their own process.
+    start, so this does not depend on the C libraries seeing changes of
+    the environment made in their own process.
     """
     project = tmp_path / "test"
     child_file = tmp_path / "child.py"

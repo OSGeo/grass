@@ -91,6 +91,30 @@ locations; G, K, and L are deterministic. The computation of all
 functions is parallelized with OpenMP; the number of threads is set
 with **nprocs**.
 
+### Performance
+
+In *v.ppa*, each thread handles its share of the points, or of the
+random locations for the F function. The K and L functions search for
+all points within **max_distance** of each point, so their run time
+grows steeply with the number of points, 15 times for three times the
+points on one thread in the runs below.
+
+![Run time, speedup, and memory of v.ppa by number of threads. For 100,000
+points, one thread takes 36 minutes and 64 threads take 40 seconds. On
+one thread, 10,000 points take 3.8 seconds and 30,000 points 58 seconds.
+For 10,000 points, the run takes under a second with 8 threads. Peak
+memory is 34 to 77 MB.](v_ppa_benchmark_threads.png)
+
+**More points gain more from threads: 54 times faster with 64 threads
+for 100,000 points.**
+*Run time, speedup, and peak memory of Ripley's K function (method=k)
+for 10,000, 30,000, and 100,000 random points in a 100 by 100 km square
+with the default **max_distance** (25 km). Median of 3 runs on a node
+with 2× Intel Xeon Platinum 8462Y+ (64 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## EXAMPLES
 
 Generate a random point pattern in a 1000 by 1000 window and compare
