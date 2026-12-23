@@ -1,57 +1,108 @@
-"""Benchmarking of r.resamp.filter
+"""Benchmarking of r.resamp.filter with different numbers of threads
+
+Resamples the elevation raster of the North Carolina sample dataset
+(nc_spm_08_grass7), interpolated from 10 m to 3 m and resampled to
+1.5 m (90 million cells), back to 3 m with a Bartlett filter of radius 3,
+6, and 12 m, with the number of threads (nprocs) doubling from 1 up to
+the number of available cores.
+
+Run in a temporary mapset of the dataset, for example:
+
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
+        --exec python benchmark_r_resamp_filter.py
+
+Writes the results to r_resamp_filter_benchmark.json and a figure like the
+one in the Performance section to r_resamp_filter_benchmark_threads.png in
+the current directory.
 
 @author Aaron Saw Min Sern
 """
 
-from grass.exceptions import CalledModuleError
-from grass.pygrass.modules import Module
+import os
 from subprocess import DEVNULL
 
 import grass.benchmark as bm
+import grass.script as gs
+from grass.pygrass.modules import Module
+
+INPUT_RESOLUTION = 1.5  # meters
+OUTPUT_RESOLUTION = 3  # meters
+RADII = [3, 6, 12]  # meters
+REPEAT = 3
+ELEVATION = "benchmark_r_resamp_filter_elevation"
+
+
+def nprocs_values():
+    """Powers of two up to the number of available cores, and that number"""
+    if hasattr(os, "sched_getaffinity"):
+        cores = len(os.sched_getaffinity(0))
+    else:
+        cores = os.cpu_count() or 1
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
+
+
+def prepare():
+    """Create the input raster and return its number of cells"""
+    interpolated = "benchmark_r_resamp_filter_interpolated"
+    gs.run_command("g.region", raster="elevation", res=3, flags="a")
+    gs.run_command(
+        "r.resamp.interp",
+        input="elevation",
+        output=interpolated,
+        method="bicubic",
+        overwrite=True,
+        quiet=True,
+    )
+    single = "benchmark_r_resamp_filter_3m"
+    # Single precision like the 10 m elevation it comes from.
+    gs.mapcalc(f"{single} = float({interpolated})", overwrite=True, quiet=True)
+    # Finer cells are nearest-neighbor copies of the 3 m cells.
+    gs.run_command("g.region", res=INPUT_RESOLUTION, flags="a")
+    gs.run_command(
+        "r.resample", input=single, output=ELEVATION, overwrite=True, quiet=True
+    )
+    return gs.region()["cells"]
 
 
 def main():
+    cells = prepare()
+    gs.run_command("g.region", res=OUTPUT_RESOLUTION, flags="a")
+    nprocs = nprocs_values()
     results = []
-
-    # Users can add more or modify existing reference maps
-    benchmark(7071, "r.resamp.filter_50M", results)
-    benchmark(10000, "r.resamp.filter_100M", results)
-    benchmark(14142, "r.resamp.filter_200M", results)
-    benchmark(20000, "r.resamp.filter_400M", results)
-
-    bm.nprocs_plot(results, filename="benchmark.svg")
-
-
-def benchmark(size, label, results):
-    reference = "r_resamp_filter_reference_map"
-    output = "benchmark_r_resamp_filter_nprocs"
-
-    generate_map(rows=size, cols=size, fname=reference)
-    Module("g.region", flags="pa", s=0, n=size, w=0, e=size, res=1)
-    module = Module(
-        "r.resamp.filter",
-        input=reference,
-        filter=["gauss", "box"],
-        output=output,
-        radius=[6, 9],
-        memory=500,
-        run_=False,
-        stdout_=DEVNULL,
-        overwrite=True,
+    for radius in RADII:
+        module = Module(
+            "r.resamp.filter",
+            input=ELEVATION,
+            output="benchmark_r_resamp_filter",
+            filter="bartlett",
+            radius=radius,
+            overwrite=True,
+            run_=False,
+            stdout_=DEVNULL,
+            stderr_=DEVNULL,
+        )
+        result = bm.benchmark_nprocs(
+            module, label=f"radius {radius} m", nprocs=nprocs, repeat=REPEAT
+        )
+        result.short_label = f"{radius} m"
+        # The single-precision input with 4 bytes per cell.
+        result.data_size = cells * 4 / 2**20
+        results.append(result)
+    gs.run_command(
+        "g.remove",
+        type="raster",
+        pattern="benchmark_r_resamp_filter*",
+        flags="f",
+        quiet=True,
     )
-    results.append(bm.benchmark_nprocs(module, label=label, max_nprocs=8, repeat=3))
-    Module("g.remove", quiet=True, flags="f", type="raster", name=(reference, output))
-
-
-def generate_map(rows, cols, fname):
-    Module("g.region", flags="pa", s=0, n=rows, w=0, e=cols, res=3)
-    # Generate using r.random.surface if r.surf.fractal fails
-    try:
-        print("Generating reference map using r.surf.fractal...")
-        Module("r.surf.fractal", output=fname)
-    except CalledModuleError:
-        print("r.surf.fractal fails, using r.random.surface instead...")
-        Module("r.random.surface", output=fname)
+    bm.save_results_to_file(results, "r_resamp_filter_benchmark.json")
+    bm.nprocs_overview_plot(results, filename="r_resamp_filter_benchmark_threads.png")
 
 
 if __name__ == "__main__":
