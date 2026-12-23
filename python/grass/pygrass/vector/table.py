@@ -227,6 +227,23 @@ class Columns:
         state["conn"] = None
         return state
 
+    def __copy__(self):
+        """Return a shallow copy which keeps the database connection
+
+        Without this method, copy.copy() would use __getstate__().
+
+        >>> import copy
+        >>> import sqlite3
+        >>> from grass.pygrass.vector.table import get_path
+        >>> path = "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db"
+        >>> cols = Columns(test_vector_name, sqlite3.connect(get_path(path)))
+        >>> copy.copy(cols).conn is cols.conn
+        True
+        """
+        new = self.__class__.__new__(self.__class__)
+        new.__dict__.update(self.__dict__)
+        return new
+
     def __contains__(self, item):
         return item in self.names()
 

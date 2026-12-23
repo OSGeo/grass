@@ -13,8 +13,8 @@ from grass.pygrass.errors import GrassError
 from grass.pygrass.raster.raster_type import TYPE as RTYPE
 
 
-# Use the callback type declared by the generated binding (arguments fd,
-# buffer, row and length), so that ctypes accepts the callbacks below.
+# Use the callback type declared by the generated binding (arguments fd, buffer,
+# row, and length).
 CMPFUNC = librowio.Rowio_setup.argtypes[4]
 
 
