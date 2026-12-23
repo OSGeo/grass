@@ -89,7 +89,7 @@ for region, names in json.loads(sys.argv[1]):
         for buf_type, dtype in enumerate([np.int32, np.float32, np.float64]):
             values = np.empty((window.rows, window.cols), dtype=dtype)
             for row, buf in enumerate(values):
-                Rast_get_row(fd, buf.ctypes.data, row, buf_type)
+                Rast_get_row(fd, buf.ctypes.data_as(ctypes.c_void_p), row, buf_type)
             # NumPy needs a seekable file to save to.
             output = io.BytesIO()
             np.save(output, values)
@@ -325,6 +325,7 @@ def test_read_resampled(session, run_library_script):
 
 
 WRITE_SCRIPT = """\
+import ctypes
 import json
 import sys
 
@@ -342,7 +343,7 @@ for buf_type, map_type in json.loads(sys.argv[2]):
     rows[nulls] = np.iinfo(np.int32).min if buf_type == 0 else np.nan
     fd = Rast_open_new(f"converted_{buf_type}_{map_type}", map_type)
     for row in rows:
-        Rast_put_row(fd, row.ctypes.data, buf_type)
+        Rast_put_row(fd, row.ctypes.data_as(ctypes.c_void_p), buf_type)
     Rast_close(fd)
 """
 
