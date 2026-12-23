@@ -124,14 +124,13 @@ void G__read_gisrc_path(void)
 {
     const char *gisrc = getenv("GISRC");
 
-    if (!gisrc) {
+    /* Changing the environment may invalidate the pointer from getenv(). */
+    G_free(st->gisrc);
+    st->gisrc = gisrc ? G_store(gisrc) : NULL;
+    if (!st->gisrc) {
         G_fatal_error(_("No active GRASS session: "
                         "GISRC environment variable not set"));
     }
-
-    /* Changing the environment may invalidate the pointer from getenv(). */
-    G_free(st->gisrc);
-    st->gisrc = G_store(gisrc);
 }
 
 static void parse_env(FILE *fd, int loc)
