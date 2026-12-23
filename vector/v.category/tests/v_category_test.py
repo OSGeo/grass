@@ -1,7 +1,10 @@
 # SPDX-FileCopyrightText: 2026 GRASS Development Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Test v.category option=transfer with a feature that has several categories"""
+"""Test v.category option=transfer with a feature that has several categories
+
+Regression test for https://trac.osgeo.org/grass/ticket/2618
+"""
 
 from io import StringIO
 
