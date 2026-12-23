@@ -211,6 +211,7 @@ class Columns:
         """Return the state for pickling without the database connection
 
         The connection cannot be pickled, so it is set to None.
+        Methods which need the database do not work on an unpickled object.
 
         >>> import pickle
         >>> import sqlite3
