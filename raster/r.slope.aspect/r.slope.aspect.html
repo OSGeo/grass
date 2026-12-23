@@ -177,24 +177,47 @@ of aspect categories is very uneven, with peaks at 0, 45,..., 360 categories.
 When working with floating point elevation models, no such aspect bias occurs.
 
 <h3>PERFORMANCE</h3>
-To enable parallel processing, the user can specify the number of threads to be
-used with the <b>nprocs</b> parameter (default 1). The <b>memory</b> parameter
-(default 300) can also be provided to determine the size of the buffer for
-computation.
+
+<p>
+<em>r.slope.aspect</em> computes blocks of rows in parallel. About half of the
+run time does not get shorter with threads, so the gain is small. The
+<b>memory</b> option sets the size of the buffers, and <code>memory=0</code> uses the
+minimum.
 
 <div align="center" style="margin: 10px">
-     <img src="r_slope_aspect_benchmark_size.png" alt="benchmark for number of cells" border="0">
-     <img src="r_slope_aspect_benchmark_memory.png" alt="benchmark for memory size" border="0">
-     <br>
-     <i>Figure: Benchmark on the left shows execution time for different
-     number of cells, benchmark on the right shows execution time
-     for different memory size for 5000x5000 raster. See benchmark scripts in source code.
-     (Intel Core i9-10940X CPU @ 3.30GHz x 28) </i>
-     </div>
+  <a href="r_slope_aspect_benchmark_threads.png"><img src="r_slope_aspect_benchmark_threads.png"
+  width="690" height="406"
+  alt="Run time, speedup, and memory of r.slope.aspect by number of threads. For the 3 m raster, one thread takes 2.7 seconds and 12 threads take 1.3 seconds, 2.1 times faster. For the 1.5 m raster, 1.9 times faster at 12 threads. For the 0.75 m raster, 1.7 times faster at 12 threads. Peak memory is 202 MB to 656 MB." border="0"></a>
+</div>
 
-<p>To reduce the memory requirements to minimum, set option <b>memory</b> to zero.
-To take advantage of the parallelization, GRASS
-needs to compiled with OpenMP enabled.
+<p>
+<b>With the default memory, the largest gain is 2.1 times with
+12 threads, and more threads add little.</b>
+<em>Run time, speedup, and peak memory of slope and aspect of the North
+Carolina sample elevation (10 m) interpolated to 3 m and resampled to
+1.5 and 0.75 m (23, 90, and 360 million cells). The gray bars show the
+uncompressed size of the rasters. Median of 3 runs on a node with 2&times;
+Intel Xeon Platinum 8462Y+ (64 cores), with the data on an SSD. The
+lines end at 12 threads, where the speedup levels off.</em>
+
+<div align="center" style="margin: 10px">
+  <a href="r_slope_aspect_benchmark_memory.png"><img src="r_slope_aspect_benchmark_memory.png"
+  width="676" height="412"
+  alt="Run time, speedup, and memory of r.slope.aspect by number of threads for five values of the memory option. At 12 threads, memory=0 takes 3.7 seconds with 25 MB of memory and memory=300 takes 3.6 seconds with 649 MB." border="0"></a>
+</div>
+
+<p>
+<b>At 12 threads, <code>memory=0</code> takes 3.7 seconds with 25 MB of peak memory,
+and the default of 300 MB takes 3.6 seconds with 649 MB. Small values in
+between can be slower than <code>memory=0</code>, by 54% with 5 MB.</b>
+<em>Run time, speedup, and peak memory of slope and aspect of the North
+Carolina sample elevation interpolated to 3 m and resampled to 1.5 m (90
+million cells) with the memory option set to 0, 5, 10, 100, and 300 MB
+(the default). The gray bars show the uncompressed size of the input and
+two outputs. Peak memory is about twice the value of the memory option.
+Median of 3 runs on a node with 2&times; Intel Xeon Platinum 8462Y+
+(64 cores). With one thread, <code>memory=0</code> is slower (8.6 seconds against
+7.0 seconds), which makes its speedup look larger.</em>
 
 <h2>EXAMPLES</h2>
 
