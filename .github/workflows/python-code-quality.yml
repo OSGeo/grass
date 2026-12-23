@@ -17,8 +17,9 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-${{ github.job }}-${{
         github.event_name == 'pull_request' &&
-        github.head_ref || github.ref }}
-      cancel-in-progress: true
+        github.head_ref
+        || github.ref == 'refs/heads/main' && github.ref || github.sha }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
     strategy:
       matrix:

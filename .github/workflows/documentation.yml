@@ -26,8 +26,10 @@ permissions: {}
 jobs:
   ubuntu:
     concurrency:
-      group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}
-      cancel-in-progress: true
+      group: >-
+        ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref
+        || github.ref == 'refs/heads/main' && github.ref || github.sha }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
     runs-on: ubuntu-24.04
     env:

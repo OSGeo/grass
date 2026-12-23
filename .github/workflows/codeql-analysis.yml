@@ -43,8 +43,9 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-${{
         github.event_name == 'pull_request' &&
-        github.head_ref || github.ref }}-${{ matrix.language }}
-      cancel-in-progress: true
+        github.head_ref
+        || github.ref == 'refs/heads/main' && github.ref || github.sha }}-${{ matrix.language }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
     steps:
       - name: Checkout repository

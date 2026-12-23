@@ -19,9 +19,10 @@ jobs:
       actions: read
     concurrency:
       group: >-
-        ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.ref }}-${{
+        ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref
+        || github.ref == 'refs/heads/main' && github.ref || github.sha }}-${{
         matrix.name }}-${{ matrix.os }}-${{ matrix.extra-include }}
-      cancel-in-progress: true
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
     runs-on: ${{ matrix.os }}
     env:
