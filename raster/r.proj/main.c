@@ -92,6 +92,7 @@ int main(int argc, char **argv)
         row, col,                  /* counters                     */
         irows, icols,              /* original rows, cols          */
         orows, ocols, have_colors, /* Input map has a colour table */
+        have_cats,                 /* Input map has category labels */
         overwrite,                 /* Overwrite                    */
         curr_proj;                 /* output projection (see gis.h) */
 
@@ -107,6 +108,7 @@ int main(int argc, char **argv)
     char north_str[30], south_str[30], east_str[30], west_str[30];
 
     struct Colors colr; /* Input map colour table       */
+    struct Categories cats;
     struct History history;
 
     struct pj_info iproj, /* input map proj parameters    */
@@ -382,6 +384,11 @@ int main(int argc, char **argv)
 
     /* Read input map colour table */
     have_colors = Rast_read_colors(inmap->answer, setname, &colr);
+
+    /* Category labels apply only to unchanged cell values, which only the
+     * nearest neighbor method keeps. */
+    have_cats = strcmp(interpol->answer, "nearest") == 0 &&
+                Rast_read_cats(inmap->answer, setname, &cats) >= 0;
 
     /* Get projection info for input mapset */
     if ((in_proj_info = G_get_projinfo()) == NULL)
@@ -755,6 +762,11 @@ int main(int argc, char **argv)
     if (have_colors > 0) {
         Rast_write_colors(mapname, G_mapset(), &colr);
         Rast_free_colors(&colr);
+    }
+
+    if (have_cats) {
+        Rast_write_cats(mapname, &cats);
+        Rast_free_cats(&cats);
     }
 
     Rast_short_history(mapname, "raster", &history);
