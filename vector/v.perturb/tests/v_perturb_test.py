@@ -114,6 +114,27 @@ def test_uniform_shift_within_maximum(session):
         assert 0 < abs(y_shift) <= MAXIMUM
 
 
+def test_uniform_shifts_of_many_points(session):
+    """Shifts of many points use the whole range and are centered on zero
+
+    The tool draws random numbers for 400 points at a time, so 1000 points
+    need more than one draw. The limits for the largest shifts and for the
+    mean are loose, so they do not depend on the seed in practice.
+    """
+    npoints = 1000
+    tools = Tools(session=session)
+    tools.g_region(s=0, n=100, w=0, e=100, res=1)
+    tools.v_random(output="many_points", npoints=npoints, seed=1)
+    tools.v_perturb(input="many_points", output="perturbed", parameters=MAXIMUM, seed=1)
+
+    point_shifts = shifts(tools, "many_points", "perturbed")
+    assert len(set(point_shifts)) == npoints
+    for axis_shifts in zip(*point_shifts, strict=True):
+        assert -MAXIMUM <= min(axis_shifts) < -0.9 * MAXIMUM
+        assert 0.9 * MAXIMUM < max(axis_shifts) <= MAXIMUM
+        assert abs(sum(axis_shifts) / npoints) < 0.1 * MAXIMUM
+
+
 def test_uniform_shift_with_minimum(session):
     """Points move by at least the minimum in x or y, not into a ring as documented"""
     tools = Tools(session=session)
