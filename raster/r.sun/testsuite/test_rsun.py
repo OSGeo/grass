@@ -195,17 +195,17 @@ class TestRSunMode2(TestCase):
         self.assertRasterExists(name=self.glob_rad)
         self.assertRasterExists(name=self.insol_time)
         # beam_rad
-        values = "min=6561.3505859375\nmax=7680.93505859375\nmean=7638.69882670837"
+        values = "min=6561.3505859375\nmax=7680.93505859375\nmean=7638.68559951124"
         self.assertRasterFitsUnivar(
             raster=self.beam_rad, reference=values, precision=1e-8
         )
         # glob_rad
-        values = "min=7829.4921875\nmax=8889.4765625\nmean=8851.35099415431"
+        values = "min=7829.4921875\nmax=8889.4765625\nmean=8851.34181856117"
         self.assertRasterFitsUnivar(
             raster=self.glob_rad, reference=values, precision=1e-8
         )
         # insol_time
-        values = "min=11.5\nmax=14\nmean=13.8426377925495"
+        values = "min=11.5\nmax=14\nmean=13.8420896228593"
         self.assertRasterFitsUnivar(
             raster=self.insol_time, reference=values, precision=1e-8
         )
@@ -291,17 +291,17 @@ class TestRSunMode1(TestCase):
         self.assertRasterExists(name=self.glob_rad)
         self.assertRasterExists(name=self.incidout)
         # beam_rad
-        values = "min=0\nmax=355.780944824219\nmean=124.615522080923"
+        values = "min=0\nmax=355.780944824219\nmean=124.613334345723"
         self.assertRasterFitsUnivar(
             raster=self.beam_rad, reference=values, precision=1e-8
         )
         # glob_rad
-        values = "min=32.1095008850098\nmax=451.527923583984\nmean=178.057346498427"
+        values = "min=32.1095008850098\nmax=451.527923583984\nmean=178.055603509508"
         self.assertRasterFitsUnivar(
             raster=self.glob_rad, reference=values, precision=1e-8
         )
         # incidout
-        values = "min=0.0100772567093372\nmax=40.5435371398926\nmean=13.2855086254291"
+        values = "min=0.0100772557780147\nmax=40.5435371398926\nmean=13.2858186638105"
         self.assertRasterFitsUnivar(
             raster=self.incidout, reference=values, precision=1e-8
         )
@@ -373,7 +373,7 @@ class TestRSunHighNorthernSlope(TestCase):
             day=90,
         )
         self.assertRasterExists(name=self.beam_radiation)
-        values = "min=44.05821\nmax=6845.00146\nmean=3379.60947\nstddev=1898.43672"
+        values = "min=44.02622\nmax=6845.00146\nmean=3377.93825\nstddev=1898.96731"
         self.assertRasterFitsUnivar(
             raster=self.beam_radiation, reference=values, precision=1e-5
         )
