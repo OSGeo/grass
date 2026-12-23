@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_ko\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-26 14:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Korean <https://weblate.osgeo.org/projects/grass-gis/grassmods/ko/>\n"
@@ -3605,7 +3605,7 @@ msgstr "지도 세트 선택을 위한 GUI 대화 상자를 시작합니다"
 msgid "Unknown operation '%s'"
 msgstr "알려지지 않은 조작 '%s'"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "지도 세트 <%s>를 찾을 수 없습니다"
 
@@ -9655,7 +9655,15 @@ msgstr "메타자료"
 msgid "Name of an existing space time dataset or map"
 msgstr ""
 
-msgid "Print history information in human readable shell style for space time datasets"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Print region info in shell script style"
+msgid "Print in shell script style (deprecated)"
+msgstr "지역정보를 셸 스크립트 형식으로 출력합니다"
+
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr ""
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16736,6 +16744,14 @@ msgstr ""
 msgid "The minimum number of input raster maps is two"
 msgstr ""
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr ""
 
@@ -23244,6 +23260,10 @@ msgstr ""
 msgid "No addon named <{}> found in the repository."
 msgstr ""
 
+#, fuzzy, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr "드라이버를 열 수 없습니다"
+
 #, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
@@ -23355,6 +23375,23 @@ msgstr ""
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+#, fuzzy
+#| msgid "Unable to delete directory <%s>"
+msgid "Using addon server directory <{}>"
+msgstr "디렉토리 <%s>를 삭제할 수 없습니다"
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
@@ -23452,24 +23489,8 @@ msgstr "확장 <%s>가 제거되지 않았습니다. 강제 제거를 위해서�
 msgid "Extension <%s> not found"
 msgstr ""
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr ""
-
 #, python-format
 msgid "Unable to create '%s': %s"
-msgstr ""
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr ""
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr ""
-
-#, python-format
-msgid "Unable for write manual page: %s"
 msgstr ""
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
@@ -23492,7 +23513,7 @@ msgid "Will use the following URL for download: {0}"
 msgstr ""
 
 #, fuzzy, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr "드라이버를 열 수 없습니다"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
@@ -23505,8 +23526,13 @@ msgstr ""
 msgid "Browser '%s' not found"
 msgstr ""
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
 msgstr ""
 
 #, python-format
@@ -25250,12 +25276,29 @@ msgstr "<%s>가 지도 세트 <%s> 안에 이미 존재합니다."
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr ""
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "데이터베이스 안에 피처 테이블을 찾을 수 없습니다"
+
 #, fuzzy, python-format
-msgid "Please specify %s="
-msgstr "출력할 래스터맵"
+#| msgid "Unable to open vector map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "벡터 지도 <%s>를 열 수 없습니다"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 msgid "A standard CSV separator (delimiter) is only one character long"
@@ -34606,6 +34649,10 @@ msgstr ""
 
 msgid "Image file"
 msgstr ""
+
+#, fuzzy, python-format
+#~ msgid "Please specify %s="
+#~ msgstr "출력할 래스터맵"
 
 #, fuzzy
 #~ msgid "Number of threads which will be used for parallel computation."

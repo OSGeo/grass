@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-31 18:56+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Hindi <https://weblate.osgeo.org/projects/grass-gis/grassmods/hi/>\n"
@@ -3606,7 +3606,7 @@ msgstr "मैपसेट चयन जीयूआई संवाद लॉ�
 msgid "Unknown operation '%s'"
 msgstr "अज्ञात ऑपरेशन '%s'"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "मैपसेट <%s> नहीं मिला"
 
@@ -9592,7 +9592,19 @@ msgstr "मेटाडाटा"
 msgid "Name of an existing space time dataset or map"
 msgstr "मौजूदा अंतरिक्ष समय डेटासेट या मानचित्र का नाम"
 
-msgid "Print history information in human readable shell style for space time datasets"
+#, fuzzy
+#| msgid "plain;Human readable text output;shell;shell script style text output;json;JSON (JavaScript Object Notation);"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr "सादा; मानव पठनीय पाठ आउटपुट; शेल; शेल स्क्रिप्ट शैली टेक्स्ट आउटपुट; json; JSON (जावास्क्रिप्ट ऑब्जेक्ट नोटेशन);"
+
+#, fuzzy
+#| msgid "Print in shell script style [deprecated]"
+msgid "Print in shell script style (deprecated)"
+msgstr "शेल स्क्रिप्ट शैली में प्रिंट करें [अप्रत्याशित]"
+
+#, fuzzy
+#| msgid "Print history information in human readable shell style for space time datasets"
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr "अंतरिक्ष समय डेटासेट के लिए मानव पठनीय शेल शैली में इतिहास की जानकारी प्रिंट करें"
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16645,6 +16657,14 @@ msgstr "रंग और श्रेणी फ़ाइलें न बना�
 msgid "The minimum number of input raster maps is two"
 msgstr "इनपुट रास्टर मानचित्रों की न्यूनतम संख्या दो है"
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr "पूर्ण प्रतिशत..।"
 
@@ -23205,6 +23225,10 @@ msgid "No addon named <{}> found in the repository."
 msgstr "रिपॉजिटरी में <{}> नाम का कोई ऐडऑन नहीं मिला।"
 
 #, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr "URL नहीं खुल सकता <{url}>: {error}"
+
+#, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
@@ -23317,6 +23341,23 @@ msgstr "'%s' को पार्स करने में असमर्थ: {
 msgid "No metadata available for module '{name}': {error}"
 msgstr "मॉड्यूल '{name}' के लिए कोई मेटाडेटा उपलब्ध नहीं है: {error}"
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+#, fuzzy
+#| msgid "Unable to delete directory <%s>"
+msgid "Using addon server directory <{}>"
+msgstr "निर्देशिका <%s> को हटाने में असमर्थ"
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr "पूर्वसंकलित ग्रास ऐडऑन डाउनलोड हो रहा है <{}>..।"
 
@@ -23415,25 +23456,9 @@ msgstr "एक्सटेंशन <%s> नहीं हटाया गया.
 msgid "Extension <%s> not found"
 msgstr "एक्सटेंशन <%s> नहीं मिला"
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr "'{filename}' बनाने में असमर्थ: {error}. क्या GRASS दस्तावेज़ीकरण पैकेज स्थापित है? इंस्टालेशन जारी है, लेकिन दस्तावेज़ीकरण सही नहीं लग सकता है।"
-
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr "'%s' बनाने में असमर्थ: %s"
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr "<%s> के लिए मैनुअल पेज अपडेट किया गया"
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr "मैनुअल पेज पढ़ने में असमर्थ: %s"
-
-#, python-format
-msgid "Unable for write manual page: %s"
-msgstr "मैनुअल पेज लिखने में असमर्थ: %s"
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr "GRASS_ADDON_BASE परिभाषित नहीं है, {} पर स्थापित किया जा रहा है"
@@ -23454,8 +23479,9 @@ msgstr "ज्ञात होस्टिंग सेवा के रूप �
 msgid "Will use the following URL for download: {0}"
 msgstr "डाउनलोड के लिए निम्नलिखित URL का उपयोग किया जाएगा: {0}"
 
-#, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+#, fuzzy, python-brace-format
+#| msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr "URL नहीं खुल सकता <{url}>: {error}"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
@@ -23468,9 +23494,18 @@ msgstr "मॉड्यूल '{}' के लिए कोई मेटाडे
 msgid "Browser '%s' not found"
 msgstr "ब्राउज़र '%s' नहीं मिला"
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+#, fuzzy
+#| msgid "Input table <%s> not found or not readable"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr "इनपुट तालिका <%s> नहीं मिली या पढ़ने योग्य नहीं है"
+
+#, fuzzy
+#| msgid "No HTML manual page entry for '%s'"
+msgid "No HTML manual page for '{}' locally or online"
 msgstr "'%s' के लिए कोई HTML मैन्युअल पृष्ठ प्रविष्टि नहीं"
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
+msgstr ""
 
 #, python-format
 msgid "Starting browser '%(browser)s' for manual entry '%(entry)s'..."
@@ -25274,13 +25309,29 @@ msgstr "<%s> पहले से ही वर्तमान मैपसेट
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "<%s> पहले से ही वर्तमान मैपसेट है"
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "डेटाबेस में कोई फीचर तालिका नहीं मिली।"
+
 #, fuzzy, python-format
-#| msgid "Please specify %s= or %s="
-msgid "Please specify %s="
-msgstr "कृपया %s= या %s= निर्दिष्ट करें"
+#| msgid "No min/max found in raster map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "रेखापुंज मानचित्र में कोई न्यूनतम/अधिकतम नहीं मिला <%s>"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 msgid "A standard CSV separator (delimiter) is only one character long"
@@ -34789,6 +34840,27 @@ msgstr "पीएनजी ड्राइवर से बीएमपी छ�
 
 msgid "Image file"
 msgstr "छवि फ़ाइल"
+
+#, python-brace-format
+#~ msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
+#~ msgstr "'{filename}' बनाने में असमर्थ: {error}. क्या GRASS दस्तावेज़ीकरण पैकेज स्थापित है? इंस्टालेशन जारी है, लेकिन दस्तावेज़ीकरण सही नहीं लग सकता है।"
+
+#, python-format
+#~ msgid "Manual page for <%s> updated"
+#~ msgstr "<%s> के लिए मैनुअल पेज अपडेट किया गया"
+
+#, python-format
+#~ msgid "Unable to read manual page: %s"
+#~ msgstr "मैनुअल पेज पढ़ने में असमर्थ: %s"
+
+#, python-format
+#~ msgid "Unable for write manual page: %s"
+#~ msgstr "मैनुअल पेज लिखने में असमर्थ: %s"
+
+#, fuzzy, python-format
+#~| msgid "Please specify %s= or %s="
+#~ msgid "Please specify %s="
+#~ msgstr "कृपया %s= या %s= निर्दिष्ट करें"
 
 #~ msgid "Number of threads which will be used for parallel computation."
 #~ msgstr "थ्रेड्स की संख्या जिनका उपयोग समानांतर गणना के लिए किया जाएगा।"

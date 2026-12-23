@@ -422,7 +422,7 @@ class ModelRelationDialog(wx.Dialog):
         mainSizer.Fit(self)
 
         self.Layout()
-        self.SetSize(self.GetBestSize())
+        self.Fit()
 
     def _layoutShape(self, shape, sizer):
         if isinstance(shape, ModelData):
