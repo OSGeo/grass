@@ -215,6 +215,7 @@ def setup_runtime_env(gisbase=None, *, env=None):
         set_dynamic_library_path,
         set_executable_paths,
         set_path_to_python_executable,
+        set_proj_data_for_conda,
         set_python_path_variable,
         RuntimePaths,
     )
@@ -242,7 +243,7 @@ def setup_runtime_env(gisbase=None, *, env=None):
         # The mechanism already failed once to set it, so overwrite
         # the path it set with what we know exists. (This will make
         # it work when the variable is not substituted.)
-        os.environ["GISBASE"] = gisbase
+        env["GISBASE"] = gisbase
     else:
         runtime_paths.set_env_variables()
 
@@ -256,6 +257,7 @@ def setup_runtime_env(gisbase=None, *, env=None):
     )
     set_python_path_variable(install_path=gisbase, env=env)
     set_path_to_python_executable(env=env)
+    set_proj_data_for_conda(install_path=gisbase, env=env)
 
 
 def runtime_env_is_active(env=None):
@@ -314,8 +316,8 @@ def init(
     call of this function but any module or user script can be called
     afterwards because a GRASS session has been set up. GRASS Python
     libraries are usable as well, including the ones using C libraries
-    through ``ctypes`` (:mod:`grass.lib`). Importing :mod:`grass.lib`
-    depends on this function, and so does using it: the C libraries read
+    through ``ctypes`` (:mod:`grass.lib`). Importing :mod:`grass.lib` does
+    not depend on this function, but using it does: the C libraries read
     the session from the environment of the process, so :mod:`grass.lib`
     sees the session only when it is set up in the global environment,
     i.e., without *env*. The import works for an installation at the

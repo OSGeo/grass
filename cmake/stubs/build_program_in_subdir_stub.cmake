@@ -20,7 +20,7 @@ function(build_program_in_subdir dir_name)
         SRC_REGEX
         RUNTIME_OUTPUT_DIR
         PACKAGE
-        HTML_FILE_NAME
+        DOC_FILE_NAME
     )
     set(multiValueArgs
         SOURCES
