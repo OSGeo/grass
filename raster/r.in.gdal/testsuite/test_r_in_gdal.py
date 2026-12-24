@@ -307,7 +307,8 @@ test_gdal_import_map.0000000104
 test_gdal_import_map.0000000105
 """
 
-        text_from_file = open("map_names_file.txt").read()
+        with open("map_names_file.txt", encoding="utf-8") as f:
+            text_from_file = f.read()
 
         self.assertLooksLike(map_list, text_from_file)
 
