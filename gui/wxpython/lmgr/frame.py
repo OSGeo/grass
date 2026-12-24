@@ -1336,9 +1336,11 @@ class GMFrame(wx.Frame):
                 return None
 
         # check GRASS_ADDON_PATH
-        addonPath = os.getenv("GRASS_ADDON_PATH", [])
-        if addonPath:
-            addonPath = addonPath.split(os.pathsep)
+        addonPath = [
+            path
+            for path in os.getenv("GRASS_ADDON_PATH", "").split(os.pathsep)
+            if path
+        ]
         dirName = os.path.dirname(filename)
         if dirName not in addonPath:
             addonPath.append(dirName)
