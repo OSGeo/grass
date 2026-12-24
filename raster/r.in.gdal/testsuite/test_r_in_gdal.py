@@ -3,8 +3,10 @@
 @author Soeren Gebbert
 """
 
-import unittest
 import sys
+import tempfile
+import unittest
+from pathlib import Path
 
 from subprocess import check_output
 
@@ -288,18 +290,6 @@ class TestGdalImport(TestCase):
 
     def test_netCDF_3d_5(self):
         """Test the output map names file option"""
-
-        self.assertModule(
-            "r.in.gdal",
-            "Import netCDF Format",
-            input="data/elevation3d.nc",
-            num_digits=10,
-            offset=100,
-            flags="o",
-            map_names_file="map_names_file.txt",
-            output="test_gdal_import_map",
-        )
-
         map_list = """test_gdal_import_map.0000000101
 test_gdal_import_map.0000000102
 test_gdal_import_map.0000000103
@@ -307,8 +297,19 @@ test_gdal_import_map.0000000104
 test_gdal_import_map.0000000105
 """
 
-        with open("map_names_file.txt", encoding="utf-8") as f:
-            text_from_file = f.read()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            map_names_file = Path(tmpdir) / "map_names_file.txt"
+            self.assertModule(
+                "r.in.gdal",
+                "Import netCDF Format",
+                input="data/elevation3d.nc",
+                num_digits=10,
+                offset=100,
+                flags="o",
+                map_names_file=str(map_names_file),
+                output="test_gdal_import_map",
+            )
+            text_from_file = map_names_file.read_text(encoding="utf-8")
 
         self.assertLooksLike(map_list, text_from_file)
 
