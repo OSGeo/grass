@@ -215,3 +215,93 @@ def test_write_workspace_escapes_display_group_layer_and_command_names(monkeypat
     assert layers[0].attrib["name"] == 'dem "R&D" <1>'
     assert layers[1].attrib["type"] == "command"
     assert layers[1].attrib["name"] == cmd_text
+
+
+def test_write_workspace_escapes_overlay_params(monkeypatch):
+    """Overlay parameter values with &, <, >, \" should be escaped and parse cleanly."""
+    _ensure_wxpython_gui_on_path()
+    pytest.importorskip("wx")
+    import core.workspace as workspace_mod
+
+    monkeypatch.setattr(
+        workspace_mod,
+        "get_database_location_mapset",
+        lambda: ("/tmp/grassdata", "loc", "mapset"),
+    )
+    monkeypatch.setattr(
+        workspace_mod.UserSettings,
+        "Get",
+        lambda *args, **kwargs: False,
+    )
+    monkeypatch.setattr(
+        workspace_mod.gcore,
+        "region",
+        lambda **kwargs: {"b": 0.0, "t": 1.0, "tbres": 1.0},
+    )
+
+    class FakeMapTree:
+        root = "root"
+
+        def GetFirstChild(self, parent):
+            return (SimpleNamespace(IsOk=lambda: False), None)
+
+        def GetSelections(self):
+            return []
+
+        def GetMap(self):
+            return SimpleNamespace(
+                GetCurrentRegion=lambda: {"w": 0.0, "s": 0.0, "e": 1.0, "n": 1.0}
+            )
+
+        def GetMapDisplay(self):
+            return SimpleNamespace(
+                IsDocked=lambda: True,
+                GetPosition=lambda: (0, 0),
+                GetSize=lambda: (640, 480),
+                toolbars={
+                    "map": SimpleNamespace(
+                        combo=SimpleNamespace(GetSelection=lambda: 0)
+                    )
+                },
+                mapWindowProperties=SimpleNamespace(
+                    autoRender=False,
+                    showRegion=False,
+                    alignExtent=False,
+                    resolution=False,
+                ),
+                statusbarManager=SimpleNamespace(GetMode=lambda: 0),
+                IsStatusbarShown=lambda: True,
+                GetMapToolbar=lambda: SimpleNamespace(IsShown=lambda: True),
+                GetProperty=lambda name: False,
+                GetMapWindow=lambda: SimpleNamespace(GetClientSize=lambda: (640, 480)),
+                decorations={
+                    1: SimpleNamespace(
+                        cmd=["d.text", 'text=R&D <1> "A"', "at=10,20"],
+                        coords=(64, 96),
+                    )
+                },
+                MapWindow3D=None,
+            )
+
+    fake_tree = FakeMapTree()
+    lmgr = SimpleNamespace(
+        GetPosition=lambda: (0, 0),
+        GetSize=lambda: (800, 600),
+        GetCwdPath=lambda: "",
+        GetLayerNotebook=lambda: SimpleNamespace(
+            GetPageCount=lambda: 1,
+            GetPageText=lambda page: "Display 1",
+            GetPage=lambda page: SimpleNamespace(maptree=fake_tree),
+        ),
+    )
+
+    out = io.BytesIO()
+    workspace_mod.WriteWorkspaceFile(lmgr, out)
+    xml_text = out.getvalue().decode("utf-8")
+
+    root = ET.fromstring(xml_text)
+    overlay = root.find("display/overlay[@name='d.text']")
+    assert overlay is not None
+    param = overlay.find("parameter[@name='text']/value")
+    assert param is not None
+    assert param.text == 'R&D <1> "A"'

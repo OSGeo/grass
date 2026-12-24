@@ -1703,7 +1703,8 @@ class WriteWorkspaceFile:
                 )
                 self.indent += 4
                 self.file.write(
-                    "%s<value>%s</value>\n" % (" " * self.indent, prm.split("=", 1)[1])
+                    "%s<value>%s</value>\n"
+                    % (" " * self.indent, self.__filterValue(prm.split("=", 1)[1]))
                 )
                 self.indent -= 4
                 self.file.write("%s</parameter>\n" % (" " * self.indent))
