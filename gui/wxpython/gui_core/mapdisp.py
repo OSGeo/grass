@@ -156,7 +156,9 @@ class MapPanelBase(wx.Panel):
 
         # update statusbar
         self.StatusbarUpdate()
-        event.Skip()
+        # Map Swipe calls this handler directly without an event.
+        if event:
+            event.Skip()
 
     def OnCloseWindow(self, event):
         self.Destroy()
