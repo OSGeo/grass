@@ -25,6 +25,13 @@ def _ensure_wxpython_gui_on_path():
         ("-1.25", True),
         ("42", True),
         ("abc", False),
+        ("1-2", False),
+        ("..", False),
+        ("1.2.3", False),
+        ("-", False),
+        ("nan", False),
+        ("inf", False),
+        ("1e5", False),
     ],
 )
 def test_tcvalidator_decimal_and_negative_validation(value, expected):
