@@ -51,8 +51,8 @@
 # % description: Report for geometries with no database records
 # %end
 
+import subprocess
 import sys
-import os
 from operator import itemgetter
 
 import grass.script as gs
@@ -77,13 +77,13 @@ def main():
     sort = options["sort"]
     fs = separator(options["separator"])
 
-    nuldev = open(os.devnull, "w")
-
     if not gs.find_file(mapname, "vector")["file"]:
         gs.fatal(_("Vector map <%s> not found") % mapname)
 
     if int(layer) in gs.vector_db(mapname):
-        colnames = gs.vector_columns(mapname, layer, getDict=False, stderr=nuldev)
+        colnames = gs.vector_columns(
+            mapname, layer, getDict=False, stderr=subprocess.DEVNULL
+        )
         has_table = True
     else:
         has_table = False
@@ -101,33 +101,34 @@ def main():
     # NOTE: we suppress -1 cat and 0 cat
     if has_table:
         f = gs.vector_db(map=mapname)[int(layer)]
-        p = gs.pipe_command(
+        with gs.pipe_command(
             "v.db.select", flags="e", quiet=True, map=mapname, layer=layer
-        )
-        records1 = []
-        catcol = -1
-        ncols = 0
-        for line in p.stdout:
-            cols = decode(line).rstrip("\r\n").split("|")
-            if catcol == -1:
-                ncols = len(cols)
-                for i in range(ncols):
-                    if cols[i] == f["key"]:
-                        catcol = i
-                        break
+        ) as p:
+            records1 = []
+            catcol = -1
+            ncols = 0
+            for line in p.stdout:
+                cols = decode(line).rstrip("\r\n").split("|")
                 if catcol == -1:
-                    gs.fatal(
-                        _(
-                            "There is a table connected to input vector map '%s', but "
-                            "there is no key column '%s'."
+                    ncols = len(cols)
+                    for i in range(ncols):
+                        if cols[i] == f["key"]:
+                            catcol = i
+                            break
+                    if catcol == -1:
+                        gs.fatal(
+                            _(
+                                "There is a table connected to input vector map '%s', but "
+                                "there is no key column '%s'."
+                            )
+                            % (mapname, f["key"])
                         )
-                        % (mapname, f["key"])
-                    )
-                continue
-            if cols[catcol] == "-1" or cols[catcol] == "0":
-                continue
-            records1.append(cols[:catcol] + [int(cols[catcol])] + cols[(catcol + 1) :])
-        p.wait()
+                    continue
+                if cols[catcol] == "-1" or cols[catcol] == "0":
+                    continue
+                records1.append(
+                    cols[:catcol] + [int(cols[catcol])] + cols[(catcol + 1) :]
+                )
         if p.returncode != 0:
             sys.exit(1)
 
@@ -147,7 +148,7 @@ def main():
                 pass
 
         # fetch the requested attribute sorted by cat:
-        p = gs.pipe_command(
+        with gs.pipe_command(
             "v.to.db",
             flags="p",
             quiet=True,
@@ -155,14 +156,13 @@ def main():
             option=option,
             layer=layer,
             units=unitsp,
-        )
-        records2 = []
-        for line in p.stdout:
-            fields = decode(line).rstrip("\r\n").split("|")
-            if fields[0] in {"cat", "-1", "0"}:
-                continue
-            records2.append([int(fields[0])] + fields[1:])
-        p.wait()
+        ) as p:
+            records2 = []
+            for line in p.stdout:
+                fields = decode(line).rstrip("\r\n").split("|")
+                if fields[0] in {"cat", "-1", "0"}:
+                    continue
+                records2.append([int(fields[0])] + fields[1:])
         records2.sort()
 
         # make pre-table
@@ -181,17 +181,18 @@ def main():
     else:
         catcol = 0
         records1 = []
-        p = gs.pipe_command("v.category", inp=mapname, layer=layer, option="print")
-        for line in p.stdout:
-            field = int(decode(line).rstrip())
-            if field > 0:
-                records1.append(field)
-        p.wait()
+        with gs.pipe_command(
+            "v.category", inp=mapname, layer=layer, option="print"
+        ) as p:
+            for line in p.stdout:
+                field = int(decode(line).rstrip())
+                if field > 0:
+                    records1.append(field)
         records1.sort()
         records1 = uniq(records1)
 
         # make pre-table
-        p = gs.pipe_command(
+        with gs.pipe_command(
             "v.to.db",
             flags="p",
             quiet=True,
@@ -199,14 +200,13 @@ def main():
             option=option,
             layer=layer,
             units=unitsp,
-        )
-        records3 = []
-        for line in p.stdout:
-            fields = decode(line).rstrip("\r\n").split("|")
-            if fields[0] in {"cat", "-1", "0"}:
-                continue
-            records3.append([int(fields[0])] + fields[1:])
-        p.wait()
+        ) as p:
+            records3 = []
+            for line in p.stdout:
+                fields = decode(line).rstrip("\r\n").split("|")
+                if fields[0] in {"cat", "-1", "0"}:
+                    continue
+                records3.append([int(fields[0])] + fields[1:])
         records3.sort()
 
     # print table header

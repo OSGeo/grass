@@ -210,12 +210,3 @@ jobs:
         run: |
           ( cd doc/examples/raster/r.example/ && make )
           ( cd doc/examples/vector/v.example/ && make )
-
-  python-success:
-    name: Python Code Quality Result
-    needs:
-      - python-checks
-    if: ${{ always() }}
-    uses: $/.github/workflows/verify-success.yml
-    with:
-      needs_context: ${{ toJson(needs) }}

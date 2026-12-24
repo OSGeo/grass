@@ -15,10 +15,10 @@
   change to the release until the change to the next version (e.g., CI limited
   to selected developers).
 
-A major or minor release (x.Y.0, e.g., 8.6.0) is tagged on the main branch.
+A major or minor release (x.Y.0, e.g., 3.4.0) is tagged on the main branch.
 Immediately after the tag is pushed, the release branch (e.g.,
-`releasebranch_8_6`) is created from the tag and main gets the next version
-(e.g., 8.7.0dev), see `doc/development/branching_how-to.md`.
+`releasebranch_3_4`) is created from the tag and main gets the next version
+(e.g., 3.5.0dev), see `doc/development/branching_how-to.md`.
 Micro releases (x.y.Z) are tagged on the release branch.
 
 _Note: Some later steps in this text are to be done by the development coordinator
@@ -38,7 +38,7 @@ echo "$BRANCH"
 
 The commands below use the variable, so set it again if you continue
 in a new terminal. To release from an older branch, set it by hand instead
-(e.g., `BRANCH=releasebranch_8_4`). For a major or minor release, use
+(e.g., `BRANCH=releasebranch_3_4`). For a major or minor release, use
 `BRANCH=main`.
 
 Switch to the branch:
@@ -162,19 +162,48 @@ The tag is created locally, while the release draft is created automatically by
 GitHub Actions and can be later edited on GitHub. For background on GitHub releases,
 see: <https://help.github.com/en/articles/creating-releases>.
 
+### Check before the tag
+
+A pushed tag is never moved, so check the commit which will be tagged (the
+version change at the head of `$BRANCH`) before creating the tag. Some
+workflows run only for pushes, on schedule, or by hand, so the CI of pull
+requests does not show their problems.
+
+1. The workflows on the branch pass. Not all workflows are required
+   checks of pull requests, so look at all which run for pushes to the
+   branch:
+
+   ```bash
+   gh run list --repo OSGeo/grass --branch "$BRANCH" --event push --limit 50 \
+       --json databaseId,headSha,name,status,conclusion \
+       --jq '.[] | [.databaseId, .headSha[0:10], .name, .status, .conclusion] | @tsv'
+   ```
+
+   Runs of the last commits are often still queued. When these commits are
+   small, such as the version change, the results of the commit before them
+   are enough.
+
+2. The last runs of the macOS app and the Binder workflows on the branch
+   pass. They run weekly on main, and for main, the last weekly runs are
+   enough. The Binder one also runs for pushes to release branches. On a
+   release branch, start the macOS app workflow first and wait for it
+   (about an hour of runtime):
+
+   ```bash
+   gh workflow run macos_distribute_app.yml --repo OSGeo/grass --ref "$BRANCH"
+   ```
+
+   Then list the last runs:
+
+   ```bash
+   for workflow in macos_distribute_app.yml binder.yml; do
+       gh run list --repo OSGeo/grass --workflow "$workflow" --branch "$BRANCH" \
+           --limit 1 --json databaseId,headSha,createdAt,conclusion \
+           --jq '.[] | [.databaseId, .headSha[0:10], .createdAt[0:10], .conclusion] | @tsv'
+   done
+   ```
+
 ### Tag release
-
-Before creating the tag, it is a good idea to see if the CI jobs are not failing.
-Check on [GitHub Actions](https://github.com/OSGeo/grass/actions)
-or [GitHub Branches](https://github.com/OSGeo/grass/branches).
-
-Also check that [Binder](https://mybinder.org) can build and start the branch,
-because its configuration can't be fixed for the release after the tag is created.
-Open the following link in a web browser:
-
-```bash
-echo "https://mybinder.org/v2/gh/OSGeo/grass/$BRANCH"
-```
 
 Some time was needed to run the checks, so before getting back to creating the tag,
 confirm that you are on the right branch which is up to date:
@@ -237,7 +266,7 @@ echo "$PREVIOUS"
 For a major (X.y.z) or minor (x.Y.z) release or its first RC, the GitHub API gives
 good results because it contains contributor handles
 and can identify new contributors, so use the _api_ backend. The notes are
-relative to the first release of the previous series (e.g., 8.5.0 for 8.6.0),
+relative to the first release of the previous series (e.g., 3.3.0 for 3.4.0),
 which is the latest x.y.0 tag before the new one:
 
 ```bash
@@ -255,7 +284,7 @@ output of the script.
 For micro releases (x.y.Z), GitHub API does not give good results because it uses
 PRs while the backports are usually direct commits without PRs (cherry-picks).
 The _git log_ command operates on commits, so use the _log_ backend. The notes
-are relative to the previous final release on the branch (e.g., 8.4.1 for 8.4.2):
+are relative to the previous final release on the branch (e.g., 3.4.1 for 3.4.2):
 
 ```bash
 PREVIOUS=$(git describe --tags --abbrev=0 --exclude "*RC*" "$TAG^")
@@ -266,7 +295,7 @@ python ./utils/generate_release_notes.py log $BRANCH $PREVIOUS $VERSION
 
 In between RCs and between last RC and final release, the _log_ backend is useful
 for showing updates since the last RC, which is the previous tag on the branch
-(e.g., 8.4.0RC1 for 8.4.0RC2):
+(e.g., 3.4.0RC1 for 3.4.0RC2):
 
 ```bash
 PREVIOUS=$(git describe --tags --abbrev=0 "$TAG^")
@@ -295,6 +324,10 @@ Fill in or delete these sections prepared by the script:
 - _Errata_: Fixes of wrongly computed results. Start with the PRs which have the
   [errata label](https://github.com/OSGeo/grass/pulls?q=is%3Apr+is%3Amerged+label%3Aerrata+sort%3Aupdated-desc)
   and then look for other such fixes in the list of changes.
+- _Support GRASS_: Thank the Partner sponsors by name, or delete the placeholder
+  if there are none. According to the
+  [sponsorship tiers](https://grass.osgeo.org/contribute/sponsoring/), they are
+  mentioned in release announcements. Keep the general text.
 
 ### Modify the release draft
 
@@ -342,9 +375,9 @@ or major (X.y.y) version. E.g., for micro version, use:
 Use _major_ and _minor_ operations for the other version updates.
 Use `--help` for details about the options.
 
-After a major or minor release, update the new release branch to the next micro
-version (e.g., 8.6.1dev). Main already has the next minor or major version,
-see `doc/development/branching_how-to.md`.
+After a major or minor release, switch to the new release branch and update it
+to the next micro version (e.g., 3.4.1dev). Main already has the next minor or
+major version, see `doc/development/branching_how-to.md`.
 
 Eventually, commit with the suggested commit message and push, e.g.:
 
@@ -370,6 +403,9 @@ To finish the GitHub-part of the release, find the draft at
 Edit the draft of the release again,
 reviewing the section about editing the release notes above.
 To publish it, use the "Publish release" button.
+
+Do not replace the files of a published release. Packages, e.g., the one on
+conda-forge, download the source code from there and check its checksum.
 
 ## Close milestone
 
@@ -472,35 +508,12 @@ ssh $USER@$SERVER1 "cd $SERVER1DIR ; ln -s grass-$VERSION.md5sum grass-$MAJOR.$M
 echo "https://grass.osgeo.org/grass$MAJOR$MINOR/source/"
 ```
 
-### Update redirects
+## Update OSGeo4W package
 
-For final minor and major releases (not release candidates and micro releases),
-update `grass-stable` redirect at `osgeo10-grass`:
-
-```bash
-sudo vim /etc/apache2/sites-enabled/000-default.conf
-```
-
-Load the new configuration:
-
-```bash
-sudo systemctl reload apache2
-```
-
-For new branches: Update `grass-devel` using the steps above.
-
-## Update winGRASS related files
-
-Update the GRASS version at <https://github.com/landam/wingrass-maintenance-scripts>:
-
-- On major or minor version change (on release branch creation) update
-  [dev_packages.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/dev_packages.csv)
-- On release (including RC) update
-  [releases.csv](https://github.com/landam/wingrass-maintenance-scripts/blob/master/releases.csv)
-  and
-  [grass_packager_release.bat](https://github.com/landam/wingrass-maintenance-scripts/blob/fffcd91fb3d1c99854e6e64d1c0361622c7eb83b/grass_packager_release.bat#L12)
-
-Example for 8.3.0RC1: [commit](https://github.com/landam/wingrass-maintenance-scripts/commit/c47b0f30051108bd2e8b52d183e97930c24dfafd)
+For final releases, open a PR for
+[the grass package in OSGeo4W](https://github.com/jef-n/OSGeo4W/tree/master/src/grass/osgeo4w)
+with the new version in `package.sh`. If there is a `patch` file, remove
+the changes which are already in the release.
 
 ## Update binary and addon builders
 
@@ -519,7 +532,7 @@ distributed):
 
 1. After the tag is created, add it to the `grass-ref` list in
    [ci-windows.yml](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci-windows.yml)
-   in the addons repo, e.g., `"8.5.1"` next to `"8.5.0"`. For a final release,
+   in the addons repo, e.g., `"3.4.1"` next to `"3.4.0"`. For a final release,
    also put it in the `grass-version` list, which is for GRASS from conda-forge.
 2. After that change is merged, start the _Build and test on Windows_ workflow
    manually on the `grass8` branch, or wait for the nightly build. Only these
@@ -537,13 +550,13 @@ distributed):
 
 Keep the latest final release and its predecessor in the list, plus the current
 release candidate if there is one. Remove everything else, e.g., when adding
-8.5.2, remove 8.5.0, and when adding 8.6.0, remove 8.6.0RC2 and keep 8.5.2.
+3.4.2, remove 3.4.0, and when adding 3.5.0, remove 3.5.0RC2 and keep 3.4.2.
 Each version in the list adds a Windows build to every pull request in the
 addons repo. Addons of a removed version stay on the server, but are no longer
 updated.
 
 Nothing needs to be done for a new release branch: `main` is always built and
-its addons are published under the new development version (e.g., 8.7.0dev).
+its addons are published under the new development version (e.g., 3.5.0dev).
 On a major version change, review the workflow, which publishes only from the
 `grass8` branch.
 
@@ -572,10 +585,22 @@ the manual of the release:
 1. Wait for a successful documentation workflow run for the new release
    branch and for main with the next version. The manual script takes the
    latest successful run for a branch name, so check the commit of the run.
-2. On the server, clone the new release branch into `~/src/`.
-3. Merge the PR and copy the scripts to `~/cronjobs/`.
-4. Run `fetch_unpack_manual_GHA.sh` and check the manuals of both versions
-   and the `grass-stable` and `grass-devel` redirects, e.g.:
+   The run can be older than the published release.
+2. On the server, create the directories for the next version (see _Server
+   Updates_ in `doc/development/branching_how-to.md`), clone the new release
+   branch, and install its dependencies:
+
+   ```bash
+   RELEASE_BRANCH=releasebranch_X_Y
+   cd ~/src/
+   git clone -b "$RELEASE_BRANCH" https://github.com/OSGeo/grass.git "$RELEASE_BRANCH"
+   cd "$RELEASE_BRANCH"
+   sudo apt install $(cat .github/workflows/apt.txt)
+   ```
+
+3. Merge the PR and update the scripts in `~/cronjobs/` on the server.
+4. Right after that, run `fetch_unpack_manual_GHA.sh` and check the manuals
+   of both versions and the ones in `grass-stable` and `grass-devel`, e.g.:
 
    ```bash
    curl -I "https://grass.osgeo.org/grass86/manuals/index.html"
@@ -583,25 +608,24 @@ the manual of the release:
 
 5. Load the job list with `crontab cron_job_list_grass`.
 
-Do steps 3 and 4 together. The preview jobs publish into the directory of the
-next version, which is empty until the manual script runs.
+Do steps 3 and 4 together. The daily build jobs copy the manuals of the two
+versions to `grass-stable` and `grass-devel`, so until the manual script runs,
+they publish a wrong or an empty manual there.
 
 ### Update Hugo web site
 
 Update website only for final releases (not release candidates). Submit the changes
-in a single PR.
+in a single PR:
 
-Software pages:
+- Write the release article in
+  [content/news](https://github.com/OSGeo/grass-website/tree/master/content/news).
+- Update the versions in
+  [data/grass.json](https://github.com/OSGeo/grass-website/blob/master/data/grass.json).
+- Update other files, e.g., the release history in
+  [releases.md](https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md).
 
-- Linux: <https://github.com/OSGeo/grass-website/blob/master/content/download/linux.en.md>
-- Windows: <https://github.com/OSGeo/grass-website/blob/master/content/download/windows.en.md>
-- Mac: <https://github.com/OSGeo/grass-website/blob/master/content/download/mac.en.md>
-- Releases: <https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md>
-- Website variables: <https://github.com/OSGeo/grass-website/blob/master/data/grass.json>
-
-Write announcement and publish it:
-
-- News section: <https://github.com/OSGeo/grass-website/tree/master/content/news>
+Check the PRs with the last two release articles for examples and for other files
+to update.
 
 ### GRASS Wiki
 
@@ -623,37 +647,6 @@ For major and minor releases:
 
 - Add trac Wiki Macro definitions for manual pages G8X:modulename
   - Edit: <https://trac.osgeo.org/grass/wiki/InterMapTxt>
-
-## WinGRASS notes
-
-For new branches and final releases (see additional instructions in the repo):
-
-- Go to <https://github.com/landam/wingrass-maintenance-scripts/>
-- Update grass_packager_release.bat, eg.
-
-```bash
-     set MAJOR=8
-     set MINOR=4
-     set PATCH=0RC1
-```
-
-Addons for Windows are no longer built there, see _Addons for Windows_ above.
-
-### Update grass.osgeo.org
-
-These updates are for final releases only.
-
-Update version:
-
-- <https://github.com/OSGeo/grass-website/blob/master/data/grass.json>
-
-Add release article to news section:
-
-- <https://github.com/OSGeo/grass-website/tree/master/content/news>
-
-Add release to history page:
-
-- <https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md>
 
 ### Other notes
 
