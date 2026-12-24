@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 mohammed nizamuddin
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Tests for psmap MapinfoDialog."""
 
 import os
