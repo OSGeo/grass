@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-05 10:33+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grassmods/sv/>\n"
@@ -3602,7 +3602,7 @@ msgstr "Starta grafiskt gränssnitt-dialog för val av mapset"
 msgid "Unknown operation '%s'"
 msgstr "Okänd operation '%s'"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "Mapset <%s> hittades inte"
 
@@ -9581,7 +9581,19 @@ msgstr "metadata"
 msgid "Name of an existing space time dataset or map"
 msgstr "Namn på en befintlig dataset eller karta för rymdtid"
 
-msgid "Print history information in human readable shell style for space time datasets"
+#, fuzzy
+#| msgid "plain;Human readable text output;shell;shell script style text output;json;JSON (JavaScript Object Notation);"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr "vanlig;mänsklig läsbar textutmatning;skal;textutmatning i skalskriptstil;json;JSON (JavaScript Object Notation);"
+
+#, fuzzy
+#| msgid "Print in shell script style [deprecated]"
+msgid "Print in shell script style (deprecated)"
+msgstr "Skriv ut i skalskriptstil [föråldrat]"
+
+#, fuzzy
+#| msgid "Print history information in human readable shell style for space time datasets"
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr "Skriv ut historikinformation i läsbar skal-stil för dataset för rymdtid"
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16599,6 +16611,14 @@ msgstr "Skapa inte färg- och kategorifiler"
 msgid "The minimum number of input raster maps is two"
 msgstr "Det minsta antalet rasterkartor som ska matas in är två"
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr "Procent komplett..."
 
@@ -23144,6 +23164,10 @@ msgid "No addon named <{}> found in the repository."
 msgstr "Inget tillägg med namnet <{}> hittades i förvaret."
 
 #, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr "Det går inte att öppna URL <{url}>: {error}"
+
+#, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
 "{error}"
@@ -23256,6 +23280,23 @@ msgstr "Det gick inte att tolka '%s': {0}"
 msgid "No metadata available for module '{name}': {error}"
 msgstr "Inga metadata tillgängliga för modul '{name}': {error}"
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+#, fuzzy
+#| msgid "Unable to delete directory <%s>"
+msgid "Using addon server directory <{}>"
+msgstr "Det går inte att ta bort katalogen <%s>"
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr "Nedladdning av förkompilerade GRASS Addons <{}>..."
 
@@ -23352,25 +23393,9 @@ msgstr "Tillägget <%s> har inte tagits bort. Kör '%s' igen med flaggan '-f' f�
 msgid "Extension <%s> not found"
 msgstr "Tillägg <%s> hittades inte"
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr "Det går inte att skapa '{filename}': {error}. Är GRASS-dokumentationspaketet installerat? Installationen fortsätter, men dokumentationen kanske inte ser rätt ut."
-
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr "Det går inte att skapa '%s': %s"
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr "Manuell sida för <%s> uppdaterad"
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr "Det går inte att läsa sidan med manualen: %s"
-
-#, python-format
-msgid "Unable for write manual page: %s"
-msgstr "Det går inte att skriva en manuell sida: %s"
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr "GRASS_ADDON_BASE är inte definierad och installeras till {}"
@@ -23391,8 +23416,9 @@ msgstr "Använder inte {service} som känd värdtjänst eftersom webbadressen sl
 msgid "Will use the following URL for download: {0}"
 msgstr "Kommer att använda följande URL för nedladdning: {0}"
 
-#, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+#, fuzzy, python-brace-format
+#| msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr "Det går inte att öppna URL <{url}>: {error}"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
@@ -23405,9 +23431,18 @@ msgstr "Inga metadata tillgängliga för modul '{}':"
 msgid "Browser '%s' not found"
 msgstr "Webbläsaren '%s' hittades inte"
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+#, fuzzy
+#| msgid "Input table <%s> not found or not readable"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr "Inmatningstabell <%s> hittades inte eller är inte läsbar"
+
+#, fuzzy
+#| msgid "No HTML manual page entry for '%s'"
+msgid "No HTML manual page for '{}' locally or online"
 msgstr "Ingen HTML-manuell sida för '%s'"
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
+msgstr ""
 
 #, python-format
 msgid "Starting browser '%(browser)s' for manual entry '%(entry)s'..."
@@ -25204,13 +25239,29 @@ msgstr "<%s> är redan den aktuella kartuppsättningen"
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "<%s> är redan den aktuella kartuppsättningen"
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "Inga funktionstabeller hittades i databasen."
+
 #, fuzzy, python-format
-#| msgid "Please specify %s= or %s="
-msgid "Please specify %s="
-msgstr "Ange %s= eller %s="
+#| msgid "No min/max found in raster map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "Ingen min/max hittades i rasterkartan <%s>"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 #, fuzzy
@@ -34718,6 +34769,27 @@ msgstr "Visa BMP-bilder från PNG-drivrutinen."
 
 msgid "Image file"
 msgstr "Bildfil"
+
+#, python-brace-format
+#~ msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
+#~ msgstr "Det går inte att skapa '{filename}': {error}. Är GRASS-dokumentationspaketet installerat? Installationen fortsätter, men dokumentationen kanske inte ser rätt ut."
+
+#, python-format
+#~ msgid "Manual page for <%s> updated"
+#~ msgstr "Manuell sida för <%s> uppdaterad"
+
+#, python-format
+#~ msgid "Unable to read manual page: %s"
+#~ msgstr "Det går inte att läsa sidan med manualen: %s"
+
+#, python-format
+#~ msgid "Unable for write manual page: %s"
+#~ msgstr "Det går inte att skriva en manuell sida: %s"
+
+#, fuzzy, python-format
+#~| msgid "Please specify %s= or %s="
+#~ msgid "Please specify %s="
+#~ msgstr "Ange %s= eller %s="
 
 #~ msgid "Number of threads which will be used for parallel computation."
 #~ msgstr "Antal trådar som ska användas för parallellberäkning."
