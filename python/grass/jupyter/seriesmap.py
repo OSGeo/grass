@@ -11,10 +11,17 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Create and display visualizations for a series of rasters."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from grass.grassdb.data import map_exists
 
-from .region import RegionManagerForSeries
 from .baseseriesmap import BaseSeriesMap
+from .region import RegionManagerForSeries
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 
 class SeriesMap(BaseSeriesMap):
@@ -40,17 +47,17 @@ class SeriesMap(BaseSeriesMap):
 
     def __init__(
         self,
-        width=None,
-        height=None,
-        env=None,
-        use_region=False,
-        saved_region=None,
-    ):
+        width: int | None = None,
+        height: int | None = None,
+        env: Mapping[str, str] | None = None,
+        use_region: bool = False,
+        saved_region: str | None = None,
+    ) -> None:
         """Creates an instance of the SeriesMap visualizations class.
 
         :param int width: width of map in pixels
         :param int height: height of map in pixels
-        :param str env: environment
+        :param Mapping[str, str] env: environment
         :param use_region: if True, use either current or provided saved region,
                           else derive region from rendered layers
         :param saved_region: if name of saved_region is provided,
@@ -69,7 +76,7 @@ class SeriesMap(BaseSeriesMap):
             env=self._env,
         )
 
-    def add_rasters(self, rasters, **kwargs):
+    def add_rasters(self, rasters: list[str], **kwargs) -> None:
         """
         :param list rasters: list of raster layers to add to SeriesMap
         """
@@ -96,7 +103,7 @@ class SeriesMap(BaseSeriesMap):
         self._layers_rendered = False
         self._indices = list(range(len(self._labels)))
 
-    def add_vectors(self, vectors, **kwargs):
+    def add_vectors(self, vectors: list[str], **kwargs) -> None:
         """
         :param list vectors: list of vector layers to add to SeriesMap
         """
@@ -123,7 +130,7 @@ class SeriesMap(BaseSeriesMap):
         self._layers_rendered = False
         self._indices = list(range(len(self._labels)))
 
-    def add_names(self, names):
+    def add_names(self, names: list[str]) -> None:
         """Add list of names associated with layers.
         Default will be names of first series added."""
         if self._layer_count != len(names):
