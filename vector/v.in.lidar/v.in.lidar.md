@@ -120,7 +120,7 @@ v.in.lidar -tb input="Serpent Mound Model LAS Data.laz" output=Serpent_Mound_Mod
 ## REFERENCES
 
 [ASPRS LAS
-format](https://www.asprs.org/committee-general/laser-las-file-format-exchange-activities.html)  
+format](https://github.com/ASPRSorg/LAS)  
 [LAS library](https://liblas.org/)  
 [LAS library C API](https://liblas.org/doxygen/liblas_8h.html)
 documentation

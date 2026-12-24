@@ -279,11 +279,6 @@ ARG GRASS_GUI_CONFIG="\
   --with-x \
 "
 
-COPY . /src/grass_build/
-
-# copy grass source
-WORKDIR /src/grass_build
-
 ENV LD_LIBRARY_PATH="/usr/local/lib:/usr/lib" \
     LDFLAGS="-s -Wl,--no-undefined -lblas" \
     CFLAGS="-O2 -std=gnu99" \
@@ -340,25 +335,29 @@ ARG GRASS_CONFIG="$GRASS_CONFIG $GRASS_NO_GUI_CONFIG"
 # hadolint ignore=DL3006
 FROM build_grass_${GUI}_gui AS build_grass
 
+# Copy the source last to keep the layers above cacheable.
+COPY . /src/grass_build/
+WORKDIR /src/grass_build
+
 # Configure compile and install GRASS
 # hadolint ignore=SC2086,DL3008
 RUN make -j $NUMTHREADS distclean || echo "nothing to clean" \
     && ./configure $GRASS_CONFIG \
     && make -j $NUMTHREADS \
     && make install && ldconfig \
-    && rm -rf /usr/local/grass86/demolocation \
-    && cp /usr/local/grass86/gui/wxpython/xml/module_items.xml module_items.xml
+    && rm -rf /usr/local/grass87/demolocation \
+    && cp /usr/local/grass87/gui/wxpython/xml/module_items.xml module_items.xml
 
 FROM build_grass AS build_grass_with_gui_built
 RUN echo "GUI selected, skipping GUI related cleanup"
 
 FROM build_grass AS build_grass_without_gui_built
 RUN echo "No GUI selected, removing GUI related files" \
-    && rm -rf /usr/local/grass86/fonts \
-    && rm -rf /usr/local/grass86/gui \
-    && rm -rf /usr/local/grass86/docs/html \
-    && rm -rf /usr/local/grass86/docs/mkdocs \
-    && rm -rf /usr/local/grass86/share
+    && rm -rf /usr/local/grass87/fonts \
+    && rm -rf /usr/local/grass87/gui \
+    && rm -rf /usr/local/grass87/docs/html \
+    && rm -rf /usr/local/grass87/docs/mkdocs \
+    && rm -rf /usr/local/grass87/share
 
 # hadolint ignore=DL3006
 FROM build_grass_${GUI}_gui_built AS build_grass_plugin
@@ -481,11 +480,11 @@ ENV GRASS_SKIP_MAPSET_OWNER_CHECK=1 \
 
 # Copy GRASS, GDAL-GRASS-plugin and compiled dependencies from build image
 COPY --link --from=build_grass_plugin /usr/local /usr/local
-COPY --link --from=build_grass_plugin /src/grass_build/module_items.xml /usr/local/grass86/gui/wxpython/xml/module_items.xml
+COPY --link --from=build_grass_plugin /src/grass_build/module_items.xml /usr/local/grass87/gui/wxpython/xml/module_items.xml
 # COPY --link --from=datum_grids /tmp/cdn.proj.org/*.tif /usr/share/proj/
 
 # Create generic GRASS lib name regardless of version number
-RUN ln -sf /usr/local/grass86 /usr/local/grass \
+RUN ln -sf /usr/local/grass87 /usr/local/grass \
     && ldconfig
 
 # show GRASS, PROJ, GDAL etc versions
