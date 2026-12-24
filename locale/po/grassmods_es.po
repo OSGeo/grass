@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grassmods_es\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2026-10-25 21:39+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Spanish <https://weblate.osgeo.org/projects/grass-gis/grassmods/es/>\n"
@@ -3657,7 +3657,7 @@ msgstr "Lanzar cuadro de diálogo GUI de selección de Directorio de mapas"
 msgid "Unknown operation '%s'"
 msgstr "Operación '%s' desconocida"
 
-#, c-format
+#, c-format, python-format
 msgid "Mapset <%s> not found"
 msgstr "Directorio de mapas <%s> no encontrado"
 
@@ -9781,7 +9781,17 @@ msgstr "metadatos"
 msgid "Name of an existing space time dataset or map"
 msgstr "Nombre de un conjunto de datos espacio temporales o mapa existente"
 
-msgid "Print history information in human readable shell style for space time datasets"
+msgid "plain;Human readable text output;shell;Shell script style text output;json;JSON (JavaScript Object Notation)"
+msgstr ""
+
+#, fuzzy
+#| msgid "Print in shell script style"
+msgid "Print in shell script style (deprecated)"
+msgstr "Imprimir en estilo de script de consola"
+
+#, fuzzy
+#| msgid "Print history information in human readable shell style for space time datasets"
+msgid "Print history information in human readable or shell style for space time datasets"
 msgstr "Mostrar la información histórica en el estilo humanamente legible de consola de comandos para conjunto de datos espacio temporales"
 
 msgid "Print information about the temporal DBMI interface and exit"
@@ -16962,6 +16972,14 @@ msgstr "No crear archivos de color y categoría"
 msgid "The minimum number of input raster maps is two"
 msgstr "El número mínimo de mapas ráster de entrada es dos"
 
+#, c-format
+msgid "Using one thread instead of %d, but the input raster maps may still exceed the open files limit (%ld)"
+msgstr ""
+
+#, c-format
+msgid "Reducing the number of threads from %d to %ld to stay below the open files limit (%ld)"
+msgstr ""
+
 msgid "Percent complete..."
 msgstr "Porcentaje completo..."
 
@@ -23596,6 +23614,10 @@ msgstr ""
 msgid "No addon named <{}> found in the repository."
 msgstr ""
 
+#, fuzzy, python-brace-format
+msgid "Cannot open URL <{url}>: {error}"
+msgstr "No se puede abrir controlador"
+
 #, python-brace-format
 msgid ""
 "Failed to get branch from the Git repository <{repo_path}>.\n"
@@ -23707,6 +23729,23 @@ msgstr ""
 msgid "No metadata available for module '{name}': {error}"
 msgstr ""
 
+msgid "Addon server URL <{}> must start with http://, https:// or file://"
+msgstr ""
+
+msgid "Addon server URL <{}> must not have a host name after file://, use three slashes for a local or mapped drive, e.g. file:///D:/grass-addons"
+msgstr ""
+
+#, fuzzy
+#| msgid "Unable to delete directory <%s>"
+msgid "Using addon server directory <{}>"
+msgstr "No se puede borrar el directorio <%s>"
+
+#, python-brace-format
+msgid ""
+"The addon server <{base}> has no list of addons (modules.xml) in any of the supported layouts, tried:\n"
+"{urls}"
+msgstr ""
+
 msgid "Downloading precompiled GRASS Addons <{}>..."
 msgstr ""
 
@@ -23804,24 +23843,8 @@ msgstr ""
 msgid "Extension <%s> not found"
 msgstr ""
 
-#, python-brace-format
-msgid "Unable to create '{filename}': {error}. Is the GRASS documentation package installed? Installation continues, but documentation may not look right."
-msgstr ""
-
 #, python-format
 msgid "Unable to create '%s': %s"
-msgstr ""
-
-#, python-format
-msgid "Manual page for <%s> updated"
-msgstr ""
-
-#, python-format
-msgid "Unable to read manual page: %s"
-msgstr ""
-
-#, python-format
-msgid "Unable for write manual page: %s"
 msgstr ""
 
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
@@ -23844,7 +23867,7 @@ msgid "Will use the following URL for download: {0}"
 msgstr ""
 
 #, fuzzy, python-brace-format
-msgid "Cannot open URL <{url}>: {error}"
+msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr "No se puede abrir controlador"
 
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
@@ -23857,8 +23880,13 @@ msgstr ""
 msgid "Browser '%s' not found"
 msgstr ""
 
-#, python-format
-msgid "No HTML manual page entry for '%s'"
+msgid "Online manual page for '{}' not found or not reachable"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online"
+msgstr ""
+
+msgid "No HTML manual page for '{}' locally or online, displaying the MAN text page instead"
 msgstr ""
 
 #, python-format
@@ -25625,13 +25653,29 @@ msgstr "<%s> ya es el directorio de mapas actual"
 msgid "The %s map <%s> is already in the current mapset, not copying"
 msgstr "<%s> ya es el directorio de mapas actual"
 
+msgid "Output from the 'd' and 'h' flag are always included with format=json."
+msgstr ""
+
+#, fuzzy
+#| msgid "No feature tables found in database."
+msgid "No temporal database found in available mapsets."
+msgstr "No se encontró ninguna tabla de elementos en la base de datos."
+
 #, fuzzy, python-format
-#| msgid "Please specify %s= or %s="
-msgid "Please specify %s="
-msgstr "Por favor especifique %s= o %s="
+#| msgid "No min/max found in raster map <%s>"
+msgid "No temporal database found in requested mapset <%s>."
+msgstr "No hay mínimo/máximo en mapa ráster <%s>"
 
 #, python-brace-format
 msgid "Dataset <{n}> of type <{t}> not found in temporal database"
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> not found in any temporal database on the current search path."
+msgstr ""
+
+#, python-brace-format
+msgid "Dataset <{n}> of type <{t}> found in multiple temporal databases on the current search path. Using the one from mapset <{m}>."
 msgstr ""
 
 msgid "A standard CSV separator (delimiter) is only one character long"
@@ -35208,6 +35252,11 @@ msgstr "Ver imágenes BMP desde el controlador PNG."
 
 msgid "Image file"
 msgstr "Archivo de imagen"
+
+#, fuzzy, python-format
+#~| msgid "Please specify %s= or %s="
+#~ msgid "Please specify %s="
+#~ msgstr "Por favor especifique %s= o %s="
 
 #, fuzzy
 #~ msgid "Number of threads which will be used for parallel computation."

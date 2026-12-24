@@ -499,15 +499,12 @@ known-first-party = ["grass"]
 "scripts/v.db.addcolumn/v.db.addcolumn.py" = ["PLW1514"]
 "scripts/v.db.addtable/v.db.addtable.py" = ["PLW1514"]
 "scripts/v.db.droptable/v.db.droptable.py" = ["PLW1514"]
-"scripts/v.db.reconnect.all/v.db.reconnect.all.py" = ["PLW1514"]
-"scripts/v.db.univar/v.db.univar.py" = ["PLW1514"]
 "scripts/v.import/v.import.py" = ["PLW1514"]
 "scripts/v.in.e00/v.in.e00.py" = ["PLW1514"]
 "scripts/v.in.lines/v.in.lines.py" = ["PLW1514"]
 "scripts/v.in.mapgen/v.in.mapgen.py" = ["PLW1514"]
 "scripts/v.in.wfs/v.in.wfs.py" = ["PLW1514"]
 "scripts/v.rast.stats/v.rast.stats.py" = ["PLW1514"]
-"scripts/v.report/v.report.py" = ["PLW1514"]
 "scripts/v.unpack/v.unpack.py" = ["PLW1514"]
 "temporal/t.list/t.list.py" = ["PLW1514"]
 "temporal/t.rast.colors/t.rast.colors.py" = ["PLW1514"]
@@ -541,6 +538,7 @@ addopts = """
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
     "needs_solo_run: marks tests that must be run without any other tests running in parallel",
+    "needs_wx_app: marks tests that create the wx.App, which must be run in their own process",
 ]
 minversion = "8.2"
 python_files = """
