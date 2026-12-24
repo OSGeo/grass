@@ -6,18 +6,14 @@
  *               and Jaroslaw Jasiewicz
  *
  * PURPOSE:      Calculate terrain forms using machine-vison technique called
- *               geomorphons This module allow to calculate standard set of
+ *               geomorphons This module allows calculating standard set of
  *               terrain forms using look-up table proposed by authors,
  *               calculate patterns (binary and ternary) for every pixel as
  *               well as several geomorphometrical parameters This technology
  *               is currently capable of "experimental" stage.
  *
- * COPYRIGHT:    (C) 2002,2012 by the GRASS Development Team
- *               (C) Scientific idea of geomorphon copyrighted to authors.
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2002,2012 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 

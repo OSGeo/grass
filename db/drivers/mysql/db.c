@@ -2,11 +2,8 @@
  * MODULE:    mysql
  * AUTHOR(S): Radim Blazek (radim.blazek@gmail.com)
  * PURPOSE:   MySQL database driver
- * COPYRIGHT: (C) 2001 by the GRASS Development Team
- *            This program is free software under the
- *            GNU General Public License (>=v2).
- *            Read the file COPYING that comes with GRASS
- *            for details.
+ * SPDX-FileCopyrightText: 2001 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  **********************************************************/
 #include <stdlib.h>
 #include <string.h>
@@ -68,7 +65,7 @@ int db__driver_open_database(dbHandle *handle)
         db_init_string(&sql);
         db_set_string(&sql, "SET SQL_MODE=ANSI_QUOTES;");
 
-        /* Set SQL ANSI_QUOTES MODE which allow to use double quotes instead of
+        /* Set SQL ANSI_QUOTES MODE which allows using double quotes instead of
          * backticks */
         if (mysql_query(connection, db_get_string(&sql)) != 0) {
             db_d_append_error("%s %s", _("Unable to set SQL ANSI_QUOTES mode:"),

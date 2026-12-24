@@ -1,10 +1,8 @@
 """
 Manipulate data in mapsets in GRASS Spatial Database
 
-(C) 2020 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2020 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 .. sectionauthor:: Vaclav Petras <wenzeslaus gmail com>
 """
@@ -43,7 +41,8 @@ def map_exists(name, element, mapset=None, env=None) -> bool:
     info = gs.parse_key_val(output, sep="=")
     # file is the key questioned in grass.script.core find_file()
     # return code should be equivalent to checking the output
-    return bool(info["file"])
+    # g.findfile prints nothing when it fails, e.g., for a non-existent mapset
+    return bool(info.get("file"))
 
 
 def stds_exists(name, element, mapset, env=None) -> bool:

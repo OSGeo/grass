@@ -8,10 +8,8 @@ Classes:
  - watchdog::MapWatch
  - watchdog::MapsetWatchdog
 
-(C) 2022 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2022 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Anna Kratochvilova <kratochanna gmail.com>
 @author Tomas Zigo <tomas.zigo slovanet.sk>
@@ -72,8 +70,10 @@ class CurrentMapsetWatch(FileSystemEventHandler):
             with open(event.src_path) as f:
                 gisrc = {}
                 for line in f:
-                    key, val = line.split(":")
-                    gisrc[key.strip()] = val.strip()
+                    # a value can hold a colon (C:\ on Windows), so split once
+                    key, sep, val = line.partition(":")
+                    if sep:
+                        gisrc[key.strip()] = val.strip()
                 new = os.path.join(
                     gisrc["GISDBASE"], gisrc["LOCATION_NAME"], gisrc["MAPSET"]
                 )

@@ -1,5 +1,6 @@
 #[[
-COPYRIGHT: (c) 2020-2025 Rashad Kanavath and the GRASS Development Team
+SPDX-FileCopyrightText: 2020-2025 Rashad Kanavath
+SPDX-FileCopyrightText: GRASS Development Team
 SPDX-License-Identifier: GPL-2.0-or-later
 ]]
 
@@ -53,7 +54,7 @@ find_library(
     DOC "path netcdf library"
 )
 
-if(NetCDF_INCLUDE_DIR AND NetCDF_LIBRARY)
+if(NetCDF_INCLUDEDIR AND NetCDF_LIBRARY)
     set(NetCDF_FOUND TRUE)
 endif()
 

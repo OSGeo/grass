@@ -4,11 +4,9 @@
 #
 # PURPOSE:   Benchmarking for GRASS modules
 #
-# COPYRIGHT: (C) 2021 Vaclav Petras, and by the GRASS Development Team
-#
-#            This program is free software under the GNU General Public
-#            License (>=v2). Read the file COPYING that comes with GRASS
-#            for details.
+# SPDX-FileCopyrightText: 2021 Vaclav Petras
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 
 """Basic tests of grass.benchmark"""
 
@@ -86,14 +84,15 @@ class TestBenchmarksRun(TestCase):
     def test_nprocs(self):
         """Test that benchmark function runs for nprocs"""
         label = "Standard output"
-        repeat = 4
+        repeat = 3
+        max_nprocs = 4
         benchmarks = [
             {
                 "module": Module(
                     "r.univar", map="elevation", stdout_=DEVNULL, run_=False
                 ),
                 "label": label,
-                "max_nprocs": 4,
+                "max_nprocs": max_nprocs,
             }
         ]
         results = [
@@ -107,7 +106,10 @@ class TestBenchmarksRun(TestCase):
             self.assertTrue(hasattr(result, "speedup"))
             self.assertTrue(hasattr(result, "efficiency"))
             self.assertTrue(hasattr(result, "label"))
-            self.assertEqual(len(result.all_times), repeat)
+            self.assertEqual(result.nprocs, list(range(1, max_nprocs + 1)))
+            self.assertEqual(len(result.all_times), max_nprocs)
+            for times in result.all_times:
+                self.assertEqual(len(times), repeat)
         self.assertEqual(results[0].label, label)
 
 

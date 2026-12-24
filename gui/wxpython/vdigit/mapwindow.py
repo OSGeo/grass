@@ -6,10 +6,8 @@
 Classes:
  - mapwindow::VDigitWindow
 
-(C) 2011-2013 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2011-2013 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Martin Landa <landa.martin gmail.com>
 """
@@ -397,6 +395,8 @@ class VDigitWindow(BufferedMapWindow):
         with tempfile.NamedTemporaryFile(mode="w") as sqlfile:
             for fid in fids:
                 for layer, cats in self.digit.GetLineCats(fid).items():
+                    if layer not in dbInfo.layers:
+                        continue
                     table = dbInfo.GetTable(layer)
                     for attrb, item in vdigit["geomAttr"].items():
                         val = -1
@@ -423,6 +423,7 @@ class VDigitWindow(BufferedMapWindow):
                                     cat,
                                 )
                             )
+            if sqlfile.tell():
                 sqlfile.file.flush()
                 RunCommand("db.execute", parent=True, quiet=True, input=sqlfile.name)
 
@@ -1072,11 +1073,12 @@ class VDigitWindow(BufferedMapWindow):
                 if fid < 0:
                     return
 
-                self._geomAttrbUpdate(
-                    [
-                        fid,
-                    ]
-                )
+                if fid > 0:
+                    self._geomAttrbUpdate(
+                        [
+                            fid,
+                        ]
+                    )
 
             del self.moveInfo
 
@@ -1178,11 +1180,12 @@ class VDigitWindow(BufferedMapWindow):
             fid = self.digit.RemoveVertex(self.Pixel2Cell(self.mouse["begin"]))
             if fid < 0:
                 return
-            self._geomAttrbUpdate(
-                [
-                    fid,
-                ]
-            )
+            if fid > 0:
+                self._geomAttrbUpdate(
+                    [
+                        fid,
+                    ]
+                )
         elif action in {"copyCats", "copyAttrs"} and hasattr(self, "copyCatsIds"):
             if action == "copyCats":
                 if (

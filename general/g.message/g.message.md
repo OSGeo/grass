@@ -130,7 +130,7 @@ g.message -w message="my warning"
 
 ## SEE ALSO
 
-*[GRASS variables and environment variables](variables.md)*  
+*[Environment variables and GRASS session variables](variables.md)*  
 *[g.gisenv](g.gisenv.md), [g.parser](g.parser.md)*
 
 ## AUTHOR

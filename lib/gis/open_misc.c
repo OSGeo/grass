@@ -2,19 +2,11 @@
  *
  * MODULE:       gis library
  * AUTHOR(S):    Glynn Clements <glynn@gclements.plus.com>
- * COPYRIGHT:    (C) 2007 Glynn Clements and the GRASS Development Team
+ * SPDX-FileCopyrightText: 2007 Glynn Clements
+ * SPDX-FileCopyrightText: GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * NOTE:         Based upon open.c
- *
- *  This program is free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
  *
  *****************************************************************************/
 
@@ -83,7 +75,7 @@ static int G__open_misc(const char *dir, const char *element, const char *name,
         G_file_name_misc(path, dir, element, name, mapset);
         if (mode == 1 || access(path, 0) != 0) {
             G__make_mapset_element_misc(dir, name);
-            close(creat(path, 0666));
+            close(open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666));
         }
 
         if ((fd = open(path, mode)) < 0)

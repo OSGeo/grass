@@ -8,11 +8,9 @@ Classes:
  - datacatalog::DataCatalogNode
  - datacatalog::DataCatalogTree
 
-(C) 2014-2018 by Tereza Fiedlerova, and the GRASS Development Team
-
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2014-2018 Tereza Fiedlerova
+SPDX-FileCopyrightText: GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Tereza Fiedlerova
 @author Anna Petrasova (kratochanna gmail com)
@@ -224,17 +222,35 @@ def getLocationTree(gisdbase, location, queue, mapsets=None, lazy=False):
 
 
 class NameEntryDialog(TextEntryDialog):
-    def __init__(self, element, mapset, env, **kwargs):
+    def __init__(self, element, mapset, env, pending=(), **kwargs):
+        """
+        :param pending: names of maps reprojected to the mapset by
+                        the same paste, which cannot be chosen
+        """
         TextEntryDialog.__init__(self, **kwargs)
         self._element = element
         self._mapset = mapset
         self._env = env
+        self._pending = pending
         id_OK = self.GetAffirmativeId()
         self.Bind(wx.EVT_BUTTON, self.OnOK, self.FindWindowById(id_OK))
 
     def OnOK(self, event):
         new = self.GetValue()
         if not new:
+            return
+        if new in self._pending:
+            dlg = wx.MessageDialog(
+                self,
+                message=_(
+                    "The name <{name}> is already used by another map pasted to "
+                    "mapset <{mapset}>. Please choose another name."
+                ).format(name=new, mapset=self._mapset),
+                caption=_("Error"),
+                style=wx.OK | wx.ICON_ERROR,
+            )
+            dlg.ShowModal()
+            dlg.Destroy()
             return
         exists = False
         if self._element in STDS_TYPES:
@@ -379,7 +395,6 @@ class DataCatalogTree(TreeView):
         super().__init__(parent=parent, model=self._model, id=wx.ID_ANY, style=style)
 
         self._giface = giface
-        self._restricted = False
         self.tools = Tools()
 
         self.showNotification = Signal("Tree.showNotification")
@@ -1344,9 +1359,6 @@ class DataCatalogTree(TreeView):
             self.Select(self.current_mapset_node, select=True)
             self.ExpandNode(self.current_mapset_node, recursive=recursive)
 
-    def SetRestriction(self, restrict):
-        self._restricted = restrict
-
     def _runCommand(self, prog, **kwargs):
         cmdString = " ".join(gs.make_command(prog, **kwargs))
         ret = RunCommand(prog, parent=self, **kwargs)
@@ -1548,7 +1560,7 @@ class DataCatalogTree(TreeView):
 
         # Check selected mapset
         if node.data["type"] == "mapset":
-            if self._restricted or get_reason_mapset_not_removable(
+            if get_reason_mapset_not_removable(
                 self.selected_grassdb[0].data["name"],
                 self.selected_location[0].data["name"],
                 self.selected_mapset[0].data["name"],
@@ -1557,14 +1569,10 @@ class DataCatalogTree(TreeView):
                 event.Veto()
         # Check selected location
         elif node.data["type"] == "location":
-            if self._restricted or get_reasons_location_not_removable(
+            if get_reasons_location_not_removable(
                 self.selected_grassdb[0].data["name"],
                 self.selected_location[0].data["name"],
             ):
-                event.Veto()
-        elif node.data["type"] in {"raster", "raster_3d", "vector"}:
-            currentGrassDb, currentLocation, currentMapset = self._isCurrent(gisenv())
-            if not currentMapset:
                 event.Veto()
 
     def OnEditLabel(self, node, event):
@@ -1688,24 +1696,56 @@ class DataCatalogTree(TreeView):
                 GMessage(_("No map selected for moving."), parent=self)
             return
 
+        pasted = False
+        reprojected = set()
         for i in range(len(self.copy_layer)):
-            gisrc, env = gs.create_environment(
-                self.selected_grassdb[0].data["name"],
-                self.selected_location[0].data["name"],
-                self.selected_mapset[0].data["name"],
-            )
-            gisrc2, env2 = gs.create_environment(
-                self.copy_grassdb[i].data["name"],
-                self.copy_location[i].data["name"],
-                self.copy_mapset[i].data["name"],
-            )
+            if self._pasteMap(i, reprojected):
+                pasted = True
+        if pasted:
+            self.ExpandNode(self.selected_mapset[0], recursive=False)
+            self._resetCopyVariables()
+
+    def _pasteMap(self, i, reprojected):
+        """Copy or move the i-th marked map to the selected mapset
+
+        :param reprojected: set of (map type, name) of the maps of
+                            this paste which are reprojected to the mapset
+        :return: False if the map was skipped, True otherwise
+        """
+        gisrc, env = gs.create_environment(
+            self.selected_grassdb[0].data["name"],
+            self.selected_location[0].data["name"],
+            self.selected_mapset[0].data["name"],
+        )
+        gisrc2, env2 = gs.create_environment(
+            self.copy_grassdb[i].data["name"],
+            self.copy_location[i].data["name"],
+            self.copy_mapset[i].data["name"],
+        )
+        source = os.path.join(
+            self.copy_grassdb[i].data["name"],
+            self.copy_location[i].data["name"],
+            self.copy_mapset[i].data["name"],
+        )
+        target = os.path.join(
+            self.selected_grassdb[0].data["name"],
+            self.selected_location[0].data["name"],
+            self.selected_mapset[0].data["name"],
+        )
+        pending = {
+            name
+            for element, name in reprojected
+            if element == self.copy_layer[i].data["type"]
+        }
+        reprojecting = False
+        try:
             new_name = self.copy_layer[i].data["name"]
-            if self.selected_location[0] == self.copy_location[i]:
+            if os.path.dirname(source) == os.path.dirname(target):
                 # within one mapset
-                if self.selected_mapset[0] == self.copy_mapset[i]:
+                if source == target:
                     # ignore when just moves map
                     if self.copy_mode is False:
-                        return
+                        return False
                     new_name = self._getNewMapName(
                         _("New name for <{n}>").format(
                             n=self.copy_layer[i].data["name"]
@@ -1715,11 +1755,12 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        return
+                        return False
                 # within one location, different mapsets
-                elif map_exists(
+                elif new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1734,9 +1775,10 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        return
+                        return False
 
                 string = (
                     self.copy_layer[i].data["name"]
@@ -1778,17 +1820,15 @@ class DataCatalogTree(TreeView):
                         element=node,
                         action="new",
                     )
-
-                gs.try_remove(gisrc)
-                gs.try_remove(gisrc2)
-                # expand selected mapset
+                else:
+                    return False
             else:
                 if self.copy_layer[i].data["type"] == "raster_3d":
                     GError(
                         _("Reprojection is not implemented for 3D rasters"), parent=self
                     )
-                    return
-                if map_exists(
+                    return False
+                if new_name in pending or map_exists(
                     new_name,
                     element=self.copy_layer[i].data["type"],
                     env=env,
@@ -1801,11 +1841,15 @@ class DataCatalogTree(TreeView):
                         env=env,
                         mapset=self.selected_mapset[0].data["name"],
                         element=self.copy_layer[i].data["type"],
+                        pending=pending,
                     )
                     if not new_name:
-                        continue
+                        return False
 
                 def callback(
+                    event,
+                    env2=env2,
+                    env=env,
                     gisrc2=gisrc2,
                     gisrc=gisrc,
                     cLayer=self.copy_layer[i],
@@ -1815,7 +1859,16 @@ class DataCatalogTree(TreeView):
                     name=new_name,
                 ):
                     self._onDoneReprojection(
-                        env2, gisrc2, gisrc, cLayer, cMapset, cMode, sMapset, name
+                        event,
+                        env2,
+                        env,
+                        gisrc2,
+                        gisrc,
+                        cLayer,
+                        cMapset,
+                        cMode,
+                        sMapset,
+                        name,
                     )
 
                 dlg = CatalogReprojectionDialog(
@@ -1834,27 +1887,57 @@ class DataCatalogTree(TreeView):
                     env,
                     callback,
                 )
-                if dlg.ShowModal() == wx.ID_CANCEL:
-                    return
-        self.ExpandNode(self.selected_mapset[0], recursive=False)
-        self._resetCopyVariables()
+                reprojecting = dlg.ShowModal() == wx.ID_OK
+                dlg.Destroy()
+                if not reprojecting:
+                    return False
+                reprojected.add((self.copy_layer[i].data["type"], new_name))
+            return True
+        finally:
+            if not reprojecting:
+                gs.try_remove(gisrc)
+                gs.try_remove(gisrc2)
 
     def _onDoneReprojection(
-        self, iEnv, iGisrc, oGisrc, cLayer, cMapset, cMode, sMapset, name
+        self, event, iEnv, oEnv, iGisrc, oGisrc, cLayer, cMapset, cMode, sMapset, name
     ):
-        self._giface.grassdbChanged.emit(
-            grassdb=sMapset.parent.parent.data["name"],
-            location=sMapset.parent.data["name"],
-            mapset=sMapset.data["name"],
-            element=cLayer.data["type"],
-            map=name,
-            action="new",
-        )
-        if not cMode:
-            self._removeMapAfterCopy(cLayer, cMapset, iEnv)
+        if (
+            event.returncode == 0
+            and not event.aborted
+            and map_exists(
+                name, element=cLayer.data["type"], env=oEnv, mapset=sMapset.data["name"]
+            )
+        ):
+            self._giface.grassdbChanged.emit(
+                grassdb=sMapset.parent.parent.data["name"],
+                location=sMapset.parent.data["name"],
+                mapset=sMapset.data["name"],
+                element=cLayer.data["type"],
+                map=name,
+                action="new",
+            )
+            if not cMode and self._canRemoveMap(cLayer, cMapset, iEnv):
+                self._removeMapAfterCopy(cLayer, cMapset, iEnv)
         gs.try_remove(iGisrc)
         gs.try_remove(oGisrc)
         self.ExpandNode(sMapset, recursive=False)
+
+    def _canRemoveMap(self, cLayer, cMapset, env):
+        """Check that the source map can be removed after its reprojection"""
+        if cLayer.data["type"] != "vector":
+            return True
+        # v.proj exits successfully without creating the map for an empty
+        # input, so a map of the same name in the target is not its output.
+        source = f"{cLayer.data['name']}@{cMapset.data['name']}"
+        try:
+            return bool(gs.vector_info_topo(source, env=env)["primitives"])
+        except CalledModuleError:
+            self._giface.WriteWarning(
+                _("Unable to read vector map <{}>, so it was not removed.").format(
+                    source
+                )
+            )
+            return False
 
     def _removeMapAfterCopy(self, cLayer, cMapset, env):
         removed, cmd = self._runCommand(
@@ -2246,10 +2329,7 @@ class DataCatalogTree(TreeView):
     def OnBeginDrag(self, node, event):
         """Just copy necessary data"""
         self.DefineItems(self.GetSelected())
-        if None not in self.selected_layer and not (
-            self._restricted
-            and gisenv()["LOCATION_NAME"] != self.selected_location[0].data["name"]
-        ):
+        if None not in self.selected_layer:
             event.Allow()
             self.OnCopyMap(event)
             Debug.msg(1, "DRAG")
@@ -2262,20 +2342,6 @@ class DataCatalogTree(TreeView):
         if node:
             self.DefineItems([node])
             if None not in self.selected_mapset:
-                if (
-                    self._restricted
-                    and gisenv()["MAPSET"] != self.selected_mapset[0].data["name"]
-                ):
-                    GMessage(
-                        _(
-                            "To move or copy maps to other mapsets, unlock editing of "
-                            "other mapsets"
-                        ),
-                        parent=self,
-                    )
-                    event.Veto()
-                    return
-
                 event.Allow()
                 Debug.msg(1, "DROP DONE")
                 self.OnPasteMap(event)
@@ -2289,7 +2355,6 @@ class DataCatalogTree(TreeView):
                     parent=self,
                 )
                 event.Veto()
-                return
 
     def SwitchMapset(self, grassdb, location, mapset, show_confirmation=False):
         """
@@ -2763,6 +2828,37 @@ class DataCatalogTree(TreeView):
         ]
         self._giface.RunCmd(["g.gui.timeline", f"inputs={','.join(inputs)}"])
 
+    def OnDisplayAnimation(self, event):
+        """Animate the selected dataset in the Animation Tool"""
+        stds_node = self.selected_stds[0]
+        mapset_node = self.selected_mapset[0]
+
+        map_count = len(stds_node.children)
+        if map_count > 500:
+            question = _(
+                "Dataset <{n}> has {c} maps. All of them are rendered before "
+                "the animation starts, which can take a long time and a lot "
+                "of memory.\n\nDo you really want to animate it?"
+            ).format(n=stds_node.data["name"], c=map_count)
+            if self._confirmDialog(question, title=_("Display animation")) != wx.ID_YES:
+                return
+
+        if isinstance(self._giface, StandaloneGrassInterface):
+            # There is no main window to add a page to, so the tool gets its
+            # own window, the same way as when started by g.gui.animation.
+            from animation.frame import AnimationFrame
+
+            animation = AnimationFrame(parent=self, giface=self._giface)
+            animation.CentreOnScreen()
+            animation.Show()
+        else:
+            animation = self._giface.lmgr.OpenAnimationTool()
+
+        animation.AnimateStds(
+            f"{stds_node.data['name']}@{mapset_node.data['name']}",
+            stds_node.data["type"],
+        )
+
     def OnUpdateMetadata(self, event):
         """Launch t.support dialog to update dataset metadata"""
         stds_node = self.selected_stds[0]
@@ -2813,7 +2909,7 @@ class DataCatalogTree(TreeView):
         self.RefreshNode(event.userdata["node"], recursive=True)
         self.ExpandNode(event.userdata["node"], recursive=False)
 
-    def _getNewMapName(self, message, title, value, element, mapset, env):
+    def _getNewMapName(self, message, title, value, element, mapset, env, pending=()):
         """Dialog for simple text entry"""
         dlg = NameEntryDialog(
             parent=self,
@@ -2822,6 +2918,7 @@ class DataCatalogTree(TreeView):
             element=element,
             env=env,
             mapset=mapset,
+            pending=pending,
         )
         dlg.SetValue(value)
         name = dlg.GetValue() if dlg.ShowModal() == wx.ID_OK else None
@@ -2831,33 +2928,10 @@ class DataCatalogTree(TreeView):
 
     def _confirmDialog(self, question, title):
         """Confirm dialog"""
-        dlg = wx.MessageDialog(self, question, title, wx.YES_NO)
+        dlg = wx.MessageDialog(self, question, title, wx.YES_NO | wx.NO_DEFAULT)
         res = dlg.ShowModal()
         dlg.Destroy()
         return res
-
-    def _isCurrent(self, genv):
-        if self._restricted:
-            currentMapset = currentLocation = currentGrassDb = True
-            for i in range(len(self.selected_grassdb)):
-                if self.selected_grassdb[i].data["name"] != genv["GISDBASE"]:
-                    currentGrassDb = False
-                    currentLocation = False
-                    currentMapset = False
-                    break
-            if currentLocation and self.selected_location[0]:
-                for i in range(len(self.selected_location)):
-                    if self.selected_location[i].data["name"] != genv["LOCATION_NAME"]:
-                        currentLocation = False
-                        currentMapset = False
-                        break
-            if currentMapset and self.selected_mapset[0]:
-                for i in range(len(self.selected_mapset)):
-                    if self.selected_mapset[i].data["name"] != genv["MAPSET"]:
-                        currentMapset = False
-                        break
-            return currentGrassDb, currentLocation, currentMapset
-        return True, True, True
 
     def _getMapsetsInSearchPath(self):
         """Names of the mapsets in the current search path
@@ -2901,6 +2975,7 @@ class DataCatalogTree(TreeView):
 
         is_active = self.selected_mapset[0] == self.current_mapset_node
         is_accessible = self._selectedStdsAreAccessible()
+        stds_type = self.selected_stds[0].data["type"]
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Register maps"))
         menu.AppendItem(item)
@@ -2922,6 +2997,15 @@ class DataCatalogTree(TreeView):
         self.Bind(wx.EVT_MENU, self.OnDisplayTemporalExtent, item)
         item.Enable(HAS_MATPLOTLIB and is_accessible)
 
+        item = wx.MenuItem(menu, wx.ID_ANY, _("Display &animation"))
+        menu.AppendItem(item)
+        self.Bind(wx.EVT_MENU, self.OnDisplayAnimation, item)
+        item.Enable(
+            is_accessible
+            and stds_type in {"strds", "stvds"}
+            and bool(self.selected_stds[0].children)
+        )
+
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Rename dataset"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnRenameStds, item)
@@ -2937,7 +3021,6 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Export dataset"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnExportStds, item)
-        stds_type = self.selected_stds[0].data["type"]
         item.Enable(is_accessible and stds_type in {"strds", "stvds"})
 
         menu.AppendSeparator()
@@ -2953,7 +3036,6 @@ class DataCatalogTree(TreeView):
         """Create popup menu for maps inside a temporal dataset"""
         menu = Menu()
         genv = gisenv()
-        currentGrassDb, currentLocation, currentMapset = self._isCurrent(genv)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Copy"))
         menu.AppendItem(item)
@@ -2987,8 +3069,6 @@ class DataCatalogTree(TreeView):
             item = wx.MenuItem(menu, wx.ID_ANY, _("&Unregister map"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnUnregisterStdsMap, item)
-        if not currentMapset:
-            item.Enable(False)
 
         self.PopupMenu(menu)
         menu.Destroy()
@@ -2997,13 +3077,10 @@ class DataCatalogTree(TreeView):
         """Create popup menu for layers"""
         menu = Menu()
         genv = gisenv()
-        currentGrassDb, currentLocation, currentMapset = self._isCurrent(genv)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Cut"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnMoveMap, item)
-        if not currentMapset:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Copy"))
         menu.AppendItem(item)
@@ -3016,18 +3093,17 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Paste"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnPasteMap, item)
-        if not (currentMapset and self.copy_layer):
+        if not self.copy_layer:
             item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteMap, item)
-        item.Enable(currentMapset)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Rename"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnRenameMap, item)
-        item.Enable(currentMapset and len(self.selected_layer) == 1)
+        item.Enable(len(self.selected_layer) == 1)
 
         menu.AppendSeparator()
 
@@ -3054,7 +3130,6 @@ class DataCatalogTree(TreeView):
         """Create popup menu for mapsets"""
         menu = Menu()
         genv = gisenv()
-        currentGrassDb, currentLocation, currentMapset = self._isCurrent(genv)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("Create &temporal dataset"))
         menu.AppendItem(item)
@@ -3065,7 +3140,7 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Paste"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnPasteMap, item)
-        if not (currentMapset and self.copy_layer):
+        if not self.copy_layer:
             item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Switch mapset"))
@@ -3081,14 +3156,10 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete mapset"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteMapset, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Rename mapset"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnRenameMapset, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("Re&load mapset"))
         menu.AppendItem(item)
@@ -3117,14 +3188,10 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete project"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteLocation, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Rename project"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnRenameLocation, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("Re&load project"))
         menu.AppendItem(item)
@@ -3146,7 +3213,6 @@ class DataCatalogTree(TreeView):
         """Create popup menu for grass db"""
         menu = Menu()
         genv = gisenv()
-        currentGrassDb, currentLocation, currentMapset = self._isCurrent(genv)
 
         node = self.selected_grassdb[0]
         db_path = node.data["name"]
@@ -3192,8 +3258,6 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete GRASS database from disk"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteGrassDb, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("Re&load database"))
         menu.AppendItem(item)
@@ -3208,9 +3272,7 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Paste"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnPasteMap, item)
-        genv = gisenv()
-        currentGrassDb, currentLocation, currentMapset = self._isCurrent(genv)
-        if not (currentMapset and self.copy_layer):
+        if not self.copy_layer:
             item.Enable(False)
 
         self.PopupMenu(menu)
@@ -3222,8 +3284,6 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete projects (locations)"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteLocation, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("Copy paths"))
         menu.AppendItem(item)
@@ -3247,8 +3307,6 @@ class DataCatalogTree(TreeView):
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Delete mapsets"))
         menu.AppendItem(item)
         self.Bind(wx.EVT_MENU, self.OnDeleteMapset, item)
-        if self._restricted:
-            item.Enable(False)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Copy paths"))
         menu.AppendItem(item)

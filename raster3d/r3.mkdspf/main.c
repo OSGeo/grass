@@ -9,11 +9,8 @@
  *               Radim Blazek <radim.blazek gmail.com>,
  *               Markus Neteler <neteler itc.it>
  * PURPOSE:
- * COPYRIGHT:    (C) 2000-2006 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2000-2006 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 /* This program implements the marching cubes surface tiler described by
@@ -84,11 +81,7 @@ int main(int argc, char *argv[])
     module->description = _("Creates a display file from an existing 3D raster "
                             "map according to specified threshold levels.");
 
-    name = G_define_option();
-    name->key = "input";
-    name->type = TYPE_STRING;
-    name->required = YES;
-    name->gisprompt = "old,grid3,3d-raster";
+    name = G_define_standard_option(G_OPT_R3_INPUT);
     /* should still find the DIRECTORY */
     name->description = _("Name of an existing 3D raster map");
 

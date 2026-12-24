@@ -2,10 +2,8 @@
 The abstract_map_dataset module provides the AbstractMapDataset class
 that is the base class for all map layer.
 
-(C) 2011-2013 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2011-2013 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 :authors: Soeren Gebbert
 """
@@ -166,6 +164,10 @@ class AbstractMapDataset(AbstractDataset):
         :return: The map id "name@mapset"
         """
         return self.base.get_map_id()
+
+    def get_readonly(self) -> bool:
+        """Return True if this map is read-only (belongs to a foreign mapset)"""
+        return self.base.get_readonly()
 
     @staticmethod
     def split_name(name: str, layer=None, mapset=None):
@@ -341,6 +343,24 @@ class AbstractMapDataset(AbstractDataset):
         if self.is_topology_build():
             self.print_topology_shell_info()
 
+    def get_metadata_dict(self):
+        """Build a dictionary from internal metadata storage for JSON output.
+
+        Extends the base implementation by adding information about
+        space-time datasets that this map is registered in.
+
+        :return: Complete metadata dictionary including STDS registration info
+        """
+        # Get base metadata from parent class (uses dict-merge approach)
+        data = super().get_metadata_dict()
+
+        # Add map-specific information: which STDSs is this map registered in?
+        datasets = self.get_registered_stds()
+        if datasets:
+            data["registered_datasets"] = sorted(list(datasets))
+
+        return data
+
     def insert(self, dbif=None, execute: bool = True):
         """Insert the map content into the database from the internal
         structure
@@ -358,7 +378,7 @@ class AbstractMapDataset(AbstractDataset):
         :return: The SQL insert statement in case execute=False, or an
                  empty string otherwise
         """
-        if get_enable_timestamp_write():
+        if get_enable_timestamp_write() and not self.get_readonly():
             self.write_timestamp_to_grass()
         return AbstractDataset.insert(self, dbif=dbif, execute=execute)
 
@@ -377,7 +397,7 @@ class AbstractMapDataset(AbstractDataset):
         :return: The SQL insert statement in case execute=False, or an
                  empty string otherwise
         """
-        if get_enable_timestamp_write():
+        if get_enable_timestamp_write() and not self.get_readonly():
             self.write_timestamp_to_grass()
         return AbstractDataset.update(self, dbif, execute)
 
@@ -397,7 +417,7 @@ class AbstractMapDataset(AbstractDataset):
                  empty string otherwise
 
         """
-        if get_enable_timestamp_write():
+        if get_enable_timestamp_write() and not self.get_readonly():
             self.write_timestamp_to_grass()
         return AbstractDataset.update_all(self, dbif, execute)
 
@@ -536,7 +556,7 @@ class AbstractMapDataset(AbstractDataset):
             if connection_state_changed:
                 dbif.close()
 
-            if get_enable_timestamp_write():
+            if get_enable_timestamp_write() and not self.get_readonly():
                 self.write_timestamp_to_grass()
 
     def set_relative_time(self, start_time, end_time, unit) -> bool:
@@ -657,7 +677,7 @@ class AbstractMapDataset(AbstractDataset):
             if connection_state_changed:
                 dbif.close()
 
-            if get_enable_timestamp_write():
+            if get_enable_timestamp_write() and not self.get_readonly():
                 self.write_timestamp_to_grass()
 
     def set_temporal_extent(self, extent) -> None:

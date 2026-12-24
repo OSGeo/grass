@@ -9,10 +9,8 @@ Raster related functions to be used in Python scripts.
     grass.raster_history(map)
 
 
-(C) 2008-2011 by the GRASS Development Team
-This program is free software under the GNU General Public
-License (>=v2). Read the file COPYING that comes with GRASS
-for details.
+SPDX-FileCopyrightText: 2008-2011 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 .. sectionauthor:: Glynn Clements
 .. sectionauthor:: Martin Landa <landa.martin gmail.com>
@@ -585,14 +583,15 @@ class RegionManager:
             self.env["WIND_OVERRIDE"] = self._original_value
         else:
             self.env.pop("WIND_OVERRIDE", None)
-            run_command(
-                "g.remove",
-                flags="f",
-                quiet=True,
-                type="region",
-                name=self.region_name,
-                env=self.env,
-            )
+
+        run_command(
+            "g.remove",
+            flags="f",
+            quiet=True,
+            type="region",
+            name=self.region_name,
+            env=self.env,
+        )
         self._active = False
 
     def __enter__(self):

@@ -5,11 +5,9 @@
 # MODULE:        test_row_above_below_bug.py
 # AUTHOR:        Vaclav Petras
 # PURPOSE:       Show bug reported in #3067
-# COPYRIGHT:     (C) 2016 by Vaclav Petras and the GRASS Development Team
-#
-#                This program is free software under the GNU General Public
-#                License (>=v2). Read the file COPYING that comes with GRASS
-#                for details.
+# SPDX-FileCopyrightText: 2016 Vaclav Petras
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 #############################################################################
 
@@ -93,7 +91,7 @@ class TestRowAboveAndBelowBug(TestCase):
         self.assertRasterFitsUnivar(
             raster=self.output, reference=ref_univar, precision=0
         )
-        self.assertRastersNoDifference(
+        self.assertRastersEqual(
             actual=self.output, reference=self.output_ref, precision=0
         )  # it's CELL type
 

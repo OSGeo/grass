@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 
 # generates docs/html/full_index.html
-# (C) 2003-2009 Markus Neteler and the GRASS Development Team
+# SPDX-FileCopyrightText: 2003-2009 Markus Neteler
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Authors:
 #   Markus Neteler
 #   Glynn Clements
@@ -16,7 +18,6 @@ from build import (
     get_files,
     grass_version,
     grass_version_major,
-    grass_version_minor,
     replace_file,
     write_footer,
     write_header,
@@ -136,7 +137,9 @@ def build_full_index(ext, index_name, source_dir, year, text_type):
             f.write(CORE_TEXT)
         elif text_type == "addons":
             linux = f"https://grass.osgeo.org/addons/grass{grass_version_major}/logs"
-            windows = f"https://wingrass.fsv.cvut.cz/grass{grass_version_major}{grass_version_minor}/addons/grass-{grass_version}/logs/"
+            # Addons are not built for the dev version of a release branch, so
+            # link to the directory of all versions.
+            windows = f"https://grass.osgeo.org/addons/grass{grass_version_major}/binaries/osgeo4w-x86_64/"
             f.write(
                 ADDONS_TEXT.format(
                     date=date.today(), linux_logs=linux, windows_logs=windows

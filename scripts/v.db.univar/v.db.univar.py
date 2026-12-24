@@ -8,11 +8,8 @@
 #               Sync'ed to r.univar by Markus Metz
 # PURPOSE:	Calculates univariate statistics from a GRASS vector map attribute column.
 #               Based on r.univar.sh by Markus Neteler
-# COPYRIGHT:	(C) 2005, 2007, 2008 by the GRASS Development Team
-#
-# 		This program is free software under the GNU General Public
-# 		License (>=v2). Read the file COPYING that comes with GRASS
-# 		for details.
+# SPDX-FileCopyrightText: 2005, 2007, 2008 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 #
 #############################################################################
 
@@ -56,8 +53,8 @@
 # % description: This flag is deprecated and will be removed in a future release. Use format=shell instead.
 # %end
 
+import subprocess
 import sys
-import os
 import grass.script as gs
 from grass.exceptions import CalledModuleError
 
@@ -76,7 +73,7 @@ def main():
         gs.fatal(_("Vector map <%s> not found") % vector)
 
     try:
-        fi = gs.vector_db(vector, stderr=nuldev)[int(layer)]
+        fi = gs.vector_db(vector, stderr=subprocess.DEVNULL)[int(layer)]
     except KeyError:
         gs.fatal(_("No attribute table linked to layer <%s>") % layer)
 
@@ -119,5 +116,4 @@ def main():
 
 if __name__ == "__main__":
     options, flags = gs.parser()
-    nuldev = open(os.devnull, "w")
     main()

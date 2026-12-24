@@ -11,10 +11,8 @@ List of classes:
  - :class:`DxfImportDialog`
  - :class:`ReprojectionDialog`
 
-(C) 2008-2016 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2008-2016 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Martin Landa <landa.martin gmail.com>
 @author Anna Kratochvilova <kratochanna gmail.com> (GroupDialog, SymbolDialog)
@@ -802,8 +800,11 @@ class GdalOutputDialog(wx.Dialog):
         self.panel.SetSizer(dialogSizer)
         dialogSizer.Fit(self.panel)
 
+        # Since wxWidgets 3.4, the best size of a window with a single child
+        # does not include the window decorations.
         size = wx.Size(
-            globalvar.DIALOG_GSELECT_SIZE[0] + 320, self.GetBestSize()[1] + 35
+            globalvar.DIALOG_GSELECT_SIZE[0] + 320,
+            self.ClientToWindowSize(self.panel.GetSize())[1] + 35,
         )
         self.SetMinSize(size)
         self.SetSize((size.width, size.height))

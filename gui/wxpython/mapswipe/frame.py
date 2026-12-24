@@ -8,10 +8,8 @@ Classes:
  - frame::SwipeMapDisplay
  - frame::MapSplitter
 
-(C) 2012 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2012 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Anna Kratochvilova <kratochanna gmail.com>
 """
@@ -920,14 +918,8 @@ class MapSplitter(wx.SplitterWindow):
 
     def OnSashChanging(self, event):
         Debug.msg(5, "MapSplitter.OnSashChanging()")
-        if event:
-            # Prevent map image flickering if it is used sash not slider
-            # for changing position
-            wx.CallAfter(self._onSashChanging, event)
-        else:
-            self._onSashChanging(event)
-
-    def _onSashChanging(self, event):
+        # The event is used only here because it is invalid once this
+        # handler returns.
         if not self._moveSash:
             event.SetSashPosition(-1)
             return
@@ -935,7 +927,14 @@ class MapSplitter(wx.SplitterWindow):
             if event:
                 event.Skip()
             return
+        if event:
+            # Prevent map image flickering if it is used sash not slider
+            # for changing position
+            wx.CallAfter(self._translateImage)
+        else:
+            self._translateImage()
 
+    def _translateImage(self):
         pos = self.GetSashPosition()
         dpos = pos - self.last
         self.last = pos

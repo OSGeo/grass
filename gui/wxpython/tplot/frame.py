@@ -10,10 +10,8 @@ Classes:
  - frame::TplotFrame
  - frame::LookUp
 
-(C) 2012-2016 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2012-2016 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Luca Delucchi
 @author start stvds support Matej Krejci
@@ -495,7 +493,7 @@ class TplotFrame(wx.Frame):
                 r.open()
                 val = r.get_value(self.poi)
                 r.close()
-                if val == -2147483648 and val < minmin:
+                if -2147483648 == val < minmin:
                     self.timeDataR[name][row[0]]["value"] = None
                 else:
                     self.timeDataR[name][row[0]]["value"] = val
@@ -504,9 +502,9 @@ class TplotFrame(wx.Frame):
         self.temporalType = mode
         return
 
-    def _parseVDbConn(self, mapp, layerInp):
+    def _parseVDbConn(self, map_name, layerInp):
         """find attribute key according to layer of input map"""
-        vdb = Module("v.db.connect", map=mapp, flags="g", stdout_=PIPE)
+        vdb = Module("v.db.connect", map=map_name, flags="g", stdout_=PIPE)
 
         vdb = vdb.outputs.stdout
         for line in vdb.splitlines():
@@ -516,9 +514,9 @@ class TplotFrame(wx.Frame):
                 return lsplit[2]
         return None
 
-    def _getExistingCategories(self, mapp, cats):
+    def _getExistingCategories(self, map_name, cats):
         """Get a list of categories for a vector map"""
-        vdb = gs.read_command("v.category", input=mapp, option="print")
+        vdb = gs.read_command("v.category", input=map_name, option="print")
         categories = vdb.splitlines()
         if not cats:
             return categories
@@ -528,7 +526,7 @@ class TplotFrame(wx.Frame):
                     message=_(
                         "Category {ca} is not on vector map"
                         " {ma} and it will be not used"
-                    ).format(ma=mapp, ca=cat),
+                    ).format(ma=map_name, ca=cat),
                     parent=self,
                 )
                 cats.remove(cat)
@@ -1019,7 +1017,9 @@ class TplotFrame(wx.Frame):
                 GError(
                     parent=self,
                     showTraceback=False,
-                    message=_("Please change name of output CSV file or "),
+                    message=_(
+                        "Please change name of output CSV file or enable overwriting."
+                    ),
                 )
                 return
             dlg.Destroy()

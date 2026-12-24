@@ -71,6 +71,7 @@ set(vector_modules_list
     v.parallel
     v.patch
     v.perturb
+    v.ppa
     v.profile
     v.proj
     v.qcount
@@ -340,7 +341,12 @@ build_program_in_subdir(
 )
 
 if(WITH_PDAL)
-    file(GLOB v_in_pdal_SOURCES "v.in.pdal/*.c" "v.in.pdal/main.cpp")
+    file(
+        GLOB v_in_pdal_SOURCES
+        CONFIGURE_DEPENDS
+        "v.in.pdal/*.c"
+        "v.in.pdal/main.cpp"
+    )
     build_program_in_subdir(
         v.in.pdal
         SOURCES "${v_in_pdal_SOURCES}"
@@ -657,6 +663,12 @@ build_program_in_subdir(
         grass_dbmidriver
         grass_gis
         grass_vector
+)
+
+build_program_in_subdir(
+    v.ppa
+    DEPENDS ${LIBM} grass_btree2 grass_gis grass_parson grass_vector
+    OPTIONAL_DEPENDS OpenMP::OpenMP_C
 )
 
 build_program_in_subdir(v.split DEPENDS grass_gis grass_vector ${LIBM})
@@ -994,7 +1006,6 @@ build_program_in_subdir(
         grass_gmath
         grass_lidar
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(
@@ -1008,12 +1019,12 @@ build_program_in_subdir(
         grass_gmath
         grass_lidar
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(
     v.lidar.growing
     DEPENDS
+        ${LIBM}
         grass_dbmibase
         grass_dbmiclient
         grass_dbmidriver
@@ -1021,7 +1032,6 @@ build_program_in_subdir(
         grass_gmath
         grass_raster
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(

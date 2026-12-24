@@ -8,11 +8,8 @@
  *
  * PURPOSE:      Converts a 3D raster map layer into an ASCII text file
  *
- * COPYRIGHT:    (C) 2005 - 2012 by the GRASS Development Team
- *
- *               This program is free software under the GNU General Public
- *               License (>=v2). Read the file COPYING that comes with GRASS
- *               for details.
+ * SPDX-FileCopyrightText: 2005 - 2012 GRASS Development Team
+ * SPDX-License-Identifier: GPL-2.0-or-later
  *
  *****************************************************************************/
 #include <stdio.h>
@@ -69,12 +66,7 @@ void fatalError(char *errorMsg)
  */
 void setParams(void)
 {
-    param.input = G_define_option();
-    param.input->key = "input";
-    param.input->type = TYPE_STRING;
-    param.input->required = YES;
-    param.input->gisprompt = "old,grid3,3d-raster";
-    param.input->multiple = NO;
+    param.input = G_define_standard_option(G_OPT_R3_INPUT);
     param.input->description = _("3D raster map to be converted to ASCII");
 
     param.output = G_define_standard_option(G_OPT_F_OUTPUT);

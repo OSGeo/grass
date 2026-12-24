@@ -6,10 +6,8 @@
 Classes:
  - giface::StandaloneGrassInterface
 
-(C) 2012-2014 by the GRASS Development Team
-
-This program is free software under the GNU General Public License
-(>=v2). Read the file COPYING that comes with GRASS for details.
+SPDX-FileCopyrightText: 2012-2014 GRASS Development Team
+SPDX-License-Identifier: GPL-2.0-or-later
 
 @author Anna Kratochvilova <kratochanna gmail.com>
 @author Vaclav Petras <wenzeslaus gmail.com>
@@ -247,7 +245,7 @@ class StandaloneGrassInterface(GrassInterface):
         # workaround, standalone grass interface should be moved to sep. file
         from core.gconsole import GConsole, EVT_CMD_OUTPUT, EVT_CMD_PROGRESS
 
-        self._gconsole = GConsole()
+        self._gconsole = GConsole(giface=self)
         self._gconsole.Bind(EVT_CMD_PROGRESS, self._onCmdProgress)
         self._gconsole.Bind(EVT_CMD_OUTPUT, self._onCmdOutput)
         self._gconsole.writeLog.connect(self.WriteLog)
@@ -315,10 +313,9 @@ class StandaloneGrassInterface(GrassInterface):
         self._write(gs.error, text)
 
     def _write(self, function, text):
-        orig = os.getenv("GRASS_MESSAGE_FORMAT")
-        os.environ["GRASS_MESSAGE_FORMAT"] = "standard"
-        function(text)
-        os.environ["GRASS_MESSAGE_FORMAT"] = orig
+        env = os.environ.copy()
+        env["GRASS_MESSAGE_FORMAT"] = "standard"
+        function(text, env=env)
 
     def GetLog(self, err=False):
         if err:
