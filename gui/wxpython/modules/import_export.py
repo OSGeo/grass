@@ -800,8 +800,11 @@ class GdalOutputDialog(wx.Dialog):
         self.panel.SetSizer(dialogSizer)
         dialogSizer.Fit(self.panel)
 
+        # Since wxWidgets 3.4, the best size of a window with a single child
+        # does not include the window decorations.
         size = wx.Size(
-            globalvar.DIALOG_GSELECT_SIZE[0] + 320, self.GetBestSize()[1] + 35
+            globalvar.DIALOG_GSELECT_SIZE[0] + 320,
+            self.ClientToWindowSize(self.panel.GetSize())[1] + 35,
         )
         self.SetMinSize(size)
         self.SetSize((size.width, size.height))

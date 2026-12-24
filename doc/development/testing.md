@@ -7,8 +7,7 @@ it.
 
 GRASS has two testing frameworks. Use _pytest_ for everything new. Use the
 older _grass.gunittest_ framework when the test needs the North Carolina
-sample dataset, or when it needs data supplied as files. Neither is currently
-possible with _pytest_.
+sample dataset, which is not currently possible with _pytest_.
 
 The two live side by side in the source tree: _pytest_ tests go into a
 `tests` directory next to the code they test, _grass.gunittest_ tests into a
@@ -154,9 +153,24 @@ _r.in.ascii_, which accept an `io.StringIO` object as their input parameter.
 NumPy arrays can be passed to tools and requested back from them through
 _grass.tools_.
 
-When the test needs specific data which cannot be generated, the data has to
-be supplied as files, which is currently possible only with _grass.gunittest_
-in a `testsuite` directory.
+When the test needs specific data which cannot be generated, such as
+reference files kept from an older test, put the files in a `data` directory
+inside the `tests` directory and locate them relative to the test file, so
+the test does not depend on the directory it is run from:
+
+```python
+import pathlib
+
+DATA = pathlib.Path(__file__).parent / "data"
+
+
+def test_matches_reference(session):
+    tools = Tools(session=session)
+    tools.r_in_ascii(input=str(DATA / "input_ascii.txt"), output="ascii")
+    ...
+```
+
+`raster/r.fill.stats/tests/` and `temporal/t.rast.import/tests/` do this.
 
 ### Tests which run in parallel
 
@@ -167,9 +181,37 @@ environment. Mark such a test so it is run on its own:
 
 ```python
 @pytest.mark.needs_solo_run
-def test_something_which_changes_the_environment(xy_dataset_session):
+def test_something_which_changes_the_environment(xy_dataset_session): ...
+```
+
+### Tests of the wxPython GUI
+
+The GUI modules can be imported only with a GRASS session in the global
+environment and the GUI directory in `sys.path`. The `gui_session` fixture
+from `gui/wxpython/conftest.py` sets up both, so a test using it must be
+marked with `needs_solo_run`. Import the GUI modules inside the test. Tests
+which create windows also need the `wx_app` fixture:
+
+```python
+@pytest.mark.needs_solo_run
+def test_dialog(gui_session, wx_app):
+    from gui_core.forms import GUI
+
     ...
 ```
+
+Tests using `wx_app` are marked with `needs_wx_app` automatically and run in
+their own pytest process in CI. Without a display, they are skipped, except in
+CI, where they fail. To run them on Linux without showing the windows, use
+a virtual display:
+
+```sh
+xvfb-run -a pytest -m needs_wx_app gui/wxpython
+```
+
+The `wx.App` and some global settings changed by the GUI modules, such as
+`grass.script.set_raise_on_error()`, stay for the rest of the process. Run the
+other tests separately with `-m "not needs_wx_app"`.
 
 ## More information
 
