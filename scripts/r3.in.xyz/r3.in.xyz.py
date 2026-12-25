@@ -42,14 +42,7 @@
 # % required: yes
 # % description: ASCII file containing input data
 # %End
-# %Option
-# % key: output
-# % type: string
-# % required: yes
-# % multiple: no
-# % key_desc: name
-# % description: Name for output raster map
-# % gisprompt: new,grid3,3d-raster
+# %Option G_OPT_R3_OUTPUT
 # %End
 # %Option
 # % key: method

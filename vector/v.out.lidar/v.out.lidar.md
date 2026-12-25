@@ -36,7 +36,7 @@ v.out.lidar input=fractals output=fractals.las
 ## REFERENCES
 
 [ASPRS LAS
-format](https://www.asprs.org/committee-general/laser-las-file-format-exchange-activities.html)  
+format](https://github.com/ASPRSorg/LAS)  
 [LAS library](https://liblas.org/)  
 
 ## SEE ALSO

@@ -114,11 +114,9 @@ void process(void)
     int computed = top_border;
 
     /* Per-thread scratch, allocated once before the band loop and indexed
-     * by thread id: a wsize-row ring, the window matrix, and the observed
-     * vector. */
+     * by thread id: a wsize-row ring and the window matrix. */
     DCELL ***rings = G_malloc(sizeof(*rings) * nprocs);
     DCELL **window_ptrs = G_malloc(sizeof(*window_ptrs) * nprocs);
-    double **obs_ptrs = G_malloc(sizeof(*obs_ptrs) * nprocs);
     /* All ring rows live in one contiguous block; each thread's pointer
      * table (rings[t][k]) indexes into it, so rotate_ring only shuffles
      * pointers and there are no per-row allocations. */
@@ -129,7 +127,6 @@ void process(void)
             rings[t][k] = ring_block + (size_t)(t * wsize + k) * ncols;
         window_ptrs[t] =
             (DCELL *)G_malloc((size_t)wsize * wsize * sizeof(DCELL));
-        obs_ptrs[t] = dvector(0, 5);
     }
 
     /* Outer serial loop over bands of brows rows; inner parallel region
@@ -160,7 +157,7 @@ void process(void)
                 /* Per-thread scratch, allocated once before the band loop. */
                 DCELL **ring = rings[tid];
                 DCELL *window_ptr = window_ptrs[tid];
-                double *obs_ptr = obs_ptrs[tid];
+                double obs_ptr[6];
 
                 /* Seed the ring with the first wsize-1 window rows; one new
                  * row per output row is read below. readrow is the next row
@@ -286,12 +283,10 @@ void process(void)
     for (int t = 0; t < nprocs; t++) {
         G_free(rings[t]);
         G_free(window_ptrs[t]);
-        free_dvector(obs_ptrs[t], 0, 5);
     }
     G_free(ring_block);
     G_free(rings);
     G_free(window_ptrs);
-    G_free(obs_ptrs);
     G_free(weight_ptr);
     free_dmatrix(normal_ptr, 0, 5, 0, 5);
     free_ivector(index_ptr, 0, 5);

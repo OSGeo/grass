@@ -10,7 +10,6 @@
  */
 
 #include <stdlib.h>
-#include <string.h>
 #include <grass/gis.h>
 #include <grass/glocale.h>
 
@@ -56,7 +55,7 @@ const char *G__home(void)
     if (G_is_initialized(&initialized))
         return home;
 
-#ifdef __MINGW32__
+#ifdef _WIN32
     {
         char buf[GPATH_MAX];
 
@@ -64,11 +63,13 @@ const char *G__home(void)
         home = getenv("USERPROFILE");
 
         if (!home) {
-            snprintf(buf, sizeof(buf), "%s%s", getenv("HOMEDRIVE"),
-                     getenv("HOMEPATH"));
+            const char *drive = getenv("HOMEDRIVE");
+            const char *path = getenv("HOMEPATH");
 
-            if (strlen(buf) >= 0)
+            if (drive && path) {
+                snprintf(buf, sizeof(buf), "%s%s", drive, path);
                 home = G_store(buf);
+            }
         }
 
         if (!home)
@@ -106,8 +107,11 @@ const char *G_config_path(void)
 
     config_dir = getenv("GRASS_CONFIG_DIR");
     if (!config_dir) {
-#ifdef __MINGW32__
+#ifdef _WIN32
         config_dir = getenv("APPDATA");
+        if (!config_dir)
+            G_fatal_error(_("Unable to determine user's config directory: "
+                            "APPDATA is not set"));
 #else
         config_dir = G_home();
 #endif
