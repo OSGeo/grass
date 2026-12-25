@@ -4,18 +4,8 @@
 """Tests for psmap TCValidator."""
 
 import os
-import sys
-from pathlib import Path
 
 import pytest
-
-
-def _ensure_wxpython_gui_on_path():
-    gisbase = os.environ.get("GISBASE")
-    if gisbase:
-        wxpython_dir = str(Path(gisbase) / "gui" / "wxpython")
-        if wxpython_dir not in sys.path:
-            sys.path.insert(0, wxpython_dir)
 
 
 @pytest.mark.parametrize(
@@ -34,13 +24,13 @@ def _ensure_wxpython_gui_on_path():
         ("1e5", False),
     ],
 )
-def test_tcvalidator_decimal_and_negative_validation(value, expected):
+def test_tcvalidator_decimal_and_negative_validation(
+    gui_session, wx_app, value, expected
+):
     """TCValidator.Validate should accept digits, '.', and '-' matching OnChar."""
-    _ensure_wxpython_gui_on_path()
     wx = pytest.importorskip("wx")
     from psmap.dialogs import TCValidator
 
-    _app = wx.App(False)
     frame = wx.Frame(None)
     try:
         ctrl = wx.TextCtrl(frame, value=value, validator=TCValidator(flag="DIGIT_ONLY"))
@@ -50,13 +40,11 @@ def test_tcvalidator_decimal_and_negative_validation(value, expected):
         frame.Destroy()
 
 
-def test_tcvalidator_transfer_methods():
+def test_tcvalidator_transfer_methods(gui_session, wx_app):
     """TCValidator should implement TransferToWindow and TransferFromWindow."""
-    _ensure_wxpython_gui_on_path()
     wx = pytest.importorskip("wx")
     from psmap.dialogs import TCValidator
 
-    _app = wx.App(False)
     frame = wx.Frame(None)
     try:
         ctrl = wx.TextCtrl(frame, value="42", validator=TCValidator(flag="DIGIT_ONLY"))
@@ -69,14 +57,12 @@ def test_tcvalidator_transfer_methods():
         frame.Destroy()
 
 
-def test_mapinfo_dialog_position_validator():
+def test_mapinfo_dialog_position_validator(gui_session, wx_app):
     """MapinfoDialog position fields should validate and transfer cleanly."""
-    _ensure_wxpython_gui_on_path()
     wx = pytest.importorskip("wx")
     from psmap.dialogs import MapinfoDialog
     from psmap.instructions import Instruction, Mapinfo
 
-    _app = wx.App(False)
     parent = wx.Frame(None)
     parent.objectId = []
     try:
