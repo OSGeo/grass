@@ -93,8 +93,8 @@ enum { N_METHODS = sizeof menu / sizeof *menu - 1 };
 static char *make_ipol_list(void);
 static char *make_ipol_desc(void);
 
-/* Round whole numbers through 32 bit float so every read path
-   returns the same values. */
+/* Round CELL and DCELL values through float, because the serial cache
+   stores FCELL. This keeps nearest output identical to serial r.proj. */
 static void quantize_cell_row(void *row, int cols, int cell_type)
 {
     int i;
@@ -221,7 +221,8 @@ static void flush_pending_band(int fdo, int cell_type, int cols, int cell_size,
     *pending = NULL;
 }
 
-/* Return the compute thread count, with nprocs overriding OMP_NUM_THREADS. */
+/* Returns the thread count. A positive nprocs overrides OMP_NUM_THREADS,
+ * and 0 follows it. */
 static int compute_nprocs(struct Option *nprocs)
 {
     return G_set_omp_num_threads(nprocs);
@@ -857,14 +858,12 @@ int main(int argc, char **argv)
     else
         fdo = Rast_open_fp_new(mapname);
 
-    /* Banding runs a serial band loop of serial strip load, parallel compute
-     * into a per-band buffer, and an in-order per-band write. This bounds peak
-     * memory by the cap rather than the whole input map. */
+    /* Each band loads its input strip, computes its rows in parallel, and
+     * writes them in order, so memory stays under the memory option. */
     double cap_mb = atof(memory->answer);
     size_t cap_bytes = (size_t)(cap_mb * 1024.0 * 1024.0);
-    /* Output write time that overlap the compute time  are counted in the
-     * compute time. The write time only counts the writes that run on their
-     * own. The fallback path is not timed. */
+    /* t_compute includes writes that overlap compute. t_write counts only
+     * writes that run alone. The fallback is not timed. */
     double t_size = 0.0, t_fill = 0.0, t_compute = 0.0, t_write = 0.0;
     int n_bands = 0;
     int max_tiles = 1; /* most column tiles used by any single band */
@@ -998,18 +997,17 @@ int main(int argc, char **argv)
         reload_tile:;
             int strip_rows = imax - imin + 1;
 
-            /* Serial strip load, since a single fd makes get_row unsafe to
-             * share. An empty tile with strip_rows at or below zero is not
-             * read. Its cells project outside the input and the kernel sets
-             * them NULL, and the window is invalidated so the next band
-             * re-reads in full. */
+            /* Load input rows imin to imax. Each read thread uses its own fd,
+             * or fdi reads alone. An empty tile is not read. Its cells fall
+             * outside the input and become NULL, and the window is marked
+             * empty. */
             void *strip = NULL;
             if (strip_rows > 0) {
                 size_t need = (size_t)strip_rows * incellhd.cols * cell_size;
                 size_t row_bytes = (size_t)incellhd.cols * cell_size;
-                /* Slide only for a serial-read single-tile band whose rows
-                 * advance forward and still overlap the window. Anything else
-                 * does a full read, same as before. */
+                /* Keep rows from the previous band only when one thread reads
+                 * a single tile band and imin moves forward without a gap.
+                 * Otherwise read the whole span. */
                 int can_slide = read_nprocs == 1 && n_tiles == 1 &&
                                 win_imax >= 0 && imin >= win_imin &&
                                 imin <= win_imax + 1;
@@ -1071,10 +1069,8 @@ int main(int argc, char **argv)
                                           incellhd.cols, cell_type);
                 }
                 t_fill += rproj_wtime() - t0;
-                /* Record what the window now holds. A tiled band leaves win
-                 * with only its last tile, so invalidate both fields to force
-                 * the next band's full read. Setting both keeps validity
-                 * independent of the && short-circuit order. */
+                /* Remember which rows the window holds. A tiled band leaves
+                 * only its last tile, so mark the window empty. */
                 if (n_tiles == 1) {
                     win_imin = imin;
                     win_imax = imax;
@@ -1195,10 +1191,8 @@ int main(int argc, char **argv)
             }
         }
 
-        /* Defer this band so the next band's compute region writes it through
-         * the omp single above. The previous pending band was written and freed
-         * there, so pending_out is already clear. Non-overlap bands write in
-         * order below. */
+        /* With write overlap, hold this band in pending_out for the next
+         * band's writer thread. Otherwise write it now. */
         if (write_overlap) {
             pending_out = band_out;
             pending_r0 = obr0;
@@ -1221,9 +1215,8 @@ int main(int argc, char **argv)
     }
 
 fallback_done:
-    /* Flush the last band's deferred write on normal completion, timed into
-     * t_write. The fallback bails already flushed, so pending_out is NULL on
-     * those paths. */
+    /* Write the last held band. The fallback jumps already wrote it, so
+     * pending_out is NULL there. */
     {
         double tw = rproj_wtime();
         flush_pending_band(fdo, cell_type, outcellhd.cols, cell_size,
