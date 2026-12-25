@@ -1043,8 +1043,9 @@ int main(int argc, char **argv)
 #pragma omp parallel num_threads(read_nprocs)
                         {
                             int t = omp_get_thread_num();
+                            int r;
 #pragma omp for schedule(static)
-                            for (int r = read_from; r <= imax; r++)
+                            for (r = read_from; r <= imax; r++)
                                 Rast_get_row(fd_read[t],
                                              (unsigned char *)strip +
                                                  (size_t)(r - imin) *
