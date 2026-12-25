@@ -32,10 +32,18 @@ scriptstrings: $(STRINGDIR)/$(PGM)_to_translate.c
 
 install:
 	$(INSTALL) $(SCRIPT) $(INST_DIR)/scripts/
-	$(INSTALL_DATA) $(HTMLDIR)/$(PGM).html $(INST_DIR)/docs/html/
+	if [ -f "$(HTMLDIR)/$(PGM).html" ] ; then \
+		$(INSTALL_DATA) $(HTMLDIR)/$(PGM).html $(INST_DIR)/docs/html/ ; \
+	fi
 	$(eval IMG := $(wildcard $(HTMLDIR)/*.png) $(wildcard $(HTMLDIR)/*.jpg) $(wildcard $(HTMLDIR)/*.gif))
 	if [ -n "$(IMG)" ] ; then \
 		$(INSTALL_DATA) $(IMG)  $(INST_DIR)/docs/html/ ; \
+	fi
+	$(MKDIR) $(INST_DIR)/docs/mkdocs/source
+	$(INSTALL_DATA) $(MDDIR)/source/$(PGM).md $(INST_DIR)/docs/mkdocs/source/
+	$(eval IMG_MD := $(wildcard $(MDDIR)/source/*.png) $(wildcard $(MDDIR)/source/*.jpg) $(wildcard $(MDDIR)/source/*.gif))
+	if [ -n "$(IMG_MD)" ] ; then \
+		$(INSTALL_DATA) $(IMG_MD)  $(INST_DIR)/docs/mkdocs/source/ ; \
 	fi
 	$(INSTALL_DATA) $(ARCH_DISTDIR)/docs/man/man1/$(PGM).1 $(INST_DIR)/docs/man/man1/
 	if [ -d "$(ETC)/$(PGM)" ] ; then \

@@ -10,8 +10,6 @@ function(build_gui_in_subdir dir_name)
     set(G_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/${G_NAME})
     set(G_TARGET_NAME g.gui.${G_NAME})
 
-    set(HTML_FILE_NAME ${G_TARGET_NAME})
-
     file(GLOB PYTHON_FILES CONFIGURE_DEPENDS "${G_SRC_DIR}/*.py")
     if(NOT PYTHON_FILES)
         message(FATAL_ERROR "[${G_TARGET_NAME}]: No PYTHON_FILES found.")
@@ -100,13 +98,13 @@ function(build_gui_in_subdir dir_name)
             endif()
         endif()
 
-        set(out_html_file
-            ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/${G_TARGET_NAME}.html
+        set(out_md_file
+            ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/${G_TARGET_NAME}.md
         )
 
         generate_docs(
             ${G_NAME}
-            OUTPUT ${out_html_file}
+            OUTPUT ${out_md_file}
             GUI_TARGET_NAME ${G_TARGET_NAME}
             SOURCEDIR ${G_SRC_DIR}
             DEPENDS ${OUT_SCRIPT_FILE} GUI_WXPYTHON LIB_PYTHON
@@ -115,7 +113,7 @@ function(build_gui_in_subdir dir_name)
 
     add_custom_target(
         ${G_TARGET_NAME}
-        DEPENDS ${GUI_STAMP_FILE} ${OUT_SCRIPT_FILE} ${out_html_file}
+        DEPENDS ${GUI_STAMP_FILE} ${OUT_SCRIPT_FILE} ${out_md_file}
     )
 
     set(modules_list
