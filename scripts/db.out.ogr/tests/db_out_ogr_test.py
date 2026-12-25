@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Minh Dau
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Tests for db.out.ogr output table names."""
 
 import sqlite3
