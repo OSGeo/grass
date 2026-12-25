@@ -4,27 +4,12 @@
 """Tests for XML escaping in core.workspace.WriteWorkspaceFile."""
 
 import io
-import os
-import sys
 import xml.etree.ElementTree as ET
-from pathlib import Path
 from types import SimpleNamespace
 
-import pytest
 
-
-def _ensure_wxpython_gui_on_path():
-    gisbase = os.environ.get("GISBASE")
-    if gisbase:
-        wxpython_dir = str(Path(gisbase) / "gui" / "wxpython")
-        if wxpython_dir not in sys.path:
-            sys.path.insert(0, wxpython_dir)
-
-
-def test_filter_value_no_double_escaping():
+def test_filter_value_no_double_escaping(gui_session, wx_app):
     """__filterValue should escape '&' first, plus '<', '>', and '\"'."""
-    _ensure_wxpython_gui_on_path()
-    pytest.importorskip("wx")
     from core.workspace import WriteWorkspaceFile
 
     writer = WriteWorkspaceFile.__new__(WriteWorkspaceFile)
@@ -35,10 +20,8 @@ def test_filter_value_no_double_escaping():
     )
 
 
-def test_write_workspace_escapes_session_and_cwd(monkeypatch):
+def test_write_workspace_escapes_session_and_cwd(gui_session, wx_app, monkeypatch):
     """WriteWorkspaceFile should XML-escape database, location, mapset, and cwd."""
-    _ensure_wxpython_gui_on_path()
-    pytest.importorskip("wx")
     import core.workspace as workspace_mod
 
     monkeypatch.setattr(
@@ -72,10 +55,10 @@ def test_write_workspace_escapes_session_and_cwd(monkeypatch):
     assert root.find("layer_manager/cwd").text == "/tmp/work & test"
 
 
-def test_write_workspace_escapes_display_group_layer_and_command_names(monkeypatch):
+def test_write_workspace_escapes_display_group_layer_and_command_names(
+    gui_session, wx_app, monkeypatch
+):
     """Display, group, layer, and command names with &, <, >, \" should parse cleanly."""
-    _ensure_wxpython_gui_on_path()
-    pytest.importorskip("wx")
     import core.workspace as workspace_mod
 
     monkeypatch.setattr(
@@ -109,7 +92,7 @@ def test_write_workspace_escapes_display_group_layer_and_command_names(monkeypat
         def IsChecked(self):
             return True
 
-    cmd_text = 'd.vect map=roads where="name=\'A&B\' AND id<5"'
+    cmd_text = "d.vect map=roads where=\"name='A&B' AND id<5\""
     raster_item = FakeItem(
         "rast1",
         'dem "R&D" <1>',
@@ -217,10 +200,8 @@ def test_write_workspace_escapes_display_group_layer_and_command_names(monkeypat
     assert layers[1].attrib["name"] == cmd_text
 
 
-def test_write_workspace_escapes_overlay_params(monkeypatch):
+def test_write_workspace_escapes_overlay_params(gui_session, wx_app, monkeypatch):
     """Overlay parameter values with &, <, >, \" should be escaped and parse cleanly."""
-    _ensure_wxpython_gui_on_path()
-    pytest.importorskip("wx")
     import core.workspace as workspace_mod
 
     monkeypatch.setattr(
