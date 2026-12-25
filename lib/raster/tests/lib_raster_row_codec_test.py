@@ -113,14 +113,14 @@ TYPES = ["CELL", "FCELL", "DCELL"]
 DTYPES = [np.int32, np.float32, np.float64]
 
 
-def map_region(cols):
-    """Region of the maps with cols columns, as given to read()"""
+def map_region(cols, rows=ROWS):
+    """Region of maps with cols columns and rows rows, as given to read()"""
     return {
-        "north": ROWS,
+        "north": rows,
         "south": 0,
         "west": 0,
         "east": cols,
-        "rows": ROWS,
+        "rows": rows,
         "cols": cols,
     }
 
@@ -382,15 +382,8 @@ def converted_maps(session_for_module, run_library_script):
             json.dumps(CONVERSION_VALUES),
             json.dumps(CONVERSIONS),
         )
-        region = {
-            "north": rows,
-            "south": 0,
-            "west": 0,
-            "east": cols,
-            "rows": rows,
-            "cols": cols,
-        }
         names = [f"converted_{a}_{b}" for a, b in CONVERSIONS]
+        region = map_region(cols, rows)
         (maps,) = read(run_library_script, session.env, [(region, names)])
         return maps
 
