@@ -26,20 +26,23 @@ from grass.lib.gis import G_check_compressor, G_compressor_number
 from grass.tools import Tools
 
 ROWS = 5
-# 1 is less than one byte of null bits, 9 is one byte and a part, and 200
-# is 25 whole bytes. At 200 columns, the null rows and the CELL rows with
-# runs are stored compressed.
-WIDTHS = [1, 9, 200]
+# 1 is less than one byte of null bits, 9 is one byte and a part, and 300
+# is 37.5 bytes and longer than the longest run RLE stores in one piece (255
+# cells). At 300 columns, the null rows and the CELL rows with runs are stored
+# compressed.
+WIDTHS = [1, 9, 300]
 
 # Row 1 has small values (1 byte per CELL), row 2 only nulls, row 3 negative
-# values (4 bytes per CELL) and large values with some nulls, and rows 4 and 5
-# values with 2 and 3 bytes per CELL in runs of 3 (several runs for RLE).
+# values (4 bytes per CELL) and large values with some nulls, row 4 a single
+# run of one value with 2 bytes per CELL in the CELL map (split by RLE at 300
+# columns) and runs of 3 in the FP maps, and row 5 values with 3 bytes per CELL
+# in runs of 3 (several runs for RLE).
 # The DCELL values of row 3 need double precision. All FP values are within
 # the range of CELL, because the maps are also read as CELL.
 EXPRESSIONS = {
     "cell": "if(row() == 1, col() % 5, if(row() == 2, null(), "
     "if(row() == 3, if(col() % 4 == 0, null(), col() * 1000003 - 5000000), "
-    "if(row() == 4, col() / 3 * 300, col() / 3 * 70000))))",
+    "if(row() == 4, 300, col() / 3 * 70000))))",
     "fcell": "if(row() == 1, float(1.5), if(row() == 2, null(), "
     "if(row() == 3, if(col() % 4 == 0, null(), float(col() * 0.37 - 2)), "
     "if(row() == 4, float(col() / 3), float(col() / 3 * 70000)))))",
@@ -60,7 +63,7 @@ def expected_values(name, cols):
     """Values of the map of EXPRESSIONS with cols columns, nulls as NaN"""
     col = np.arange(1, cols + 1)
     if name == "cell":
-        first, third, fourth = col % 5, col * 1000003 - 5000000, col // 3 * 300
+        first, third, fourth = col % 5, col * 1000003 - 5000000, np.full(cols, 300)
     elif name == "fcell":
         first, third = np.full(cols, 1.5), (col * 0.37 - 2).astype(np.float32)
         fourth = col // 3
