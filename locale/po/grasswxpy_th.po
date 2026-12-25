@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_th\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2008-01-05 15:19+0700\n"
 "Last-Translator: \n"
 "Language-Team: Thai <grass-translations@lists.osgeo.org>\n"
@@ -1137,6 +1137,10 @@ msgstr ""
 
 #, python-brace-format
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
+msgstr ""
+
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
 msgstr ""
 
 #, python-brace-format
