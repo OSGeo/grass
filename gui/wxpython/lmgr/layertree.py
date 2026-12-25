@@ -462,13 +462,15 @@ class LayerTree(treemixin.DragAndDrop, CT.CustomTreeCtrl):
             if not self.IsSelected(layer):
                 self.DoSelectItem(layer, True, False)
             # CallAfter to allow context button events to finish
-            # before destroying it when layer is deleted (mac specific)
-            wx.CallAfter(self.OnLayerContextMenu, event)
+            # before destroying it when layer is deleted (mac specific).
+            # The event is not passed because it is invalid by then.
+            wx.CallAfter(self.OnLayerContextMenu)
 
-    def OnLayerContextMenu(self, event):
+    def OnLayerContextMenu(self, event=None):
         """Contextual menu for item/layer"""
         if not self.layer_selected:
-            event.Skip()
+            if event:
+                event.Skip()
             return
 
         ltype = self.GetLayerInfo(self.layer_selected, key="type")
