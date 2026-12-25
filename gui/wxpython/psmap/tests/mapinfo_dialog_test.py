@@ -4,28 +4,13 @@
 """Tests for psmap MapinfoDialog."""
 
 import os
-import sys
-from pathlib import Path
-
-import pytest
 
 
-def _ensure_wxpython_gui_on_path():
-    gisbase = os.environ.get("GISBASE")
-    if gisbase:
-        wxpython_dir = str(Path(gisbase) / "gui" / "wxpython")
-        if wxpython_dir not in sys.path:
-            sys.path.insert(0, wxpython_dir)
-
-
-def test_mapinfo_dialog_none_background(tmp_path):
+def test_mapinfo_dialog_none_background(gui_session, wx_app):
     """MapinfoDialog should normalize background=None to 'none' without crashing."""
-    _ensure_wxpython_gui_on_path()
-    wx = pytest.importorskip("wx")
     from psmap.dialogs import MapinfoDialog
     from psmap.instructions import Instruction, Mapinfo
 
-    _app = wx.App(False)
     env = os.environ.copy()
     mi = Mapinfo(0, env=env)
     mi.SetInstruction(
