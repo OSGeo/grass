@@ -188,9 +188,10 @@ pixel).
 <em>r.proj</em> is then run for the raster map the user wants to
 reproject.  In this case a little preparation goes a long way.
 <p>
-The <b>nprocs</b> parameter sets the number of compute threads
-(default 1) and the <b>memory</b> parameter sets a limit in MB
-(default 300). The module reads the input in bands sized to fit the
+The <b>nprocs</b> parameter sets the number of compute threads. 0, the
+default, uses the OpenMP default, and at least one thread always runs.
+The <b>memory</b> parameter sets a limit in MB (default 300). The module
+reads the input in bands sized to fit the
 <b>memory</b> option, and threads split the output rows. A band is read
 as column tiles when a full row does not fit. When nothing fits it falls
 back to the serial cache with a message saying how much memory the map

@@ -171,8 +171,9 @@ geodetic length of a pixel). *r.proj* is then run for the raster map the
 user wants to reproject. In this case a little preparation goes a long
 way.
 
-The **nprocs** parameter sets the number of compute threads (default 1)
-and the **memory** parameter sets a limit in MB (default 300). The module
+The **nprocs** parameter sets the number of compute threads. 0, the
+default, uses the OpenMP default, and at least one thread always runs.
+The **memory** parameter sets a limit in MB (default 300). The module
 reads the input in bands sized to fit the **memory** option, and threads
 split the output rows. A band is read as column tiles when a full row does
 not fit. When nothing fits it falls back to the serial cache with a message
