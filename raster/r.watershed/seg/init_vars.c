@@ -575,7 +575,7 @@ int init_vars(int argc, char *argv[])
                     }
                 }
                 /* real depression ? */
-                if (pit_flag && asp_value == 0) {
+                if (pit_flag && af.asp == 0) {
                     if (!Rast_is_c_null_value(&buf[c]) && buf[c] != 0) {
 
                         seg_get(&watalt, (char *)&wa, r, c);

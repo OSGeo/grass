@@ -207,6 +207,44 @@ class Columns:
         self.odict = None
         self.update_odict()
 
+    def __getstate__(self):
+        """Return the state for pickling without the database connection
+
+        The connection cannot be pickled, so it is set to None.
+        Methods which need the database do not work on an unpickled object.
+
+        >>> import pickle
+        >>> import sqlite3
+        >>> from grass.pygrass.vector.table import get_path
+        >>> path = "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db"
+        >>> cols = Columns(test_vector_name, sqlite3.connect(get_path(path)))
+        >>> copy = pickle.loads(pickle.dumps(cols))
+        >>> copy == cols
+        True
+        >>> copy.conn is None
+        True
+        """
+        state = self.__dict__.copy()
+        state["conn"] = None
+        return state
+
+    def __copy__(self):
+        """Return a shallow copy which keeps the database connection
+
+        Without this method, copy.copy() would use __getstate__().
+
+        >>> import copy
+        >>> import sqlite3
+        >>> from grass.pygrass.vector.table import get_path
+        >>> path = "$GISDBASE/$LOCATION_NAME/$MAPSET/sqlite/sqlite.db"
+        >>> cols = Columns(test_vector_name, sqlite3.connect(get_path(path)))
+        >>> copy.copy(cols).conn is cols.conn
+        True
+        """
+        new = self.__class__.__new__(self.__class__)
+        new.__dict__.update(self.__dict__)
+        return new
+
     def __contains__(self, item):
         return item in self.names()
 
@@ -368,12 +406,12 @@ class Columns:
         ['cat', 'name', 'value']
 
         """
-        nams = list(self.odict.keys())
+        names = list(self.odict.keys())
         if remove:
-            nams.remove(remove)
+            names.remove(remove)
         if unicod:
-            return nams
-        return [str(name) for name in nams]
+            return names
+        return [str(name) for name in names]
 
     def items(self):
         """Return a list of tuple with column name and column type.
@@ -862,7 +900,7 @@ class Link:
                 )
                 raise
 
-        str_err = "Driver is not supported yet, pleas use: sqlite or pg"
+        str_err = "Driver is not supported yet, please use: sqlite or pg"
         raise TypeError(str_err)
 
     def table(self):

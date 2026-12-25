@@ -1,5 +1,9 @@
 @PACKAGE_INIT@
 
+# The installation prefix, computed from the location of this file, before
+# another package config overwrites PACKAGE_PREFIX_DIR.
+set(GRASS_INSTALL_PREFIX "${PACKAGE_PREFIX_DIR}")
+
 set(_GRASS_supported_components
     arraystats
     bitmap

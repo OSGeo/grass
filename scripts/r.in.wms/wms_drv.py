@@ -24,12 +24,13 @@ try:
     from osgeo import gdal
 
     gdal.DontUseExceptions()
-except ImportError:
+except ImportError as error:
     gs.fatal(
         _(
-            "Unable to load GDAL Python bindings (requires package 'python-gdal' "
-            "being installed)"
-        )
+            "Unable to load the GDAL Python bindings (Python package osgeo), "
+            "which r.in.wms requires: {}. The bindings are, for example, in the "
+            "package gdal or python3-gdal."
+        ).format(error)
     )
 
 from http.client import HTTPException
@@ -280,7 +281,7 @@ class WMSDrv(WMSBase):
         # open source file
         src_ds = gdal.Open(src_filename)
         if src_ds is None:
-            gs.fatal(_("Unable to open %s ") % src_filename)
+            gs.fatal(_("Unable to open {filename}").format(filename=src_filename))
 
         src_band = src_ds.GetRasterBand(band_number)
 
@@ -348,11 +349,13 @@ class BaseRequestMgr:
         for col in ["min_col", "max_col"]:
             for row in ["min_row", "max_row"]:
                 if (
-                    self.t_num_bbox["min_row"] <= self.t_num_bbox[row]
-                    and self.t_num_bbox[row] <= mat_num_bbox["max_row"]
+                    self.t_num_bbox["min_row"]
+                    <= self.t_num_bbox[row]
+                    <= mat_num_bbox["max_row"]
                 ) and (
-                    self.t_num_bbox["min_col"] <= self.t_num_bbox[col]
-                    and self.t_num_bbox[col] <= mat_num_bbox["max_col"]
+                    self.t_num_bbox["min_col"]
+                    <= self.t_num_bbox[col]
+                    <= mat_num_bbox["max_col"]
                 ):
                     self.intersects = True
 

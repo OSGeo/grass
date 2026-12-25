@@ -314,7 +314,7 @@ static int close_new_gdal(int fd, int ok)
         /* write 0-length cell file */
         G_make_mapset_object_group("cell");
         G_file_name(path, "cell", fcb->name, fcb->mapset);
-        cell_fd = creat(path, 0666);
+        cell_fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
         close(cell_fd);
 
         if (fcb->map_type != CELL_TYPE) { /* floating point map */
@@ -323,7 +323,7 @@ static int close_new_gdal(int fd, int ok)
             /* write 0-length fcell file */
             G_make_mapset_object_group("fcell");
             G_file_name(path, "fcell", fcb->name, fcb->mapset);
-            cell_fd = creat(path, 0666);
+            cell_fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
             close(cell_fd);
         }
         else {
@@ -454,8 +454,8 @@ static int close_new(int fd, int ok)
 
             /* now write 0-length cell file */
             G_make_mapset_object_group("cell");
-            cell_fd =
-                creat(G_file_name(path, "cell", fcb->name, fcb->mapset), 0666);
+            cell_fd = open(G_file_name(path, "cell", fcb->name, fcb->mapset),
+                           O_WRONLY | O_CREAT | O_TRUNC, 0666);
             close(cell_fd);
             CELL_DIR = "fcell";
         }

@@ -34,10 +34,6 @@ set(mysql_SRCS
 )
 
 set(db_drivers)
-set(grass_dbstubs_DEFS)
-if(MSVC)
-    set(grass_dbstubs_DEFS "-DDB_DRIVER_C=1")
-endif()
 build_program_in_subdir(
     dbf
     SOURCES ${dbf_SRCS}
@@ -48,8 +44,7 @@ build_program_in_subdir(
         grass_gis
         grass_shape
         grass_sqlp
-    DEFS "${grass_dbstubs_DEFS}"
-    HTML_FILE_NAME grass-dbf
+    DOC_FILE_NAME grass-dbf
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -59,8 +54,7 @@ build_program_in_subdir(
     ogr
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS GDAL::GDAL
-    DEFS "${grass_dbstubs_DEFS}"
-    HTML_FILE_NAME grass-ogr
+    DOC_FILE_NAME grass-ogr
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -69,9 +63,8 @@ list(APPEND db_drivers ogr)
 build_program_in_subdir(
     odbc
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
-    DEFS "${grass_dbstubs_DEFS}"
     PRIMARY_DEPENDS ODBC::ODBC
-    HTML_FILE_NAME grass-odbc
+    DOC_FILE_NAME grass-odbc
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 if(TARGET ODBC)
@@ -81,9 +74,8 @@ endif()
 build_program_in_subdir(
     sqlite
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
-    DEFS "${grass_dbstubs_DEFS}"
     PRIMARY_DEPENDS SQLite3::SQLite3
-    HTML_FILE_NAME grass-sqlite
+    DOC_FILE_NAME grass-sqlite
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -95,9 +87,8 @@ build_program_in_subdir(
     postgres
     NAME pg
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
-    DEFS "${grass_dbstubs_DEFS}"
     PRIMARY_DEPENDS PostgreSQL::PostgreSQL
-    HTML_FILE_NAME grass-pg
+    DOC_FILE_NAME grass-pg
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -109,9 +100,8 @@ build_program_in_subdir(
     mysql
     SOURCES ${mysql_SRCS}
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
-    DEFS "${grass_dbstubs_DEFS}"
     PRIMARY_DEPENDS MYSQL
-    HTML_FILE_NAME grass-mysql
+    DOC_FILE_NAME grass-mysql
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 

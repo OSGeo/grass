@@ -1,4 +1,11 @@
 import grass.script as gs
+from grass.tools import Tools
+
+
+def region_exists(name, env):
+    """Return True if a saved region with the name is found"""
+    found = Tools(env=env).g_findfile(element="windows", file=name, format="json")
+    return found["name"] is not None
 
 
 def test_region_manager_with_g_region(session_2x2):
@@ -136,6 +143,19 @@ def test_region_manager_activate_deactivate(session_2x2):
     assert "WIND_OVERRIDE" not in session_2x2.env
 
 
+def test_region_manager_nested(session_2x2):
+    """Test the outer region is active again after a nested RegionManager ends."""
+    env = session_2x2.env
+    with gs.RegionManager(n=4, s=0, e=4, w=0, res=1, env=env) as outer:
+        with gs.RegionManager(n=6, s=0, e=6, w=0, res=1, env=env) as inner:
+            assert env["WIND_OVERRIDE"] == inner.region_name
+            assert gs.region(env=env)["rows"] == 6
+        assert env["WIND_OVERRIDE"] == outer.region_name
+        assert gs.region(env=env)["rows"] == 4
+    assert "WIND_OVERRIDE" not in env
+    assert gs.region(env=env)["rows"] == 2
+
+
 def test_region_manager_env_activate_deactivate(session_2x2):
     """Test RegionManagerEnv with explicit activate/deactivate."""
     assert "GRASS_REGION" not in session_2x2.env
@@ -165,6 +185,20 @@ def test_region_manager_env_activate_deactivate(session_2x2):
     assert "GRASS_REGION" not in session_2x2.env
 
 
+def test_region_manager_env_nested(session_2x2):
+    """Test the outer region is active again after a nested RegionManagerEnv ends."""
+    env = session_2x2.env
+    with gs.RegionManagerEnv(n=4, s=0, e=4, w=0, res=1, env=env):
+        outer_region = env["GRASS_REGION"]
+        with gs.RegionManagerEnv(n=6, s=0, e=6, w=0, res=1, env=env):
+            assert env["GRASS_REGION"] != outer_region
+            assert gs.region(env=env)["rows"] == 6
+        assert env["GRASS_REGION"] == outer_region
+        assert gs.region(env=env)["rows"] == 4
+    assert "GRASS_REGION" not in env
+    assert gs.region(env=env)["rows"] == 2
+
+
 def test_region_manager_save(session_2x2):
     """Test RegionManager can persist the temporarily modified region explicitly."""
 
@@ -187,3 +221,24 @@ def test_region_manager_env_save(session_2x2):
         region = gs.region(env=session_2x2.env)
         assert region["rows"] == 6
         assert region["cols"] == 6
+
+
+def test_region_manager_removes_temporary_region(session_2x2):
+    """Test RegionManager does not leave the region it saved in the mapset."""
+    env = session_2x2.env
+    with gs.RegionManager(env=env) as manager:
+        assert region_exists(manager.region_name, env=env)
+    assert not region_exists(manager.region_name, env=env)
+
+
+def test_region_manager_nested_removes_temporary_regions(session_2x2):
+    """Test a nested RegionManager does not leave its saved region in the mapset."""
+    env = session_2x2.env
+    with (
+        gs.RegionManager(env=env) as outer,
+        gs.RegionManager(env=env) as inner,
+    ):
+        assert region_exists(outer.region_name, env=env)
+        assert region_exists(inner.region_name, env=env)
+    assert not region_exists(outer.region_name, env=env)
+    assert not region_exists(inner.region_name, env=env)

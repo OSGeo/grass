@@ -9,6 +9,9 @@ set(doc_files
 )
 
 set(img_files
+    jupyter_browser_mode.png
+    jupyter_integrated_mode.png
+    jupyter_startup_dialog.png
     wxGUI_iscatt.jpg
     wxGUI_layer_manager.png
     wxGUI_map_display.jpg
@@ -38,6 +41,9 @@ generate_docs_list(
     DOC_FILES ${doc_files}
     IMG_FILES ${img_files}
 )
+
+# This page has no .html source.
+generate_docs_list(TARGET wxpython_docs DOC_FILES wxGUI.jupyter MD_ONLY)
 
 unset(doc_files)
 unset(img_files)

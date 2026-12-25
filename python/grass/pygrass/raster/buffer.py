@@ -23,7 +23,7 @@ class Buffer(np.ndarray):
         if self.dtype in FCELL:
             return "FCELL"
         if self.dtype in DCELL:
-            return DCELL
+            return "DCELL"
         err = "Raster type: %r not supported by GRASS."
         raise TypeError(err % self.dtype)
 
@@ -43,12 +43,15 @@ class Buffer(np.ndarray):
         self.pointer_type = getattr(obj, "pointer_type", None)
         self.p = getattr(obj, "p", None)
 
-    def __array_wrap__(self, out_arr, context=None):
+    def __array_wrap__(self, out_arr, context=None, *args):
         """See:
         https://numpy.org/doc/stable/user/basics.subclassing.html#array-wrap-for-ufuncs-and-other-functions
         """
         if out_arr.dtype == bool:
             # there is not support for boolean maps, so convert into integer
             out_arr = out_arr.astype(np.int32)
-        out_arr.p = out_arr.ctypes.data_as(out_arr.pointer_type)
-        return np.ndarray.__array_wrap__(self, out_arr, context)
+        # The output can be a plain ndarray, so set the pointer after it is wrapped
+        # into Buffer.
+        wrapped = np.ndarray.__array_wrap__(self, out_arr, context, *args)
+        wrapped.p = wrapped.ctypes.data_as(wrapped.pointer_type)
+        return wrapped
