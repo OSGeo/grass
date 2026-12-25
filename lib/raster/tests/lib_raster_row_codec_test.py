@@ -22,6 +22,7 @@ import numpy as np
 import pytest
 
 from grass.experimental import TemporaryMapsetSession
+from grass.lib.gis import G_check_compressor, G_compressor_number
 from grass.tools import Tools
 
 ROWS = 5
@@ -46,6 +47,13 @@ EXPRESSIONS = {
     "if(row() == 3, if(col() % 4 == 0, null(), col() * 0.001 + 1000000.0), "
     "if(row() == 4, double(col() / 3), double(col() / 3 * 70000)))))",
 }
+
+
+def available(name):
+    """Compressor name, or a skip mark when it is not compiled in"""
+    if G_check_compressor(G_compressor_number(name.encode())) != 1:
+        return pytest.param(name, marks=pytest.mark.skip(f"no {name} support"))
+    return name
 
 
 def expected_values(name, cols):
@@ -228,7 +236,7 @@ def check_uncompressed_files(paths, name, cols, compress_nulls):
 
 
 @pytest.mark.parametrize("compress_nulls", ["0", "1"])
-@pytest.mark.parametrize("compressor", ["NONE", "RLE", "ZSTD"])
+@pytest.mark.parametrize("compressor", ["NONE", "RLE", available("ZSTD")])
 def test_write_read_round_trip(
     session, run_library_script, map_files, compressor, compress_nulls
 ):
