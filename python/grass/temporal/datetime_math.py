@@ -782,7 +782,12 @@ def check_datetime_string(time_string: str, use_dateutil: bool = True):
             pass
 
         try:
-            time_object = parser.parse(time_string)
+            # Without a default, dateutil takes a missing month or day from the
+            # current date, so the result for "2001-01" would change every day.
+            default = datetime.now().replace(
+                month=1, day=1, hour=0, minute=0, second=0, microsecond=0
+            )
+            time_object = parser.parse(time_string, default=default)
         except Exception as inst:
             time_object = str(inst)
         return time_object
