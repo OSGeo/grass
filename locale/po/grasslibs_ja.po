@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_ja\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:12+0000\n"
+"POT-Creation-Date: 2026-12-19 19:18+0000\n"
 "PO-Revision-Date: 2025-08-23 20:18+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Japanese <https://weblate.osgeo.org/projects/grass-gis/grasslibs/ja/>\n"
@@ -7198,6 +7198,11 @@ msgstr ""
 msgid "Cannot find GRASS module {}"
 msgstr ""
 
+#, fuzzy
+#| msgid "invalid color name"
+msgid "Invalid color: {}"
+msgstr "無効なカラー名"
+
 msgid "Neither ipyleaflet nor folium found."
 msgstr ""
 
@@ -8758,9 +8763,6 @@ msgstr "不明なフォーマット"
 #, fuzzy
 #~ msgid "Vector map <%s> is not opened on topology level"
 #~ msgstr "ベクトルマップ <%s> はレベル >= 2 で開かれていません"
-
-#~ msgid "invalid color name"
-#~ msgstr "無効なカラー名"
 
 #~ msgid "syntax error"
 #~ msgstr "構文エラー"

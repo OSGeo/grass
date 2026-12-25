@@ -53,8 +53,8 @@
 # % description: This flag is deprecated and will be removed in a future release. Use format=shell instead.
 # %end
 
+import subprocess
 import sys
-import os
 import grass.script as gs
 from grass.exceptions import CalledModuleError
 
@@ -73,7 +73,7 @@ def main():
         gs.fatal(_("Vector map <%s> not found") % vector)
 
     try:
-        fi = gs.vector_db(vector, stderr=nuldev)[int(layer)]
+        fi = gs.vector_db(vector, stderr=subprocess.DEVNULL)[int(layer)]
     except KeyError:
         gs.fatal(_("No attribute table linked to layer <%s>") % layer)
 
@@ -116,5 +116,4 @@ def main():
 
 if __name__ == "__main__":
     options, flags = gs.parser()
-    nuldev = open(os.devnull, "w")
     main()
