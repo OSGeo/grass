@@ -4,6 +4,7 @@
 """Test that all wxPython GUI modules can be imported"""
 
 import importlib
+import shutil
 from pathlib import Path
 
 import pytest
@@ -61,7 +62,8 @@ def test_module_imports(gui_session, wx_app, module_name):
     except ModuleNotFoundError as error:
         if error.name and error.name.split(".")[0] == "matplotlib":
             pytest.skip("Optional dependency matplotlib is not installed")
-        # The 3D view libraries are not built without OpenGL.
-        if error.name == "grass.lib.nviz":
+        # The 3D view libraries are not built without OpenGL. The same is true
+        # for m.nviz.image, so when it is there, the missing module is an error.
+        if error.name == "grass.lib.nviz" and not shutil.which("m.nviz.image"):
             pytest.skip("GRASS was built without OpenGL")
         raise
