@@ -379,6 +379,7 @@ add_custom_target(
     BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/colortables
     COMMENT "Creating thumbnails"
     DEPENDS ALL_MODULES generate_fontcap
+    VERBATIM
 )
 set_target_properties(r_colors_thumbnails PROPERTIES FOLDER Misc)
 install(
