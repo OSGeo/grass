@@ -1117,7 +1117,8 @@ int INPUT_part(int offset, double *zmax)
         for (j = 0; j < n; j++) {
             *zmax = AMAX1(*zmax, z[i][j]);
             if (aspin != NULL) {
-                if (o[i][j] != 0.) {
+                /* keep the NULL marker, see null_input() */
+                if (o[i][j] != 0. && o[i][j] != UNDEFZ) {
                     if (o[i][j] < 90.)
                         o[i][j] = 90. - o[i][j];
                     else
@@ -1125,21 +1126,6 @@ int INPUT_part(int offset, double *zmax)
                 }
                 /*   G_debug(3,"o,z = %d  %d i,j, %d %d \n",
                  * o[i][j],z[i][j],i,j); */
-
-                if ((aspin != NULL) && o[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if ((slopein != NULL) && s[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if (linkein != NULL && li[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if (albedo != NULL && a[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if (latin != NULL && latitudeArray[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if (coefbh != NULL && cbhr[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
-                if (coefdh != NULL && cdhr[i][j] == UNDEFZ)
-                    z[i][j] = UNDEFZ;
             }
         }
     }
@@ -1628,6 +1614,26 @@ void where_is_point(double *length, struct SunGeometryVarDay *sunVarGeom,
 
 /*////////////////////////////////////////////////////////////////////// */
 
+/* Is any of the used input maps other than elevation NULL in this cell?
+ * Such a cell gets no result, but its elevation still casts shadows. */
+static int null_input(int row, int col)
+{
+    /* lat and long maps are not used in lat/long projects,
+     * except for long with civil time */
+    int use_latlong = G_projection() != PROJECTION_LL;
+
+    return (aspin != NULL && o[row][col] == UNDEFZ) ||
+           (slopein != NULL && s[row][col] == UNDEFZ) ||
+           (linkein != NULL && li[row][col] == UNDEFZ) ||
+           (albedo != NULL && a[row][col] == UNDEFZ) ||
+           (coefbh != NULL && cbhr[row][col] == UNDEFZ) ||
+           (coefdh != NULL && cdhr[row][col] == UNDEFZ) ||
+           (latin != NULL && use_latlong &&
+            latitudeArray[row][col] == UNDEFZ) ||
+           (longin != NULL && (use_latlong || useCivilTime()) &&
+            longitudeArray[row][col] == UNDEFZ);
+}
+
 void calculate(double singleSlope, double singleAspect, double singleAlbedo,
                double singleLinke, struct GridGeometry gridGeom)
 {
@@ -1806,7 +1812,8 @@ void calculate(double singleSlope, double singleAspect, double singleAlbedo,
 
                 sunVarGeom.z_orig = z1 = sunVarGeom.zp = z[arrayOffset][i];
 
-                if (sunVarGeom.z_orig != UNDEFZ) {
+                if (sunVarGeom.z_orig != UNDEFZ &&
+                    !null_input(arrayOffset, i)) {
                     if (aspin != NULL) {
                         o_orig = o[arrayOffset][i];
                         if (o[arrayOffset][i] != 0.)
