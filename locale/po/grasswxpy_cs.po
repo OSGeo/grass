@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_cs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2025-08-26 13:29+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Czech <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/cs/>\n"
@@ -8027,7 +8027,7 @@ msgstr "Určuje výstupní formát vektorů vytvořený pomocí knihovny OGR."
 msgid "Manage maps"
 msgstr "Správa map"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -8051,7 +8051,7 @@ msgstr "Odstraní z adresáře s databází soubory aktuálního mapsetu uživat
 msgid "Download project from web"
 msgstr "Smazat vybraný objekt"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 msgid "Rebuild or remove all addons"
@@ -8569,7 +8569,7 @@ msgstr "Získává vzorky z rastrové mapy místech vektorových bodů"
 msgid "Query mask status"
 msgstr "Dotazování rastrové vrstvy"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -9076,7 +9076,7 @@ msgstr "Vytvořit rastrovou vrstvu a vektorové body s náhodnými hodnotami"
 
 #, fuzzy
 #| msgid "Creates a raster map layer and vector point map containing randomly located points."
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr "Vytvoří rastrovou vrstvu a bodovou vektorovou vrstvu obsahující náhodně rozmístěné body."
 
 msgid "Generate surfaces"
@@ -9383,7 +9383,7 @@ msgstr "Vytvořit optimálně umístěné popisky"
 msgid "Decimate points"
 msgstr "Vytvořit bodovou vrstvu"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -10049,13 +10049,13 @@ msgstr "Provede kontextuální klasifikaci obrazu s využitím metody SMAP (sequ
 msgid "Input for supervised SVM"
 msgstr "Vstup pro řízenou klasifikaci SMAP"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy

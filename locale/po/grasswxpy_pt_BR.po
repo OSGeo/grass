@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_pt_BR\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2025-08-26 14:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Portuguese (Brazil) <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/pt_BR/>\n"
@@ -8057,7 +8057,7 @@ msgstr "Gerenciar mapas"
 
 #, fuzzy
 #| msgid "Copies available data files in the current mapset search path to the user's current mapset."
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr "Copia os arquivos de dados disponíveis no caminho de pesquisa do mapset atual para o mapset atual do usuário."
 
 msgid "List"
@@ -8079,7 +8079,7 @@ msgstr "Remove arquivos de elemento de banco de dados do mapset atual do usuári
 msgid "Download project from web"
 msgstr "A location baixada não é válida"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 #, fuzzy
@@ -8554,7 +8554,7 @@ msgstr "Cria uma MÁSCARA para limitar a operação de raster."
 msgid "Query mask status"
 msgstr "Consultar mapas raster"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -9098,7 +9098,7 @@ msgstr "Células aleatórias e pontos vetoriais"
 
 #, fuzzy
 #| msgid "Creates a raster map layer and vector point map containing randomly located points."
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr "Cria uma camada de mapa raster e um mapa de pontos vetoriais contendo pontos localizados aleatoriamente."
 
 msgid "Generate surfaces"
@@ -9398,7 +9398,7 @@ msgstr "Criar etiquetas"
 msgid "Decimate points"
 msgstr "Gerar pontos"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -10040,13 +10040,13 @@ msgstr "Executa a classificação de imagens contextuais usando estimativa seque
 msgid "Input for supervised SVM"
 msgstr "Entrada para SMAP supervisionado"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_ja\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2025-08-26 14:19+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Japanese <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/ja/>\n"
@@ -8039,7 +8039,7 @@ msgstr ""
 msgid "Manage maps"
 msgstr "ベクトルマップの消去"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -8063,7 +8063,7 @@ msgstr "現在使用できるマップセットのエレメントファイル名
 msgid "Download project from web"
 msgstr "選択ロケーションを削除する"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 msgid "Rebuild or remove all addons"
@@ -8575,7 +8575,7 @@ msgstr "ラスター操作制限用マスク作成 "
 msgid "Query mask status"
 msgstr "ラスターマップの検索 "
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -9086,7 +9086,7 @@ msgstr "ランダムセルとベクトルポイント"
 
 #, fuzzy
 #| msgid "Creates a raster map layer and vector point map containing randomly located points."
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr "ランダムに定義された地点を含むラスターマップレイヤーとベクトルポイントを作成"
 
 msgid "Generate surfaces"
@@ -9405,7 +9405,7 @@ msgstr "最適な位置にラベルを作成"
 msgid "Decimate points"
 msgstr "ポイントの作成"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -10069,13 +10069,13 @@ msgstr "逐次最大事後確率推定法によりコンテキスト画像を分
 msgid "Input for supervised SVM"
 msgstr "最大事後確率推定法のためのシグネチャの作成"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy

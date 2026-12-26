@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GRASS\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2026-07-27 14:40+0000\n"
 "Last-Translator: Liuxs <liuxspro@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/zh_Hans/>\n"
@@ -7871,7 +7871,7 @@ msgstr "地图管理"
 
 #, fuzzy
 #| msgid "Copies available data files in the current mapset search path to the user's current mapset."
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr "将用户当前地图集搜索路径下可用数据文件拷贝到用户当前的地图集。"
 
 msgid "List"
@@ -7893,7 +7893,7 @@ msgstr "使用查找规则从用户当前地图集删除数据库组成文件。
 msgid "Download project from web"
 msgstr "重命名选中的地图集"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 #, fuzzy
@@ -8387,7 +8387,7 @@ msgstr "生成掩码以限制栅格操作"
 msgid "Query mask status"
 msgstr "栅格图层查询"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -8891,7 +8891,7 @@ msgstr "根据空间依赖性产生随机的像元值"
 msgid "Random cells and vector points"
 msgstr "随机像元及点矢量量"
 
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr ""
 
 msgid "Generate surfaces"
@@ -9213,7 +9213,7 @@ msgstr "优化标签位置"
 msgid "Decimate points"
 msgstr "生成点数据"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -9890,13 +9890,13 @@ msgstr ""
 msgid "Input for supervised SVM"
 msgstr "监督式最大后验分类的输入"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy
