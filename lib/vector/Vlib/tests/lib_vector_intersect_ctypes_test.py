@@ -1,0 +1,186 @@
+"""Tests for the parallel/collinear handling in Vect_segment_intersection()
+
+Two segments may run collinearly along each other with their coordinates
+differing by only a few units in the last place, e.g. when a boundary is
+broken at computed intersection points. Such segments must be treated as
+collinear and broken at the ends of the overlap, otherwise no intersection
+is reported at all and e.g. v.clean cannot resolve the overlap.
+"""
+
+import ctypes
+import os
+
+import pytest
+
+import grass.lib.vector as libvect
+import grass.script as gs
+
+
+@pytest.fixture(scope="module")
+def xy_session(tmp_path_factory):
+    """Active session in an XY project
+
+    The session environment is mirrored into os.environ because
+    Vect_segment_intersection() requires an active session through its
+    debug messages.
+    """
+    project = tmp_path_factory.mktemp("xy_intersect") / "xy_test"
+    gs.create_project(project)
+    with (
+        pytest.MonkeyPatch.context() as monkeypatch,
+        gs.setup.init(project, env=os.environ.copy()) as session,
+    ):
+        for key, value in session.env.items():
+            if os.environ.get(key) != value:
+                monkeypatch.setenv(key, value)
+        yield session
+
+
+# two segments which run collinearly along each other, but their coordinates
+# differ by a few units in the last place; taken from
+# vector/v.clean/tests/area_isle.ascii
+NEAR_COLLINEAR_A = (394611.2, 5702705.8, 394608.4, 5702715.4)
+NEAR_COLLINEAR_B = (
+    394610.962416767317336,
+    5702706.614571083337069,
+    394608.457320938527118,
+    5702715.203471068292856,
+)
+
+
+def segment_intersection(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
+    """Call Vect_segment_intersection() with 2D segments"""
+    x1 = ctypes.c_double()
+    y1 = ctypes.c_double()
+    z1 = ctypes.c_double()
+    x2 = ctypes.c_double()
+    y2 = ctypes.c_double()
+    z2 = ctypes.c_double()
+    ret = libvect.Vect_segment_intersection(
+        ax1,
+        ay1,
+        0,
+        ax2,
+        ay2,
+        0,
+        bx1,
+        by1,
+        0,
+        bx2,
+        by2,
+        0,
+        ctypes.byref(x1),
+        ctypes.byref(y1),
+        ctypes.byref(z1),
+        ctypes.byref(x2),
+        ctypes.byref(y2),
+        ctypes.byref(z2),
+        0,
+    )
+    return ret, x1.value, y1.value, x2.value, y2.value
+
+
+def test_near_collinear_overlap(xy_session):
+    """Near-collinear overlapping segments are treated as collinear
+
+    The reported break points are the endpoints of b. Without the tolerance
+    in the parallel/collinear test, the few units in the last place of
+    difference made the segments appear as not parallel and no intersection
+    was reported at all.
+    """
+    ret, x1, y1, x2, y2 = segment_intersection(*NEAR_COLLINEAR_A, *NEAR_COLLINEAR_B)
+    assert ret == 3  # a contains b
+    assert x1 == NEAR_COLLINEAR_B[2]
+    assert y1 == NEAR_COLLINEAR_B[3]
+    assert x2 == NEAR_COLLINEAR_B[0]
+    assert y2 == NEAR_COLLINEAR_B[1]
+
+
+def test_exact_collinear_overlap(xy_session):
+    """Exactly collinear overlapping segments still report the overlap"""
+    ret, x1, y1, x2, y2 = segment_intersection(1, 1, 5, 5, 2, 2, 3, 3)
+    assert ret == 3  # a contains b
+    assert (x1, y1, x2, y2) == (2, 2, 3, 3)
+
+
+def test_parallel_distinct(xy_session):
+    """Parallel segments at a real distance do not intersect"""
+    # same line as in test_near_collinear_overlap, shifted by 1e-3
+    # perpendicular to the segment, about 50 times the tolerance for
+    # parallel/collinear segments at these coordinates
+    ret, x1, y1, x2, y2 = segment_intersection(
+        *NEAR_COLLINEAR_A,
+        394608.40095972,
+        5702715.40027992,
+        394611.20095972,
+        5702705.80027992,
+    )
+    assert ret == 0
+
+
+def test_near_collinear_overlap_negative_coordinates(xy_session):
+    """Near-collinear detection works for negative coordinates too
+
+    Mirrored version of test_near_collinear_overlap. The tolerance is based
+    on the maximum of the absolute coordinate values, not on the absolute
+    value of the maximum coordinate.
+    """
+    ret, x1, y1, x2, y2 = segment_intersection(
+        -NEAR_COLLINEAR_A[0],
+        -NEAR_COLLINEAR_A[1],
+        -NEAR_COLLINEAR_A[2],
+        -NEAR_COLLINEAR_A[3],
+        -NEAR_COLLINEAR_B[0],
+        -NEAR_COLLINEAR_B[1],
+        -NEAR_COLLINEAR_B[2],
+        -NEAR_COLLINEAR_B[3],
+    )
+    assert ret == 3  # a contains b
+    assert x1 == -NEAR_COLLINEAR_B[0]
+    assert y1 == -NEAR_COLLINEAR_B[1]
+    assert x2 == -NEAR_COLLINEAR_B[2]
+    assert y2 == -NEAR_COLLINEAR_B[3]
+
+
+def test_near_collinear_overlap_mixed_coordinate_magnitudes(xy_session):
+    """Collinear detection uses the maximum absolute coordinate value
+
+    The tolerance is derived from the largest absolute coordinate of all
+    endpoints. This pair mixes large and small coordinate magnitudes:
+    without taking absolute values before the maximum, the largest
+    coordinate would be 10 and the tolerance about 1e-11, wrongly reporting
+    the near-collinear pair as parallel.
+    """
+    ret, x1, y1, x2, y2 = segment_intersection(
+        -1e7, -1.0, 10.0, 1.0, -1e7, -0.9999999, 10.0, 1.0000001
+    )
+    assert ret == 3  # a contains b
+    assert x1 == -1e7
+    assert y1 == -0.9999999
+    assert x2 == 10.0
+    assert y2 == 1.0000001
+
+
+def test_overlap_beyond_segment_end(xy_session):
+    """An overlap extending a bit beyond a's endpoint is still found
+
+    The second segment extends the first one by 1e-8 along the same line, a
+    deviation far below the tolerance for parallel/collinear segments. Small
+    coordinates are used because at large coordinate magnitudes, rounding of
+    the coordinates themselves perturbs the segment directions by more than
+    the parallelism tolerance.
+    """
+    ret, x1, y1, x2, y2 = segment_intersection(
+        0, 0, 10, 6, 0, 0, 10.00000001, 6.000000006
+    )
+    assert ret == 4  # b contains a
+    # the break points are the endpoints of a
+    assert (x1, y1, x2, y2) == (0, 0, 10, 6)
+
+
+def test_thin_real_crossing(xy_session):
+    """A crossing at a small but real angle is still reported"""
+    ret, x1, y1, x2, y2 = segment_intersection(0, 0, 10, 0.0001, 5, -1, 5, 1)
+    assert ret == 1
+    assert x1 == pytest.approx(5)
+    assert y1 == pytest.approx(5e-05)
