@@ -146,21 +146,41 @@ weights. As separator between the map name and the weight the character
 
 ### Performance
 
-To enable parallel processing, the user can specify the number of
-threads to be used with the **nprocs** parameter (default 1). The
-**memory** parameter (default 300 MB) can also be provided to determine
-the size of the buffer in MB for computation.
+*r.series* computes blocks of rows in parallel, and each thread opens and
+reads all inputs. Memory grows with threads, and so does the number of
+open files. Each input takes two files, so twice the inputs times the
+threads must stay under the limit of open files (see *Management of open
+file limits*). The **memory** option sets the size of the buffers, and
+`memory=0` uses the minimum.
 
-![benchmark for number of cells](r_series_benchmark_size.png)
-![benchmark for memory size](r_series_benchmark_memory.png)  
-*Figure: Benchmark on the left shows execution time for different number
-of cells, benchmark on the right shows execution time for different
-memory size for 10000x10000 raster. See benchmark scripts in source
-code. (Intel Core i9-10940X CPU @ 3.30GHz x 28)*
+![Run time, speedup, and memory of r.series by number of threads. For the
+median, one thread takes 24 seconds and 16 threads take 3.3 seconds, 7.5
+times faster. For the average, 4.9 times faster at 16 threads. For the
+slope, 5.1 times faster at 16 threads.
+Peak memory is up to 380 MB.](r_series_benchmark_threads.png)
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to
-compiled with OpenMP enabled.
+**Methods that compute more per cell gain more from threads, and the
+median is 7.5 times faster with 16 threads.**
+*Run time, speedup, and peak memory of the average, slope, and median
+over 24 rasters of 36 million cells. The gray bars show the uncompressed
+size of the inputs. Median of 3 runs on a node with 2× AMD EPYC 9654
+(192 cores), with the data on an SSD. The lines end at 16 threads, the
+most that the common limit of 1024 open files allows for 24 inputs.*
+
+![Run time, speedup, and memory of r.series by number of threads for five
+values of the memory option. At 16 threads, memory=0 takes 3.0 seconds
+with 91 MB of memory and
+memory=300 takes 2.6 seconds with 380 MB.](r_series_benchmark_memory.png)
+
+**At 16 threads, `memory=0` takes 3.0 seconds with 91 MB of peak memory,
+and the default of 300 MB takes 2.6 seconds with 380 MB.**
+*Run time, speedup, and peak memory of the average over 24 rasters of 36
+million cells with the memory option set to 0, 5, 10, 100, and 300 MB
+(the default). The gray bars show the uncompressed size of the inputs.
+Median of 3 runs on a node with 2× AMD EPYC 9654 (192 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 

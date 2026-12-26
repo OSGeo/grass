@@ -92,16 +92,27 @@ the integrity of the interpolation method.
 
 ### PERFORMANCE
 
-By specifying the number of parallel processes with **nprocs** option,
-*r.resamp.filter* can run faster, see benchmarks below.
+*r.resamp.filter* computes blocks of output rows in parallel. The
+**memory** option sets the size of the buffers, and `memory=0` uses the
+minimum.
 
-![benchmark for number of cells](r_resamp_filter_benchmark_size.png)  
-*Figure: Benchmark shows execution time for different number of cells.
-See benchmark script in the source code.*
+![Run time, speedup, and memory of r.resamp.filter by number of threads.
+For radius 6 m, one thread takes 2.3 seconds and 48 threads take 1.4
+seconds, 1.7 times faster. For radius 3 m, 1.6 times faster at
+48 threads. For radius 12 m, 1.6 times faster at 48 threads. Peak memory
+is up to 243 MB.](r_resamp_filter_benchmark_threads.png)
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to
-compiled with OpenMP enabled.
+**The best speedup is at 48 threads, 1.7 times faster.**
+*Run time, speedup, and peak memory of a Bartlett filter with radii of
+3, 6, and 12 m resampling the North Carolina sample elevation (10 m,
+interpolated to 3 m and resampled to 1.5 m) to 3 m (23 million output
+cells). The gray bars show the uncompressed size of the input. Median of
+3 runs on a node with 2× Intel Xeon Platinum 8462Y+ (64 cores), with the
+data on an SSD. The lines end at 48 threads, where the speedup levels
+off.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## SEE ALSO
 

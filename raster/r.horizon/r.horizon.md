@@ -136,21 +136,28 @@ theory possible, **r.horizon** currently does not support them.
 
 ### Performance
 
-Parallel processing is implemented for the raster mode. To enable
-parallel processing, the user can specify the number of threads to be
-used with the **nprocs** parameter. Figures below show benchmark results
-running on Intel® Core™ i5-13600K CPU @ 3.5GHz. See benchmark scripts in
-the source code for more details.
+*r.horizon* computes the horizon of the rows in parallel in the raster
+mode (the point mode runs on one thread). The number of steps along each
+direction depends on the topography, so other areas of the same size can
+give other times.
 
-The iterations of the algorithm used in **r.horizon** depends on the
-topography. As a result, the benchmark results may vary depending on the
-topography of the study area.
+![Run time, speedup, and memory of r.horizon by number of threads. For the
+3 m raster, one thread takes 4.3 minutes and 24 threads take 60 seconds,
+4.3 times faster. For the 12 m raster, 1.8 times faster at 24 threads.
+For the 6 m raster, 3.0 times faster at 24 threads. Peak memory is 35 MB
+to 204 MB.](r_horizon_benchmark_threads.png)
 
-![time for r.horizon with different map sizes](rhorizon_raster_time.png)
-![speedup for r.horizon with different map sizes](rhorizon_raster_speedup.png)
-![efficiency for r.horizon with different map sizes](rhorizon_raster_efficiency.png)  
-*Figure: Benchmark shows execution time, parallel speedup and efficiency
-for different numbers of cells (1M, 2M, 4M, and 8M).*
+**Larger rasters gain more from threads, 4.3 times faster with
+24 threads.**
+*Run time, speedup, and peak memory of horizon angles in 4 directions up
+to 1 km on the North Carolina sample elevation (10 m) at 12, 6, and 3 m
+(1.4, 5.6, and 23 million cells). The gray bars show the uncompressed
+size of the rasters. Median of 3 runs on a node with 2× Intel Xeon
+Platinum 8462Y+ (64 cores). The lines end at 24 threads, where the
+speedup levels off.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 
