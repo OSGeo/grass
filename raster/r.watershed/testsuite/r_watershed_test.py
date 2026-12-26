@@ -28,6 +28,8 @@ class TestWatershed(TestCase):
     elevation = "elevation"
     lengthslope_2 = "test_lengthslope_2"
     stream_2 = "test_stream_2"
+    stream_common = "test_stream_common"
+    stream_2_common = "test_stream_2_common"
 
     @classmethod
     def setUpClass(cls):
@@ -60,6 +62,8 @@ class TestWatershed(TestCase):
                 self.slopesteepness,
                 self.lengthslope_2,
                 self.stream_2,
+                self.stream_common,
+                self.stream_2_common,
             ],
         )
 
@@ -124,9 +128,25 @@ class TestWatershed(TestCase):
             stream=self.stream_2,
             length_slope=self.lengthslope_2,
         )
+        # Compare stream output only where both runs have a stream because
+        # the -4 flag produces streams in many cells where the default run
+        # has none.
+        self.runModule(
+            "r.mapcalc",
+            expression=(
+                f"{self.stream_common} = "
+                f"if(isnull({self.stream_2}), null(), {self.stream})"
+            ),
+        )
+        self.runModule(
+            "r.mapcalc",
+            expression=(
+                f"{self.stream_2_common} = "
+                f"if(isnull({self.stream}), null(), {self.stream_2})"
+            ),
+        )
         # Use the assertRastersNoDifference with precision 100 to see if close
-        # Compare stream output
-        self.assertRastersNoDifference(self.stream_2, self.stream, 100)
+        self.assertRastersNoDifference(self.stream_2_common, self.stream_common, 100)
         # Compare length_slope output
         self.assertRastersNoDifference(self.lengthslope_2, self.slopelength, 10)
 
