@@ -184,20 +184,22 @@ static int outside(const struct Cell_head *cur_hd,
 static void snap_to_grid(struct Cell_head *cur_hd,
                          const struct Cell_head *ref_hd)
 {
-    int lidx = (int)floor(Rast_easting_to_col(cur_hd->west, ref_hd));
-    int ridx = (int)floor(Rast_easting_to_col(cur_hd->east, ref_hd));
-    int bidx = (int)floor(Rast_northing_to_row(cur_hd->south, ref_hd));
-    int tidx = (int)floor(Rast_northing_to_row(cur_hd->north, ref_hd));
+    /* Ignore rounding noise, so that an edge on a grid line adds no cells */
+    const double eps = 1e-6;
+    int lidx = (int)floor(Rast_easting_to_col(cur_hd->west, ref_hd) + eps);
+    int ridx = (int)ceil(Rast_easting_to_col(cur_hd->east, ref_hd) - eps);
+    int bidx = (int)ceil(Rast_northing_to_row(cur_hd->south, ref_hd) - eps);
+    int tidx = (int)floor(Rast_northing_to_row(cur_hd->north, ref_hd) + eps);
 
     cur_hd->west = Rast_col_to_easting(lidx + 0.0, ref_hd);
-    cur_hd->east = Rast_col_to_easting(ridx + 1.0, ref_hd);
-    cur_hd->south = Rast_row_to_northing(bidx + 1.0, ref_hd);
+    cur_hd->east = Rast_col_to_easting(ridx + 0.0, ref_hd);
+    cur_hd->south = Rast_row_to_northing(bidx + 0.0, ref_hd);
     cur_hd->north = Rast_row_to_northing(tidx + 0.0, ref_hd);
 }
 
 void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
               const struct pj_info *from_pj, const struct pj_info *to_pj,
-              const struct pj_info *trans_pj, int dir)
+              const struct pj_info *trans_pj, int dir, int use_edges)
 {
     struct Cell_head cur_hd;
 
@@ -207,7 +209,10 @@ void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
 
     /* Start walking */
 
-    bordwalk1(from_pj, to_pj, trans_pj, dir, from_hd, &cur_hd);
+    if (use_edges)
+        bordwalk_edge(from_hd, &cur_hd, from_pj, to_pj, trans_pj, dir);
+    else
+        bordwalk1(from_pj, to_pj, trans_pj, dir, from_hd, &cur_hd);
 
     intersect(&cur_hd, to_hd);
 
