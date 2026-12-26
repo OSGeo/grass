@@ -24,6 +24,9 @@ can run the module twice, once with **direction**=*east-west* at one
 interval **size**, and again with **direction**=*north-south* at another
 interval **size**.
 
+If **size** is 0, the grid uses the resolution of the current region:
+east-west between vertical lines, north-south between horizontal ones.
+
 ## EXAMPLES
 
 To draw a red geographic grid with 30 minute grid spacing, run one of
