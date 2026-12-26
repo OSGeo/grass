@@ -62,7 +62,7 @@ N_solute_transport_data3d *create_solute_transport_data_3d(void)
     data = N_alloc_solute_transport_data3d(
         TEST_N_NUM_COLS_LOCAL, TEST_N_NUM_ROWS_LOCAL, TEST_N_NUM_DEPTHS_LOCAL);
 
-#pragma omp parallel for private(i, j, k) shared(data)
+    #pragma omp parallel for private(i, j, k) shared(data)
     for (k = 0; k < TEST_N_NUM_DEPTHS_LOCAL; k++)
         for (j = 0; j < TEST_N_NUM_ROWS_LOCAL; j++) {
             for (i = 0; i < TEST_N_NUM_COLS_LOCAL; i++) {
@@ -104,7 +104,7 @@ N_solute_transport_data2d *create_solute_transport_data_2d(void)
     data = N_alloc_solute_transport_data2d(TEST_N_NUM_COLS_LOCAL,
                                            TEST_N_NUM_ROWS_LOCAL);
 
-#pragma omp parallel for private(i, j) shared(data)
+    #pragma omp parallel for private(i, j) shared(data)
     for (j = 0; j < TEST_N_NUM_ROWS_LOCAL; j++) {
         for (i = 0; i < TEST_N_NUM_COLS_LOCAL; i++) {
 

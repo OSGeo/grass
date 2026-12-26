@@ -125,7 +125,7 @@ void G_math_Ax_sband(double **A, double *x, double *y, int rows, int bandwidth)
     int i, j;
     double tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++) {
         tmp = 0;
         for (j = 0; j < bandwidth; j++) {
@@ -135,7 +135,7 @@ void G_math_Ax_sband(double **A, double *x, double *y, int rows, int bandwidth)
         y[i] = tmp;
     }
 
-#pragma omp single
+    #pragma omp single
     {
         for (i = 0; i < rows; i++) {
             tmp = 0;

@@ -49,7 +49,7 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
                            sizeof(DCELL));
     gradients = (DCELL **)G_malloc(8 * sizeof(DCELL *));
     divs = (DCELL **)G_malloc(8 * sizeof(DCELL *));
-#pragma GCC unroll 8
+    #pragma GCC unroll 8
     for (int i = 0; i < 8; i++) {
         gradients[i] = (DCELL *)G_malloc((long unsigned int)(pm_params->ncols) *
                                          sizeof(DCELL));
@@ -76,7 +76,7 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
 
             int col;
             int pcol;
-#pragma omp parallel for
+            #pragma omp parallel for
             for (pcol = 1; pcol <= pm_params->ncols; pcol++) {
                 // N
                 gradients[0][pcol - 1] =
@@ -122,8 +122,8 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
 
             /* Calculate diffusivity coefficient */
             if (pm_params->conditional == 3) {
-/* Black et al. 1998 Tukey's biweight function */
-#pragma omp parallel for
+                /* Black et al. 1998 Tukey's biweight function */
+                #pragma omp parallel for
                 for (col = 0; col < pm_params->ncols; col++) {
                     /* Both variations of impact of scale are two ways
                      * how to read 17th formula of Black et al. */
@@ -147,14 +147,14 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
                         }
                     }
                     else {
-#pragma GCC unroll 8
+                        #pragma GCC unroll 8
                         for (int i = 0; i < 8; i++) {
                             if (pm_params->scale < fabs(gradients[i][col])) {
                                 gradients[i][col] = 0;
                             }
                         }
                     }
-#pragma GCC unroll 8
+                    #pragma GCC unroll 8
                     for (int i = 0; i < 8; i++) {
                         divs[i][col] =
                             gradients[i][col] * 0.5 *
@@ -166,10 +166,10 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
                 }
             }
             else if (pm_params->conditional == 1) {
-/* Perona & Malik 1st diffusivity function = exponential */
-#pragma omp parallel for
+                /* Perona & Malik 1st diffusivity function = exponential */
+                #pragma omp parallel for
                 for (col = 0; col < pm_params->ncols; col++) {
-#pragma GCC unroll 8
+                    #pragma GCC unroll 8
                     for (int i = 0; i < 8; i++) {
                         divs[i][col] =
                             gradients[i][col] *
@@ -180,10 +180,10 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
                 }
             }
             else if (pm_params->conditional == 2) {
-/* Perona & Malik 2nd diffusivity function = quadratic */
-#pragma omp parallel for
+                /* Perona & Malik 2nd diffusivity function = quadratic */
+                #pragma omp parallel for
                 for (col = 0; col < pm_params->ncols; col++) {
-#pragma GCC unroll 8
+                    #pragma GCC unroll 8
                     for (int i = 0; i < 8; i++) {
                         divs[i][col] =
                             gradients[i][col] *
@@ -193,8 +193,8 @@ void pm(const struct PM_params *pm_params, struct Row_cache *row_cache)
                 }
             }
 
-/* Calculate new values and add padding */
-#pragma omp parallel for
+            /* Calculate new values and add padding */
+            #pragma omp parallel for
             for (col = 0; col < pm_params->ncols; col++) {
                 di[col] = divs[0][col] + divs[1][col] + divs[2][col] +
                           divs[3][col] + divs[4][col] + divs[5][col] +

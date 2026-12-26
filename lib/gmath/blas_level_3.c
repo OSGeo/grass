@@ -50,7 +50,7 @@ void G_math_d_aA_B(double **A, double **B, double a, double **C, int rows,
 
     /*If B is null, scale the matrix A with th scalar a */
     if (B == NULL) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = a * A[i][j];
@@ -60,19 +60,19 @@ void G_math_d_aA_B(double **A, double **B, double a, double **C, int rows,
 
     /*select special cases */
     if (a == 1.0) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = A[i][j] + B[i][j];
     }
     else if (a == -1.0) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = B[i][j] - A[i][j];
     }
     else {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = a * A[i][j] + B[i][j];
@@ -112,7 +112,7 @@ void G_math_f_aA_B(float **A, float **B, float a, float **C, int rows, int cols)
 
     /*If B is null, scale the matrix A with th scalar a */
     if (B == NULL) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = a * A[i][j];
@@ -121,19 +121,19 @@ void G_math_f_aA_B(float **A, float **B, float a, float **C, int rows, int cols)
 
     /*select special cases */
     if (a == 1.0) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = A[i][j] + B[i][j];
     }
     else if (a == -1.0) {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = B[i][j] - A[i][j];
     }
     else {
-#pragma omp for schedule(static) private(i, j)
+        #pragma omp for schedule(static) private(i, j)
         for (i = rows - 1; i >= 0; i--)
             for (j = cols - 1; j >= 0; j--)
                 C[i][j] = a * A[i][j] + B[i][j];
@@ -171,7 +171,7 @@ void G_math_d_AB(double **A, double **B, double **C, int rows_A, int cols_A,
 {
     int i, j, k;
 
-#pragma omp for schedule(static) private(i, j, k)
+    #pragma omp for schedule(static) private(i, j, k)
     for (i = 0; i < rows_A; i++) {
         for (j = 0; j < cols_B; j++) {
             C[i][j] = 0.0;
@@ -213,7 +213,7 @@ void G_math_f_AB(float **A, float **B, float **C, int rows_A, int cols_A,
 {
     int i, j, k;
 
-#pragma omp for schedule(static) private(i, j, k)
+    #pragma omp for schedule(static) private(i, j, k)
     for (i = 0; i < rows_A; i++) {
         for (j = 0; j < cols_B; j++) {
             C[i][j] = 0.0;

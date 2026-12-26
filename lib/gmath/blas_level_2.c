@@ -46,7 +46,7 @@ void G_math_d_Ax(double **A, double *x, double *y, int rows, int cols)
 
     double tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++) {
         tmp = 0;
         for (j = cols - 1; j >= 0; j--) {
@@ -81,7 +81,7 @@ void G_math_f_Ax(float **A, float *x, float *y, int rows, int cols)
 
     float tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++) {
         tmp = 0;
         for (j = cols - 1; j >= 0; j--) {
@@ -114,7 +114,7 @@ void G_math_d_x_dyad_y(double *x, double *y, double **A, int rows, int cols)
 {
     int i, j;
 
-#pragma omp for schedule(static) private(i, j)
+    #pragma omp for schedule(static) private(i, j)
     for (i = 0; i < rows; i++) {
         for (j = cols - 1; j >= 0; j--) {
             A[i][j] = x[i] * y[j];
@@ -145,7 +145,7 @@ void G_math_f_x_dyad_y(float *x, float *y, float **A, int rows, int cols)
 {
     int i, j;
 
-#pragma omp for schedule(static) private(i, j)
+    #pragma omp for schedule(static) private(i, j)
     for (i = 0; i < rows; i++) {
         for (j = cols - 1; j >= 0; j--) {
             A[i][j] = x[i] * y[j];
@@ -185,7 +185,7 @@ void G_math_d_aAx_by(double **A, double *x, double *y, double a, double b,
 
     /*catch specific cases */
     if (a == b) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -195,7 +195,7 @@ void G_math_d_aAx_by(double **A, double *x, double *y, double a, double b,
         }
     }
     else if (b == -1.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -205,7 +205,7 @@ void G_math_d_aAx_by(double **A, double *x, double *y, double a, double b,
         }
     }
     else if (b == 0.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -215,7 +215,7 @@ void G_math_d_aAx_by(double **A, double *x, double *y, double a, double b,
         }
     }
     else if (a == -1.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -225,7 +225,7 @@ void G_math_d_aAx_by(double **A, double *x, double *y, double a, double b,
         }
     }
     else {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -268,7 +268,7 @@ void G_math_f_aAx_by(float **A, float *x, float *y, float a, float b, float *z,
 
     /*catch specific cases */
     if (a == b) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -278,7 +278,7 @@ void G_math_f_aAx_by(float **A, float *x, float *y, float a, float b, float *z,
         }
     }
     else if (b == -1.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -288,7 +288,7 @@ void G_math_f_aAx_by(float **A, float *x, float *y, float a, float b, float *z,
         }
     }
     else if (b == 0.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -298,7 +298,7 @@ void G_math_f_aAx_by(float **A, float *x, float *y, float a, float b, float *z,
         }
     }
     else if (a == -1.0) {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -308,7 +308,7 @@ void G_math_f_aAx_by(float **A, float *x, float *y, float a, float b, float *z,
         }
     }
     else {
-#pragma omp for schedule(static) private(i, j, tmp)
+        #pragma omp for schedule(static) private(i, j, tmp)
         for (i = 0; i < rows; i++) {
             tmp = 0;
             for (j = cols - 1; j >= 0; j--) {
@@ -341,7 +341,7 @@ int G_math_d_A_T(double **A, int rows)
 
     double tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++)
         for (j = 0; j < i; j++) {
             tmp = A[i][j];
@@ -374,7 +374,7 @@ int G_math_f_A_T(float **A, int rows)
 
     float tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++)
         for (j = 0; j < i; j++) {
             tmp = A[i][j];
