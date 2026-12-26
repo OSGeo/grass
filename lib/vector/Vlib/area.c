@@ -121,6 +121,23 @@ int Vect_get_area_centroid(struct Map_info *Map, int area)
     return (Area->centroid);
 }
 
+/* Replace the content of List by the boundaries of a ring. A ring never
+ * holds the same boundary twice (see dig_build_area_with_line()), so the
+ * ids are copied without the duplicate search of Vect_list_append(). */
+static void copy_ring_lines(struct ilist *List, const plus_t *lines,
+                            int n_lines)
+{
+    int i;
+
+    if (List->alloc_values < n_lines) {
+        List->value = G_realloc(List->value, n_lines * sizeof(int));
+        List->alloc_values = n_lines;
+    }
+    for (i = 0; i < n_lines; i++)
+        List->value[i] = lines[i];
+    List->n_values = n_lines;
+}
+
 /*!
    \brief Creates list of boundaries for given area
 
@@ -149,7 +166,7 @@ int Vect_get_area_boundaries(struct Map_info *Map, int area, struct ilist *List)
     if (Area == NULL)
         G_fatal_error(_("Attempt to read topo for dead area (%d)"), area);
 
-    Vect_list_append_array(List, Area->lines, Area->n_lines);
+    copy_ring_lines(List, Area->lines, Area->n_lines);
 
     return (List->n_values);
 }
@@ -181,7 +198,7 @@ int Vect_get_isle_boundaries(struct Map_info *Map, int isle, struct ilist *List)
     if (Isle == NULL)
         G_fatal_error(_("Attempt to read topo for dead isle (%d)"), isle);
 
-    Vect_list_append_array(List, Isle->lines, Isle->n_lines);
+    copy_ring_lines(List, Isle->lines, Isle->n_lines);
 
     return (List->n_values);
 }
