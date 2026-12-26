@@ -57,8 +57,8 @@ def gui_session(tmp_path_factory):
 
 
 @pytest.fixture(scope="session")
-def wx_app():
-    """The wx.App, kept for the whole session
+def wx_app_instance():
+    """The wx.App, kept for the whole session; tests use wx_app
 
     wxPython can reliably have only one application per process.
     """
@@ -75,20 +75,17 @@ def wx_app():
         window.Destroy()
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def gui_errors(
-    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+    wx_app_instance, monkeypatch: pytest.MonkeyPatch
 ) -> Iterator[list[BaseException]]:
-    """Errors reported by the GUI in a test using wx_app, which fail the test
+    """Errors reported by the GUI, which fail the test
 
     wxPython only prints exceptions raised in event handlers, and a modal dialog,
     such as the one shown by GError, would wait for a user. Dialogs are cancelled
     instead. A test which expects an error removes it from the list.
     """
     errors: list[BaseException] = []
-    if "wx_app" not in request.fixturenames:
-        yield errors
-        return
     pytest.importorskip("wx.adv")
     # Imported this way, type checkers know the types of the annotations.
     import wx  # noqa: PLC0415
@@ -142,3 +139,9 @@ def gui_errors(
             "".join("".join(traceback.format_exception(error)) for error in errors),
             pytrace=False,
         )
+
+
+@pytest.fixture
+def wx_app(wx_app_instance, gui_errors):
+    """The wx.App, for a test which fails on the errors reported by the GUI"""
+    return wx_app_instance
