@@ -15,7 +15,6 @@ repos:
                 .*\.ascii$|
                 .*\.asc$|
                 .*\.ref$|
-                raster3d/r3.null/testsuite/data/test_volume_.*|
                 mswindows/.*|
                 .*\.po$|
                 .*\.ps$|
