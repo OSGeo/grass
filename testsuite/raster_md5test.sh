@@ -113,7 +113,7 @@ r.mapcalc "$TMPNAME = 1"
 check_exit_status $?
 
 echo "MD5 checksum on output of INT/CELL test."
-SUM=$(r.out.ascii "$TMPNAME" precision=15 | eval "$MD5")
+SUM=$(r.out.ascii "$TMPNAME" precision=15 | sed 's/\r$//' | eval "$MD5")
 check_md5sum "549e7dabe70df893803690571d2e1503" "$SUM"
 
 cleanup
@@ -127,7 +127,7 @@ r.mapcalc "$TMPNAME = $VALUE"
 check_exit_status $?
 
 echo "MD5 checksum on output of FLOAT/FCELL test."
-SUM=$(r.out.ascii "$TMPNAME" precision=15 | eval "$MD5")
+SUM=$(r.out.ascii "$TMPNAME" precision=15 | sed 's/\r$//' | eval "$MD5")
 check_md5sum "379f3d880b6d509051af6b4ccf470762" "$SUM"
 
 cleanup
