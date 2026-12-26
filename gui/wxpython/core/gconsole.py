@@ -476,8 +476,9 @@ class GConsole(wx.EvtHandler):
 
             # update history model
             if self._giface:
-                entry = history.read(history_path)[-1]
-                self._giface.entryInHistoryUpdated.emit(entry=entry)
+                entries = history.read(history_path)
+                if entries:
+                    self._giface.entryInHistoryUpdated.emit(entry=entries[-1])
         except (OSError, ValueError) as e:
             GError(str(e))
 
@@ -910,16 +911,17 @@ class GConsole(wx.EvtHandler):
                                 self.mapCreated.emit(
                                     name=lname, ltype=element, add=event.addLayer
                                 )
-                            gisenv = gs.gisenv()
-                            self._giface.grassdbChanged.emit(
-                                grassdb=gisenv["GISDBASE"],
-                                location=gisenv["LOCATION_NAME"],
-                                mapset=gisenv["MAPSET"],
-                                action="new",
-                                map=element_name,
-                                element=element,
-                            )
-        if name == "r.mask":
+                            if self._giface:
+                                gisenv = gs.gisenv()
+                                self._giface.grassdbChanged.emit(
+                                    grassdb=gisenv["GISDBASE"],
+                                    location=gisenv["LOCATION_NAME"],
+                                    mapset=gisenv["MAPSET"],
+                                    action="new",
+                                    map=element_name,
+                                    element=element,
+                                )
+        if name == "r.mask" and self._giface:
             action = "new"
             for p in task.get_options()["flags"]:
                 if p.get("name") == "r" and p.get("value"):

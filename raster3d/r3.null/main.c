@@ -33,12 +33,7 @@ static void modifyNull(char *name, d_Mask *maskRules, int changeNull,
 
 static void setParams(void)
 {
-    params.map = G_define_option();
-    params.map->key = "map";
-    params.map->type = TYPE_STRING;
-    params.map->required = YES;
-    params.map->multiple = NO;
-    params.map->gisprompt = "old,grid3,3d-raster";
+    params.map = G_define_standard_option(G_OPT_R3_MAP);
     params.map->description =
         _("3D raster map for which to modify null values");
 
