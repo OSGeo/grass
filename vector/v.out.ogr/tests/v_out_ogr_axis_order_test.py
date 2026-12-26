@@ -6,30 +6,45 @@
 import os
 import re
 from io import StringIO
+from pathlib import Path
 
 import pytest
 
 import grass.script as gs
 from grass.tools import Tools
 
+KML_PATTERN = r"<coordinates>([^,]+),([^<]+)<"
+GEOJSON_PATTERN = r'"coordinates": \[ ([^,]+), ([^ ]+) '
+
 
 @pytest.mark.parametrize(
-    ("output_format", "filename", "pattern"),
+    ("epsg", "coordinates", "output_format", "pattern", "expected"),
     [
-        ("KML", "point.kml", r"<coordinates>([^,]+),([^<]+)<"),
-        ("GeoJSON", "point.geojson", r'"coordinates": \[ ([^,]+), ([^ ]+) '),
+        ("4326", "10|50", "KML", KML_PATTERN, [10, 50]),
+        ("4326", "10|50", "GeoJSON", GEOJSON_PATTERN, [10, 50]),
+        # The first axis of this projected CRS is northing. The point is its
+        # origin.
+        ("3035", "4321000|3210000", "KML", KML_PATTERN, [10, 52]),
     ],
+    ids=["kml_lat_lon", "geojson_lat_lon", "kml_northing_first"],
 )
-def test_longitude_is_written_first(tmp_path, output_format, filename, pattern):
-    """Longitude-latitude formats get longitude first from a lat-lon project"""
+def test_longitude_is_written_first(
+    tmp_path: Path,
+    epsg: str,
+    coordinates: str,
+    output_format: str,
+    pattern: str,
+    expected: list[float],
+) -> None:
+    """Longitude is first whatever the axis order of the project CRS"""
     project = tmp_path / "project"
-    gs.create_project(project, epsg="4326")
+    gs.create_project(project, epsg=epsg)
     with gs.setup.init(project, env=os.environ.copy()) as session:
         tools = Tools(env=session.env)
-        tools.v_in_ascii(input=StringIO("10|50"), output="point")
-        output = tmp_path / filename
+        tools.v_in_ascii(input=StringIO(coordinates), output="point")
+        output = tmp_path / "output"
         tools.v_out_ogr(input="point", output=output, format=output_format)
 
     match = re.search(pattern, output.read_text())
     assert match
-    assert [float(value) for value in match.groups()] == [10, 50]
+    assert [float(value) for value in match.groups()] == pytest.approx(expected)
