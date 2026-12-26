@@ -172,6 +172,55 @@ def test_matches_reference(session):
 
 `raster/r.fill.stats/tests/` and `temporal/t.rast.import/tests/` do this.
 
+`pyproject.toml` already keeps `*/tests/data/*` out of test collection.
+
+### Tests which use vector attributes
+
+Vector geometry and its attribute table are separate, and a map does not
+necessarily have one. _v.random_ and _v.edit_ give a map with no table, so
+create it with _v.db.addtable_ and read the values back with _v.db.select_.
+
+Adding the first table also defines the connection for the mapset, which by
+default is one SQLite file shared by every map in it. A module-scoped session
+therefore shares it across its tests, and a table written by one test is
+visible to the next. Give the session function scope when that matters, or
+use `TemporaryMapsetSession` as described above.
+
+Test against the default backend unless the test is about a backend.
+
+### Tests which use temporal data
+
+The temporal database is created on demand, so a fixture which creates a
+mapset does not have to set one up. By default it is stored in the mapset, like
+the attribute tables, so a module-scoped session shares it across its tests and
+a dataset registered by one test is visible to the next. The same two options
+apply: give the session function scope, or use `TemporaryMapsetSession`.
+
+_grass.temporal_ still reads the session from `os.environ` rather than taking
+an `env`, so a test which uses it has to make the session visible there.
+Mirror it with `monkeypatch` instead of letting `gs.setup.init()` modify the
+global environment, so the environment is restored for the tests which follow:
+
+```python
+with (
+    pytest.MonkeyPatch.context() as monkeypatch,
+    gs.setup.init(project, env=os.environ.copy()) as session,
+):
+    for key, value in session.env.items():
+        if os.environ.get(key) != value:
+            monkeypatch.setenv(key, value)
+```
+
+`pytest.MonkeyPatch.context()` is used here because the `monkeypatch` fixture
+is function-scoped and this fixture is not. In a function-scoped fixture, ask
+for `monkeypatch` directly. See
+`python/grass/temporal/tests/grass_temporal_gui_support_test.py` for the whole
+fixture, and mark such tests with `needs_solo_run` as described below.
+
+For tests about the connection itself, `temporal/t.connect/tests/conftest.py`
+shows the states worth covering: a mapset with a connection, one without, and
+two mapsets which each have their own.
+
 ### Tests which run in parallel
 
 Tests run in parallel, several per process, so a test which changes
