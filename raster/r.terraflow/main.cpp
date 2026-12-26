@@ -481,11 +481,14 @@ int main(int argc, char *argv[])
                         "change dimension_type and recompile"),
                       nr, nc);
     }
-    else {
-        nrows = (dimension_type)nr;
-        ncols = (dimension_type)nc;
+    if ((nr < 2) || (nc < 4)) {
+        G_fatal_error(_("Region is too small (%d rows x %d cols). "
+                        "r.terraflow requires at least 2 rows and 4 columns"),
+                      nr, nc);
     }
-
+    nrows = (dimension_type)nr;
+    ncols = (dimension_type)nc;
+    
     G_verbose_message(_("Region size is %d x %d"), nrows, ncols);
 
     /* check STREAM path (the place where intermediate STREAMs are placed) */
