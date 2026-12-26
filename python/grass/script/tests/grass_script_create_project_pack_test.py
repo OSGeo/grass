@@ -2,6 +2,7 @@
 
 import shutil
 import os
+import tarfile
 
 from pathlib import Path
 
@@ -85,3 +86,44 @@ def test_crs(tmp_path, crs):
         assert (
             tools.g_proj(flags="p", format="shell").keyval["srid"] == f"EPSG:{crs[0]}"
         )
+
+
+@pytest.mark.parametrize("param", ["crs", "pack"])
+def test_overwrite_preserves_existing_on_broken_pack(tmp_path, param):
+    """Check that failed pack overwrite preserves an existing project."""
+    project = tmp_path / "demo"
+    gs.create_project(project, crs="XY")
+    marker = project / "PERMANENT" / "keep.txt"
+    marker.write_text("existing data", encoding="utf-8")
+    default_wind = project / "PERMANENT" / "DEFAULT_WIND"
+    original_wind = default_wind.read_text(encoding="utf-8")
+
+    broken_pack = tmp_path / "broken.rpack"
+    broken_pack.write_bytes(b"not a raster pack")
+
+    with pytest.raises(tarfile.ReadError):
+        gs.create_project(project, overwrite=True, **{param: broken_pack})
+
+    assert project.exists()
+    assert marker.read_text(encoding="utf-8") == "existing data"
+    assert default_wind.read_text(encoding="utf-8") == original_wind
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["broken.rpack", "demo"]
+
+
+def test_overwrite_with_valid_pack_replaces_project(tmp_path, pack_raster_file4x5_rows):
+    """Check that successful pack overwrite replaces an existing project."""
+    project = tmp_path / "demo"
+    gs.create_project(project, crs="XY")
+    marker = project / "PERMANENT" / "keep.txt"
+    marker.write_text("old data", encoding="utf-8")
+
+    gs.create_project(project, crs=pack_raster_file4x5_rows, overwrite=True)
+
+    assert project.exists()
+    assert not marker.exists()
+    with (
+        gs.setup.init(project, env=os.environ.copy()) as session,
+        Tools(session=session) as tools,
+    ):
+        assert tools.g_proj(flags="p", format="shell").keyval["srid"] == "EPSG:3358"
+    assert [p.name for p in tmp_path.iterdir()] == ["demo"]
