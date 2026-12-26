@@ -20,7 +20,8 @@ notes:
 
     - title: Documentation and Messages
       general_prefixes: [doc, docs]
-      regexp: '(?:Revert \")?(docs?|man|manual|manual pages|[Ss]phinx|mkhtml|MkDocs|mkdocs|messages?): '
+      # yamllint disable-line rule:line-length
+      regexp: '(?:Revert \")?(docs?|man|manual|manual pages|[Ss]phinx|mkhtml|MkDocs|mkdocs|messages?|(?:d|db|g|i|m|ps|r|r3|t|v)\.\w+(?:\.\w+)* manual): '
       example: "doc:"
 
     - title: Libraries and General Functionality
