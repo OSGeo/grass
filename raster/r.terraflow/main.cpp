@@ -488,7 +488,6 @@ int main(int argc, char *argv[])
     }
     nrows = (dimension_type)nr;
     ncols = (dimension_type)nc;
-    
     G_verbose_message(_("Region size is %d x %d"), nrows, ncols);
 
     /* check STREAM path (the place where intermediate STREAMs are placed) */
