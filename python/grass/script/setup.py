@@ -243,7 +243,7 @@ def setup_runtime_env(gisbase=None, *, env=None):
         # The mechanism already failed once to set it, so overwrite
         # the path it set with what we know exists. (This will make
         # it work when the variable is not substituted.)
-        os.environ["GISBASE"] = gisbase
+        env["GISBASE"] = gisbase
     else:
         runtime_paths.set_env_variables()
 

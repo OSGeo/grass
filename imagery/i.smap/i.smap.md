@@ -147,7 +147,7 @@ d.rast.leg lsat7_2002_smap_classes
 r.kappa -w classification=lsat7_2002_smap_classes reference=training
 ```
 
-The signature file obtained in the example above will allow to classify
+The signature file obtained in the example above will allow classifying
 the current imagery group only (lsat7_2002). If the user would like to
 reuse the signature file for the classification of different imagery
 group(s), they can set semantic labels for each group member beforehand,

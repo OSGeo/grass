@@ -85,16 +85,16 @@ path or the '@' operator is used (<code>region_name@mapset</code>).
 
 <h2>NOTES</h2>
 
-After all updates have been applied, the current region's
-southern and western boundaries are (silently) adjusted so
-that the north/south distance is a multiple of the
-north/south resolution and that the east/west distance is a
-multiple of the east/west resolution.
+After all updates have been applied, the north/south and
+east/west resolutions are adjusted, when needed, so the
+distances between the region boundaries correspond to a
+whole number of rows and columns. The region boundaries are
+preserved.
 
 <p>With the <b>-a</b> flag all four boundaries are adjusted
 to be even multiples of the resolution, aligning the region to the
-resolution supplied by the user. The default is to
-align the region resolution to match the region boundaries.
+resolution supplied by the user. By default, the region resolution is
+adjusted to match the region boundaries.
 
 <p>The <b>-m</b> flag will report the region resolution in meters. The
 resolution is calculated by averaging the resolution at the region
