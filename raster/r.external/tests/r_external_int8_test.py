@@ -4,16 +4,14 @@
 """Tests of r.external with signed 8-bit integer rasters"""
 
 import os
-import re
 import struct
-
-import pytest
+from pathlib import Path
 
 import grass.script as gs
 from grass.tools import Tools
 
 
-def test_int8_values(tmp_path):
+def test_int8_values(tmp_path: Path) -> None:
     """Each one-byte value is read on its own, including negative ones"""
     values = [-128, -5, -1, 0, 1, 127]
     (tmp_path / "input.bin").write_bytes(struct.pack("6b", *values))
@@ -29,11 +27,6 @@ def test_int8_values(tmp_path):
     gs.create_project(project)
     with gs.setup.init(project, env=os.environ.copy()) as session:
         tools = Tools(env=session.env)
-        gdal_version = re.search(
-            r"GDAL/OGR: (\d+)\.(\d+)", tools.g_version(flags="e").text
-        )
-        if gdal_version and tuple(map(int, gdal_version.groups())) < (3, 7):
-            pytest.skip("Int8 was added in GDAL 3.7")
         tools.r_external(input=vrt, output="linked", flags="o")
         tools.g_region(raster="linked")
         output = tools.r_out_ascii(input="linked", output="-", flags="h").text
