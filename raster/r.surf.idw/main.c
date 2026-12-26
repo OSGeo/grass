@@ -286,11 +286,17 @@ int interpolate(MELEMENT rowlist[], int nrows, int ncols, int datarows,
                 sum1 = sum2 = 0.0;
                 Nptr = nbr_head->next;
 
-                do {
+                while (Nptr) { /* to end of list */
                     sum1 += Nptr->Mptr->value / Nptr->distance;
                     sum2 += 1.0 / Nptr->distance;
                     Nptr = Nptr->next;
-                } while (Nptr); /* to end of list */
+                }
+
+                /* With -e, the only data cell has no neighbors */
+                if (!nbr_head->next) {
+                    Rast_set_c_null_value(&cell[col], 1);
+                    continue;
+                }
 
                 cell[col] = (CELL)(sum1 / sum2 + .5);
                 /* fprintf (stdout,"%d,%d = %d\n", col, row, cell[col]); */
@@ -422,7 +428,7 @@ int search(EW **ewptr, /* double-indirection !! */
 
     /* check if new row could contain a nearest neighbor */
     if ((*check_offset)(abs((int)(row - current->start->y))) >=
-        head->next->distance) {
+        (head->next ? head->next->distance : HUGE_VAL)) {
         if (prior && current != *ewptr)
             /* latter condition to assure prior set in this call to search */
             prior->next = prior;
@@ -445,7 +451,7 @@ int exhaust(EW **ewptr, /* double-indirection !! */
 
     /* check if further searching in this direction is necessary */
     if ((*check_offset)(abs((int)(row - (*ewptr)->start->y))) >=
-        head->next->distance) {
+        (head->next ? head->next->distance : HUGE_VAL)) {
         *ewptr = NULL;
         return 0;
     }
