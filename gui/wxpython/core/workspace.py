@@ -863,17 +863,17 @@ class WriteWorkspaceFile:
         self.indent += 4
         file.write(
             "{indent}<database>{database}</database>\n".format(
-                indent=" " * self.indent, database=database
+                indent=" " * self.indent, database=self.__filterValue(database)
             )
         )
         file.write(
             "{indent}<location>{location}</location>\n".format(
-                indent=" " * self.indent, location=location
+                indent=" " * self.indent, location=self.__filterValue(location)
             )
         )
         file.write(
             "{indent}<mapset>{mapset}</mapset>\n".format(
-                indent=" " * self.indent, mapset=mapset
+                indent=" " * self.indent, mapset=self.__filterValue(mapset)
             )
         )
         self.indent -= 4
@@ -895,7 +895,9 @@ class WriteWorkspaceFile:
         self.indent += 4
         cwdPath = self.lmgr.GetCwdPath()
         if cwdPath:
-            file.write("%s<cwd>%s</cwd>\n" % (" " * self.indent, cwdPath))
+            file.write(
+                "%s<cwd>%s</cwd>\n" % (" " * self.indent, self.__filterValue(cwdPath))
+            )
         self.indent -= 4
         file.write("%s</layer_manager>\n" % (" " * self.indent))
 
@@ -954,7 +956,7 @@ class WriteWorkspaceFile:
                 'viewMode="%s" >\n'
                 % (
                     " " * self.indent,
-                    dispName,
+                    self.__filterValue(dispName),
                     int(mapdisp.mapWindowProperties.autoRender),
                     mapdisp.statusbarManager.GetMode(),
                     int(mapdisp.mapWindowProperties.showRegion),
@@ -1025,9 +1027,10 @@ class WriteWorkspaceFile:
 
     def __filterValue(self, value):
         """Make value XML-valid"""
+        value = value.replace("&", "&amp;")
         value = value.replace("<", "&lt;")
         value = value.replace(">", "&gt;")
-        return value.replace("&", "&amp;")
+        return value.replace('"', "&quot;")
 
     def __writeLayer(self, mapTree, item):
         """Write bunch of layers to GRASS Workspace XML file"""
@@ -1045,14 +1048,14 @@ class WriteWorkspaceFile:
                 cmd = mapTree.GetLayerInfo(item, key="maplayer").GetCmd(string=True)
                 self.file.write(
                     '%s<layer type="%s" name="%s" checked="%d">\n'
-                    % (" " * self.indent, type, cmd, checked)
+                    % (" " * self.indent, type, self.__filterValue(cmd), checked)
                 )
                 self.file.write("%s</layer>\n" % (" " * self.indent))
             elif type == "group":
                 name = mapTree.GetItemText(item)
                 self.file.write(
                     '%s<group name="%s" checked="%d">\n'
-                    % (" " * self.indent, name, checked)
+                    % (" " * self.indent, self.__filterValue(name), checked)
                 )
                 self.indent += 4
                 subItem = mapTree.GetFirstChild(item)[0]
@@ -1068,7 +1071,13 @@ class WriteWorkspaceFile:
                     name = name.split("(", -1)[0].strip()
                 self.file.write(
                     '%s<layer type="%s" name="%s" checked="%d" opacity="%f">\n'
-                    % (" " * self.indent, type, name, checked, opacity)
+                    % (
+                        " " * self.indent,
+                        type,
+                        self.__filterValue(name),
+                        checked,
+                        opacity,
+                    )
                 )
 
                 self.indent += 4
@@ -1694,7 +1703,8 @@ class WriteWorkspaceFile:
                 )
                 self.indent += 4
                 self.file.write(
-                    "%s<value>%s</value>\n" % (" " * self.indent, prm.split("=", 1)[1])
+                    "%s<value>%s</value>\n"
+                    % (" " * self.indent, self.__filterValue(prm.split("=", 1)[1]))
                 )
                 self.indent -= 4
                 self.file.write("%s</parameter>\n" % (" " * self.indent))
