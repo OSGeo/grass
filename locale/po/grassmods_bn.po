@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasslibs_bn\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2026-03-14 11:20+0000\n"
 "Last-Translator: Faysal Mahmud  <faysalmahmud4300@gmail.com>\n"
 "Language-Team: Bengali <https://weblate.osgeo.org/projects/grass-gis/grassmods/bn/>\n"
@@ -23872,7 +23872,7 @@ msgid ""
 "                                 Tag <%s> was not found."
 msgstr ""
 
-msgid "Unable to load GDAL Python bindings (requires package 'python-gdal' being installed)"
+msgid "Unable to load the GDAL Python bindings (Python package osgeo), which r.in.wms requires: {}. The bindings are, for example, in the package gdal or python3-gdal."
 msgstr ""
 
 msgid "Downloading data from WMS server..."
@@ -24609,6 +24609,9 @@ msgstr ""
 
 #, python-format
 msgid "Unable to import <%s>"
+msgstr ""
+
+msgid "Unable to load GDAL Python bindings (requires package 'python-gdal' being installed)"
 msgstr ""
 
 #, python-format
