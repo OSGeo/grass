@@ -12,7 +12,7 @@ from grass.script import Popen, append_node_pid, legalize_vector_name, resolve_n
 from grass.pygrass.gis import Mapset, Location
 from grass.pygrass.gis.region import Region
 from grass.pygrass.modules import Module
-from grass.pygrass.utils import get_mapset_raster, findmaps
+from grass.pygrass.utils import findmaps
 
 from grass.pygrass.modules.grid.split import (
     split_region_tiles,
@@ -146,7 +146,9 @@ def get_mapset(gisrc_src, gisrc_dst):
     visible = list(src.visible)
     if src.name not in visible:
         visible.append(src.name)
-    dst.visible.extend(visible)
+    # Without a SEARCH_PATH file, extending the path would leave PERMANENT before
+    # the source mapset, and a map with the same name would be read from there.
+    dst.visible._write([dst.name, *visible])
     return src, dst
 
 
@@ -646,15 +648,6 @@ class GridModule:
                 )
         return works
 
-    def define_mapset_inputs(self):
-        """Add the mapset information to the input maps"""
-        for inmap in self.module.inputs:
-            inm = self.module.inputs[inmap]
-            if inm.type in {"raster", "vector"} and inm.value:
-                if "@" not in inm.value:
-                    mset = get_mapset_raster(inm.value)
-                    inm.value += "@%s" % mset
-
     def run(self, patch=True, clean=True):
         """Run the GRASS command
 
@@ -675,7 +668,6 @@ class GridModule:
         :param patch: set False if you does not want to patch the results
         """
         self.module.flags.overwrite = True
-        self.define_mapset_inputs()
 
         if self.debug:
             for wrk in self.get_works():
