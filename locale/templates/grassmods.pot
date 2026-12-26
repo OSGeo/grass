@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgstr ""
 #: ../raster3d/r3.info/main.c:990 ../temporal/t.connect/main.c:214
 #: ../vector/v.class/main.c:391 ../vector/v.db.connect/main.c:427
 #: ../vector/v.profile/main.c:881 ../vector/v.vect.stats/main.c:859
-#: ../vector/v.what.rast/main.c:691 ../vector/v.what/main.c:318
+#: ../vector/v.what.rast/main.c:699 ../vector/v.what/main.c:318
 msgid "Failed to serialize JSON to pretty format."
 msgstr ""
 
@@ -360,7 +360,7 @@ msgstr ""
 #: ../vector/v.db.select/main.c:363 ../vector/v.distance/main.c:1574
 #: ../vector/v.info/print.c:861 ../vector/v.info/print.c:897
 #: ../vector/v.profile/main.c:797 ../vector/v.univar/main.c:627
-#: ../vector/v.vect.stats/main.c:796 ../vector/v.what.rast/main.c:625
+#: ../vector/v.vect.stats/main.c:796 ../vector/v.what.rast/main.c:633
 #: ../vector/v.what/what.c:199 ../vector/v.what/what.c:270
 #: ../vector/v.what/what.c:437 ../vector/v.what/what.c:534
 #: ../vector/v.what/what.c:675 ../vector/v.what/what.c:723
@@ -1391,7 +1391,7 @@ msgstr ""
 #: ../raster/r.watershed/seg/bseg_open.c:43
 #: ../raster/r.watershed/seg/cseg_open.c:43
 #: ../raster/r.watershed/seg/dseg_open.c:43
-#: ../raster/r.watershed/seg/sseg_open.c:42 ../raster3d/r3.to.rast/main.c:354
+#: ../raster/r.watershed/seg/sseg_open.c:42 ../raster3d/r3.to.rast/main.c:350
 #: ../vector/v.generalize/matrix.c:139 ../vector/v.generalize/network.c:91
 #: ../vector/v.generalize/network.c:124
 #: ../vector/v.generalize/simplification.c:28
@@ -1973,7 +1973,7 @@ msgstr ""
 #: ../raster/r.volume/main.c:84 ../raster/r.walk/main.c:209
 #: ../raster/r.water.outlet/main.c:55 ../raster/r.watershed/front/main.c:74
 #: ../raster/r.what.color/main.c:187 ../raster/r.what/main.c:108
-#: ../raster3d/r3.cross.rast/main.c:228 ../raster3d/r3.to.rast/main.c:256
+#: ../raster3d/r3.cross.rast/main.c:224 ../raster3d/r3.to.rast/main.c:252
 #: ../vector/v.neighbors/main.c:118 ../vector/v.sample/main.c:72
 #: ../vector/v.to.rast/main.c:44 ../vector/v.what.rast/main.c:76
 #: ../vector/v.what.rast3/main.c:64 ../visualization/ximgview/main.c:287
@@ -2226,7 +2226,7 @@ msgstr ""
 #: ../raster/r.walk/main.c:457 ../scripts/r.mask/r.mask.py:170
 #: ../scripts/v.db.univar/v.db.univar.py:73
 #: ../scripts/v.dissolve/v.dissolve.py:577 ../scripts/v.pack/v.pack.py:59
-#: ../scripts/v.report/v.report.py:83 ../vector/v.clean/test/topocheck.c:58
+#: ../scripts/v.report/v.report.py:81 ../vector/v.clean/test/topocheck.c:58
 #: ../vector/v.colors/main.c:249 ../vector/v.edit/main.c:158
 #: ../vector/v.lidar.correction/main.c:154
 #: ../vector/v.lidar.edgedetection/main.c:177
@@ -3151,11 +3151,11 @@ msgstr ""
 #: ../locale/scriptstrings/i.spectral_to_translate.c:9
 #: ../locale/scriptstrings/r.import_to_translate.c:6
 #: ../locale/scriptstrings/r.import_to_translate.c:8
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:18
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:20
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:22
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:24
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:27
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:17
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:19
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:21
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:23
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:26
 #: ../locale/scriptstrings/t.register_to_translate.c:6
 #: ../locale/scriptstrings/t.register_to_translate.c:7
 #: ../locale/scriptstrings/t.register_to_translate.c:9
@@ -4018,7 +4018,7 @@ msgid "Unable to read FP range for %s"
 msgstr ""
 
 #: ../display/d.profile/main.c:191 ../raster/r.profile/main.c:57
-#: ../raster/r.transect/main.c:100 ../raster3d/r3.cross.rast/main.c:227
+#: ../raster/r.transect/main.c:100 ../raster3d/r3.cross.rast/main.c:223
 #: ../vector/v.profile/main.c:160
 msgid "profile"
 msgstr ""
@@ -4572,7 +4572,7 @@ msgstr ""
 #: ../vector/v.distance/main.c:558 ../vector/v.distance/main.c:591
 #: ../vector/v.distance/main.c:642 ../vector/v.distance/main.c:1391
 #: ../vector/v.distance/main.c:1411 ../vector/v.edit/select.c:508
-#: ../vector/v.extract/extract.c:277 ../vector/v.extract/main.c:223
+#: ../vector/v.extract/extract.c:280 ../vector/v.extract/main.c:223
 #: ../vector/v.extract/main.c:321 ../vector/v.extrude/main.c:225
 #: ../vector/v.in.ascii/main.c:356 ../vector/v.in.db/main.c:166
 #: ../vector/v.in.db/main.c:312 ../vector/v.in.dxf/write_vect.c:214
@@ -5351,7 +5351,7 @@ msgstr ""
 #: ../raster/r.category/main.c:182 ../raster/r.category/main.c:202
 #: ../raster/r.coin/main.c:116 ../raster/r.coin/main.c:118
 #: ../raster/r.colors/edit_colors.c:503 ../raster/r.compress/main.c:124
-#: ../raster/r.compress/main.c:330 ../raster/r.cost/main.c:361
+#: ../raster/r.compress/main.c:333 ../raster/r.cost/main.c:361
 #: ../raster/r.cost/main.c:388 ../raster/r.cost/main.c:708
 #: ../raster/r.cross/main.c:98 ../raster/r.distance/parse.c:73
 #: ../raster/r.distance/parse.c:82 ../raster/r.fill.stats/main.c:1025
@@ -5502,7 +5502,7 @@ msgstr ""
 #: ../locale/scriptstrings/t.unregister_to_translate.c:3
 #: ../locale/scriptstrings/t.vect.list_to_translate.c:3
 #: ../raster/r.compress/main.c:68 ../raster/r.null/main.c:56
-#: ../raster3d/r3.null/main.c:168
+#: ../raster3d/r3.null/main.c:163
 msgid "map management"
 msgstr ""
 
@@ -5542,7 +5542,7 @@ msgstr ""
 msgid "Unable to change mapset permissions"
 msgstr ""
 
-#: ../general/g.cairocomp/main.c:47 ../scripts/r3.in.xyz/r3.in.xyz.py:208
+#: ../general/g.cairocomp/main.c:47 ../scripts/r3.in.xyz/r3.in.xyz.py:201
 #: ../scripts/v.in.lines/v.in.lines.py:60
 #, c-format, python-format
 msgid "Unable to read input file <%s>"
@@ -7094,14 +7094,14 @@ msgstr ""
 
 #: ../general/g.region/main.c:539 ../raster/r.colors/edit_colors.c:512
 #: ../raster/r.univar/r3.univar_main.c:207
-#: ../raster/r.univar/r3.univar_main.c:245 ../raster3d/r3.cross.rast/main.c:243
+#: ../raster/r.univar/r3.univar_main.c:245 ../raster3d/r3.cross.rast/main.c:239
 #: ../raster3d/r3.flow/main.c:84 ../raster3d/r3.mask/main.c:50
-#: ../raster3d/r3.neighbors/main.c:222 ../raster3d/r3.null/main.c:90
-#: ../raster3d/r3.out.ascii/main.c:325 ../raster3d/r3.out.bin/main.c:309
-#: ../raster3d/r3.out.netcdf/main.c:571 ../raster3d/r3.out.v5d/main.c:307
+#: ../raster3d/r3.neighbors/main.c:222 ../raster3d/r3.null/main.c:85
+#: ../raster3d/r3.out.ascii/main.c:320 ../raster3d/r3.out.bin/main.c:309
+#: ../raster3d/r3.out.netcdf/main.c:571 ../raster3d/r3.out.v5d/main.c:302
 #: ../raster3d/r3.out.vtk/main.c:135 ../raster3d/r3.retile/main.c:111
 #: ../raster3d/r3.stats/main.c:92 ../raster3d/r3.support/main.c:132
-#: ../raster3d/r3.timestamp/main.c:71 ../raster3d/r3.to.rast/main.c:270
+#: ../raster3d/r3.timestamp/main.c:71 ../raster3d/r3.to.rast/main.c:266
 #: ../vector/v.colors/main.c:323
 #, c-format
 msgid "3D raster map <%s> not found"
@@ -9405,7 +9405,6 @@ msgstr ""
 #: ../imagery/i.ifft/main.c:93 ../locale/scriptstrings/r.drain_to_translate.c:9
 #: ../locale/scriptstrings/r.import_to_translate.c:9
 #: ../locale/scriptstrings/r.in.wms_to_translate.c:8
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:14
 #: ../vector/v.kernel/main.c:128
 msgid "Name for output raster map"
 msgstr ""
@@ -12892,8 +12891,8 @@ msgstr ""
 #: ../raster/r.out.png/main.c:108 ../raster/r.out.pov/main.c:109
 #: ../raster/r.out.ppm/main.c:50 ../raster/r.out.ppm3/main.c:55
 #: ../raster/r.out.vrml/main.c:42 ../raster/r.out.vtk/main.c:57
-#: ../raster3d/r3.out.ascii/main.c:301 ../raster3d/r3.out.bin/main.c:215
-#: ../raster3d/r3.out.netcdf/main.c:557 ../raster3d/r3.out.v5d/main.c:284
+#: ../raster3d/r3.out.ascii/main.c:296 ../raster3d/r3.out.bin/main.c:215
+#: ../raster3d/r3.out.netcdf/main.c:557 ../raster3d/r3.out.v5d/main.c:279
 #: ../raster3d/r3.out.vtk/main.c:372 ../vector/v.colors.out/main.c:47
 #: ../vector/v.db.select/main.c:102 ../vector/v.external.out/main.c:39
 #: ../vector/v.out.ascii/main.c:46 ../vector/v.out.dxf/main.c:52
@@ -12913,8 +12912,8 @@ msgstr ""
 #: ../raster/r.out.mpeg/main.c:103 ../raster/r.out.png/main.c:109
 #: ../raster/r.out.pov/main.c:110 ../raster/r.out.ppm/main.c:51
 #: ../raster/r.out.ppm3/main.c:56 ../raster/r.out.vrml/main.c:43
-#: ../raster/r.out.vtk/main.c:58 ../raster3d/r3.out.ascii/main.c:302
-#: ../raster3d/r3.out.netcdf/main.c:558 ../raster3d/r3.out.v5d/main.c:285
+#: ../raster/r.out.vtk/main.c:58 ../raster3d/r3.out.ascii/main.c:297
+#: ../raster3d/r3.out.netcdf/main.c:558 ../raster3d/r3.out.v5d/main.c:280
 #: ../raster3d/r3.out.vtk/main.c:373 ../vector/v.external.out/main.c:40
 #: ../vector/v.out.ascii/main.c:47 ../vector/v.out.dxf/main.c:53
 #: ../vector/v.out.lidar/main.c:464 ../vector/v.out.ogr/main.c:82
@@ -14409,12 +14408,12 @@ msgid "mask"
 msgstr ""
 
 #: ../locale/scriptstrings/r.mask_to_translate.c:4 ../raster/r.null/main.c:57
-#: ../raster3d/r3.mask/main.c:130 ../raster3d/r3.null/main.c:169
+#: ../raster3d/r3.mask/main.c:130 ../raster3d/r3.null/main.c:164
 msgid "null data"
 msgstr ""
 
 #: ../locale/scriptstrings/r.mask_to_translate.c:5 ../raster/r.null/main.c:58
-#: ../raster3d/r3.mask/main.c:131 ../raster3d/r3.null/main.c:170
+#: ../raster3d/r3.mask/main.c:131 ../raster3d/r3.null/main.c:165
 msgid "no-data"
 msgstr ""
 
@@ -14482,8 +14481,8 @@ msgstr ""
 #: ../raster/r.in.pdal/main.cpp:92 ../raster/r.in.xyz/main.c:155
 #: ../raster/r.to.rast3/main.c:195 ../raster/r.to.rast3elev/main.c:373
 #: ../raster/r.to.vect/main.c:75 ../raster3d/r3.in.ascii/main.c:359
-#: ../raster3d/r3.in.lidar/main.c:161 ../raster3d/r3.out.ascii/main.c:304
-#: ../raster3d/r3.to.rast/main.c:255 ../vector/v.to.rast/main.c:43
+#: ../raster3d/r3.in.lidar/main.c:161 ../raster3d/r3.out.ascii/main.c:299
+#: ../raster3d/r3.to.rast/main.c:251 ../vector/v.to.rast/main.c:43
 #: ../vector/v.to.rast3/main.c:46
 msgid "conversion"
 msgstr ""
@@ -14763,19 +14762,19 @@ msgstr ""
 #: ../misc/m.nviz.image/main.c:50 ../misc/m.nviz.script/main.c:67
 #: ../raster/r.colors.out/raster3d_main.c:43
 #: ../raster/r.colors/edit_colors.c:75 ../raster/r.to.rast3elev/main.c:374
-#: ../raster/r.univar/r3.univar_main.c:115 ../raster3d/r3.cross.rast/main.c:226
+#: ../raster/r.univar/r3.univar_main.c:115 ../raster3d/r3.cross.rast/main.c:222
 #: ../raster3d/r3.flow/main.c:172 ../raster3d/r3.flow/test_main.c:42
 #: ../raster3d/r3.gradient/main.c:41 ../raster3d/r3.gwflow/main.c:163
 #: ../raster3d/r3.in.ascii/main.c:356 ../raster3d/r3.in.bin/main.c:262
 #: ../raster3d/r3.in.lidar/main.c:157 ../raster3d/r3.in.v5d/main.c:172
 #: ../raster3d/r3.info/main.c:82 ../raster3d/r3.mask/main.c:128
 #: ../raster3d/r3.mkdspf/main.c:78 ../raster3d/r3.neighbors/main.c:201
-#: ../raster3d/r3.null/main.c:167 ../raster3d/r3.out.ascii/main.c:300
+#: ../raster3d/r3.null/main.c:162 ../raster3d/r3.out.ascii/main.c:295
 #: ../raster3d/r3.out.bin/main.c:214 ../raster3d/r3.out.netcdf/main.c:556
-#: ../raster3d/r3.out.v5d/main.c:283 ../raster3d/r3.out.vtk/main.c:371
+#: ../raster3d/r3.out.v5d/main.c:278 ../raster3d/r3.out.vtk/main.c:371
 #: ../raster3d/r3.retile/main.c:93 ../raster3d/r3.stats/main.c:44
 #: ../raster3d/r3.support/main.c:45 ../raster3d/r3.timestamp/main.c:40
-#: ../raster3d/r3.to.rast/main.c:254
+#: ../raster3d/r3.to.rast/main.c:250
 msgid "raster3d"
 msgstr ""
 
@@ -14787,17 +14786,17 @@ msgstr ""
 #: ../locale/scriptstrings/t.rast3d.mapcalc_to_translate.c:5
 #: ../locale/scriptstrings/t.rast3d.univar_to_translate.c:5
 #: ../raster/r.to.rast3/main.c:196 ../raster/r.to.rast3elev/main.c:375
-#: ../raster3d/r3.cross.rast/main.c:229 ../raster3d/r3.flow/main.c:174
+#: ../raster3d/r3.cross.rast/main.c:225 ../raster3d/r3.flow/main.c:174
 #: ../raster3d/r3.gradient/main.c:43 ../raster3d/r3.gwflow/main.c:165
 #: ../raster3d/r3.in.ascii/main.c:358 ../raster3d/r3.in.bin/main.c:264
 #: ../raster3d/r3.in.v5d/main.c:174 ../raster3d/r3.info/main.c:84
 #: ../raster3d/r3.mask/main.c:132 ../raster3d/r3.mkdspf/main.c:80
-#: ../raster3d/r3.neighbors/main.c:203 ../raster3d/r3.null/main.c:171
-#: ../raster3d/r3.out.ascii/main.c:303 ../raster3d/r3.out.bin/main.c:216
-#: ../raster3d/r3.out.netcdf/main.c:560 ../raster3d/r3.out.v5d/main.c:286
+#: ../raster3d/r3.neighbors/main.c:203 ../raster3d/r3.null/main.c:166
+#: ../raster3d/r3.out.ascii/main.c:298 ../raster3d/r3.out.bin/main.c:216
+#: ../raster3d/r3.out.netcdf/main.c:560 ../raster3d/r3.out.v5d/main.c:281
 #: ../raster3d/r3.out.vtk/main.c:374 ../raster3d/r3.retile/main.c:95
 #: ../raster3d/r3.stats/main.c:46 ../raster3d/r3.support/main.c:47
-#: ../raster3d/r3.timestamp/main.c:44 ../raster3d/r3.to.rast/main.c:257
+#: ../raster3d/r3.timestamp/main.c:44 ../raster3d/r3.to.rast/main.c:253
 #: ../vector/v.to.rast3/main.c:47 ../vector/v.vol.rst/main.c:220
 msgid "voxel"
 msgstr ""
@@ -14840,15 +14839,15 @@ msgstr ""
 msgid "ASCII file containing input data"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:15
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:14
 #: ../raster/r.in.lidar/main.c:141 ../raster/r.in.pdal/main.cpp:125
 #: ../raster/r.in.xyz/main.c:173
 msgid "Statistic to use for raster values"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:16
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:32
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:34
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:15
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:31
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:33
 #: ../raster/r.in.lidar/main.c:145 ../raster/r.in.lidar/main.c:237
 #: ../raster/r.in.lidar/main.c:248 ../raster/r.in.pdal/main.cpp:131
 #: ../raster/r.in.pdal/main.cpp:280 ../raster/r.in.pdal/main.cpp:292
@@ -14857,58 +14856,58 @@ msgstr ""
 msgid "Statistic"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:17
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:16
 msgid "Storage type for resultant raster map"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:19
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:18
 #: ../raster/r.in.xyz/main.c:215
 msgid "Column number of x coordinates in input file (first column is 1)"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:21
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:20
 #: ../raster/r.in.xyz/main.c:223
 msgid "Column number of y coordinates in input file"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:23
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:22
 msgid "Column number of z coordinates in input file"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:25
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:24
 #: ../raster/r.in.xyz/main.c:231
 msgid "Column number of data values in input file"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:26
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:25
 msgid "If not given or set to 0, the data points' z-values are used"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:28
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:27
 msgid "Filter range for value column data (min,max)"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:29
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:28
 msgid "Scaling factor to apply to value column data"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:30
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:29
 #: ../raster/r.in.lidar/main.c:227 ../raster/r.in.xyz/main.c:302
 msgid "Percent of map to keep in memory"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:31
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:30
 #: ../raster/r.in.lidar/main.c:236 ../raster/r.in.pdal/main.cpp:279
 msgid "pth percentile of the values"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:33
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:32
 #: ../raster/r.in.lidar/main.c:246 ../raster/r.in.pdal/main.cpp:290
 #: ../raster/r.in.xyz/main.c:319
 msgid "Discard <trim> percent of the smallest and <trim> percent of the largest observations"
 msgstr ""
 
-#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:35
+#: ../locale/scriptstrings/r3.in.xyz_to_translate.c:34
 msgid "Number of parallel processes to launch"
 msgstr ""
 
@@ -19150,7 +19149,7 @@ msgstr ""
 msgid "Print compression information in shell script style"
 msgstr ""
 
-#: ../raster/r.compress/main.c:128 ../raster/r.compress/main.c:334
+#: ../raster/r.compress/main.c:128 ../raster/r.compress/main.c:337
 #, c-format
 msgid "Raster map <%s> is not in the current mapset"
 msgstr ""
@@ -19199,57 +19198,57 @@ msgstr ""
 msgid "same size"
 msgstr ""
 
-#: ../raster/r.compress/main.c:267
+#: ../raster/r.compress/main.c:270
 #, c-format
 msgid "<%s> already uncompressed"
 msgstr ""
 
-#: ../raster/r.compress/main.c:270
+#: ../raster/r.compress/main.c:273
 #, c-format
 msgid "Uncompressing <%s>"
 msgstr ""
 
-#: ../raster/r.compress/main.c:278
+#: ../raster/r.compress/main.c:281
 #, c-format
 msgid "Re-compressing <%s> with method %s..."
 msgstr ""
 
-#: ../raster/r.compress/main.c:281
+#: ../raster/r.compress/main.c:284
 #, c-format
 msgid "Compressing <%s> with method %s..."
 msgstr ""
 
-#: ../raster/r.compress/main.c:338
+#: ../raster/r.compress/main.c:341
 #, c-format
 msgid "<%s> is a GDAL-linked map"
 msgstr ""
 
-#: ../raster/r.compress/main.c:342
+#: ../raster/r.compress/main.c:345
 #, c-format
 msgid "<%s> is a virtual raster map"
 msgstr ""
 
-#: ../raster/r.compress/main.c:346
+#: ../raster/r.compress/main.c:349
 #, c-format
 msgid "<%s> is a reclass file of map <%s> in mapset <%s>"
 msgstr ""
 
-#: ../raster/r.compress/main.c:367
+#: ../raster/r.compress/main.c:370
 #, c-format
 msgid "<%s> is uncompressed (method %i: %s). Data type: %s"
 msgstr ""
 
-#: ../raster/r.compress/main.c:377
+#: ../raster/r.compress/main.c:380
 #, c-format
 msgid "<%s> is compressed (method %i: %s). Data type: %s"
 msgstr ""
 
-#: ../raster/r.compress/main.c:387
+#: ../raster/r.compress/main.c:390
 #, c-format
 msgid "<%s> has a compressed NULL file"
 msgstr ""
 
-#: ../raster/r.compress/main.c:390
+#: ../raster/r.compress/main.c:393
 #, c-format
 msgid "<%s> has an uncompressed NULL file"
 msgstr ""
@@ -23817,11 +23816,11 @@ msgstr ""
 msgid "Name of raster map for which to edit null values"
 msgstr ""
 
-#: ../raster/r.null/main.c:71 ../raster3d/r3.null/main.c:51
+#: ../raster/r.null/main.c:71 ../raster3d/r3.null/main.c:46
 msgid "List of cell values to be set to NULL"
 msgstr ""
 
-#: ../raster/r.null/main.c:79 ../raster3d/r3.null/main.c:58
+#: ../raster/r.null/main.c:79 ../raster3d/r3.null/main.c:53
 msgid "The value to replace the null value by"
 msgstr ""
 
@@ -23974,7 +23973,7 @@ msgstr ""
 msgid "String to represent null cell (GRASS grid only)"
 msgstr ""
 
-#: ../raster/r.out.ascii/main.c:91 ../raster3d/r3.out.ascii/main.c:95
+#: ../raster/r.out.ascii/main.c:91 ../raster3d/r3.out.ascii/main.c:90
 msgid "Suppress printing of header information"
 msgstr ""
 
@@ -30306,9 +30305,9 @@ msgstr ""
 msgid "Use the input map values to fill the lower cells"
 msgstr ""
 
-#: ../raster/r.to.rast3elev/main.c:201 ../raster3d/r3.cross.rast/main.c:104
-#: ../raster3d/r3.out.ascii/main.c:115 ../raster3d/r3.out.netcdf/main.c:119
-#: ../raster3d/r3.to.rast/main.c:125
+#: ../raster/r.to.rast3elev/main.c:201 ../raster3d/r3.cross.rast/main.c:100
+#: ../raster3d/r3.out.ascii/main.c:110 ../raster3d/r3.out.netcdf/main.c:119
+#: ../raster3d/r3.to.rast/main.c:121
 msgid "Use 3D raster mask (if exists) with input map"
 msgstr ""
 
@@ -30697,19 +30696,19 @@ msgid "Calculates univariate statistics from the non-null cells of a 3D raster m
 msgstr ""
 
 #: ../raster/r.univar/r3.univar_main.c:214
-#: ../raster/r.univar/r3.univar_main.c:252 ../raster3d/r3.cross.rast/main.c:275
+#: ../raster/r.univar/r3.univar_main.c:252 ../raster3d/r3.cross.rast/main.c:271
 #: ../raster3d/r3.flow/main.c:112 ../raster3d/r3.flow/main.c:124
 #: ../raster3d/r3.flow/main.c:358 ../raster3d/r3.flow/main.c:369
 #: ../raster3d/r3.flow/test_main.c:78 ../raster3d/r3.gradient/main.c:110
 #: ../raster3d/r3.gradient/main.c:118 ../raster3d/r3.info/main.c:125
-#: ../raster3d/r3.mask/main.c:56 ../raster3d/r3.mkdspf/main.c:166
+#: ../raster3d/r3.mask/main.c:56 ../raster3d/r3.mkdspf/main.c:162
 #: ../raster3d/r3.neighbors/main.c:258 ../raster3d/r3.neighbors/main.c:265
-#: ../raster3d/r3.null/main.c:97 ../raster3d/r3.out.ascii/main.c:339
+#: ../raster3d/r3.null/main.c:92 ../raster3d/r3.out.ascii/main.c:334
 #: ../raster3d/r3.out.bin/main.c:324 ../raster3d/r3.out.netcdf/main.c:586
-#: ../raster3d/r3.out.v5d/main.c:313 ../raster3d/r3.out.vtk/main.c:204
+#: ../raster3d/r3.out.v5d/main.c:308 ../raster3d/r3.out.vtk/main.c:204
 #: ../raster3d/r3.out.vtk/main.c:288 ../raster3d/r3.out.vtk/main.c:513
 #: ../raster3d/r3.retile/main.c:127 ../raster3d/r3.stats/main.c:99
-#: ../raster3d/r3.to.rast/main.c:293 ../raster3d/r3.to.rast/main.c:315
+#: ../raster3d/r3.to.rast/main.c:289 ../raster3d/r3.to.rast/main.c:311
 #, c-format
 msgid "Unable to open 3D raster map <%s>"
 msgstr ""
@@ -32199,44 +32198,44 @@ msgstr ""
 
 #: ../raster3d/r3.cross.rast/main.c:52 ../raster3d/r3.in.ascii/main.c:393
 #: ../raster3d/r3.in.bin/main.c:481 ../raster3d/r3.in.v5d/main.c:199
-#: ../raster3d/r3.out.ascii/main.c:57 ../raster3d/r3.out.ascii/main.c:367
+#: ../raster3d/r3.out.ascii/main.c:57 ../raster3d/r3.out.ascii/main.c:362
 #: ../raster3d/r3.out.netcdf/main.c:618 ../raster3d/r3.out.v5d/main.c:52
-#: ../raster3d/r3.out.v5d/main.c:327 ../raster3d/r3.out.vtk/main.c:248
+#: ../raster3d/r3.out.v5d/main.c:322 ../raster3d/r3.out.vtk/main.c:248
 #: ../raster3d/r3.out.vtk/main.c:333 ../raster3d/r3.to.rast/main.c:72
-#: ../raster3d/r3.to.rast/main.c:439
+#: ../raster3d/r3.to.rast/main.c:435
 msgid "Unable to close 3D raster map"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:84
+#: ../raster3d/r3.cross.rast/main.c:80
 msgid "Input 3D raster map for cross section"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:91
+#: ../raster3d/r3.cross.rast/main.c:87
 msgid "2D elevation map used to create the cross section map"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:98
+#: ../raster3d/r3.cross.rast/main.c:94
 msgid "Resulting cross section 2D raster map"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:230
+#: ../raster3d/r3.cross.rast/main.c:226
 msgid "Creates cross section 2D raster map from 3D raster map based on 2D elevation map"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:256
+#: ../raster3d/r3.cross.rast/main.c:252
 msgid "The 2D and 3D region settings are different. Using the 3D raster map settings to adjust the 2D region."
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:298
+#: ../raster3d/r3.cross.rast/main.c:294
 msgid "Output map already exists. Will be overwritten!"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:334
+#: ../raster3d/r3.cross.rast/main.c:330
 msgid "Wrong 3D raster datatype! Cannot create raster map"
 msgstr ""
 
-#: ../raster3d/r3.cross.rast/main.c:339 ../raster3d/r3.gwflow/main.c:424
-#: ../raster3d/r3.info/main.c:1001 ../raster3d/r3.null/main.c:150
+#: ../raster3d/r3.cross.rast/main.c:335 ../raster3d/r3.gwflow/main.c:424
+#: ../raster3d/r3.info/main.c:1001 ../raster3d/r3.null/main.c:145
 #: ../raster3d/r3.out.vtk/errorHandling.c:59
 #, c-format
 msgid "Unable to close 3D raster map <%s>"
@@ -32551,12 +32550,12 @@ msgstr ""
 msgid "Number of depths"
 msgstr ""
 
-#: ../raster3d/r3.in.bin/main.c:364 ../raster3d/r3.out.ascii/main.c:100
+#: ../raster3d/r3.in.bin/main.c:364 ../raster3d/r3.out.ascii/main.c:95
 #: ../raster3d/r3.out.bin/main.c:250
 msgid "Switch the row order in output from north->south to south->north"
 msgstr ""
 
-#: ../raster3d/r3.in.bin/main.c:369 ../raster3d/r3.out.ascii/main.c:105
+#: ../raster3d/r3.in.bin/main.c:369 ../raster3d/r3.out.ascii/main.c:100
 #: ../raster3d/r3.out.bin/main.c:255
 msgid "Switch the depth order in output from bottom->top to top->bottom"
 msgstr ""
@@ -32733,7 +32732,7 @@ msgstr ""
 
 #: ../raster3d/r3.info/main.c:384 ../raster3d/r3.info/main.c:548
 #: ../raster3d/r3.info/main.c:678 ../raster3d/r3.info/main.c:871
-#: ../raster3d/r3.mkdspf/main.c:169
+#: ../raster3d/r3.mkdspf/main.c:165
 #, c-format
 msgid "Unable to read range of 3D raster map <%s>"
 msgstr ""
@@ -32767,15 +32766,15 @@ msgstr ""
 msgid "Establishes the current working 3D raster mask."
 msgstr ""
 
-#: ../raster3d/r3.mask/main.c:141
+#: ../raster3d/r3.mask/main.c:136
 msgid "3D raster map with reference values"
 msgstr ""
 
-#: ../raster3d/r3.mask/main.c:149
+#: ../raster3d/r3.mask/main.c:144
 msgid "List of cell values to be masked out"
 msgstr ""
 
-#: ../raster3d/r3.mask/main.c:156
+#: ../raster3d/r3.mask/main.c:151
 msgid "Cannot create mask file: RASTER3D_MASK already exists"
 msgstr ""
 
@@ -32783,58 +32782,58 @@ msgstr ""
 msgid "Creates a display file from an existing 3D raster map according to specified threshold levels."
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:90
+#: ../raster3d/r3.mkdspf/main.c:86
 msgid "Name of an existing 3D raster map"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:95
+#: ../raster3d/r3.mkdspf/main.c:91
 msgid "Name for output display file"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:102
+#: ../raster3d/r3.mkdspf/main.c:98
 msgid "List of thresholds for isosurfaces"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:108
+#: ../raster3d/r3.mkdspf/main.c:104
 msgid "Minimum isosurface level"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:114
+#: ../raster3d/r3.mkdspf/main.c:110
 msgid "Maximum isosurface level"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:120
+#: ../raster3d/r3.mkdspf/main.c:116
 msgid "Positive increment between isosurface levels"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:127
+#: ../raster3d/r3.mkdspf/main.c:123
 msgid "Number of isosurface threshold levels"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:131
+#: ../raster3d/r3.mkdspf/main.c:127
 msgid "Suppress progress report & min/max information"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:135
+#: ../raster3d/r3.mkdspf/main.c:131
 msgid "Use flat shading rather than gradient"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:143
+#: ../raster3d/r3.mkdspf/main.c:139
 #, c-format
 msgid "Region from getWindow: %d %d %d"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:154
+#: ../raster3d/r3.mkdspf/main.c:150
 #, c-format
 msgid "Not able to find grid3 file for [%s]"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:198
+#: ../raster3d/r3.mkdspf/main.c:194
 #, c-format
 msgid "Unable to open display file <%s>"
 msgstr ""
 
-#: ../raster3d/r3.mkdspf/main.c:219
+#: ../raster3d/r3.mkdspf/main.c:215
 #, c-format
 msgid "Writing %s from %s..."
 msgstr ""
@@ -32851,51 +32850,51 @@ msgstr ""
 msgid "Unable to allocate buffer"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:43
+#: ../raster3d/r3.null/main.c:38
 msgid "3D raster map for which to modify null values"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:72
+#: ../raster3d/r3.null/main.c:67
 msgid "Illegal value for null"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:109
+#: ../raster3d/r3.null/main.c:104
 msgid "modifyNull: error opening tmp file"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:142
+#: ../raster3d/r3.null/main.c:137
 msgid "modifyNull: error flushing all tiles"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:152
+#: ../raster3d/r3.null/main.c:147
 msgid "modifyNull: Unable to close tmp file"
 msgstr ""
 
-#: ../raster3d/r3.null/main.c:172
+#: ../raster3d/r3.null/main.c:167
 msgid "Explicitly create the 3D NULL-value bitmap file."
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:75
+#: ../raster3d/r3.out.ascii/main.c:70
 msgid "3D raster map to be converted to ASCII"
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:79
+#: ../raster3d/r3.out.ascii/main.c:74
 msgid "Name for ASCII output file"
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:88
+#: ../raster3d/r3.out.ascii/main.c:83
 msgid "Number of decimal places for floats"
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:110
+#: ../raster3d/r3.out.ascii/main.c:105
 msgid "Print grass6 compatible format. Flags -d and -r are ignored."
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:307
+#: ../raster3d/r3.out.ascii/main.c:302
 msgid "Converts a 3D raster map layer into a ASCII text file."
 msgstr ""
 
-#: ../raster3d/r3.out.ascii/main.c:371
+#: ../raster3d/r3.out.ascii/main.c:366
 msgid "Unable to close new ASCII file"
 msgstr ""
 
@@ -32959,38 +32958,38 @@ msgstr ""
 msgid "Export a 3D raster map as netCDF file."
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:70
+#: ../raster3d/r3.out.v5d/main.c:65
 msgid "3D raster map to be converted to Vis5D (V5D) file"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:74
+#: ../raster3d/r3.out.v5d/main.c:69
 msgid "Name for V5D output file"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:146
+#: ../raster3d/r3.out.v5d/main.c:141
 #, c-format
 msgid "Vis5D allows %d columns, %d columns found"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:149
+#: ../raster3d/r3.out.v5d/main.c:144
 #, c-format
 msgid "Vis5D allows %d rows, %d rows found"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:257
+#: ../raster3d/r3.out.v5d/main.c:252
 #, c-format
 msgid "Unable to create V5D file <%s>"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:261
+#: ../raster3d/r3.out.v5d/main.c:256
 msgid "Failed writing V5D file"
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:288
+#: ../raster3d/r3.out.v5d/main.c:283
 msgid "Exports GRASS 3D raster map to 3-dimensional Vis5D file."
 msgstr ""
 
-#: ../raster3d/r3.out.v5d/main.c:295
+#: ../raster3d/r3.out.v5d/main.c:290
 msgid "Use map coordinates instead of xyz coordinates"
 msgstr ""
 
@@ -33054,7 +33053,7 @@ msgstr ""
 msgid "failed to interpret dp as an integer"
 msgstr ""
 
-#: ../raster3d/r3.out.vtk/main.c:449 ../raster3d/r3.to.rast/main.c:325
+#: ../raster3d/r3.out.vtk/main.c:449 ../raster3d/r3.to.rast/main.c:321
 msgid "The 2D and 3D region settings are different. Using the 2D window settings to adjust the 2D part of the 3D region."
 msgstr ""
 
@@ -33217,54 +33216,54 @@ msgstr ""
 msgid "Timestamp format is invalid"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:96
+#: ../raster3d/r3.to.rast/main.c:92
 msgid "3D raster map(s) to be converted to 2D raster slices"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:102
+#: ../raster3d/r3.to.rast/main.c:98
 msgid "Basename for resultant raster slice maps"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:112
+#: ../raster3d/r3.to.rast/main.c:108
 msgid "Value to multiply the raster values with"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:113
+#: ../raster3d/r3.to.rast/main.c:109
 msgid "Coefficient a in the equation y = ax + b"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:119
+#: ../raster3d/r3.to.rast/main.c:115
 msgid "Value to add to the raster values"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:120
+#: ../raster3d/r3.to.rast/main.c:116
 msgid "Coefficient b in the equation y = ax + b"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:130
+#: ../raster3d/r3.to.rast/main.c:126
 msgid "Use the same resolution as the input 3D raster map for the 2D output maps, independent of the current region settings"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:169
+#: ../raster3d/r3.to.rast/main.c:165
 #, c-format
 msgid "Unknown raster type <%d>"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:258
+#: ../raster3d/r3.to.rast/main.c:254
 msgid "Converts 3D raster maps to 2D raster maps"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:356
+#: ../raster3d/r3.to.rast/main.c:352
 #, c-format
 msgid "Creating %i raster maps"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:362
+#: ../raster3d/r3.to.rast/main.c:358
 #, c-format
 msgid "Raster map %i Filename: %s"
 msgstr ""
 
-#: ../raster3d/r3.to.rast/main.c:367
+#: ../raster3d/r3.to.rast/main.c:363
 #, c-format
 msgid "Raster map %d Filename: %s already exists. Use the flag --o to overwrite."
 msgstr ""
@@ -33631,7 +33630,7 @@ msgid "Branch <{branch}> not found in repository <{url}>"
 msgstr ""
 
 #: ../scripts/g.extension/g.extension.py:387
-#: ../scripts/g.extension/g.extension.py:2937
+#: ../scripts/g.extension/g.extension.py:2938
 #, python-brace-format
 msgid ""
 "Failed to get addons files list from the Git repository <{repo_path}>.\n"
@@ -33644,7 +33643,7 @@ msgstr ""
 
 #: ../scripts/g.extension/g.extension.py:518
 #: ../scripts/g.extension/g.extension.py:522
-#: ../scripts/g.extension/g.extension.py:2776
+#: ../scripts/g.extension/g.extension.py:2777
 #, python-brace-format
 msgid "Cannot open URL <{url}>: {error}"
 msgstr ""
@@ -33832,7 +33831,7 @@ msgstr ""
 msgid "GRASS Addons <%s> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:1976
+#: ../scripts/g.extension/g.extension.py:1977
 #, python-brace-format
 msgid "ZIP file is unreadable: {0}"
 msgstr ""
@@ -33842,142 +33841,142 @@ msgstr ""
 msgid "Extracting may be unsafe; upgrade Python to 3.11.4 or newer"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2005
+#: ../scripts/g.extension/g.extension.py:2006
 #, python-brace-format
 msgid "Archive file is unreadable: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2022
+#: ../scripts/g.extension/g.extension.py:2023
 #, python-brace-format
 msgid "Type of source identified as '{source}'."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2025
-#: ../scripts/g.extension/g.extension.py:2034
-#: ../scripts/g.extension/g.extension.py:2041
+#: ../scripts/g.extension/g.extension.py:2026
+#: ../scripts/g.extension/g.extension.py:2035
+#: ../scripts/g.extension/g.extension.py:2042
 #, python-brace-format
 msgid "Fetching <{name}> from <{url}> (be patient)..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2056
+#: ../scripts/g.extension/g.extension.py:2057
 #, python-brace-format
 msgid "Expected default branch not found. Trying again from <{url}>..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2064
+#: ../scripts/g.extension/g.extension.py:2065
 #, python-brace-format
 msgid "Extension <{name}> not found. Please check 'url' and 'branch' options"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2069
+#: ../scripts/g.extension/g.extension.py:2070
 msgid "Extension <{}> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2097
+#: ../scripts/g.extension/g.extension.py:2098
 #, python-brace-format
 msgid "Unknown extension (addon) source type '{0}'. Please report this to the grass-user mailing list."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2126
+#: ../scripts/g.extension/g.extension.py:2127
 msgid "Path to the source code:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2148
+#: ../scripts/g.extension/g.extension.py:2149
 msgid "Module name not found. Check module Makefile syntax (PGM variable)."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2300
+#: ../scripts/g.extension/g.extension.py:2301
 msgid "To compile run:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2302
+#: ../scripts/g.extension/g.extension.py:2303
 msgid "To install run:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2310
+#: ../scripts/g.extension/g.extension.py:2311
 msgid "Compiling..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2312
+#: ../scripts/g.extension/g.extension.py:2313
 msgid "Please install GRASS development package"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2315
-#: ../scripts/g.extension/g.extension.py:2318
+#: ../scripts/g.extension/g.extension.py:2316
+#: ../scripts/g.extension/g.extension.py:2319
 msgid "Compilation failed, sorry. Please check above error messages."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2332
+#: ../scripts/g.extension/g.extension.py:2333
 msgid "Installing..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2423
+#: ../scripts/g.extension/g.extension.py:2424
 msgid "List of removed files:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2425
+#: ../scripts/g.extension/g.extension.py:2426
 msgid "Files to be removed:"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2431
+#: ../scripts/g.extension/g.extension.py:2432
 msgid "Updating addons metadata file..."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2435
+#: ../scripts/g.extension/g.extension.py:2436
 #, python-format
 msgid "Extension <%s> successfully uninstalled."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2438
+#: ../scripts/g.extension/g.extension.py:2439
 #, python-format
 msgid "Toolbox <%s> not removed. Re-run '%s' with '-f' flag to force removal"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2443
+#: ../scripts/g.extension/g.extension.py:2444
 #, python-format
 msgid "Extension <%s> not removed. Re-run '%s' with '-f' flag to force removal"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2492
+#: ../scripts/g.extension/g.extension.py:2493
 #, python-format
 msgid "Extension <%s> not found"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2587
+#: ../scripts/g.extension/g.extension.py:2588
 #, python-format
 msgid "Unable to create '%s': %s"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2618
+#: ../scripts/g.extension/g.extension.py:2619
 msgid "GRASS_ADDON_BASE is not defined, installing to {}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2625
+#: ../scripts/g.extension/g.extension.py:2626
 #, python-brace-format
 msgid "You don't have permission to install extension to <{0}>. Try to run {1} with administrator rights (su or sudo)."
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2723
+#: ../scripts/g.extension/g.extension.py:2724
 #, python-brace-format
 msgid "Identified {0} as known hosting service"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2728
+#: ../scripts/g.extension/g.extension.py:2729
 #, python-brace-format
 msgid "Not using {service} as known hosting service because the URL ends with '{suffix}'"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2745
+#: ../scripts/g.extension/g.extension.py:2746
 #, python-brace-format
 msgid "Will use the following URL for download: {0}"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2865
+#: ../scripts/g.extension/g.extension.py:2866
 #, python-brace-format
 msgid "Cannot open URL <{url}>: <{path}> does not exist"
 msgstr ""
 
-#: ../scripts/g.extension/g.extension.py:2995
+#: ../scripts/g.extension/g.extension.py:2996
 msgid "Flag '{}' is relevant only to 'operation=add'. Ignoring this flag."
 msgstr ""
 
@@ -34031,16 +34030,16 @@ msgstr ""
 msgid "Cannot colorize, python-termcolor is not installed"
 msgstr ""
 
-#: ../scripts/i.image.mosaic/i.image.mosaic.py:68
+#: ../scripts/i.image.mosaic/i.image.mosaic.py:67
 msgid "Do not forget to set region properly to cover all images."
 msgstr ""
 
-#: ../scripts/i.image.mosaic/i.image.mosaic.py:80
+#: ../scripts/i.image.mosaic/i.image.mosaic.py:79
 #, python-format
 msgid "Mosaicing %d images..."
 msgstr ""
 
-#: ../scripts/i.image.mosaic/i.image.mosaic.py:94
+#: ../scripts/i.image.mosaic/i.image.mosaic.py:93
 #, python-format
 msgid "Done. Raster map <%s> created."
 msgstr ""
@@ -34817,149 +34816,148 @@ msgid ""
 msgstr ""
 
 #: ../scripts/r.in.wms/wms_drv.py:30 ../scripts/r.in.wms/wms_gdal_drv.py:23
-#: ../scripts/v.import/v.import.py:272 ../scripts/v.import/v.import.py:352
-msgid "Unable to load GDAL Python bindings (requires package 'python-gdal' being installed)"
+msgid "Unable to load the GDAL Python bindings (Python package osgeo), which r.in.wms requires: {}. The bindings are, for example, in the package gdal or python3-gdal."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:53
+#: ../scripts/r.in.wms/wms_drv.py:54
 msgid "Downloading data from WMS server..."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:114
+#: ../scripts/r.in.wms/wms_drv.py:115
 #, python-format
 msgid ""
 "Authorization failed to '%s' when fetching data.\n"
 "%s"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:119
+#: ../scripts/r.in.wms/wms_drv.py:120
 #, python-format
 msgid ""
 "Unable to fetch data from: '%s'\n"
 "%s"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:145
+#: ../scripts/r.in.wms/wms_drv.py:146
 #, python-format
 msgid ""
 "Server refused to send data for a tile.\n"
 "Request will be repeated after %d s."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:153
+#: ../scripts/r.in.wms/wms_drv.py:154
 #, python-format
 msgid ""
 "Unable to write data into tempfile.\n"
 "%s"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:166
+#: ../scripts/r.in.wms/wms_drv.py:167
 #, python-format
 msgid ""
 "Unable to read data from tempfile.\n"
 "%s"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:171
+#: ../scripts/r.in.wms/wms_drv.py:172
 #, python-format
 msgid "WMS server error: %s"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:173
+#: ../scripts/r.in.wms/wms_drv.py:174
 msgid "WMS server unknown error"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:179
+#: ../scripts/r.in.wms/wms_drv.py:180
 #, python-format
 msgid "WMS server error: no band(s) received. Is server URL correct? <%s>"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:205
+#: ../scripts/r.in.wms/wms_drv.py:206
 #, python-format
 msgid "Driver %s does not supports Create() method"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:283
+#: ../scripts/r.in.wms/wms_drv.py:284
 #, python-brace-format
 msgid "Unable to open {filename}"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:362
+#: ../scripts/r.in.wms/wms_drv.py:363
 msgid "Region is out of server data extend."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:394
+#: ../scripts/r.in.wms/wms_drv.py:395
 #, python-format
 msgid "Fetching %d tiles with %d x %d pixel size per tile..."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:627 ../scripts/r.in.wms/wms_drv.py:906
+#: ../scripts/r.in.wms/wms_drv.py:628 ../scripts/r.in.wms/wms_drv.py:907
 #, python-format
 msgid ""
 "Unable to parse tile service file.\n"
 "%s\n"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:675
+#: ../scripts/r.in.wms/wms_drv.py:676
 #, python-format
 msgid "Layer '%s' was not found in capabilities file"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:694
+#: ../scripts/r.in.wms/wms_drv.py:695
 #, python-format
 msgid "Layer '%s' is not available with %s code."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:930
+#: ../scripts/r.in.wms/wms_drv.py:931
 #, python-format
 msgid ""
 "Unable to parse tile service file. \n"
 " No tag '%s' was found."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:943
+#: ../scripts/r.in.wms/wms_drv.py:944
 #, python-format
 msgid "Tiled group '%s' was not found in tile service file"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:1035
+#: ../scripts/r.in.wms/wms_drv.py:1036
 #, python-format
 msgid ""
 "Wrong form of parameter '%s' in '%s'. \n"
 "                                  The parameter was ignored."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:1060
+#: ../scripts/r.in.wms/wms_drv.py:1061
 #, python-format
 msgid "Parameter '%s' in '%s' is not variable in tile pattern url."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_drv.py:1067
+#: ../scripts/r.in.wms/wms_drv.py:1068
 #, python-format
 msgid "%s driver supports only '%s' parameter in '%s'. Other parameters are ignored."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_gdal_drv.py:146
+#: ../scripts/r.in.wms/wms_gdal_drv.py:147
 msgid ""
 "If module will not be able to fetch the data in this geographic projection, \n"
 " try 'WMS_GRASS' driver or use WMS version 1.1.1."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_gdal_drv.py:169
+#: ../scripts/r.in.wms/wms_gdal_drv.py:170
 msgid "Unable to open GDAL WMS driver"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_gdal_drv.py:175
+#: ../scripts/r.in.wms/wms_gdal_drv.py:176
 #, python-format
 msgid "Unable to find %s driver"
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_gdal_drv.py:182
+#: ../scripts/r.in.wms/wms_gdal_drv.py:183
 #, python-format
 msgid "Driver %s supports CreateCopy() method."
 msgstr ""
 
-#: ../scripts/r.in.wms/wms_gdal_drv.py:195
+#: ../scripts/r.in.wms/wms_gdal_drv.py:196
 msgid "Incorrect WMS query"
 msgstr ""
 
@@ -35318,33 +35316,33 @@ msgstr ""
 msgid "Raster map <{name}> unpacked"
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:245
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:238
 msgid "The 2D and 3D region settings are different. Can not continue."
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:248
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:241
 #, python-format
 msgid "Region bottom=%.15g  top=%.15g  vertical_cell_res=%.15g  (%d depths)"
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:252
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:245
 msgid "Creating slices ..."
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:282
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:275
 #, python-format
 msgid "Processing horizontal slice %d of %d [%.15g,%.15g) ..."
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:309 ../scripts/r3.in.xyz/r3.in.xyz.py:315
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:302 ../scripts/r3.in.xyz/r3.in.xyz.py:308
 msgid "Trouble importing data. Aborting."
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:319
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:312
 msgid "Assembling 3D cube ..."
 msgstr ""
 
-#: ../scripts/r3.in.xyz/r3.in.xyz.py:330
+#: ../scripts/r3.in.xyz/r3.in.xyz.py:323
 #, python-format
 msgid "Done. 3D raster map <%s> created."
 msgstr ""
@@ -35767,6 +35765,10 @@ msgstr ""
 msgid "Unable to import <%s>"
 msgstr ""
 
+#: ../scripts/v.import/v.import.py:272 ../scripts/v.import/v.import.py:352
+msgid "Unable to load GDAL Python bindings (requires package 'python-gdal' being installed)"
+msgstr ""
+
 #: ../scripts/v.import/v.import.py:288
 #, python-format
 msgid "Unable to create project from OGR datasource <%s>"
@@ -36002,7 +36004,7 @@ msgstr ""
 msgid "There is a table connected to input vector map '%s', but there is no key column '%s'."
 msgstr ""
 
-#: ../scripts/v.report/v.report.py:140
+#: ../scripts/v.report/v.report.py:141
 #, python-format
 msgid "There is a table connected to input vector map '%s', but there are no categories present in the key column '%s'. Consider using v.to.db to correct this."
 msgstr ""
@@ -36893,7 +36895,7 @@ msgstr ""
 #: ../vector/v.buffer/main.c:542 ../vector/v.buffer/main.c:655
 #: ../vector/v.label.sa/labels.c:165 ../vector/v.label/main.c:320
 #: ../vector/v.sample/main.c:221 ../vector/v.sample/main.c:229
-#: ../vector/v.vol.rst/user1.c:172 ../vector/v.what.rast/main.c:727
+#: ../vector/v.vol.rst/user1.c:172 ../vector/v.what.rast/main.c:735
 #: ../vector/v.what.rast3/main.c:275
 #, c-format
 msgid "No record for category %d in table <%s>"
@@ -38628,12 +38630,12 @@ msgid "%d categories read from the map don't exist in the table"
 msgstr ""
 
 #: ../vector/v.distance/main.c:1842 ../vector/v.vect.stats/main.c:850
-#: ../vector/v.what.rast/main.c:795
+#: ../vector/v.what.rast/main.c:803
 #, c-format
 msgid "%d update errors"
 msgstr ""
 
-#: ../vector/v.distance/main.c:1844 ../vector/v.what.rast/main.c:797
+#: ../vector/v.distance/main.c:1844 ../vector/v.what.rast/main.c:805
 #, c-format
 msgid "%d records updated."
 msgstr ""
@@ -39358,27 +39360,27 @@ msgstr ""
 msgid "No projection information available for layer <%s>"
 msgstr ""
 
-#: ../vector/v.extract/extract.c:203
+#: ../vector/v.extract/extract.c:206
 #, c-format
 msgid "No category found for area %d. Skipping."
 msgstr ""
 
-#: ../vector/v.extract/extract.c:207
+#: ../vector/v.extract/extract.c:210
 #, c-format
 msgid "More categories (%d) found for area %d. Using first found category %d"
 msgstr ""
 
-#: ../vector/v.extract/extract.c:268 ../vector/v.out.lidar/main.c:71
+#: ../vector/v.extract/extract.c:271 ../vector/v.out.lidar/main.c:71
 #, c-format
 msgid "Database connection not defined for layer <%d>"
 msgstr ""
 
-#: ../vector/v.extract/extract.c:272 ../vector/v.extract/main.c:316
+#: ../vector/v.extract/extract.c:275 ../vector/v.extract/main.c:316
 #, c-format
 msgid "Loading categories from table <%s>..."
 msgstr ""
 
-#: ../vector/v.extract/extract.c:290
+#: ../vector/v.extract/extract.c:294
 msgid "Topology level required for extracting areas for OGR layers. Areas will be not processed."
 msgstr ""
 
@@ -47066,7 +47068,7 @@ msgstr ""
 msgid "Category index for vector map <%s> is not sorted"
 msgstr ""
 
-#: ../vector/v.to.db/main.c:425 ../vector/v.what.rast/main.c:307
+#: ../vector/v.to.db/main.c:425 ../vector/v.what.rast/main.c:315
 #, c-format
 msgid "Unable to write history for vector map <%s>"
 msgstr ""
@@ -48312,42 +48314,42 @@ msgstr ""
 msgid "Reading features from vector map..."
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:315
+#: ../vector/v.what.rast/main.c:323
 #, c-format
 msgid "No features of type (%s) found in the current computational region"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:339
+#: ../vector/v.what.rast/main.c:347
 #, c-format
 msgid "%d points outside current region were skipped"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:343
+#: ../vector/v.what.rast/main.c:351
 #, c-format
 msgid "%d points without category were skipped"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:606 ../vector/v.what.rast/main.c:714
+#: ../vector/v.what.rast/main.c:614 ../vector/v.what.rast/main.c:722
 #, c-format
 msgid "Multiple points (%d) of category %d, value set to 'NULL'"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:785
+#: ../vector/v.what.rast/main.c:793
 #, c-format
 msgid "%d categories loaded from vector"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:787
+#: ../vector/v.what.rast/main.c:795
 #, c-format
 msgid "%d duplicate categories in vector map <%s>"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:791
+#: ../vector/v.what.rast/main.c:799
 #, c-format
 msgid "%d categories loaded from table"
 msgstr ""
 
-#: ../vector/v.what.rast/main.c:792
+#: ../vector/v.what.rast/main.c:800
 #, c-format
 msgid "%d categories from vector missing in table"
 msgstr ""
