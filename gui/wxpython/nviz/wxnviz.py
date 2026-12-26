@@ -235,8 +235,9 @@ try:
     )
     from grass.lib.raster import Rast__init_window, Rast_unset_window
     from grass.lib.vector import Vect_read_colors
-except (ImportError, OSError, TypeError) as e:
-    print("wxnviz.py: {}".format(e), file=sys.stderr)
+except (OSError, TypeError) as e:
+    # The users of this module expect ImportError when it can't be used.
+    raise ImportError(str(e)) from e
 try:
     from numpy import matrix
 except ImportError:

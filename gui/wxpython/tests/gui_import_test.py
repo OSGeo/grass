@@ -61,4 +61,7 @@ def test_module_imports(gui_session, wx_app, module_name):
     except ModuleNotFoundError as error:
         if error.name and error.name.split(".")[0] == "matplotlib":
             pytest.skip("Optional dependency matplotlib is not installed")
+        # The 3D view libraries are not built without OpenGL.
+        if error.name == "grass.lib.nviz":
+            pytest.skip("GRASS was built without OpenGL")
         raise
