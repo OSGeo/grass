@@ -138,26 +138,54 @@ class ParameterConverter:
 
 
 class ToolFunctionResolver:
-    def __init__(self, *, run_function, env, allowed_prefix=None):
+    def __init__(self, *, run_function, env, allowed_prefix=None, prefix=None):
+        """
+        If *allowed_prefix* is provided, only tools whose attribute name starts
+        with it can be used (e.g., "d_" for display tools). The names are not changed.
+
+        If *prefix* is provided as the start of a tool name without the trailing dot
+        (e.g., "r" or "r.sim"), only tools with that prefix can be used and
+        the attribute names are the rest of the tool names (e.g., "slope_aspect"
+        for "r.slope.aspect" with prefix "r"). The *allowed_prefix* applies to
+        the attribute name of the whole tool name also in this case.
+        """
         self._run_function = run_function
         self._env = env
         self._names = None
         self._allowed_prefix = allowed_prefix
+        self._prefix = prefix
 
     def get_tool_name(self, name, exception_type):
         """Parse attribute to GRASS display module. Attribute should be in
         the form 'tool_name'. For example, 'r.info' is called with 'r_info'.
+
+        With a prefix, the attribute is the tool name without the prefix.
+        For example, 'r.info' is called with 'info' when the prefix is 'r'.
         """
+        if self._prefix:
+            # Trailing underscore makes short names which are Python keywords usable
+            # (e.g., import_ for v.import).
+            short_name = name.removesuffix("_")
+            full_name = f"{self._prefix.replace('.', '_')}_{short_name}"
+            dotted_prefix = f"{self._prefix}."
+        else:
+            short_name = name
+            full_name = name
+            dotted_prefix = ""
         # Convert snake case attribute name to dotted tool name.
-        tool_name = name.replace("_", ".")
+        tool_name = full_name.replace("_", ".")
         # We first try to find the tool on path which is much faster than getting
         # and checking the names, but if the tool is not found, likely because runtime
         # is not set up, we check the names.
-        tool_on_path = self._find_tool_on_path(name)
-        if tool_on_path:
+        tool_on_path = self._find_tool_on_path(full_name)
+        # The search may turn an underscore into a part of the tool name, so a tool
+        # which does not have the whole prefix may be found (r.colors.out_sld for
+        # prefix r.colors.out and name sld).
+        if tool_on_path and tool_on_path.startswith(dotted_prefix):
             tool_name = tool_on_path
-        elif name not in self.names():
-            suggestions = self.suggest_tools(tool_name)
+        elif short_name not in self.names():
+            # The names to pick from are without the prefix, so the text is, too.
+            suggestions = self.suggest_tools(short_name.replace("_", "."))
             if suggestions:
                 # While Python may automatically suggest the closest match,
                 # we show more matches. We also show single match more often
@@ -172,7 +200,7 @@ class ToolFunctionResolver:
                 " (check session setup and documentation for tool and attribute names)"
             )
             raise exception_type(msg)
-        if self._allowed_prefix and not name.startswith(self._allowed_prefix):
+        if self._allowed_prefix and not full_name.startswith(self._allowed_prefix):
             msg = (
                 f"Tool {name} ({tool_name}) is not suitable to run this way"
                 f" based on the allowed prefix ({self._allowed_prefix})"
@@ -271,10 +299,14 @@ class ToolFunctionResolver:
             dotted_allow_prefix = self._allowed_prefix.replace("_", ".")
         else:
             dotted_allow_prefix = None
+        # With a prefix, only the tools with that prefix are included and
+        # their names are without the prefix.
+        dotted_prefix = f"{self._prefix}." if self._prefix else ""
         self._names = [
-            name.replace(".", "_")
+            name.removeprefix(dotted_prefix).replace(".", "_")
             for name in gs.get_commands()[0]
-            if not dotted_allow_prefix or name.startswith(dotted_allow_prefix)
+            if name.startswith(dotted_prefix)
+            and (not dotted_allow_prefix or name.startswith(dotted_allow_prefix))
         ]
         return self._names
 
