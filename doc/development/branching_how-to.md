@@ -101,14 +101,8 @@ ln -s /var/www/code_and_data/${VER} .
 
 ### Making Changes in General
 
-If you make changes, commit them:
-
-```bash
-git commit -m "version: ..."
-git push
-```
-
-(You can directly push to release branches.)
+Changes on release branches go through PRs, like on main (branches older than
+8.6 also accept direct pushes).
 
 ### Create in Command Line
 

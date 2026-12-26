@@ -132,29 +132,9 @@ git diff
 git commit include/VERSION -m "..."
 ```
 
-Check that there is exactly one commit on your local branch and that it is the
-version change:
-
-```bash
-git status
-git show
-```
-
-Push the commit to the upstream repo:
-
-```bash
-git push upstream
-```
-
-On main, push the commit to your fork and merge it through a PR instead.
-The squash merge creates a new commit, so after the merge, drop your local
-commit and get the merged one:
-
-```bash
-git fetch upstream
-git reset --hard upstream/$BRANCH
-git show
-```
+Merge the commit through a PR for `$BRANCH`. Main and the release branches
+accept changes only through PRs (release branches older than 8.6 also accept
+direct pushes).
 
 ## Create release tag
 
@@ -205,12 +185,12 @@ requests does not show their problems.
 
 ### Tag release
 
-Some time was needed to run the checks, so before getting back to creating the tag,
-confirm that you are on the right branch which is up to date:
+Get the merged version change and check that it is the last commit on the
+branch:
 
 ```bash
-git status
-git log --max-count=5
+git fetch upstream
+git log --max-count=5 upstream/$BRANCH
 ```
 
 Create an annotated tag (a lightweight tag is okay too, but there is more metadata
@@ -218,7 +198,7 @@ stored for annotated tags including a date; message is suggested by the
 `./utils/update_version.py` script):
 
 ```bash
-git tag $TAG -a -m "GRASS $VERSION"
+git tag $TAG upstream/$BRANCH -a -m "GRASS $VERSION"
 ```
 
 List all tags (annotated will be at the top of both lists):
@@ -379,15 +359,14 @@ After a major or minor release, switch to the new release branch and update it
 to the next micro version (e.g., 3.4.1dev). Main already has the next minor or
 major version, see `doc/development/branching_how-to.md`.
 
-Eventually, commit with the suggested commit message and push, e.g.:
+Eventually, commit with the suggested commit message and merge it through
+a PR, e.g.:
 
 ```bash
 git diff
 eval $(./utils/update_version.py status --bash)
 ./utils/update_version.py suggest
 git commit include/VERSION -m "..."
-git show
-git push upstream
 ```
 
 A precise message was suggested by the script when switching the version,
