@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1792,7 +1792,7 @@ msgstr ""
 msgid "Flags"
 msgstr ""
 
-#: ../lib/gis/parser_html.c:205 ../lib/gis/parser_md.c:87
+#: ../lib/gis/parser_html.c:205 ../lib/gis/parser_md.c:101
 #: ../lib/gis/parser_rest.c:171 ../lib/init/grass.py:315
 msgid "Parameters"
 msgstr ""
@@ -9519,7 +9519,7 @@ msgstr ""
 msgid "Error executing: Rast_set_cat"
 msgstr ""
 
-#: ../python/grass/pygrass/utils.py:329
+#: ../python/grass/pygrass/utils.py:333
 msgid "Vector doesn't contain points"
 msgstr ""
 
@@ -9533,21 +9533,21 @@ msgstr ""
 msgid "Unable to read area with id %i"
 msgstr ""
 
-#: ../python/grass/pygrass/vector/table.py:960
+#: ../python/grass/pygrass/vector/table.py:998
 msgid "No links available."
 msgstr ""
 
-#: ../python/grass/pygrass/vector/table.py:966
+#: ../python/grass/pygrass/vector/table.py:1004
 #, python-brace-format
 msgid "Index out of bounds. The maximum index allowed is {max_link_indx}, the queried index is {indx}"
 msgstr ""
 
-#: ../python/grass/pygrass/vector/table.py:1149
+#: ../python/grass/pygrass/vector/table.py:1187
 #, python-format
 msgid "Deleting table <%s> which is attached to following map(s):"
 msgstr ""
 
-#: ../python/grass/pygrass/vector/table.py:1154
+#: ../python/grass/pygrass/vector/table.py:1192
 msgid "You must use the force flag to actually remove it. Exiting."
 msgstr ""
 
@@ -9577,55 +9577,55 @@ msgstr ""
 msgid "Cannot find the executable {0}"
 msgstr ""
 
-#: ../python/grass/script/core.py:353
+#: ../python/grass/script/core.py:356
 #, python-format
 msgid "To run the module <%s> add underscore at the end of the option <%s> to avoid conflict with Python keywords. Underscore at the beginning is deprecated in GRASS 7.0 and has been removed in version 7.1."
 msgstr ""
 
-#: ../python/grass/script/core.py:456
+#: ../python/grass/script/core.py:459
 #, python-brace-format
 msgid "Module {module} ({code}) failed with non-zero return code {returncode}"
 msgstr ""
 
-#: ../python/grass/script/core.py:843
+#: ../python/grass/script/core.py:846
 #, python-brace-format
 msgid "{message} (Additionally, there was an error: {additional_error})"
 msgstr ""
 
-#: ../python/grass/script/core.py:1342
+#: ../python/grass/script/core.py:1345
 msgid "Mixing value types. Will try to compare after integer conversion"
 msgstr ""
 
-#: ../python/grass/script/core.py:1652 ../python/grass/script/core.py:1732
+#: ../python/grass/script/core.py:1655 ../python/grass/script/core.py:1735
 #, python-format
 msgid "Element type should be \"raster\" and not \"%s\""
 msgstr ""
 
-#: ../python/grass/script/core.py:1756
+#: ../python/grass/script/core.py:1759
 #: ../python/grass/temporal/gui_support.py:60
 #, python-format
 msgid "Invalid element '%s'"
 msgstr ""
 
-#: ../python/grass/script/core.py:1924
+#: ../python/grass/script/core.py:1927
 msgid "Unable to list mapsets"
 msgstr ""
 
-#: ../python/grass/script/core.py:2340
+#: ../python/grass/script/core.py:2343
 #, python-brace-format
 msgid "Debug level {0}"
 msgstr ""
 
-#: ../python/grass/script/core.py:2347
+#: ../python/grass/script/core.py:2350
 msgid "WARNING: Ignoring unsupported debug level (must be >=0 and <=5): {}\n"
 msgstr ""
 
-#: ../python/grass/script/core.py:2370
+#: ../python/grass/script/core.py:2373
 #, python-format
 msgid "Illegal filename <%s>. Cannot be 'NULL' or start with '.'."
 msgstr ""
 
-#: ../python/grass/script/core.py:2377
+#: ../python/grass/script/core.py:2380
 #, python-format
 msgid "Illegal filename <%(s)s>. <%(il)s> not allowed.\n"
 msgstr ""
@@ -9708,26 +9708,26 @@ msgstr ""
 msgid "Cleaning up temporary files..."
 msgstr ""
 
-#: ../python/grass/script/task.py:148
+#: ../python/grass/script/task.py:156
 #, python-format
 msgid "Parameter element '%(element)s' not found: '%(value)s'"
 msgstr ""
 
-#: ../python/grass/script/task.py:164
+#: ../python/grass/script/task.py:172
 #, python-format
 msgid "Flag not found: %s"
 msgstr ""
 
-#: ../python/grass/script/task.py:184
+#: ../python/grass/script/task.py:192
 #, python-format
 msgid "Parameter '%(name)s' (%(desc)s) is missing."
 msgstr ""
 
-#: ../python/grass/script/task.py:219
+#: ../python/grass/script/task.py:227
 msgid "<required>"
 msgstr ""
 
-#: ../python/grass/script/task.py:479 ../python/grass/script/task.py:487
+#: ../python/grass/script/task.py:487 ../python/grass/script/task.py:495
 #, python-brace-format
 msgid ""
 "Unable to fetch interface description for command '<{cmd}>'.\n"
@@ -9735,7 +9735,7 @@ msgid ""
 "Details: <{det}>"
 msgstr ""
 
-#: ../python/grass/script/task.py:518
+#: ../python/grass/script/task.py:526
 #, python-brace-format
 msgid "Cannot parse interface description of <{name}> module: {error}"
 msgstr ""
