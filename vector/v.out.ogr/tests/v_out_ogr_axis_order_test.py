@@ -3,6 +3,7 @@
 
 """Tests of the axis order of coordinates exported by v.out.ogr"""
 
+import json
 import os
 import re
 from io import StringIO
@@ -13,27 +14,23 @@ import pytest
 import grass.script as gs
 from grass.tools import Tools
 
-KML_PATTERN = r"<coordinates>([^,]+),([^<]+)<"
-GEOJSON_PATTERN = r'"coordinates": \[ ([^,]+), ([^ ]+) '
-
 
 @pytest.mark.parametrize(
-    ("epsg", "coordinates", "output_format", "options", "pattern", "expected"),
+    ("epsg", "coordinates", "output_format", "options", "expected"),
     [
-        ("4326", "10|50", "KML", {}, KML_PATTERN, [10, 50]),
-        ("4326", "10|50", "GeoJSON", {}, GEOJSON_PATTERN, [10, 50]),
+        ("4326", "10|50", "KML", {}, [10, 50]),
+        ("4326", "10|50", "GeoJSON", {}, [10, 50]),
         # With this option, GDAL transforms the coordinates of GeoJSON, too.
         (
             "4326",
             "10|50",
             "GeoJSON",
             {"lco": "RFC7946=YES"},
-            GEOJSON_PATTERN,
             [10, 50],
         ),
         # The first axis of this projected CRS is northing. The point is its
         # origin.
-        ("3035", "4321000|3210000", "KML", {}, KML_PATTERN, [10, 52]),
+        ("3035", "4321000|3210000", "KML", {}, [10, 52]),
     ],
     ids=[
         "kml_lat_lon",
@@ -48,7 +45,6 @@ def test_longitude_is_written_first(
     coordinates: str,
     output_format: str,
     options: dict[str, str],
-    pattern: str,
     expected: list[float],
 ) -> None:
     """Longitude is first whatever the axis order of the project CRS"""
@@ -60,6 +56,12 @@ def test_longitude_is_written_first(
         output = tmp_path / "output"
         tools.v_out_ogr(input="point", output=output, format=output_format, **options)
 
-    match = re.search(pattern, output.read_text())
-    assert match
-    assert [float(value) for value in match.groups()] == pytest.approx(expected)
+    text = output.read_text()
+    if output_format == "KML":
+        match = re.search(r"<coordinates>([^,]+),([^<]+)<", text)
+        assert match
+        written = [float(value) for value in match.groups()]
+    else:
+        # The spacing of GeoJSON output differs between GDAL versions.
+        written = json.loads(text)["features"][0]["geometry"]["coordinates"]
+    assert written == pytest.approx(expected)
