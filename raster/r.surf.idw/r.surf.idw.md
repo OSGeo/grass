@@ -63,7 +63,8 @@ analysis facility. It produces an output raster map of the difference of
 interpolated values minus input values for those cells whose input data
 are non-zero. For each interpolation cycle, the known value of the cell
 under consideration is ignored, and the remaining input values are used
-to interpolate a result. The output raster map may be compared to the
+to interpolate a result. If there are no other input values, the result
+is NULL. The output raster map may be compared to the
 input raster map to analyze the distribution of interpolation error.
 This procedure may be helpful in choosing the number of nearest
 neighbors considered for surface generation.

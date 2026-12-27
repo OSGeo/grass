@@ -451,7 +451,7 @@ int exhaust(EW **ewptr, /* double-indirection !! */
 
     /* check if further searching in this direction is necessary */
     if ((*check_offset)(abs((int)(row - (*ewptr)->start->y))) >=
-        (head->next ? head->next->distance : HUGE_VAL)) {
+        head->next->distance) {
         *ewptr = NULL;
         return 0;
     }
