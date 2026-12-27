@@ -528,6 +528,14 @@ def test_update_entry_uses_indentation(tmp_path):
     )
 
 
+def test_update_entry_shorter_content_has_no_leftover(tmp_path):
+    """The file is truncated so no trailing text of the old content remains"""
+    path = tmp_path / ".wxgui_history.json"
+    history.add_entry(path, make_entry("g.region -p", status="running"))
+    history.update_entry(path, {"status": "failed"})
+    assert history.read(path) == [make_entry("g.region -p", status="failed")]
+
+
 def test_update_entry_missing_file(tmp_path):
     """Missing file is reported as OSError mentioning the path"""
     path = tmp_path / ".wxgui_history.json"
