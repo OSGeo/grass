@@ -42,7 +42,8 @@ int perform_filter(const char *in_name, const char *out_name, FILTER *filter,
 
                     G_debug(1, "Open raster map %s = %d", in_name, in[t]);
                 }
-                close(creat(tmp1 = G_tempfile(), 0666));
+                close(open(tmp1 = G_tempfile(), O_WRONLY | O_CREAT | O_TRUNC,
+                           0666));
 
                 for (t = 0; t < nprocs; t++) {
                     out[t] = open(tmp1, 2);
@@ -58,7 +59,8 @@ int perform_filter(const char *in_name, const char *out_name, FILTER *filter,
                     Rast_close(in[t]);
                     in[t] = out[t];
                 }
-                close(creat(tmp2 = G_tempfile(), 0666));
+                close(open(tmp2 = G_tempfile(), O_WRONLY | O_CREAT | O_TRUNC,
+                           0666));
 
                 for (t = 0; t < nprocs; t++) {
                     out[t] = open(tmp2, 2);

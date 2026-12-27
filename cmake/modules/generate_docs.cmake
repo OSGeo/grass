@@ -27,7 +27,7 @@ Generate documentation
   generate_docs(<name>
               [SOURCEDIR <source-directory>]
               [TARGET <target>]
-              [OUTPUT <output-html-file>]
+              [OUTPUT <output-md-file>]
               [DEST_DIR <destination-directory>]
               [GUI_TARGET_NAME <gui-target-name>]
               [DEPENDS <dependency-targets>...]
@@ -211,13 +211,13 @@ function(generate_docs name)
         )
     endif()
 
-    set(mkhtml_cmd ${grass_env_command} ${PYTHON_EXECUTABLE} ${MKHTML_PY})
+    set(mkhtml_cmd ${grass_env_command} ${Python3_EXECUTABLE} ${MKHTML_PY})
     set(mkmarkdown_cmd
         ${grass_env_command}
-        ${PYTHON_EXECUTABLE}
+        ${Python3_EXECUTABLE}
         ${MKMARKDOWN_PY}
     )
-    set(md2man_cmd ${grass_env_command} ${PYTHON_EXECUTABLE} ${MD2MAN})
+    set(md2man_cmd ${grass_env_command} ${Python3_EXECUTABLE} ${MD2MAN})
 
     if(D_TARGET AND D_MD_ONLY)
         add_custom_command(
@@ -256,10 +256,10 @@ function(generate_docs name)
         )
 
         add_custom_command(
-            OUTPUT ${out_html_file}
+            OUTPUT ${out_md_file}
             WORKING_DIRECTORY ${sourcedir}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE} ${py_script_file}
+                ${grass_env_command} ${Python3_EXECUTABLE} ${py_script_file}
                 --html-description < ${null_device} | ${search_cmd}
                 ${html_search_str} > ${tmp_html_file}
             COMMAND ${mkhtml_cmd} ${D_GUI_TARGET_NAME} > ${out_html_file}
@@ -267,7 +267,7 @@ function(generate_docs name)
             COMMAND ${CMAKE_COMMAND} -E remove ${tmp_html_file}
             COMMAND ${mkhtml_cmd} ${D_GUI_TARGET_NAME} > ${gui_html_file}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE} ${py_script_file}
+                ${grass_env_command} ${Python3_EXECUTABLE} ${py_script_file}
                 --md-description < ${null_device} > ${tmp_md_file}
             COMMAND ${mkmarkdown_cmd} ${D_GUI_TARGET_NAME} > ${out_md_file}
             COMMAND ${md2man_cmd} ${out_md_file} ${out_man_file}
@@ -276,35 +276,36 @@ function(generate_docs name)
             COMMAND ${mkmarkdown_cmd} ${D_GUI_TARGET_NAME} > ${gui_md_file}
             COMMAND ${md2man_cmd} ${gui_md_file} ${gui_man_file}
             BYPRODUCTS
-                ${out_md_file}
+                ${out_html_file}
+                ${gui_html_file}
                 ${out_man_file}
                 ${gui_md_file}
                 ${gui_man_file}
-            COMMENT "Creating ${out_html_file} and ${gui_html_file}"
+            COMMENT "Creating ${out_md_file} and ${gui_md_file}"
             DEPENDS ${D_DEPENDS}
         )
     else()
-        set(out_html_file "${D_OUTPUT}")
+        set(out_md_file "${D_OUTPUT}")
         set(py_script_file "${OUTDIR}/${D_DEST_DIR}/${name}${py}")
 
         add_custom_command(
-            OUTPUT ${out_html_file}
+            OUTPUT ${out_md_file}
             WORKING_DIRECTORY ${sourcedir}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE} ${py_script_file}
+                ${grass_env_command} ${Python3_EXECUTABLE} ${py_script_file}
                 --html-description < ${null_device} | ${search_cmd}
                 ${html_search_str} > ${tmp_html_file}
             COMMAND ${mkhtml_cmd} ${name} > ${out_html_file}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE} ${py_script_file}
+                ${grass_env_command} ${Python3_EXECUTABLE} ${py_script_file}
                 --md-description < ${null_device} > ${tmp_md_file}
             COMMAND ${mkmarkdown_cmd} ${name} > ${out_md_file}
             COMMAND ${md2man_cmd} ${out_md_file} ${out_man_file}
             COMMAND ${copy_images_command}
             COMMAND ${copy_images_command_md}
             COMMAND ${CMAKE_COMMAND} -E remove ${tmp_html_file} ${tmp_md_file}
-            BYPRODUCTS ${out_md_file} ${out_man_file}
-            COMMENT "Creating ${OUT_HTML_FILE}"
+            BYPRODUCTS ${out_html_file} ${out_man_file}
+            COMMENT "Creating ${out_md_file}"
             DEPENDS ${D_DEPENDS}
         )
     endif()

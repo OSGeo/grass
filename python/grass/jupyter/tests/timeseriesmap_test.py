@@ -20,6 +20,21 @@ def test_fill_none_values():
     assert fill_names == ["r1", "r1", "r3"]
 
 
+def test_fill_none_values_leading_none():
+    """Test that a leading None has nothing to fill it with and stays None"""
+    names = [None, "r2", "r3"]
+    fill_names = fill_none_values(names)
+    assert fill_names == [None, "r2", "r3"]
+
+
+def test_d_legend_before_series():
+    """Test that a legend added before the series becomes a base layer"""
+    img = gj.TimeSeriesMap()
+    img.d_legend(raster="elevation")
+    assert img._base_layer_calls == [("d.legend", {"raster": "elevation"})]
+    assert img._calls == []
+
+
 @pytest.mark.needs_solo_run
 def test_collect_layers(space_time_raster_dataset):
     """Check that collect layers returns list of layers and dates"""

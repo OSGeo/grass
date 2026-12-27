@@ -44,14 +44,27 @@ Note that the aspect map is calculated differently from
 
 ### Performance
 
-To enable parallel processing, the user can specify the number of
-threads to be used with the **nprocs** parameter (default 0, which uses
-all available cores). The **memory** parameter (default 300) can also
-be provided to determine the size of the buffer for computation.
+*r.param.scale* fits the surface for bands of rows in parallel. Large
+windows gain the most from threads, and a small window can be slower
+with a few threads than with one. Each thread holds one window of input
+rows. The **memory** option limits all row buffers together, and the
+rest of it goes to rows of output (`memory=0` uses the minimum).
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to be
-compiled with OpenMP enabled.
+![Run time, speedup, and memory of r.param.scale by number of threads. For
+a 19×19 window, one thread takes 15 seconds and 64 threads take 1.3
+seconds, 12 times faster. For a 3×3 window, 64 threads give 3.1 times the
+speed of one. Memory with 64 threads is 231 to 272 MB.](r_param_scale_benchmark_threads.png)
+
+**Larger windows gain more from threads, 12 times with 64 threads for a
+19×19 window.**
+*Run time, speedup, and peak memory of slope (`method=slope`) in 3×3,
+9×9, and 19×19 windows on the North Carolina sample elevation (10 m)
+interpolated to 3 m (23 million cells). The gray bars show the
+uncompressed size of the input and the output. Median of 9 runs on
+three nodes with 2× Intel Xeon Platinum 8462Y+ (64 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLE
 

@@ -16,7 +16,7 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_full_index
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_full_index.py ${YEAR}
         BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/full_index.html
         DEPENDS ALL_MODULES LIB_PYTHON GUI_WXPYTHON
@@ -36,7 +36,7 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_index
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_index.py
             ${OUTDIR}/${GRASS_INSTALL_DOCDIR}
         BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/index.html
@@ -55,7 +55,7 @@ if(NOT WITH_FHS)
         add_custom_target(
             ${target_name}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE}
+                ${grass_env_command} ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/${target_name}.py
             DEPENDS build_index
             COMMENT "man generation: ${target_name}"
@@ -66,11 +66,11 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_class_graphical
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_class_graphical.py html
             ${OUTDIR}/${GRASS_INSTALL_DOCDIR}
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_class_graphical.py md
             ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source
         DEPENDS build_index
@@ -81,13 +81,13 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_pso
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/parser_standard_options.py -t
             "${CMAKE_SOURCE_DIR}/lib/gis/parser_standard_options.c" -f "grass"
             -o "${OUTDIR}/${GRASS_INSTALL_DOCDIR}/parser_standard_options.html"
             -p "id='opts_table' class='scroolTable'"
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/parser_standard_options.py -t
             "${CMAKE_SOURCE_DIR}/lib/gis/parser_standard_options.c" -f "grass"
             -o
@@ -118,7 +118,7 @@ if(NOT WITH_FHS)
         add_custom_target(
             build_class_${class_name}
             COMMAND
-                ${grass_env_command} ${PYTHON_EXECUTABLE}
+                ${grass_env_command} ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/build_class.py ${prefix}
                 ${class_name} ${YEAR}
             DEPENDS build_pso
@@ -149,13 +149,14 @@ if(NOT WITH_FHS)
             ${CMAKE_CURRENT_SOURCE_DIR}/favicon.ico ${mkdocs_dir}/source
         COMMAND
             ${CMAKE_COMMAND} -E copy_if_different
-            ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/scripts/hook_list_scripts.py
+            ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/scripts/grass_markdown.py
             ${mkdocs_dir}/scripts
         COMMAND
             ${CMAKE_COMMAND} -E copy_if_different
             ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/overrides/partials/copyright.html
             ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/overrides/partials/footer.html
             ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/overrides/partials/actions.html
+            ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/overrides/partials/content.html
             ${CMAKE_CURRENT_SOURCE_DIR}/mkdocs/overrides/partials/source.html
             ${mkdocs_dir}/overrides/partials
         COMMAND
@@ -187,7 +188,7 @@ if(NOT WITH_FHS)
     add_custom_target(
         build_manpages
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_manpages.py
             ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source
             ${OUTDIR}/${GRASS_INSTALL_MANDIR} ${MD2MAN} --exclude
@@ -202,7 +203,7 @@ if(NOT WITH_FHS)
         build_check
         ALL
         COMMAND
-            ${grass_env_command} ${PYTHON_EXECUTABLE}
+            ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_check.py
             ${OUTDIR}/${GRASS_INSTALL_DOCDIR}
         DEPENDS
@@ -217,36 +218,79 @@ if(NOT WITH_FHS)
     )
     set_target_properties(build_check PROPERTIES FOLDER Man)
 
-    # The MkDocs site is built on demand (requires mkdocs installed), matching
-    # the Autotools build-mkdocs and serve-mkdocs targets. Unlike Autotools,
-    # the targets depend on build_check so that the markdown tree is generated
-    # before the site is rendered.
+    # The documentation site is part of the default build when zensical is
+    # found, so that the installation, which only copies the built tree,
+    # includes it. Otherwise, or with WITH_DOCS_SITE=OFF, the site is built
+    # only on demand with the build-mkdocs target. Unlike the Autotools
+    # build-mkdocs and serve-mkdocs targets, the targets here depend on
+    # build_check so that the markdown tree is generated before the site is
+    # rendered.
+    find_program(ZENSICAL_EXECUTABLE zensical)
+    if(ZENSICAL_EXECUTABLE)
+        set(zensical ${ZENSICAL_EXECUTABLE})
+    else()
+        # Resolved at build time, so that the on-demand targets work with
+        # zensical installed after configuring.
+        set(zensical zensical)
+    endif()
+    set(docs_site_all "")
+    if(WITH_DOCS_SITE)
+        if(ZENSICAL_EXECUTABLE)
+            message(STATUS "Found zensical: ${ZENSICAL_EXECUTABLE}")
+            set(docs_site_all ALL)
+        else()
+            message(
+                STATUS
+                "zensical not found, the documentation site will not be built"
+            )
+        endif()
+    endif()
+    # Targets outside of the build_check dependencies which also write pages
+    # and images into the markdown tree. Without depending on them, a parallel
+    # build can render the site before their files are there.
+    set(site_source_targets
+        ADD_DOC_DEV_DOCS
+        ADD_DOC_DOCS
+        ADD_INIT_DOCS
+        ALL_DATABASE_MODULES
+        ALL_DISPLAY_MODULES
+        ALL_IMAGERY_MODULES
+        ALL_RASTER3D_MODULES
+        ALL_RASTER_MODULES
+        ALL_TEMPORAL_MODULES
+        ALL_VECTOR_MODULES
+        r_colors_thumbnails
+    )
     # $<SEMICOLON> keeps the ; of &copy; from being parsed as a list separator.
     set(mkdocs_env
         ${CMAKE_COMMAND}
         -E
         env
-        "SITE_NAME=GRASS ${GRASS_VERSION_NUMBER} Documentation"
+        "SITE_NAME=GRASS ${GRASS_VERSION_MAJOR}.${GRASS_VERSION_MINOR} Documentation"
         "COPYRIGHT=&copy$<SEMICOLON> 2003-${GRASS_VERSION_DATE} GRASS Development Team, GRASS ${GRASS_VERSION_NUMBER} Documentation"
+        "PYTHONPATH=${mkdocs_dir}/scripts"
     )
     add_custom_target(
         build-mkdocs
-        COMMAND ${mkdocs_env} mkdocs build
-        WORKING_DIRECTORY ${mkdocs_dir}
-        DEPENDS copy_mkdocs_files build_check
+        ${docs_site_all}
+        COMMAND
+            ${mkdocs_env} ${CMAKE_COMMAND} -DZENSICAL=${zensical}
+            -DDOCS_DIR=${mkdocs_dir} -P
+            ${CMAKE_SOURCE_DIR}/cmake/build_docs_site.cmake
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         VERBATIM
-        COMMENT "Building the MkDocs documentation site"
+        COMMENT "Building the documentation site"
     )
     set_target_properties(build-mkdocs PROPERTIES FOLDER Man)
 
     add_custom_target(
         serve-mkdocs
-        COMMAND ${mkdocs_env} mkdocs serve
+        COMMAND ${mkdocs_env} ${zensical} serve
         WORKING_DIRECTORY ${mkdocs_dir}
-        DEPENDS copy_mkdocs_files build_check
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         USES_TERMINAL
         VERBATIM
-        COMMENT "Serving the MkDocs documentation site"
+        COMMENT "Serving the documentation site"
     )
     set_target_properties(serve-mkdocs PROPERTIES FOLDER Man)
 endif() # NOT WITH_FHS

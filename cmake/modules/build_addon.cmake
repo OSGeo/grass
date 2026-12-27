@@ -44,18 +44,26 @@ Build GRASS Addon
 
 set(CMAKE_DISABLE_IN_SOURCE_BUILD ON)
 
+set(env_pythonpath "$ENV{PYTHONPATH}")
 if(WIN32)
     set(null_device nul)
     set(search_command findstr /r /v)
     set(html_search_str "\"</body> </html> </div>.<!--.end.container.-->\"")
-    set(sep "\;")
-    string(REPLACE ";" "${sep}" env_path "${env_path}")
+    # On Windows, the separator is a generator expression. A literal
+    # semicolon, also an escaped one, would split PYTHONPATH into list items
+    # when it is passed to the sub-addons.
+    set(sep "$<SEMICOLON>")
+    string(REPLACE ";" "${sep}" env_pythonpath "${env_pythonpath}")
 else()
     set(null_device /dev/null)
     set(search_command grep -v)
     set(html_search_str "'</body>\|</html>\|</div>.<!--.end.container.-->'")
     set(sep ":")
 endif()
+
+# Set environment variables through CMake, so that the commands do not depend
+# on the shell.
+set(env_command ${CMAKE_COMMAND} -E env)
 
 set(GRASSAddon_BinDIR bin)
 set(GRASSAddon_DocDIR docs/html)
@@ -98,6 +106,9 @@ function(build_addon name)
     set(_src_dir ${CMAKE_CURRENT_SOURCE_DIR})
     set(G_NAME ${name})
     find_package(GRASS REQUIRED)
+    # An installed GRASS does not run CheckDependentLibraries.
+    # g.extension passes its interpreter as Python3_EXECUTABLE.
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
     set(MKHTML_PY ${GRASS_UTILS_DIR}/mkhtml.py)
     if(NOT EXISTS ${MKHTML_PY})
@@ -114,7 +125,7 @@ function(build_addon name)
 
     if(G_ADDONS)
         set(_pythonpath
-            "PYTHONPATH=${OUTDIR}/${GRASSAddon_ETCDIR}/${G_NAME}:$ENV{PYTHONPATH}"
+            "PYTHONPATH=${OUTDIR}/${GRASSAddon_ETCDIR}/${G_NAME}${sep}${env_pythonpath}"
         )
 
         if(NOT G_NO_DOCS)
@@ -123,38 +134,50 @@ function(build_addon name)
             set(_out_md_file ${OUTDIR}/${GRASSAddon_MkdocsDIR}/${G_NAME}.md)
             set(_out_man_file ${OUTDIR}/${GRASSAddon_ManDIR}/${G_NAME}.1)
             add_custom_command(
-                OUTPUT ${_out_html_file}
+                OUTPUT ${_out_md_file}
                 COMMAND
-                    ${_pythonpath} ${CMAKE_COMMAND} -E copy
-                    ${_src_dir}/${G_NAME}.html
-                    ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
-                COMMAND
-                    ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
-                    ${PYTHON_EXECUTABLE} ${MKHTML_PY} ${G_NAME} >
-                    ${_out_html_file}
-                COMMAND
-                    ${_pythonpath} ${CMAKE_COMMAND} -E copy
-                    ${_src_dir}/${G_NAME}.md
+                    ${CMAKE_COMMAND} -E copy ${_src_dir}/${G_NAME}.md
                     ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
                 COMMAND
-                    ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
+                    ${env_command} ${_pythonpath} MODULE_TOPDIR=$ENV{GISBASE}
                     SOURCE_URL=${SOURCE_URL}
-                    VERSION_NUMBER=${GRASS_VERSION_STRING} ${PYTHON_EXECUTABLE}
+                    VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
                     ${MKMARKDOWN_PY} ${G_NAME} > ${_out_md_file}
                 COMMAND
-                    VERSION_NUMBER=${GRASS_VERSION_STRING} ${PYTHON_EXECUTABLE}
-                    ${MD2MAN_PY} ${_out_md_file} ${_out_man_file}
+                    ${env_command} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                    ${Python3_EXECUTABLE} ${MD2MAN_PY} ${_out_md_file}
+                    ${_out_man_file}
                 COMMAND
-                    ${CMAKE_COMMAND} -E remove ${_tmp_html_file}
-                    ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                    ${CMAKE_COMMAND} -E remove
                     ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
-                COMMENT
-                    "Creating ${OUT_HTML_FILE} ${OUTDIR}/${GRASSAddon_ETCDIR}/${G_NAME} ${CMAKE_COMMAND}"
+                COMMENT "Creating ${_out_md_file}"
             )
+            set(_doc_outputs ${_out_md_file})
 
-            add_custom_target(${G_NAME}-docs ALL DEPENDS ${_out_html_file})
+            if(EXISTS ${_src_dir}/${G_NAME}.html)
+                add_custom_command(
+                    OUTPUT ${_out_html_file}
+                    COMMAND
+                        ${CMAKE_COMMAND} -E copy ${_src_dir}/${G_NAME}.html
+                        ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                    COMMAND
+                        ${env_command} ${_pythonpath}
+                        MODULE_TOPDIR=$ENV{GISBASE} ${Python3_EXECUTABLE}
+                        ${MKHTML_PY} ${G_NAME} > ${_out_html_file}
+                    COMMAND
+                        ${CMAKE_COMMAND} -E remove ${_tmp_html_file}
+                        ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                    COMMENT "Creating ${_out_html_file}"
+                )
+                list(APPEND _doc_outputs ${_out_html_file})
+                install(
+                    FILES ${_out_html_file}
+                    DESTINATION ${GRASSAddon_DocDIR}
+                )
+            endif()
 
-            install(FILES ${_out_html_file} DESTINATION ${GRASSAddon_DocDIR})
+            add_custom_target(${G_NAME}-docs ALL DEPENDS ${_doc_outputs})
+
             install(FILES ${_out_md_file} DESTINATION ${GRASSAddon_MkdocsDIR})
             install(FILES ${_out_man_file} DESTINATION ${GRASSAddon_ManDIR})
         endif()
@@ -177,7 +200,6 @@ function(build_addon name)
 
     if(_is_script)
         set(install_dest ${GRASSAddon_ScriptDIR})
-        set(PYTHON_EXECUTABLE $ENV{PYTHON_EXECUTABLE})
         _build_addon(
             NAME ${G_NAME}
             ${ARGN}
@@ -205,7 +227,7 @@ function(_build_addon)
 
     if(G_IS_SCRIPT)
         set(SRC_SCRIPT_FILE ${G_NAME}.py)
-        set(_execute ${PYTHON_EXECUTABLE})
+        set(_execute ${Python3_EXECUTABLE})
         list(FIND G_SOURCES "${SRC_SCRIPT_FILE}" has_script_file)
         if(
             has_script_file LESS "0"
@@ -243,6 +265,13 @@ function(_build_addon)
         target_sources(${G_NAME} PRIVATE ${G_SRC_DIR}/${G_NAME}.py)
 
         if(WIN32)
+            # On Windows, the script is started by a batch file. The path is
+            # relative to the batch file, because addons are not installed in
+            # GISBASE.
+            file(
+                WRITE ${OUTDIR}/${GRASSAddon_ScriptDIR}/${G_NAME}.bat
+                "@echo off\n\"%GRASS_PYTHON%\" \"%~dp0${G_NAME}.py\" %*\n"
+            )
             install(
                 PROGRAMS ${OUTDIR}/${GRASSAddon_ScriptDIR}/${G_NAME}.bat
                 DESTINATION ${GRASSAddon_ScriptDIR}
@@ -268,10 +297,9 @@ function(_build_addon)
             set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${G_RUNTIME_OUTPUT_DIR})
         endif()
 
-        add_compile_definitions(PACKAGE="grassmods")
-
         add_executable(${G_NAME} ${G_SOURCES})
         add_dependencies(${G_NAME} ${G_GRASSLIBS} ${G_DEPENDS})
+        target_compile_definitions(${G_NAME} PRIVATE PACKAGE="grassmods")
 
         foreach(G_DEPEND ${G_DEPENDS})
             if(NOT TARGET ${G_DEPEND})
@@ -326,7 +354,9 @@ function(_build_addon)
                 ${img_files}
                 ${OUTDIR}/${GRASSAddon_MkdocsDIR}
             )
-            install(FILES ${img_files} DESTINATION ${GRASSAddon_DocDIR})
+            if(html_doc)
+                install(FILES ${img_files} DESTINATION ${GRASSAddon_DocDIR})
+            endif()
             install(FILES ${img_files} DESTINATION ${GRASSAddon_MkdocsDIR})
         endif()
 
@@ -336,67 +366,68 @@ function(_build_addon)
         set(_out_md_file ${OUTDIR}/${GRASSAddon_MkdocsDIR}/${G_NAME}.md)
         set(_out_man_file ${OUTDIR}/${GRASSAddon_ManDIR}/${G_NAME}.1)
 
-        if(EXISTS ${html_doc})
-            install(FILES ${_out_html_file} DESTINATION ${GRASSAddon_DocDIR})
-        else()
-            message(
-                FATAL_ERROR
-                "${html_doc} does not exists. ${G_SRC_DIR} \n ${OUTDIR}/${GRASSAddon_DocDIR}| ${G_NAME}"
-            )
-        endif()
-
         add_custom_command(
-            OUTPUT ${_out_html_file}
-            COMMAND
-                ${CMAKE_COMMAND} -E copy ${G_SRC_DIR}/${G_NAME}.html
-                ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
-            COMMAND
-                ${G_PYTHONPATH} GISBASE=$ENV{GISBASE} GISRC=$ENV{GISRC}
-                VERSION_NUMBER=${GRASS_VERSION_STRING}
-                VERSION_DATE=${GRASS_VERSION_DATE} ${_execute}
-                ${OUTDIR}/${install_dest}/${G_NAME}${SCRIPT_EXT}
-                --html-description < ${null_device} | ${search_command}
-                ${html_search_str} > ${_tmp_html_file}
-            COMMAND
-                MODULE_TOPDIR=$ENV{GISBASE} SOURCE_URL=${SOURCE_URL}
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${PYTHON_EXECUTABLE}
-                ${MKHTML_PY} ${G_NAME} > ${_out_html_file}
+            OUTPUT ${_out_md_file}
             COMMAND
                 ${CMAKE_COMMAND} -E copy ${G_SRC_DIR}/${G_NAME}.md
                 ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
             COMMAND
-                ${G_PYTHONPATH} GISBASE=$ENV{GISBASE} GISRC=$ENV{GISRC}
-                VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${env_command} ${G_PYTHONPATH} GISBASE=$ENV{GISBASE}
+                GISRC=$ENV{GISRC} VERSION_NUMBER=${GRASS_VERSION_STRING}
                 VERSION_DATE=${GRASS_VERSION_DATE} ${_execute}
                 ${OUTDIR}/${install_dest}/${G_NAME}${SCRIPT_EXT}
                 --md-description < ${null_device} > ${_tmp_md_file}
             COMMAND
-                MODULE_TOPDIR=$ENV{GISBASE} SOURCE_URL=${SOURCE_URL}
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${PYTHON_EXECUTABLE}
-                ${MKMARKDOWN_PY} ${G_NAME} > ${_out_md_file}
+                ${env_command} MODULE_TOPDIR=$ENV{GISBASE}
+                SOURCE_URL=${SOURCE_URL} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${Python3_EXECUTABLE} ${MKMARKDOWN_PY} ${G_NAME} >
+                ${_out_md_file}
             COMMAND
-                VERSION_NUMBER=${GRASS_VERSION_STRING} ${PYTHON_EXECUTABLE}
-                ${MD2MAN_PY} ${_out_md_file} ${_out_man_file}
-            COMMAND ${copy_images_command}
+                ${env_command} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                ${Python3_EXECUTABLE} ${MD2MAN_PY} ${_out_md_file}
+                ${_out_man_file}
             COMMAND ${copy_images_command_md}
             COMMAND
-                ${CMAKE_COMMAND} -E remove ${_tmp_html_file} ${_tmp_md_file}
-                ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                ${CMAKE_COMMAND} -E remove ${_tmp_md_file}
                 ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.md
-            COMMENT "Creating ${OUT_HTML_FILE}"
+            COMMENT "Creating ${_out_md_file}"
         )
+        set(_doc_outputs ${_out_md_file})
 
-        add_custom_target(
-            ${G_NAME}-docs
-            ALL
-            DEPENDS ${G_NAME} ${_out_html_file}
-        )
+        if(html_doc)
+            add_custom_command(
+                OUTPUT ${_out_html_file}
+                COMMAND
+                    ${CMAKE_COMMAND} -E copy ${G_SRC_DIR}/${G_NAME}.html
+                    ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                COMMAND
+                    ${env_command} ${G_PYTHONPATH} GISBASE=$ENV{GISBASE}
+                    GISRC=$ENV{GISRC} VERSION_NUMBER=${GRASS_VERSION_STRING}
+                    VERSION_DATE=${GRASS_VERSION_DATE} ${_execute}
+                    ${OUTDIR}/${install_dest}/${G_NAME}${SCRIPT_EXT}
+                    --html-description < ${null_device} | ${search_command}
+                    ${html_search_str} > ${_tmp_html_file}
+                COMMAND
+                    ${env_command} MODULE_TOPDIR=$ENV{GISBASE}
+                    SOURCE_URL=${SOURCE_URL}
+                    VERSION_NUMBER=${GRASS_VERSION_STRING} ${Python3_EXECUTABLE}
+                    ${MKHTML_PY} ${G_NAME} > ${_out_html_file}
+                COMMAND ${copy_images_command}
+                COMMAND
+                    ${CMAKE_COMMAND} -E remove ${_tmp_html_file}
+                    ${CMAKE_CURRENT_BINARY_DIR}/${G_NAME}.html
+                COMMENT "Creating ${_out_html_file}"
+            )
+            list(APPEND _doc_outputs ${_out_html_file})
+            install(FILES ${_out_html_file} DESTINATION ${GRASSAddon_DocDIR})
+        endif()
+
+        add_custom_target(${G_NAME}-docs ALL DEPENDS ${G_NAME} ${_doc_outputs})
         target_sources(
             ${G_NAME}-docs
             PRIVATE ${html_doc} ${md_doc} ${img_files}
         )
 
-        install(FILES ${_out_html_file} DESTINATION ${GRASSAddon_DocDIR})
         install(FILES ${_out_md_file} DESTINATION ${GRASSAddon_MkdocsDIR})
         install(FILES ${_out_man_file} DESTINATION ${GRASSAddon_ManDIR})
     endif()
@@ -404,6 +435,9 @@ endfunction()
 
 # Set Third-party API include paths exposed by GRASS API
 macro(_set_thirdparty_include_paths)
+    # Find the same dependencies as GRASS in its installation prefix, after
+    # the paths given by the user.
+    list(APPEND CMAKE_PREFIX_PATH "${GRASS_INSTALL_PREFIX}")
     if(NOT TARGET GDAL::GDAL)
         find_package(GDAL)
         if(NOT GDAL_FOUND)
@@ -486,5 +520,10 @@ macro(find_M)
             # Fallback: allow the linker to resolve -lm by name.
             set_property(TARGET LIBM PROPERTY INTERFACE_LINK_LIBRARIES m)
         endif()
+    endif()
+    if(NOT TARGET LIBM)
+        # The C runtime has the math functions (e.g., on Windows), so there
+        # is no library to link.
+        add_library(LIBM INTERFACE IMPORTED GLOBAL)
     endif()
 endmacro()

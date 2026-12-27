@@ -697,6 +697,8 @@ int parse_bbox(const char *value, struct bound_box *bbox)
 
     /* strip off "bbox3d(...)" */
     length = strlen(value);
+    if (length <= prefix_length || value[length - 1] != ')')
+        return -1;
     coord = G_malloc(length - prefix_length);
     for (i = prefix_length; i < length; i++)
         coord[i - prefix_length] = value[i];
@@ -715,6 +717,7 @@ int parse_bbox(const char *value, struct bound_box *bbox)
     if (G_number_of_tokens(tokens_coord) != 3) {
         G_free_tokens(tokens);
         G_free_tokens(tokens_coord);
+        return -1;
     }
     bbox->W = atof(tokens_coord[0]);
     bbox->S = atof(tokens_coord[1]);
@@ -727,6 +730,7 @@ int parse_bbox(const char *value, struct bound_box *bbox)
     if (G_number_of_tokens(tokens_coord) != 3) {
         G_free_tokens(tokens);
         G_free_tokens(tokens_coord);
+        return -1;
     }
     bbox->E = atof(tokens_coord[0]);
     bbox->N = atof(tokens_coord[1]);
@@ -1165,6 +1169,7 @@ int Vect__load_plus_head(struct Map_info *Map)
     if (parse_bbox(PQgetvalue(res, 0, 0), &(plus->box)) != 0) {
         G_warning(_("Unable to parse map bounding box:\n%s"),
                   PQgetvalue(res, 0, 0));
+        PQclear(res);
         return -1;
     }
     PQclear(res);

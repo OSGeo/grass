@@ -12,6 +12,10 @@
 #ifndef GRASS_LIDAR_H
 #define GRASS_LIDAR_H
 
+/* For HAVE_LONG_LONG_INT, so that the type below is the same wherever this
+   header is included. */
+#include <grass/config.h>
+
 #define LAS_ALL   0
 #define LAS_FIRST 1
 #define LAS_MID   2

@@ -14,6 +14,7 @@ MDFILES := grass_database.md \
 	interfaces_overview.md \
 	python_intro.md \
 	migration_to_grass_tools_python_api.md \
-	grass_projects.md
+	grass_projects.md \
+	performance_large_data.md
 
 default: $(patsubst %,$(HTMLDIR)/%,$(FILES)) $(patsubst %,$(MDDIR)/source/%,$(MDFILES)) parsubdirs

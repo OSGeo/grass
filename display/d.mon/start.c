@@ -1,3 +1,4 @@
+#include <fcntl.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -187,7 +188,7 @@ int start_mon(const char *name, const char *output, int select, int width,
 
     /* create env file (environmental variables used for rendering) */
     G_debug(1, "Monitor name=%s, envfile=%s", name, env_file);
-    fd = creat(env_file, 0666);
+    fd = open(env_file, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (fd < 0)
         G_fatal_error(_("Unable to create file <%s>"), env_file);
 
@@ -243,7 +244,7 @@ int start_mon(const char *name, const char *output, int select, int width,
 
     /* create cmd file (list of GRASS display commands to render) */
     G_debug(1, "Monitor name=%s, cmdfile = %s", name, cmd_file);
-    int fd2 = creat(cmd_file, 0666);
+    int fd2 = open(cmd_file, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (0 > fd2)
         G_fatal_error(_("Unable to create file <%s>"), cmd_file);
     close(fd2);

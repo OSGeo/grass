@@ -395,6 +395,8 @@ class VDigitWindow(BufferedMapWindow):
         with tempfile.NamedTemporaryFile(mode="w") as sqlfile:
             for fid in fids:
                 for layer, cats in self.digit.GetLineCats(fid).items():
+                    if layer not in dbInfo.layers:
+                        continue
                     table = dbInfo.GetTable(layer)
                     for attrb, item in vdigit["geomAttr"].items():
                         val = -1
@@ -421,6 +423,7 @@ class VDigitWindow(BufferedMapWindow):
                                     cat,
                                 )
                             )
+            if sqlfile.tell():
                 sqlfile.file.flush()
                 RunCommand("db.execute", parent=True, quiet=True, input=sqlfile.name)
 
@@ -1070,11 +1073,12 @@ class VDigitWindow(BufferedMapWindow):
                 if fid < 0:
                     return
 
-                self._geomAttrbUpdate(
-                    [
-                        fid,
-                    ]
-                )
+                if fid > 0:
+                    self._geomAttrbUpdate(
+                        [
+                            fid,
+                        ]
+                    )
 
             del self.moveInfo
 
@@ -1176,11 +1180,12 @@ class VDigitWindow(BufferedMapWindow):
             fid = self.digit.RemoveVertex(self.Pixel2Cell(self.mouse["begin"]))
             if fid < 0:
                 return
-            self._geomAttrbUpdate(
-                [
-                    fid,
-                ]
-            )
+            if fid > 0:
+                self._geomAttrbUpdate(
+                    [
+                        fid,
+                    ]
+                )
         elif action in {"copyCats", "copyAttrs"} and hasattr(self, "copyCatsIds"):
             if action == "copyCats":
                 if (

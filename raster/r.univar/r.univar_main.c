@@ -512,7 +512,7 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
                     /* integer does not have floating point error */
                     int val = *((CELL *)ptr);
                     zd->sum += val;
-                    zd->sumsq += val * val;
+                    zd->sumsq += (double)val * val;
                     zd->sum_abs += abs(val);
                     if (val > zd->max)
                         zd->max = val;

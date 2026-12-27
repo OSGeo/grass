@@ -401,7 +401,7 @@ def test_error_handler_ignore(xy_dataset_session):
 
 
 def test_error_handler_check_returncode(xy_dataset_session):
-    """Check that ignore error handler allows to check return code"""
+    """Check that ignore error handler allows checking return code"""
     tools = Tools(
         session=xy_dataset_session, errors="ignore", consistent_return_value=True
     )

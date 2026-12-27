@@ -2,9 +2,9 @@ MODULE_TOPDIR = ..
 
 include $(MODULE_TOPDIR)/include/Make/Other.make
 
-# Some source/*.md files exist only for the MkDocs website and have no man
+# Some source/*.md files exist only for the documentation site and have no man
 # page equivalent. index.md is the site landing page, keywords.md is a stub
-# for the tags plugin (the keyword index is rendered by MkDocs), and the
+# for the tags plugin (the keyword index is rendered by Zensical), and the
 # *_intro.md pages are navigation-only introductions. The remaining ones are
 # the developer and user guides installed from doc/ and doc/development/;
 # they are derived from those directories so a newly added guide is excluded
@@ -29,12 +29,13 @@ DSTFILES := \
 	$(MDDIR)/source/grass_icon.png \
 	$(MDDIR)/source/favicon.ico \
 	$(MDDIR)/source/grassdocs.css \
-	$(MDDIR)/scripts/hook_list_scripts.py \
+	$(MDDIR)/scripts/grass_markdown.py \
 	$(MDDIR)/source/index.md \
 	$(MDDIR)/overrides/main.html \
 	$(MDDIR)/overrides/partials/copyright.html \
 	$(MDDIR)/overrides/partials/footer.html \
 	$(MDDIR)/overrides/partials/actions.html \
+	$(MDDIR)/overrides/partials/content.html \
 	$(MDDIR)/overrides/partials/source.html \
 	$(MDDIR)/overrides/fragments/tags/default/listing.html \
 	$(MDDIR)/source/keywords.md \
@@ -74,13 +75,22 @@ ifneq (@(type sphinx-build > /dev/null),)
 SPHINXBUILD   = sphinx-build
 endif
 
+# The documentation site is part of the default build when configure finds
+# zensical, so that the installation, which only copies the built tree,
+# includes it. Otherwise, or when configured using --without-docs-site, the
+# site is built only on demand with the build-mkdocs target, which then uses
+# zensical available at that time.
+ZENSICAL_COMMAND := $(or $(ZENSICAL),zensical)
+
 default: $(DSTFILES)
 	@echo "Generating manual pages index (help system)..."
 	$(MAKE) $(INDICES)
 	$(call build,check)
 	$(MAKE) $(INDICES_MD)
 	$(MAKE) manpages
-# $(MAKE) build-mkdocs
+ifneq ($(ZENSICAL),)
+	$(MAKE) build-mkdocs
+endif
 
 # The sweep script is shared with the CMake build, so both builds convert
 # the same set of pages. It skips pages whose man page is up to date, so
@@ -290,7 +300,7 @@ $(MDDIR)/source/development_intro.md: mkdocs/docs/development_intro.md
 $(MDDIR)/source/command_line_intro.md: mkdocs/docs/command_line_intro.md
 	$(INSTALL_DATA) $< $@
 
-$(MDDIR)/scripts/hook_list_scripts.py: mkdocs/scripts/hook_list_scripts.py | $(MDDIR)/scripts
+$(MDDIR)/scripts/grass_markdown.py: mkdocs/scripts/grass_markdown.py | $(MDDIR)/scripts
 	$(INSTALL_DATA) $< $@
 
 $(MDDIR)/scripts:
@@ -311,6 +321,9 @@ $(MDDIR)/overrides/partials/footer.html: mkdocs/overrides/partials/footer.html |
 $(MDDIR)/overrides/partials/actions.html: mkdocs/overrides/partials/actions.html | $(MDDIR)/overrides/partials
 	$(INSTALL_DATA) $< $@
 
+$(MDDIR)/overrides/partials/content.html: mkdocs/overrides/partials/content.html | $(MDDIR)/overrides/partials
+	$(INSTALL_DATA) $< $@
+
 $(MDDIR)/overrides/partials/source.html: mkdocs/overrides/partials/source.html | $(MDDIR)/overrides/partials
 	$(INSTALL_DATA) $< $@
 
@@ -323,12 +336,16 @@ $(MDDIR)/overrides/fragments/tags/default:
 $(MDDIR)/overrides/fragments/tags/default/listing.html: mkdocs/overrides/fragments/tags/default/listing.html | $(MDDIR)/overrides/fragments/tags/default
 	$(INSTALL_DATA) $< $@
 
+# A failed build leaves an incomplete site, which is removed because the help
+# system uses the site whenever its directory exists.
 build-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) && SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
-	mkdocs build
+	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
+	"$(ZENSICAL_COMMAND)" build || { rm -rf "$(MDDIR)/site" ; exit 1 ; }
 
 serve-mkdocs:
-	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_NUMBER) Documentation" \
+	@cd $(MDDIR) ; SITE_NAME="GRASS $(GRASS_VERSION_MAJOR).$(GRASS_VERSION_MINOR) Documentation" \
 	COPYRIGHT="&copy; 2003-$(GRASS_VERSION_DATE) GRASS Development Team, GRASS $(GRASS_VERSION_NUMBER) Documentation" \
-	mkdocs serve
+	PYTHONPATH="scripts$${PYTHONPATH:+:$$PYTHONPATH}" \
+	"$(ZENSICAL_COMMAND)" serve

@@ -57,6 +57,8 @@ int db_driver(int argc, char *argv[])
     }
 
 #ifdef __MINGW32__
+    /* Only with MinGW: the MSVC C runtime terminates the process when
+     * close() gets a descriptor which is not open. */
     /* TODO: */
     /* We should close everything except stdin, stdout but _fcloseall()
      * closes open streams not file descriptors. _getmaxstdio too big number.
@@ -84,7 +86,9 @@ int db_driver(int argc, char *argv[])
             cfd++;
         }
     }
+#endif
 
+#ifdef _WIN32
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif

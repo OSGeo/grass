@@ -19,7 +19,7 @@ class TestNewlinesWithGetlFunctions(TestCase):
     @classmethod
     def setUpClass(cls):
         if os.name == "nt":
-            cls.libc = ctypes.cdll.LoadLibrary(ctypes.util.find_library("msvcrt"))
+            cls.libc = ctypes.cdll.LoadLibrary("ucrtbase")
         else:
             cls.libc = ctypes.cdll.LoadLibrary(ctypes.util.find_library("c"))
         cls.libc.fopen.restype = ctypes.POINTER(libgis.FILE)

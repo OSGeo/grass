@@ -1,71 +1,110 @@
-"""Benchmarking of r.resamp.stats
+"""Benchmarking of r.resamp.stats with different numbers of threads
 
-Benchmarks r.resamp.stats with a 25M cell input (5000x5000) at multiple
-coarsening ratios (5x, 10x, 20x, 25x) to evaluate parallel efficiency
-under different resolution scenarios.
+Aggregates the elevation raster of the North Carolina sample dataset
+(nc_spm_08_grass7), interpolated from 10 m to 3 m and resampled to
+0.75 m (360 million cells), to 30 m with three methods (average,
+weighted average with -w, and median), with the number of threads
+(nprocs) doubling from 1 up to the number of available cores.
+
+Run in a temporary mapset of the dataset, for example:
+
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
+        --exec python benchmark_r_resamp_stats_nprocs.py
+
+Writes the results to r_resamp_stats_benchmark.json and a figure like the
+one in the Performance section to r_resamp_stats_benchmark_threads.png in
+the current directory. The input is 1.4 GB uncompressed.
 
 @author Vinay Kumar Chopra
 """
 
-from grass.exceptions import CalledModuleError
-from grass.pygrass.modules import Module
+import os
 from subprocess import DEVNULL
 
 import grass.benchmark as bm
+import grass.script as gs
+from grass.pygrass.modules import Module
+
+INPUT_RESOLUTION = 0.75  # meters
+OUTPUT_RESOLUTION = 30  # meters
+METHODS = {
+    "average": {"method": "average"},
+    "weighted average": {"method": "average", "flags": "w"},
+    "median": {"method": "median"},
+}
+REPEAT = 3
+ELEVATION = "benchmark_r_resamp_stats_elevation"
+
+
+def nprocs_values():
+    """Powers of two up to the number of available cores, and that number"""
+    if hasattr(os, "sched_getaffinity"):
+        cores = len(os.sched_getaffinity(0))
+    else:
+        cores = os.cpu_count() or 1
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
+
+
+def prepare():
+    """Create the input raster and return its number of cells"""
+    interpolated = "benchmark_r_resamp_stats_interpolated"
+    gs.run_command("g.region", raster="elevation", res=3, flags="a")
+    gs.run_command(
+        "r.resamp.interp",
+        input="elevation",
+        output=interpolated,
+        method="bicubic",
+        overwrite=True,
+        quiet=True,
+    )
+    single = "benchmark_r_resamp_stats_3m"
+    # Single precision like the 10 m elevation it comes from.
+    gs.mapcalc(f"{single} = float({interpolated})", overwrite=True, quiet=True)
+    # Finer cells are nearest-neighbor copies of the 3 m cells.
+    gs.run_command("g.region", res=INPUT_RESOLUTION, flags="a")
+    gs.run_command(
+        "r.resample", input=single, output=ELEVATION, overwrite=True, quiet=True
+    )
+    return gs.region()["cells"]
 
 
 def main():
+    cells = prepare()
+    gs.run_command("g.region", res=OUTPUT_RESOLUTION, flags="a")
+    nprocs = nprocs_values()
     results = []
-
-    # Benchmark at different coarsening ratios with 25M cell input (5000x5000)
-    # Using 5000 instead of 10000 to keep runtime manageable on laptops.
-    # Every ratio divides 5000, so no destination cell is only partially
-    # covered by the input map.
-    for ratio in [5, 10, 20, 25]:
-        benchmark(5000, ratio, f"r.resamp.stats_25M_{ratio}x", results)
-
-    bm.nprocs_plot(results, filename="r_resamp_stats_benchmark_nprocs.svg")
-
-
-def benchmark(size, ratio, label, results):
-    reference = "benchmark_r_resamp_stats_input"
-    output = "benchmark_r_resamp_stats_output"
-
-    generate_map(rows=size, cols=size, fname=reference)
-    # Keep the extent of the input map and only coarsen the resolution, so
-    # each output cell aggregates ratio x ratio input cells
-    Module("g.region", flags="p", s=0, n=size, w=0, e=size, res=ratio)
-
-    module = Module(
-        "r.resamp.stats",
-        input=reference,
-        output=output,
-        method="average",
-        flags="w",
-        memory=300,
-        run_=False,
-        stdout_=DEVNULL,
-        overwrite=True,
-    )
-    results.append(bm.benchmark_nprocs(module, label=label, max_nprocs=10, repeat=3))
-    Module(
+    for label, options in METHODS.items():
+        module = Module(
+            "r.resamp.stats",
+            input=ELEVATION,
+            output="benchmark_r_resamp_stats",
+            overwrite=True,
+            run_=False,
+            stdout_=DEVNULL,
+            stderr_=DEVNULL,
+            **options,
+        )
+        result = bm.benchmark_nprocs(module, label=label, nprocs=nprocs, repeat=REPEAT)
+        # A shorter name under the memory bar.
+        result.short_label = label.replace("weighted average", "weighted")
+        # The input with 4 bytes per cell; the output is small.
+        result.data_size = cells * 4 / 2**20
+        results.append(result)
+    gs.run_command(
         "g.remove",
-        quiet=True,
-        flags="f",
         type="raster",
-        name=(reference, output),
+        pattern="benchmark_r_resamp_stats*",
+        flags="f",
+        quiet=True,
     )
-
-
-def generate_map(rows, cols, fname):
-    Module("g.region", flags="p", s=0, n=rows, w=0, e=cols, res=1)
-    # Generate using r.surf.fractal if available, fall back to r.random.surface
-    try:
-        print("Generating reference map using r.surf.fractal...")
-        Module("r.surf.fractal", output=fname, overwrite=True)
-    except CalledModuleError:
-        print("r.surf.fractal fails, using r.random.surface instead...")
-        Module("r.random.surface", output=fname, overwrite=True)
+    bm.save_results_to_file(results, "r_resamp_stats_benchmark.json")
+    bm.nprocs_overview_plot(results, filename="r_resamp_stats_benchmark_threads.png")
 
 
 if __name__ == "__main__":

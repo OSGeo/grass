@@ -57,9 +57,6 @@ moduletopics_tmpl = string.Template(
 headertopics_tmpl = r"""# Topics
 """
 
-headerkeywords_tmpl = r"""# Keywords - Index of GRASS tools
-"""
-
 headerkey_tmpl = string.Template(
     r"""# Topic: ${keyword}
 

@@ -655,7 +655,7 @@ class VDigitSettingsDialog(wx.Dialog):
                 and attrb in tree.GetLayerInfo(item, key="vdigit")["geomAttr"]
             ):
                 check.SetValue(True)
-                column.SetStringSelection(
+                column.SetValue(
                     tree.GetLayerInfo(item, key="vdigit")["geomAttr"][attrb]["column"]
                 )
                 type = "area" if attrb == "area" else "length"
@@ -983,6 +983,8 @@ class VDigitSettingsDialog(wx.Dialog):
             checked = self.FindWindowById(val["check"]).IsChecked()
             column = self.FindWindowById(val["column"]).GetValue()
             unitsIdx = self.FindWindowById(val["units"]).GetSelection()
+            if unitsIdx == wx.NOT_FOUND:
+                unitsIdx = 0
             if item and not tree.GetLayerInfo(item, key="vdigit"):
                 tree.SetLayerInfo(item, key="vdigit", value={"geomAttr": {}})
 

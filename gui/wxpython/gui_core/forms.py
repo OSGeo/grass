@@ -689,9 +689,6 @@ class TaskFrame(wx.Frame):
         self.Bind(wx.EVT_MENU, self.OnHelp, id=wx.ID_HELP)
         accelTableList.append((wx.ACCEL_CTRL, ord("H"), wx.ID_HELP))
 
-        if self.notebookpanel.notebook.GetPageIndexByName("manual") < 0:
-            self.btn_help.Hide()
-
         # add help button
         btnsizer.Add(
             self.btn_help, proportion=0, flag=wx.ALL | wx.ALIGN_CENTER, border=10
@@ -769,7 +766,9 @@ class TaskFrame(wx.Frame):
         self.panel.SetAutoLayout(True)
         self.panel.SetSizerAndFit(guisizer)
 
-        sizeFrame = self.GetBestSize()
+        # Since wxWidgets 3.4, the best size of a window with a single child
+        # does not include the window decorations.
+        sizeFrame = self.ClientToWindowSize(self.panel.GetSize())
         self.SetMinSize(sizeFrame)
 
         scale = 0.33 if hasattr(self, "closebox") else 0.5
@@ -1320,10 +1319,19 @@ class TaskFrame(wx.Frame):
             self._Destroy()
 
     def OnHelp(self, event):
-        """Show manual page (switch to the 'Manual' notebook page)"""
+        """Show manual page
+
+        The 'Manual' notebook page is there only when the local
+        documentation site has the page. Otherwise, g.manual is used,
+        which can show the page from the online manual.
+        """
         if self.notebookpanel.notebook.GetPageIndexByName("manual") > -1:
             self.notebookpanel.notebook.SetSelectionByName("manual")
             self.notebookpanel.OnPageChange(None)
+        elif self._giface:
+            self._giface.Help(self.task.get_name())
+        else:
+            gcmd.RunCommand("g.manual", parent=self, entry=self.task.get_name())
 
         if event:
             event.Skip()
