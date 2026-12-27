@@ -272,6 +272,8 @@ class Category(list):
         :param category: Category class to be copied
         :type category: Category object
         """
+        if category is self:
+            return
         # The C struct of the source is only rebuilt from its list on write,
         # so refresh it to copy list edits which were not written yet.
         category._write_cats()
