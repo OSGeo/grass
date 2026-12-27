@@ -225,7 +225,10 @@ def get_commands(*, env=None):
             for fname in os.listdir(os.path.join(gisbase, directory)):
                 if scripts:  # win32
                     name, ext = os.path.splitext(fname)
-                    if ext != ".manifest":
+                    # Tools are executables and Python scripts. The other
+                    # files are not tools, for example, the batch files which
+                    # start the scripts, libraries and manifests.
+                    if ext in {".exe", ".py"}:
                         cmd.append(name)
                     if ext in scripts.keys():
                         scripts[ext].append(name)

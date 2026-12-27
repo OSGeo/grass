@@ -44,7 +44,7 @@ build_program_in_subdir(
         grass_gis
         grass_shape
         grass_sqlp
-    HTML_FILE_NAME grass-dbf
+    DOC_FILE_NAME grass-dbf
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -54,7 +54,7 @@ build_program_in_subdir(
     ogr
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS GDAL::GDAL
-    HTML_FILE_NAME grass-ogr
+    DOC_FILE_NAME grass-ogr
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -64,7 +64,7 @@ build_program_in_subdir(
     odbc
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS ODBC::ODBC
-    HTML_FILE_NAME grass-odbc
+    DOC_FILE_NAME grass-odbc
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 if(TARGET ODBC)
@@ -75,7 +75,7 @@ build_program_in_subdir(
     sqlite
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS SQLite3::SQLite3
-    HTML_FILE_NAME grass-sqlite
+    DOC_FILE_NAME grass-sqlite
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -88,7 +88,7 @@ build_program_in_subdir(
     NAME pg
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS PostgreSQL::PostgreSQL
-    HTML_FILE_NAME grass-pg
+    DOC_FILE_NAME grass-pg
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 
@@ -101,7 +101,7 @@ build_program_in_subdir(
     SOURCES ${mysql_SRCS}
     DEPENDS grass_dbmibase grass_dbmidriver grass_dbstubs grass_gis grass_sqlp
     PRIMARY_DEPENDS MYSQL
-    HTML_FILE_NAME grass-mysql
+    DOC_FILE_NAME grass-mysql
     RUNTIME_OUTPUT_DIR "${GRASS_INSTALL_DRIVERDIR}/db"
 )
 

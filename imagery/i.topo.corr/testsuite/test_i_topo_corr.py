@@ -129,7 +129,8 @@ class TestITopoCorr(TestCase):
                 "max": 5.571429,
                 "stddev": 0.507151,
             },
-            precision=1e-6,
+            # On Windows, the sum differs from the one on Linux by about 1e-5.
+            precision=1e-4,
         )
 
     def test_percent_method(self):

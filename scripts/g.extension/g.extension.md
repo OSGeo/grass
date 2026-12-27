@@ -113,7 +113,10 @@ necessary to compile just in case of C).
 On MS-Windows, *g.extension* downloads precompiled addon ZIPs from the GRASS
 project server (`https://grass.osgeo.org/addons/`) by default. The ZIPs for the
 GRASS version and the CPU architecture in use are taken from there, for example
-from `.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/`. The addon listing
+from `.../addons/grass8/binaries/osgeo4w-x86_64/8.6.0/`. With GRASS from a
+conda package, the platform directory is `conda-win-64` instead of
+`osgeo4w-x86_64`, because compiled addons work only with the libraries they
+were compiled with. The addon listing
 (`g.extension -l`, `-c`, `-g`) comes from the general addon index of the server,
 which also includes addons which did not compile for MS-Windows, so an addon
 from the listing may fail to install. A private addon server can be used instead

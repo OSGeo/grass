@@ -6,7 +6,7 @@ feature table. Features without category are skipped.
 By default GRASS topological features are converted into simple
 features (see [OGC Simple Feature
 Access](https://www.ogc.org/publications/standard/sfa/) specification
-for details). Flag **-l** allows to export vector features as
+for details). Flag **-l** allows exporting vector features as
 topological elements stored in [PostGIS
 Topology](https://postgis.net/docs/Topology.html) schema. Note that
 topological export requires PostGIS version 2 or later.

@@ -65,3 +65,25 @@ def test_in_session(tmp_path):
     with gs.setup.init(project, env=os.environ.copy()) as session:
         executables_set, scripts_dict = gs.get_commands(env=session.env)
     common_test_code(executables_set, scripts_dict)
+
+
+def test_only_tools_listed_on_windows(tmp_path, monkeypatch):
+    """Check that files which are not tools are left out on Windows"""
+    for file_name in [
+        "bin/g.region.exe",
+        "bin/g.region.exe.manifest",
+        "bin/r.shade.bat",
+        "bin/R.bat",
+        "bin/clip2r.js",
+        "bin/libintl-8.dll",
+        "bin/README",
+        "scripts/r.shade.py",
+        "scripts/r.shade.bat",
+    ]:
+        path = tmp_path / file_name
+        path.parent.mkdir(exist_ok=True)
+        path.touch()
+    monkeypatch.setattr(sys, "platform", "win32")
+    executables_set, scripts_dict = gs.get_commands(env={"GISBASE": str(tmp_path)})
+    assert executables_set == {"g.region", "r.shade"}
+    assert scripts_dict == {".py": ["r.shade"]}

@@ -75,6 +75,17 @@ class TestVWhatModule(TestCase):
         else:
             self.assertEqual(expected, actual)
 
+    @staticmethod
+    def sort_features(result):
+        """Sort the features found at each coordinate by category
+
+        The features within the distance come in the order of the spatial
+        index search, which depends on the shape of the R-tree.
+        """
+        for item in result:
+            item["features"].sort(key=lambda feature: feature["data"][0]["category"])
+        return result
+
     def test_line_vector_nodes_and_distance_json(self):
         """v.what should return nodes and distance info for a line vector."""
         module = SimpleModule(
@@ -609,7 +620,7 @@ class TestVWhatModule(TestCase):
                 ],
             },
         ]
-        self.assert_json_equal(expected, result)
+        self.assert_json_equal(self.sort_features(expected), self.sort_features(result))
 
     def test_area_vector_features_with_area_json(self):
         """v.what should return area sizes and data for area vector."""
@@ -756,7 +767,7 @@ class TestVWhatModule(TestCase):
                 ],
             },
         ]
-        self.assert_json_equal(expected, result)
+        self.assert_json_equal(self.sort_features(expected), self.sort_features(result))
 
     def test_point_vector_3d_height_json(self):
         """v.what should include point height for 3D point vector."""
