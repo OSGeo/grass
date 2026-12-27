@@ -266,6 +266,11 @@ int create_ogr_layer(struct Map_info *Map, int type)
     Ogr_spatial_ref = GPJ_grass_to_osr2(projinfo, projunits, projepsg);
     G_free_key_value(projinfo);
     G_free_key_value(projunits);
+    /* GRASS coordinates are easting/northing (longitude/latitude), while
+     * GDAL defaults to the axis order of the CRS authority. Drivers which
+     * transform on write, such as KML, would swap the axes. */
+    if (Ogr_spatial_ref)
+        OSRSetAxisMappingStrategy(Ogr_spatial_ref, OAMS_TRADITIONAL_GIS_ORDER);
 
     /* determine geometry type */
     switch (type) {
