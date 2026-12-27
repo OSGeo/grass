@@ -760,11 +760,11 @@ class GLWindow(MapWindowBase, glcanvas.GLCanvas):
                 event.GetY() - self.mouse["tmp"][1],
             )
 
-            angle, x, y, z = self._display.GetRotationParameters(dx, dy)
-            self._display.Rotate(angle, x, y, z)
-
-            self.render["quick"] = True
-            self.Refresh(False)
+            rotation = self._display.GetRotationParameters(dx, dy)
+            if rotation is not None:
+                self._display.Rotate(*rotation)
+                self.render["quick"] = True
+                self.Refresh(False)
 
         if self.mouse["use"] == "pan":
             self.FocusPanning(event)
