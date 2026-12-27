@@ -5,10 +5,23 @@
 
 from io import StringIO
 
+import pytest
+
 from grass.tools import Tools
 
 
-def test_line_reached_from_one_side_only(xy_dataset_session):
+@pytest.mark.parametrize(
+    ("costs", "forward_cost", "lengths"),
+    [
+        # The isoline is outside of the line
+        (100, 1, [10]),
+        # The isoline is in the middle of the line
+        (1, 2, [5, 5]),
+    ],
+)
+def test_line_reached_from_one_side_only(
+    xy_dataset_session, costs, forward_cost, lengths
+):
     """A one-way line must not overflow the buffer of isoline points"""
     tools = Tools(session=xy_dataset_session)
     # One line and a center (category 1 in layer 2) at its start node
@@ -19,14 +32,17 @@ def test_line_reached_from_one_side_only(xy_dataset_session):
         flags="n",
     )
     tools.v_db_addtable(map="net", columns="f double, b double")
-    tools.v_db_update(map="net", column="f", value=1)
+    tools.v_db_update(map="net", column="f", value=forward_cost)
     tools.v_db_update(map="net", column="b", value=-1)
     tools.v_net_iso(
         input="net",
         output="iso",
         center_cats=1,
-        costs=100,
+        costs=costs,
         arc_column="f",
         arc_backward_column="b",
     )
-    assert tools.v_info(map="iso", format="json")["lines"] == 1
+    lines = tools.v_to_db(
+        map="iso", type="line", option="length", flags="p", format="json"
+    )["records"]
+    assert [line["length"] for line in lines] == pytest.approx(lengths)
