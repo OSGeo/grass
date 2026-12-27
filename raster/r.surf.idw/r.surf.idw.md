@@ -14,6 +14,8 @@ points will consider all input data, without regard to the mask. The
 **-e** flag is the error analysis option that interpolates values only
 for those cells of the input raster map which have non-zero values and
 outputs the difference (see [NOTES](#surface-generation-error-analysis) below).
+If there is only one such cell, there is nothing to interpolate from, and
+the result there is NULL.
 
 The **npoints** parameter defines the number of nearest data points used
 to determine the interpolated value of an output raster cell.
@@ -63,8 +65,7 @@ analysis facility. It produces an output raster map of the difference of
 interpolated values minus input values for those cells whose input data
 are non-zero. For each interpolation cycle, the known value of the cell
 under consideration is ignored, and the remaining input values are used
-to interpolate a result. If there are no other input values, the result
-is NULL. The output raster map may be compared to the
+to interpolate a result. The output raster map may be compared to the
 input raster map to analyze the distribution of interpolation error.
 This procedure may be helpful in choosing the number of nearest
 neighbors considered for surface generation.
