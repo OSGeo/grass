@@ -313,9 +313,11 @@ def _add_entry_to_JSON(history_path, entry):
             except ValueError as ve:
                 # Keep content which cannot be parsed instead of replacing it.
                 raise ValueError(
-                    _("Error decoding content of JSON history file {}").format(
-                        history_path
-                    )
+                    _(
+                        "Error decoding content of JSON history file {}. "
+                        "Fix, rename or remove the file to continue recording "
+                        "history."
+                    ).format(history_path)
                 ) from ve
         else:
             existing_data = []
@@ -352,9 +354,11 @@ def _update_entry_in_JSON(history_path, command_info, index=None):
                 history_entries = json.load(file_history)
             except ValueError as ve:
                 raise ValueError(
-                    _("Error decoding content of JSON history file {}").format(
-                        history_path
-                    )
+                    _(
+                        "Error decoding content of JSON history file {}. "
+                        "Fix, rename or remove the file to continue recording "
+                        "history."
+                    ).format(history_path)
                 ) from ve
             if index is None:
                 # Find index of last entry
