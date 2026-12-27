@@ -114,6 +114,80 @@ static void check(int row, int col, int dx, int dy)
     new_y_row[col] = y;
 }
 
+/* For a fixed output row, each column with a source contributes a parabola
+ * (x - col)^2 * xres^2 + (row - source[col])^2 * yres^2. Return the first
+ * integer column where the right parabola wins. On ties r.grow prefers the
+ * northernmost source, then the westernmost. */
+static int first_win(int left, int right, int row, const CELL *source)
+{
+    double dy_left = (row - source[left]) * yres;
+    double dy_right = (row - source[right]) * yres;
+    double cross = (left + (double)right) / 2 +
+                   (dy_right - dy_left) * (dy_right + dy_left) /
+                       (2 * xres * xres * (right - left));
+    int col;
+    double dl, dr;
+
+    if (cross < 0)
+        return 0;
+    if (cross > ncols - 1)
+        return ncols;
+
+    /* Compare at the nearest integer to avoid rounding a tie away. */
+    col = (int)(cross + 0.5);
+    dl = distance_euclidean_squared((col - left) * xres, dy_left);
+    dr = distance_euclidean_squared((col - right) * xres, dy_right);
+    if (dr < dl || (dr == dl && source[right] < source[left]))
+        return col;
+    return col + 1;
+}
+
+/* Build the lower envelope of the parabolas in linear time. Each site
+ * enters the stack once and is removed if its interval becomes empty.
+ * See Felzenszwalb and Huttenlocher, Distance Transforms of Sampled
+ * Functions (2012). */
+static void euclidean_row(int row, const CELL *source, const DCELL *values,
+                          CELL *sites, CELL *starts, DCELL *result)
+{
+    int top = -1;
+
+    for (int col = 0; col < ncols; col++) {
+        int start = 0;
+
+        if (Rast_is_c_null_value(&source[col]))
+            continue;
+        while (top >= 0) {
+            start = first_win(sites[top], col, row, source);
+            if (start > starts[top])
+                break;
+            top--;
+        }
+        if (start < ncols) {
+            sites[++top] = col;
+            starts[top] = start;
+        }
+    }
+
+    if (top < 0) {
+        Rast_set_d_null_value(dist_row, ncols);
+        if (values)
+            Rast_set_d_null_value(result, ncols);
+        return;
+    }
+
+    for (int col = ncols - 1; col >= 0; col--) {
+        int site;
+
+        if (col < starts[top])
+            top--;
+        site = sites[top];
+        dist_row[col] = distance_euclidean_squared(
+            (col - site) * xres, (row - source[site]) * yres);
+        if (values)
+            result[col] = values[site];
+    }
+}
+
 int main(int argc, char **argv)
 {
     struct GModule *module;
@@ -137,7 +211,7 @@ int main(int argc, char **argv)
     DCELL *out_row, *dist_row_max, *val_row_max;
     double scale = 1.0;
     double mindist, maxdist;
-    int invert;
+    int invert, euclidean;
 
     G_gisinit(argv[0]);
 
@@ -299,8 +373,10 @@ int main(int argc, char **argv)
 
     nrows = window.rows;
     ncols = window.cols;
-    row_size =
-        (off_t)ncols * (2 * sizeof(CELL) + (val_name ? 2 : 1) * sizeof(DCELL));
+    euclidean = distance == distance_euclidean_squared;
+    row_size = (off_t)ncols * (sizeof(CELL) + (val_name ? sizeof(DCELL) : 0));
+    if (!euclidean)
+        row_size += (off_t)ncols * (sizeof(CELL) + sizeof(DCELL));
     xres = window.ew_res;
     yres = window.ns_res;
 
@@ -327,18 +403,43 @@ int main(int argc, char **argv)
     Rast_set_c_null_value(old_x_row, ncols);
     Rast_set_c_null_value(old_y_row, ncols);
 
+    if (euclidean) {
+        Rast_set_c_null_value(new_y_row, ncols);
+        if (val_name)
+            Rast_set_d_null_value(new_val_row, ncols);
+    }
+
     G_message(_("Reading raster map <%s>..."), opt.in->answer);
     for (row = 0; row < nrows; row++) {
         int irow = nrows - 1 - row;
 
         G_percent(row, nrows, 2);
 
+        Rast_get_d_row(in_fd, in_row, irow);
+
+        if (euclidean) {
+            /* Cache only the nearest source at or below each cell. */
+            for (col = 0; col < ncols; col++) {
+                if (Rast_is_d_null_value(&in_row[col]) == invert) {
+                    new_y_row[col] = irow;
+                    if (val_name)
+                        new_val_row[col] = in_row[col];
+                }
+            }
+            if (write(temp_fd, new_y_row, ncols * sizeof(CELL)) !=
+                    (ssize_t)(ncols * sizeof(CELL)) ||
+                (val_name &&
+                 write(temp_fd, new_val_row, ncols * sizeof(DCELL)) !=
+                     (ssize_t)(ncols * sizeof(DCELL))))
+                G_fatal_error(_("File writing error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
+            continue;
+        }
+
         Rast_set_c_null_value(new_x_row, ncols);
         Rast_set_c_null_value(new_y_row, ncols);
 
         Rast_set_d_null_value(dist_row, ncols);
-
-        Rast_get_d_row(in_fd, in_row, irow);
 
         for (col = 0; col < ncols; col++) {
             if (Rast_is_d_null_value(&in_row[col]) == invert) {
@@ -398,30 +499,65 @@ int main(int argc, char **argv)
                           strerror(err), err);
         }
 
-        if (read(temp_fd, new_x_row, ncols * sizeof(CELL)) < 0)
-            G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
-                          errno, strerror(errno));
-        if (read(temp_fd, new_y_row, ncols * sizeof(CELL)) < 0)
-            G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
-                          errno, strerror(errno));
-        if (read(temp_fd, dist_row, ncols * sizeof(DCELL)) < 0)
-            G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
-                          errno, strerror(errno));
-        if (val_name && read(temp_fd, new_val_row, ncols * sizeof(DCELL)) < 0)
-            G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
-                          errno, strerror(errno));
+        if (euclidean) {
+            if (read(temp_fd, new_y_row, ncols * sizeof(CELL)) !=
+                    (ssize_t)(ncols * sizeof(CELL)) ||
+                (val_name &&
+                 read(temp_fd, new_val_row, ncols * sizeof(DCELL)) !=
+                     (ssize_t)(ncols * sizeof(DCELL))))
+                G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
 
-        for (col = 0; col < ncols; col++) {
-            check(row, col, -1, -1);
-            check(row, col, 0, -1);
-            check(row, col, 1, -1);
+            /* Keep the last source above in old_y_row, independently of
+             * which source wins the horizontal transform. */
+            for (col = 0; col < ncols; col++) {
+                if (new_y_row[col] == row) {
+                    old_y_row[col] = row;
+                    if (val_name)
+                        old_val_row[col] = new_val_row[col];
+                }
+                else if (!Rast_is_c_null_value(&old_y_row[col]) &&
+                         (Rast_is_c_null_value(&new_y_row[col]) ||
+                          row - old_y_row[col] <= new_y_row[col] - row)) {
+                    new_y_row[col] = old_y_row[col];
+                    if (val_name)
+                        new_val_row[col] = old_val_row[col];
+                }
+            }
+            /* Reuse the x buffers for the envelope and the input buffer
+             * for its output values. */
+            euclidean_row(row, new_y_row, new_val_row, old_x_row, new_x_row,
+                          in_row);
+            if (val_name)
+                memcpy(new_val_row, in_row, ncols * sizeof(DCELL));
         }
+        else {
+            if (read(temp_fd, new_x_row, ncols * sizeof(CELL)) < 0)
+                G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
+            if (read(temp_fd, new_y_row, ncols * sizeof(CELL)) < 0)
+                G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
+            if (read(temp_fd, dist_row, ncols * sizeof(DCELL)) < 0)
+                G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
+            if (val_name &&
+                read(temp_fd, new_val_row, ncols * sizeof(DCELL)) < 0)
+                G_fatal_error(_("File reading error in %s() %d:%s"), __func__,
+                              errno, strerror(errno));
 
-        for (col = 0; col < ncols; col++)
-            check(row, col, -1, 0);
+            for (col = 0; col < ncols; col++) {
+                check(row, col, -1, -1);
+                check(row, col, 0, -1);
+                check(row, col, 1, -1);
+            }
 
-        for (col = ncols - 1; col >= 0; col--)
-            check(row, col, 1, 0);
+            for (col = 0; col < ncols; col++)
+                check(row, col, -1, 0);
+
+            for (col = ncols - 1; col >= 0; col--)
+                check(row, col, 1, 0);
+        }
 
         if (mindist > 0 || maxdist > 0) {
             /* do not modify dist_row or new_val_row,
@@ -475,7 +611,8 @@ int main(int argc, char **argv)
                 Rast_put_d_row(val_fd, new_val_row);
         }
 
-        swap_rows();
+        if (!euclidean)
+            swap_rows();
     }
 
     G_percent(row, nrows, 2);
