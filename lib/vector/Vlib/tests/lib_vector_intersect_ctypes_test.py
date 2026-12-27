@@ -8,6 +8,7 @@ is reported at all and e.g. v.clean cannot resolve the overlap.
 """
 
 import ctypes
+import multiprocessing
 import os
 
 import pytest
@@ -18,22 +19,27 @@ import grass.script as gs
 
 @pytest.fixture(scope="module")
 def xy_session(tmp_path_factory):
-    """Active session in an XY project
+    """Session environment of an XY project
 
-    The session environment is mirrored into os.environ because
-    Vect_segment_intersection() requires an active session through its
-    debug messages.
+    Vect_segment_intersection() requires an active session for its debug
+    messages. It is called in a forked child process with this environment
+    so that the C libraries are initialized only in the child: they cache
+    their environment on first use, and if that happened in the test
+    process itself, all later tests running in the same process would be
+    bound to this temporary session.
     """
     project = tmp_path_factory.mktemp("xy_intersect") / "xy_test"
     gs.create_project(project)
-    with (
-        pytest.MonkeyPatch.context() as monkeypatch,
-        gs.setup.init(project, env=os.environ.copy()) as session,
-    ):
-        for key, value in session.env.items():
-            if os.environ.get(key) != value:
-                monkeypatch.setenv(key, value)
+    with gs.setup.init(project, env=os.environ.copy()) as session:
+        # create the temporal database so that temporal tests running in the
+        # same process afterwards do not fail on a missing connection
+        gs.run_command("t.connect", flags="c", env=session.env)
+        global _session_env
+        _session_env = session.env
         yield session
+
+
+_session_env = None
 
 
 # two segments which run collinearly along each other, but their coordinates
@@ -48,7 +54,16 @@ NEAR_COLLINEAR_B = (
 )
 
 
-def segment_intersection(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
+def _segment_intersection_worker(conn, args):
+    """Call Vect_segment_intersection() in the forked child process"""
+    os.environ.clear()
+    os.environ.update(_session_env)
+    ret, x1, y1, x2, y2 = _segment_intersection_direct(*args)
+    conn.send((ret, x1, y1, x2, y2))
+    conn.close()
+
+
+def _segment_intersection_direct(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
     """Call Vect_segment_intersection() with 2D segments"""
     x1 = ctypes.c_double()
     y1 = ctypes.c_double()
@@ -78,6 +93,25 @@ def segment_intersection(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
         0,
     )
     return ret, x1.value, y1.value, x2.value, y2.value
+
+
+def segment_intersection(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
+    """Call Vect_segment_intersection() with 2D segments in a child process
+
+    The C libraries are initialized only in the forked child process, see
+    the xy_session fixture.
+    """
+    ctx = multiprocessing.get_context("fork")
+    parent_conn, child_conn = ctx.Pipe(duplex=False)
+    process = ctx.Process(
+        target=_segment_intersection_worker,
+        args=(child_conn, (ax1, ay1, ax2, ay2, bx1, by1, bx2, by2)),
+    )
+    process.start()
+    child_conn.close()
+    ret, x1, y1, x2, y2 = parent_conn.recv()
+    process.join()
+    return ret, x1, y1, x2, y2
 
 
 def test_near_collinear_overlap(xy_session):
