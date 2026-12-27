@@ -105,9 +105,7 @@ static int n_cross;
 static CROSS *cross = NULL;
 static int *use_cross = NULL;
 
-/* static double rethresh = 0.000001; */ /* TODO */
-
-double V__d_ulp(double a, double b)
+static double d_ulp(double a, double b)
 {
     double fa = fabs(a);
     double fb = fabs(b);
@@ -250,7 +248,7 @@ static int snap_cross(int asegment, double *adistance, int bsegment,
      * the smallest difference representable with
      * single precision floating point works well with pathological input
      * regular input is not affected */
-    dthresh = V__d_ulp(x, y);
+    dthresh = d_ulp(x, y);
     if (curdist < dthresh * dthresh) { /* was rethresh * rethresh */
         *xc = x;
         *yc = y;
@@ -586,12 +584,12 @@ static int boq_load(struct boq *q, struct line_pnts *Pnts,
             box.T = z1;
             box.B = z2;
         }
-        box.W -= V__d_ulp(box.W, box.W);
-        box.S -= V__d_ulp(box.S, box.S);
-        box.B -= V__d_ulp(box.B, box.B);
-        box.E += V__d_ulp(box.E, box.E);
-        box.N += V__d_ulp(box.N, box.N);
-        box.T += V__d_ulp(box.T, box.T);
+        box.W -= d_ulp(box.W, box.W);
+        box.S -= d_ulp(box.S, box.S);
+        box.B -= d_ulp(box.B, box.B);
+        box.E += d_ulp(box.E, box.E);
+        box.N += d_ulp(box.N, box.N);
+        box.T += d_ulp(box.T, box.T);
 
         if (!Vect_box_overlap(abbox, &box))
             continue;
@@ -806,13 +804,13 @@ int Vect_line_intersection2(struct line_pnts *APoints,
         }
     }
 
-    abbox.N += V__d_ulp(abbox.N, abbox.N);
-    abbox.S -= V__d_ulp(abbox.S, abbox.S);
-    abbox.E += V__d_ulp(abbox.E, abbox.E);
-    abbox.W -= V__d_ulp(abbox.W, abbox.W);
+    abbox.N += d_ulp(abbox.N, abbox.N);
+    abbox.S -= d_ulp(abbox.S, abbox.S);
+    abbox.E += d_ulp(abbox.E, abbox.E);
+    abbox.W -= d_ulp(abbox.W, abbox.W);
     if (with_z) {
-        abbox.T += V__d_ulp(abbox.T, abbox.T);
-        abbox.B -= V__d_ulp(abbox.B, abbox.B);
+        abbox.T += d_ulp(abbox.T, abbox.T);
+        abbox.B -= d_ulp(abbox.B, abbox.B);
     }
 
     if (APnts->n_points < 2 || BPnts->n_points < 2) {
@@ -1315,7 +1313,7 @@ int line_check_intersection2(struct line_pnts *APoints,
         Vect_line_distance(BPoints, APoints->x[0], APoints->y[0], APoints->z[0],
                            with_z, NULL, NULL, NULL, &dist, NULL, NULL);
 
-        if (dist <= V__d_ulp(APoints->x[0], APoints->y[0])) {
+        if (dist <= d_ulp(APoints->x[0], APoints->y[0])) {
             if (all && 0 > Vect_append_point(IPnts, APoints->x[0],
                                              APoints->y[0], APoints->z[0]))
                 G_warning(
@@ -1331,7 +1329,7 @@ int line_check_intersection2(struct line_pnts *APoints,
         Vect_line_distance(APoints, BPoints->x[0], BPoints->y[0], BPoints->z[0],
                            with_z, NULL, NULL, NULL, &dist, NULL, NULL);
 
-        if (dist <= V__d_ulp(BPoints->x[0], BPoints->y[0])) {
+        if (dist <= d_ulp(BPoints->x[0], BPoints->y[0])) {
             if (all && 0 > Vect_append_point(IPnts, BPoints->x[0],
                                              BPoints->y[0], BPoints->z[0]))
                 G_warning(
@@ -1366,10 +1364,10 @@ int line_check_intersection2(struct line_pnts *APoints,
     if (abbox.W < ABox.W)
         abbox.W = ABox.W;
 
-    abbox.N += V__d_ulp(abbox.N, abbox.N);
-    abbox.S -= V__d_ulp(abbox.S, abbox.S);
-    abbox.E += V__d_ulp(abbox.E, abbox.E);
-    abbox.W -= V__d_ulp(abbox.W, abbox.W);
+    abbox.N += d_ulp(abbox.N, abbox.N);
+    abbox.S -= d_ulp(abbox.S, abbox.S);
+    abbox.E += d_ulp(abbox.E, abbox.E);
+    abbox.W -= d_ulp(abbox.W, abbox.W);
 
     if (with_z) {
         if (abbox.T > ABox.T)
@@ -1377,8 +1375,8 @@ int line_check_intersection2(struct line_pnts *APoints,
         if (abbox.B < ABox.B)
             abbox.B = ABox.B;
 
-        abbox.T += V__d_ulp(abbox.T, abbox.T);
-        abbox.B -= V__d_ulp(abbox.B, abbox.B);
+        abbox.T += d_ulp(abbox.T, abbox.T);
+        abbox.B -= d_ulp(abbox.B, abbox.B);
     }
 
     /* initialize queue */

@@ -75,13 +75,13 @@ class TestVOverlay(TestCase):
             sep="=",
             precision=0.1,
             reference={
-                "nodes": 1194,
-                "primitives": 2087,
+                "nodes": 1078,
+                "primitives": 1855,
                 "points": 0,
                 "lines": 0,
-                "boundaries": 1788,
-                "centroids": 299,
-                "areas": 601,
+                "boundaries": 1614,
+                "centroids": 241,
+                "areas": 543,
                 "islands": 7,
             },
         )

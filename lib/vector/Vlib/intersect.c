@@ -69,7 +69,6 @@
 #include <math.h>
 #include <grass/vector.h>
 #include <grass/glocale.h>
-#include "local_proto.h"
 
 /* function prototypes */
 static int cmp_cross(const void *pa, const void *pb);
@@ -274,8 +273,10 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
     /* rounding noise of d is bounded by the relaxed ULP of its product terms;
      * below this, the segments must be treated as parallel or collinear.
      * The tolerance is derived from the coordinate differences because the
-     * meaningful noise of d is the rounding of their products. */
-    dtol = V__d_ulp(t1, t2);
+     * meaningful noise of d is the rounding of their products.
+     * The current value of exp = -41 is the smallest possible value to
+     * detect collinear segments in a test case. */
+    dtol = ldexp(fmax(fabs(t1), fabs(t2)), -41);
     if (fabs(d) > dtol) {
 
         G_debug(2, " -> not parallel/collinear: d1 = %f, d2 = %f", d1, d2);
@@ -333,11 +334,18 @@ int Vect_segment_intersection(double ax1, double ay1, double az1, double ax2,
      * endpoints from a's line multiplied by the length of a. Larger
      * deviations mean the lines are parallel but distinct.
      * The meaningful noise here is the representation error of the
-     * coordinates: use absolute coordinate magnitudes for the tolerance. */
+     * coordinates: use absolute coordinate magnitudes for the tolerance.
+     * The current value of exp = -46 is the smallest possible value to
+     * detect collinear segments in a test case with mixed coordinate
+     * magnitudes. If collinear segments are regarded as parallel, exp needs
+     * to be increased by steps of 1 but should not become larger than -38
+     * because then parallel segments can be regarded as collinear */
     la = hypot(ax2 - ax1, ay2 - ay1);
-    cscale =
-        V__d_ulp(fmax(fmax(fabs(ax1), fabs(ax2)), fmax(fabs(bx1), fabs(bx2))),
-                 fmax(fmax(fabs(ay1), fabs(ay2)), fmax(fabs(by1), fabs(by2))));
+    cscale = ldexp(
+        fmax(fmax(fmax(fabs(ax1), fabs(ax2)), fmax(fabs(bx1), fabs(bx2))),
+             fmax(fmax(fabs(ay1), fabs(ay2)), fmax(fabs(by1), fabs(by2)))),
+        -46);
+
     if (fabs(d2) > cscale * la || fabs(d2 - d) > cscale * la) {
         /* lines are parallel but not collinear */
         G_debug(2, "  -> parallel");

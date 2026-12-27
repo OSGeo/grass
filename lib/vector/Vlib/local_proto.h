@@ -31,9 +31,6 @@ void Vect__free_offset(struct Format_info_offset *);
 /* copy.c */
 int Vect__copy_areas(struct Map_info *, int, struct Map_info *);
 
-/* intersect2.c */
-double V__d_ulp(double a, double b);
-
 /* map.c */
 int Vect__delete(const char *, int);
 
