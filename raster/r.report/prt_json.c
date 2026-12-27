@@ -61,7 +61,12 @@ G_JSON_Value *make_category(int ns, int nl, G_JSON_Value *sub_categories)
     G_JSON_Object *object = G_json_object(object_value);
 
     CELL *cats = Gstats[ns].cats;
-    G_json_object_set_number(object, "category", cats[nl]);
+    if (Rast_is_c_null_value(&cats[nl])) {
+        G_json_object_set_null(object, "category");
+    }
+    else {
+        G_json_object_set_number(object, "category", cats[nl]);
+    }
 
     DCELL dLow, dHigh;
 
