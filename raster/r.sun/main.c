@@ -1618,20 +1618,17 @@ void where_is_point(double *length, struct SunGeometryVarDay *sunVarGeom,
  * Such a cell gets no result, but its elevation still casts shadows. */
 static int null_input(int row, int col)
 {
-    /* lat and long maps are not used in lat/long projects,
-     * except for long with civil time */
-    int use_latlong = G_projection() != PROJECTION_LL;
-
+    /* The lat map is not used in lat/long projects. The long map is used only
+     * with civil time, which requires it. */
     return (aspin != NULL && o[row][col] == UNDEFZ) ||
            (slopein != NULL && s[row][col] == UNDEFZ) ||
            (linkein != NULL && li[row][col] == UNDEFZ) ||
            (albedo != NULL && a[row][col] == UNDEFZ) ||
            (coefbh != NULL && cbhr[row][col] == UNDEFZ) ||
            (coefdh != NULL && cdhr[row][col] == UNDEFZ) ||
-           (latin != NULL && use_latlong &&
+           (latin != NULL && G_projection() != PROJECTION_LL &&
             latitudeArray[row][col] == UNDEFZ) ||
-           (longin != NULL && (use_latlong || useCivilTime()) &&
-            longitudeArray[row][col] == UNDEFZ);
+           (useCivilTime() && longitudeArray[row][col] == UNDEFZ);
 }
 
 void calculate(double singleSlope, double singleAspect, double singleAlbedo,
