@@ -18,8 +18,8 @@ input data, without regard to the mask.
 The <b>-e</b> flag is the error analysis option that interpolates values
 only for those cells of the input raster map which have non-zero values and
 outputs the difference (see <a href="#minuse">NOTES</a> below).
-If there is only one such cell, there is nothing to interpolate from, and
-the result there is NULL.
+If the input has only one non-NULL cell, there is nothing to interpolate
+from, and the result there is NULL.
 <p>The <b>npoints</b> parameter defines the number of nearest data points used
 to determine the interpolated value of an output raster cell.
 

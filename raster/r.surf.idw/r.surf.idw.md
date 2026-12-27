@@ -14,8 +14,8 @@ points will consider all input data, without regard to the mask. The
 **-e** flag is the error analysis option that interpolates values only
 for those cells of the input raster map which have non-zero values and
 outputs the difference (see [NOTES](#surface-generation-error-analysis) below).
-If there is only one such cell, there is nothing to interpolate from, and
-the result there is NULL.
+If the input has only one non-NULL cell, there is nothing to interpolate
+from, and the result there is NULL.
 
 The **npoints** parameter defines the number of nearest data points used
 to determine the interpolated value of an output raster cell.
