@@ -24,9 +24,10 @@ from .support import ParameterConverter, ToolFunctionResolver, ToolResult
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-# What a tool call returns (None, ToolResult, an array, or a tuple of arrays)
-# depends on the values of its arguments. A union of these would make type checkers
-# reject correct code such as result["cells"], so the value is left unchecked.
+# What a tool call returns (None, ToolResult, an array, a tuple of arrays, or a
+# return code) depends on the call, the settings of the Tools object, and the output
+# of the tool. A union of these would make type checkers reject correct code such as
+# result["cells"], so the value is left unchecked.
 ToolReturnValue: TypeAlias = Any
 
 
