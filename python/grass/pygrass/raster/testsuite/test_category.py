@@ -139,6 +139,17 @@ class RasterCategoryTestCase(TestCase):
         self.assertEqual(cats[0], ("Z", 11, None))
         self.assertEqual(len(cats), 16)
 
+    def test_copy_self(self):
+        name = self.copy_test_map("test_copy_self_map")
+        with RasterRow(name) as r:
+            r.set_cats(r.cats)
+            self.assertEqual(len(r.cats), 16)
+            r.write_cats()
+        cats = Category(name)
+        cats.read()
+        self.assertEqual(len(cats), 16)
+        self.assertEqual(cats[0], ("A", 11, None))
+
     def test_sort(self):
         cats = Category(self.name)
         cats.append(("B", 21, None))
