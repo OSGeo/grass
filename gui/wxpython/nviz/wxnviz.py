@@ -315,13 +315,10 @@ def print_progress(value):
     return 0
 
 
-try:
-    errtype = CFUNCTYPE(UNCHECKED(c_int), String, c_int)
-    errfunc = errtype(print_error)
-    pertype = CFUNCTYPE(UNCHECKED(c_int), c_int)
-    perfunc = pertype(print_progress)
-except NameError:
-    pass
+errtype = CFUNCTYPE(UNCHECKED(c_int), String, c_int)
+errfunc = errtype(print_error)
+pertype = CFUNCTYPE(UNCHECKED(c_int), c_int)
+perfunc = pertype(print_progress)
 
 
 class Nviz:
