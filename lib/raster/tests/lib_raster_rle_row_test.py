@@ -26,6 +26,8 @@ def test_row_with_wrong_number_of_cells(tmp_path: Path, repeat: int) -> None:
         path = Path(
             tools.g_findfile(file="data", element="cell", format="json")["file"]
         )
+        # The undamaged rows are read without an error.
+        assert tools.r_univar(map="data", nprocs=1, format="json")["sum"] == 400
         data = bytearray(path.read_bytes())
         # The file starts with the size of a row offset and then the offsets.
         # A row is the number of bytes per cell followed by the runs, here one.
