@@ -105,8 +105,11 @@ int execute_filter(ROWIO *r, int *out, FILTER *filter, DCELL **cell)
 #if defined(_OPENMP)
         if (nprocs > 1) {
             id = omp_get_thread_num();
-            start = rcount * id / nprocs;
-            end = rcount * (id + 1) / nprocs;
+            /* OpenMP may start fewer threads than requested */
+            int nthreads = omp_get_num_threads();
+
+            start = rcount * id / nthreads;
+            end = rcount * (id + 1) / nthreads;
             cellp = cell[id];
             starty += start * dy;
             if (lseek(out[id], (off_t)buflen * (mid + start), SEEK_SET) == -1) {
