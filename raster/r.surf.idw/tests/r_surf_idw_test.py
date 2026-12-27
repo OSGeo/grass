@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2026 GRASS Development Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Tests for the interpolation error output (-e) of r.surf.idw"""
+"""Tests for r.surf.idw"""
 
 import pytest
+
+from grass.tools import Tools
 
 
 @pytest.mark.parametrize(
@@ -16,7 +18,7 @@ import pytest
     ],
 )
 def test_error_output_with_sparse_data(
-    session_tools, condition, cells_with_error, error_range
+    session_tools: Tools, condition, cells_with_error, error_range
 ):
     """Data cells alone in their row must not crash the -e flag"""
     # The data cells have the values 7 and 10
