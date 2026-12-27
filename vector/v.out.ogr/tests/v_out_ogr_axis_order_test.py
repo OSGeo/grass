@@ -18,21 +18,36 @@ GEOJSON_PATTERN = r'"coordinates": \[ ([^,]+), ([^ ]+) '
 
 
 @pytest.mark.parametrize(
-    ("epsg", "coordinates", "output_format", "pattern", "expected"),
+    ("epsg", "coordinates", "output_format", "options", "pattern", "expected"),
     [
-        ("4326", "10|50", "KML", KML_PATTERN, [10, 50]),
-        ("4326", "10|50", "GeoJSON", GEOJSON_PATTERN, [10, 50]),
+        ("4326", "10|50", "KML", {}, KML_PATTERN, [10, 50]),
+        ("4326", "10|50", "GeoJSON", {}, GEOJSON_PATTERN, [10, 50]),
+        # With this option, GDAL transforms the coordinates of GeoJSON, too.
+        (
+            "4326",
+            "10|50",
+            "GeoJSON",
+            {"lco": "RFC7946=YES"},
+            GEOJSON_PATTERN,
+            [10, 50],
+        ),
         # The first axis of this projected CRS is northing. The point is its
         # origin.
-        ("3035", "4321000|3210000", "KML", KML_PATTERN, [10, 52]),
+        ("3035", "4321000|3210000", "KML", {}, KML_PATTERN, [10, 52]),
     ],
-    ids=["kml_lat_lon", "geojson_lat_lon", "kml_northing_first"],
+    ids=[
+        "kml_lat_lon",
+        "geojson_lat_lon",
+        "geojson_rfc7946_lat_lon",
+        "kml_northing_first",
+    ],
 )
 def test_longitude_is_written_first(
     tmp_path: Path,
     epsg: str,
     coordinates: str,
     output_format: str,
+    options: dict[str, str],
     pattern: str,
     expected: list[float],
 ) -> None:
@@ -43,7 +58,7 @@ def test_longitude_is_written_first(
         tools = Tools(env=session.env)
         tools.v_in_ascii(input=StringIO(coordinates), output="point")
         output = tmp_path / "output"
-        tools.v_out_ogr(input="point", output=output, format=output_format)
+        tools.v_out_ogr(input="point", output=output, format=output_format, **options)
 
     match = re.search(pattern, output.read_text())
     assert match
