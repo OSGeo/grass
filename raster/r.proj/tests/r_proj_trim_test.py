@@ -81,3 +81,28 @@ def test_trimming_keeps_data(
 
         assert cells[1] > 0
         assert cells[0] == cells[1]
+
+
+def test_print_bounds_include_edges(tmp_path: Path) -> None:
+    """The bounds printed with -p reach where a parallel bulges out"""
+    source = tmp_path / "source"
+    destination = tmp_path / "destination"
+    gs.create_project(source, epsg="4326")
+    with gs.setup.init(source, env=os.environ.copy()) as session:
+        tools = Tools(session=session)
+        tools.g_region(n=60, s=40, w=10, e=20, res=10)
+        tools.r_mapcalc(expression="constant = 1")
+
+    gs.create_project(destination, epsg="32633")
+    with gs.setup.init(destination, env=os.environ.copy()) as session:
+        tools = Tools(session=session)
+        bounds = tools.r_proj(
+            project="source",
+            mapset="PERMANENT",
+            input="constant",
+            flags="p",
+            format="json",
+        )
+        # The southernmost point is on the central meridian (15 E) of UTM 33N,
+        # between the cell corners.
+        assert bounds["south"] == pytest.approx(4427757.2, abs=1)
