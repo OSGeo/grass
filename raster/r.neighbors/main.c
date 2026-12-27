@@ -514,12 +514,15 @@ int main(int argc, char *argv[])
         }
 #pragma omp parallel private(row, col, n, i, t) if (ncb.threads > 1)
         {
+            int nthreads = 1;
 #if defined(_OPENMP)
             t = omp_get_thread_num();
+            /* OpenMP may start fewer threads than requested */
+            nthreads = omp_get_num_threads();
 #endif
-            int brow_idx = range * t / ncb.threads;
-            int start = written + (range * t / ncb.threads);
-            int end = written + (range * (t + 1) / ncb.threads);
+            int brow_idx = range * t / nthreads;
+            int start = written + (range * t / nthreads);
+            int end = written + (range * (t + 1) / nthreads);
 
             /* initialize the cell bufs with 'dist' rows of the old cellfile */
             readrow[t] = start - ncb.dist;
