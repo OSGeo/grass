@@ -8,6 +8,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import numpy as np
+import pytest
 
 from grass.tools import Tools
 
@@ -15,10 +16,13 @@ if TYPE_CHECKING:
     from grass.experimental import TemporaryMapsetSession
 
 
-def test_fewer_threads_than_nprocs(session_in_mapset: TemporaryMapsetSession) -> None:
+@pytest.mark.parametrize("thread_limit", ["1", "2"])
+def test_fewer_threads_than_nprocs(
+    session_in_mapset: TemporaryMapsetSession, thread_limit: str
+) -> None:
     """All rows are computed when OpenMP starts fewer threads than nprocs"""
     env = session_in_mapset.env.copy()
-    env["OMP_THREAD_LIMIT"] = "1"
+    env["OMP_THREAD_LIMIT"] = thread_limit
     with Tools(env=env) as tools:
         result = tools.r_neighbors(
             input="rows_raster", output=np.array, method="average", nprocs=4
