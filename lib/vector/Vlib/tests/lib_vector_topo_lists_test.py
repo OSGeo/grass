@@ -7,25 +7,65 @@ Vect_get_area_boundaries() and Vect_get_isle_boundaries() list the
 boundaries of a ring, each with its direction as the sign of its id.
 The rings here have hundreds of boundaries.
 
-The C functions are called through ctypes on maps opened with pygrass,
-which reads the session from os.environ and from libgis.
+The C functions are called through ctypes in a separate process. libgis
+keeps the session it reads first for the rest of the process, so calling
+it here would leave this test's project to the tests that run after it.
 """
 
+import json
 import os
-from ctypes import byref, c_int
+import subprocess
+import sys
 from io import StringIO
 from itertools import pairwise
+from textwrap import dedent
 
 import pytest
 
 import grass.script as gs
-from grass.lib import gis as libgis
-from grass.lib import vector as libvect
-from grass.pygrass.vector import VectorTopo
 from grass.tools import Tools
 
 OUTER_PER_SIDE = 100
 ISLE_PER_SIDE = 30
+
+# Lists the boundaries of the area at (10, 10) and of its isle, each
+# boundary with its signed id and the ids of its start and end nodes.
+RING_LISTS_CODE = """
+    import json
+    from ctypes import byref, c_int
+
+    from grass.lib import vector as libvect
+    from grass.pygrass.vector import VectorTopo
+
+
+    def ring(mapinfo, get_boundaries, ring_id):
+        c_list = libvect.Vect_new_list()
+        count = get_boundaries(mapinfo, ring_id, c_list)
+        boundaries = []
+        for i in range(c_list.contents.n_values):
+            boundary = c_list.contents.value[i]
+            node1, node2 = c_int(), c_int()
+            libvect.Vect_get_line_nodes(
+                mapinfo, abs(boundary), byref(node1), byref(node2)
+            )
+            boundaries.append((boundary, node1.value, node2.value))
+        libvect.Vect_destroy_list(c_list)
+        return {"count": count, "boundaries": boundaries}
+
+
+    with VectorTopo("ring", mode="r") as vector:
+        mapinfo = vector.c_mapinfo
+        area = libvect.Vect_find_area(mapinfo, 10, 10)
+        isle = libvect.Vect_get_area_isle(mapinfo, area, 0)
+        print(
+            json.dumps(
+                {
+                    "area": ring(mapinfo, libvect.Vect_get_area_boundaries, area),
+                    "isle": ring(mapinfo, libvect.Vect_get_isle_boundaries, isle),
+                }
+            )
+        )
+"""
 
 
 def ring_lines(x1, y1, x2, y2, per_side):
@@ -48,23 +88,7 @@ def session(tmp_path_factory):
     """Session with a ring map: an area with an isle"""
     project = tmp_path_factory.mktemp("topo_lists") / "xy_test"
     gs.create_project(project)
-    # pygrass and the C library read the session from os.environ. Mirror it
-    # via monkeypatch so the environment is restored after this module.
-    with (
-        pytest.MonkeyPatch.context() as monkeypatch,
-        gs.setup.init(project, env=os.environ.copy()) as session,
-    ):
-        for key, value in session.env.items():
-            if os.environ.get(key) != value:
-                monkeypatch.setenv(key, value)
-        # libgis reads the GISRC file once per process, so after an earlier
-        # session in the same process it would look for the maps in that
-        # project. Set this project in memory and restore the old values.
-        gisenv = gs.gisenv(env=session.env)
-        keys = ("GISDBASE", "LOCATION_NAME", "MAPSET")
-        previous = {key: libgis.G_getenv_nofatal(key) for key in keys}
-        for key in keys:
-            libgis.G_setenv_nogisrc(key, gisenv[key])
+    with gs.setup.init(project, env=os.environ.copy()) as session:
         tools = Tools(session=session)
         tools.g_region(s=0, n=100, w=0, e=100, res=1)
         ascii_map = (
@@ -75,52 +99,38 @@ def session(tmp_path_factory):
         tools.v_in_ascii(
             input=StringIO(ascii_map), output="ring", format="standard", flags="n"
         )
-        try:
-            yield session
-        finally:
-            for key, value in previous.items():
-                if value is not None:
-                    libgis.G_setenv_nogisrc(key, value)
+        yield session
 
 
-@pytest.fixture
-def ring_map(session):
-    with VectorTopo("ring", mode="r") as vector:
-        yield vector.c_mapinfo
+@pytest.fixture(scope="module")
+def ring_lists(session, tmp_path_factory):
+    """Boundary lists of the ring map, computed in a separate process"""
+    script = tmp_path_factory.mktemp("code") / "ring_lists.py"
+    script.write_text(dedent(RING_LISTS_CODE))
+    result = subprocess.run(
+        [sys.executable, os.fspath(script)],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=session.env,
+    )
+    assert result.returncode == 0, result.stderr
+    return json.loads(result.stdout)
 
 
-@pytest.fixture
-def c_list():
-    c_list = libvect.Vect_new_list()
-    yield c_list
-    libvect.Vect_destroy_list(c_list)
-
-
-def values_of(c_list):
-    return [c_list.contents.value[i] for i in range(c_list.contents.n_values)]
-
-
-def assert_closed_ring(mapinfo, boundaries):
-    """Each boundary, in its direction, starts where the previous one ends"""
-    ends = []
-    for boundary in boundaries:
-        node1, node2 = c_int(), c_int()
-        libvect.Vect_get_line_nodes(mapinfo, abs(boundary), byref(node1), byref(node2))
-        start, end = node1.value, node2.value
-        ends.append((start, end) if boundary > 0 else (end, start))
+@pytest.mark.parametrize(
+    ("ring", "per_side"), [("area", OUTER_PER_SIDE), ("isle", ISLE_PER_SIDE)]
+)
+def test_boundaries_form_closed_ring(ring_lists, ring, per_side) -> None:
+    """Each boundary, in the direction of its sign, starts where the
+    previous one ends"""
+    result = ring_lists[ring]
+    boundaries = result["boundaries"]
+    assert result["count"] == len(boundaries) == 4 * per_side
+    assert len({abs(boundary) for boundary, _, _ in boundaries}) == 4 * per_side
+    ends = [
+        (start, end) if boundary > 0 else (end, start)
+        for boundary, start, end in boundaries
+    ]
     for (_, previous_end), (start, _) in pairwise([*ends, ends[0]]):
         assert start == previous_end
-
-
-def test_area_and_isle_boundaries_form_closed_rings(ring_map, c_list) -> None:
-    """The signed ids give each boundary's direction along the ring"""
-    area = libvect.Vect_find_area(ring_map, 10, 10)
-    isle = libvect.Vect_get_area_isle(ring_map, area, 0)
-    for get_boundaries, ring, per_side in (
-        (libvect.Vect_get_area_boundaries, area, OUTER_PER_SIDE),
-        (libvect.Vect_get_isle_boundaries, isle, ISLE_PER_SIDE),
-    ):
-        assert get_boundaries(ring_map, ring, c_list) == 4 * per_side
-        boundaries = values_of(c_list)
-        assert len({abs(b) for b in boundaries}) == 4 * per_side
-        assert_closed_ring(ring_map, boundaries)
