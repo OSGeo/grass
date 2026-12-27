@@ -281,22 +281,22 @@ int interpolate(MELEMENT rowlist[], int nrows, int ncols, int datarows,
                     search, lastrow, current_row, row, col, nbr_head,
                     npoints)) { /* otherwise, known data value assigned */
 
-                /* calculate value to be set for the cell from the data values
-                 * of npoints closest neighboring points        */
-                sum1 = sum2 = 0.0;
-                Nptr = nbr_head->next;
-
-                while (Nptr) { /* to end of list */
-                    sum1 += Nptr->Mptr->value / Nptr->distance;
-                    sum2 += 1.0 / Nptr->distance;
-                    Nptr = Nptr->next;
-                }
-
                 /* With -e, the only data cell has no neighbors */
                 if (!nbr_head->next) {
                     Rast_set_c_null_value(&cell[col], 1);
                     continue;
                 }
+
+                /* calculate value to be set for the cell from the data values
+                 * of npoints closest neighboring points        */
+                sum1 = sum2 = 0.0;
+                Nptr = nbr_head->next;
+
+                do {
+                    sum1 += Nptr->Mptr->value / Nptr->distance;
+                    sum2 += 1.0 / Nptr->distance;
+                    Nptr = Nptr->next;
+                } while (Nptr); /* to end of list */
 
                 cell[col] = (CELL)(sum1 / sum2 + .5);
                 /* fprintf (stdout,"%d,%d = %d\n", col, row, cell[col]); */
