@@ -195,7 +195,7 @@ class RasterRow(RasterAbstractBase):
                 str_err = _("The map does not exist, I can't open in 'r' mode")
                 raise OpenError(str_err)
             self.info.read()
-            self.cats.mtype = self.mtype
+            self.cats.mtype = self.info.mtype
             self.cats.read()
             self.hist.read()
             self._fd = libraster.Rast_open_old(self.name, self.mapset)
@@ -513,7 +513,7 @@ class RasterSegment(RasterAbstractBase):
 
         if self.exist():
             self.info.read()
-            self.cats.mtype = self.mtype
+            self.cats.mtype = self.info.mtype
             self.cats.read()
             self.hist.read()
 
