@@ -178,7 +178,7 @@ class FloatRasterCategoryTestCase(TestCase):
     cats = [("low", 0.0, 0.75), ("mid", 0.75, 1.25), ("high", 1.25, 2.0)]
 
     @classmethod
-    def setUpClass(cls):
+    def setUpClass(cls) -> None:
         """Create floating point maps with category ranges"""
         cls.use_temp_region()
         cls.runModule("g.region", n=4, s=0, e=4, w=0, res=1)
@@ -197,7 +197,7 @@ class FloatRasterCategoryTestCase(TestCase):
             )
 
     @classmethod
-    def tearDownClass(cls):
+    def tearDownClass(cls) -> None:
         cls.runModule(
             "g.remove",
             flags="f",
@@ -206,7 +206,7 @@ class FloatRasterCategoryTestCase(TestCase):
         )
         cls.del_temp_region()
 
-    def test_open_reads_float_cats(self):
+    def test_open_reads_float_cats(self) -> None:
         for mtype, name, _function in self.maps:
             for raster_class in (RasterRow, RasterSegment):
                 with (
@@ -216,7 +216,7 @@ class FloatRasterCategoryTestCase(TestCase):
                     self.assertEqual(r.cats.mtype, mtype)
                     self.assertEqual(list(r.cats), self.cats)
 
-    def test_write_float_cats(self):
+    def test_write_float_cats(self) -> None:
         for mtype, name, _function in self.maps:
             copy = f"{name}_copy"
             self.runModule("g.copy", raster=[name, copy])
