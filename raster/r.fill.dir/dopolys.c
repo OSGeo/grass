@@ -1,38 +1,72 @@
-#include <unistd.h>
-#include <stdlib.h>
 #include <errno.h>
+#include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+
 #include <grass/gis.h>
-#include <grass/raster.h>
 #include <grass/glocale.h>
+#include <grass/raster.h>
 
-void recurse_list(int flag, int *cells, int sz, int start)
+/* Find a coordinate in the row-major list, returning count if absent. */
+static size_t find_cell(const int *cells, size_t count, int row, int col)
 {
-    int cnt, i, j, ii, jj;
+    size_t low = 0, high = count;
 
-    i = cells[start];
-    j = cells[start + 1];
-    cells[start + 2] = flag;
+    while (low < high) {
+        size_t mid = low + (high - low) / 2;
+        int r = cells[3 * mid], c = cells[3 * mid + 1];
 
-    for (cnt = 0; cnt < sz; cnt += 3) {
-        ii = cells[cnt];
-        jj = cells[cnt + 1];
+        if (r < row || (r == row && c < col))
+            low = mid + 1;
+        else
+            high = mid;
+    }
+    if (low < count && cells[3 * low] == row && cells[3 * low + 1] == col)
+        return low;
+    return count;
+}
 
-        if (ii == i - 1 && (jj == j - 1 || jj == j || jj == j + 1)) {
-            if (cells[cnt + 2] == 0)
-                recurse_list(flag, cells, sz, cnt);
-        }
+/* Construction supplies unique interior coordinates and zero initial labels. */
+static int label_components(int *cells, int found)
+{
+    size_t count = (size_t)found / 3;
+    size_t seed, top, *frontier;
+    int flag = 0;
 
-        else if (ii == i && (jj == j - 1 || jj == j + 1)) {
-            if (cells[cnt + 2] == 0)
-                recurse_list(flag, cells, sz, cnt);
-        }
+    if (count > SIZE_MAX / sizeof(*frontier))
+        G_fatal_error(_("Too many unresolved cells"));
+    frontier = G_malloc(count * sizeof(*frontier));
+    for (seed = 0; seed < count; seed++) {
+        if (cells[3 * seed + 2])
+            continue;
+        flag++;
+        cells[3 * seed + 2] = flag;
+        top = 0;
+        frontier[top++] = seed;
+        while (top) {
+            size_t current = frontier[--top];
+            int row = cells[3 * current], col = cells[3 * current + 1];
+            int dr, dc;
 
-        else if (ii == i + 1 && (jj == j - 1 || jj == j || jj == j + 1)) {
-            if (cells[cnt + 2] == 0)
-                recurse_list(flag, cells, sz, cnt);
+            for (dr = -1; dr <= 1; dr++) {
+                for (dc = -1; dc <= 1; dc++) {
+                    size_t next;
+
+                    if (dr == 0 && dc == 0)
+                        continue;
+                    next = find_cell(cells, count, row + dr, col + dc);
+                    if (next == count || cells[3 * next + 2])
+                        continue;
+                    /* Mark before pushing so each cell is queued only once. */
+                    cells[3 * next + 2] = flag;
+                    frontier[top++] = next;
+                }
+            }
         }
     }
+    G_free(frontier);
+    return flag;
 }
 
 /* scan the direction file and construct a list of all cells with negative
@@ -80,17 +114,7 @@ int dopolys(int fd, int fm, int nl, int ns)
         G_free(dir);
         return 0;
     }
-    /* Loop through the list, assigning polygon numbers to unassigned entries
-       and carrying the same assignment over to adjacent cells.  Repeat
-       recursively */
-
-    flag = 0;
-    for (i = 0; i < found; i += 3) {
-        if (cells[i + 2] == 0) {
-            flag += 1;
-            recurse_list(flag, cells, found, i);
-        }
-    }
+    flag = label_components(cells, found);
     G_message(n_("Found %d unresolved area", "Found %d unresolved areas", flag),
               flag);
 
