@@ -25,7 +25,9 @@ try:
     from nviz import wxnviz  # noqa: F401
 
     haveNviz = True
-except (ImportError, NameError) as err:
+except (ImportError, NameError, OSError, TypeError) as err:
+    # The GUI imports this module at startup, so without a working 3D view it has
+    # to go on and only report the reason.
     haveNviz = False
     errorMsg = err
 
