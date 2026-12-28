@@ -485,8 +485,8 @@ def urlretrieve(url, filename, *args, **kwargs):
     define headers.
     """
     request = urlrequest.Request(url, headers=HEADERS)
-    response = urlrequest.urlopen(request, *args, **kwargs)
-    Path(filename).write_bytes(response.read())
+    with urlrequest.urlopen(request, *args, **kwargs) as response:
+        Path(filename).write_bytes(response.read())
 
 
 def urlopen(url, *args, **kwargs):
@@ -576,8 +576,8 @@ def get_default_branch(full_url):
     # full_url does not belong to an implemented hosting service or b) if the rate
     # limit of the API is exceeded
     try:
-        req = urlrequest.urlopen(api_calls.get(url_parts.netloc))
-        content = json.loads(req.read())
+        with urlrequest.urlopen(api_calls.get(url_parts.netloc)) as req:
+            content = json.loads(req.read())
         # For github and gitlab
         default_branch = content.get("default_branch")
         # For bitbucket
@@ -605,7 +605,8 @@ def etree_fromurl(url):
                 " check your internet connection."
             ).format(url=url),
         )
-    return ET.fromstring(file_.read())
+    with file_:
+        return ET.fromstring(file_.read())
 
 
 def check_progs():
@@ -982,7 +983,9 @@ def list_available_extensions_svn(url):
             gs.debug(_("Unable to fetch '%s'") % file_url, debug=1)
             continue
 
-        for line in file_.readlines():
+        with file_:
+            lines = file_.readlines()
+        for line in lines:
             # list extensions
             sline = pattern.search(line)
             if not sline:
@@ -1016,7 +1019,9 @@ def get_wxgui_extensions(url):
         gs.warning(_("Unable to fetch '%s'") % url)
         return None
 
-    for line in file_.readlines():
+    with file_:
+        lines = file_.readlines()
+    for line in lines:
         # list extensions
         sline = pattern.search(line)
         if not sline:
@@ -2069,7 +2074,7 @@ def download_source_code(
             else:
                 gs.fatal(_("Extension <{}> not found").format(name))
 
-        with open(zip_name, "wb") as out_file:
+        with response, open(zip_name, "wb") as out_file:
             shutil.copyfileobj(response, out_file)
         extract_zip(name=zip_name, directory=directory, tmpdir=tmpdir)
         fix_newlines(directory)
