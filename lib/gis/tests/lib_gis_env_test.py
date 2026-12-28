@@ -94,3 +94,40 @@ def test_reading_respects_change_of_session(tmp_path):
 
     for getenv_name, expected_name in names:
         assert getenv_name == expected_name, f"All recorded names: {names}"
+
+
+@pytest.mark.skipif(
+    sys.platform.startswith("win"),
+    reason="On Windows, C has a cached environment and there is no libc putenv.",
+)
+def test_session_file_path_is_copied(tmp_path):
+    """Check that the session file path does not point into the environment
+
+    getenv() returns a pointer to storage which later environment changes may
+    reuse or free (musl does). putenv() makes the storage a buffer owned by
+    the test, so overwriting it simulates that with any C library.
+    """
+    code = f"""
+        import ctypes
+        import json
+        from pathlib import Path
+        import grass.lib.gis as libgis
+
+        original = Path(r"{tmp_path}") / "original"
+        other = Path(r"{tmp_path}") / "other"
+        for path in (original, other):
+            path.write_text("")
+
+        # Must stay alive because putenv() does not copy it.
+        variable = ctypes.create_string_buffer(f"GISRC={{original}}".encode(), 4096)
+        ctypes.CDLL(None).putenv(variable)
+        libgis.G__read_gisrc_path()
+        variable.value = f"GISRC={{other}}".encode()
+        libgis.G_setenv(b"MAPSET", b"test")
+        print(json.dumps([original.read_text(), other.read_text()]))
+        """
+
+    original, other = run_in_subprocess(code, tmp_path=tmp_path, env=os.environ.copy())
+
+    assert original == "MAPSET: test\n"
+    assert not other
