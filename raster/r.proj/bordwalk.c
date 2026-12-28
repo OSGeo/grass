@@ -228,14 +228,18 @@ void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
     intersect(&cur_hd, to_hd);
 
     if (use_edges) {
-        /* An edge on a grid line, give or take rounding, adds no cells */
-        const double ew_eps = 1e-6 * to_hd->ew_res;
-        const double ns_eps = 1e-6 * to_hd->ns_res;
+        /* Snapping adds every cell which is touched, so first move in by half a
+         * cell to add only the cells with their center inside the edges. Keep
+         * a center on an edge, give or take rounding, and at least one cell. */
+        const double dx =
+            MIN((0.5 - 1e-6) * to_hd->ew_res, (cur_hd.east - cur_hd.west) / 2);
+        const double dy = MIN((0.5 - 1e-6) * to_hd->ns_res,
+                              (cur_hd.north - cur_hd.south) / 2);
 
-        cur_hd.west += ew_eps;
-        cur_hd.east -= ew_eps;
-        cur_hd.south += ns_eps;
-        cur_hd.north -= ns_eps;
+        cur_hd.west += dx;
+        cur_hd.east -= dx;
+        cur_hd.south += dy;
+        cur_hd.north -= dy;
     }
 
     /* adjust to edges */
