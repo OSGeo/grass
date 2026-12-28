@@ -231,6 +231,22 @@ class FloatRasterCategoryTestCase(TestCase):
                 cats.read()
                 self.assertEqual(list(cats), self.cats)
 
+    def test_write_mode_uses_new_map_type(self) -> None:
+        """Categories follow the type of the new map, not of the overwritten one"""
+        for raster_class in (RasterRow, RasterSegment):
+            for exists in (True, False):
+                name = f"{raster_class.__name__}_{exists}_cats_map"
+                if exists:
+                    self.runModule("r.mapcalc", expression=f"{name} = 1")
+                self.addCleanup(
+                    self.runModule, "g.remove", flags="f", type="raster", name=name
+                )
+                with (
+                    self.subTest(raster_class=raster_class.__name__, exists=exists),
+                    raster_class(name, mode="w", mtype="DCELL", overwrite=True) as r,
+                ):
+                    self.assertEqual(r.cats.mtype, "DCELL")
+
 
 if __name__ == "__main__":
     test()
