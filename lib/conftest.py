@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jal Patel
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Fixtures shared by tests of the libraries in lib"""
 
 import pytest

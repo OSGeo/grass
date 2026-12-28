@@ -1,11 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Jal Patel
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 """Tests for the segment library ctypes bindings
 
 The tests put cells and rows into matrices set up by Segment_open(), paged to
 a file or kept in memory, or by Segment_format() and Segment_init(), read them
 back, and check the documented return codes. The expectations come from the
 doc comments in lib/segment/*.c and lib/segment/segmentlib.dox, except in the
-layout check and in checking what Segment_open() does with a file that already
-exists or that it failed to set up.
+layout check, in checking what Segment_open() does with a file that already
+exists or that it failed to set up, and in checking that it creates no file
+when it keeps the matrix in memory.
 Cell values are derived from their (row, col) position, so a cell stored in
 the wrong place is caught as well as a lost one. Paths that end the process or
 corrupt memory are deliberately not exercised.
@@ -135,8 +140,11 @@ def test_every_cell_put_is_read_back_unchanged(
 ) -> None:
     """Segment_put() and Segment_get() are documented as random write and read
     access to the matrix, with no exception for when Segment_open() keeps it
-    in memory instead of paging it to a file"""
-    seg = open_segment(tmp_path / "segment", *layout.geometry, nseg_for(layout, mode))
+    in memory instead of paging it to a file. Only paging creates the file, so
+    whether it exists shows that nseg selected the mode the test is for"""
+    path = tmp_path / "segment"
+    seg = open_segment(path, *layout.geometry, nseg_for(layout, mode))
+    assert path.exists() == (mode == "disk")
 
     put_all(seg, layout)
 

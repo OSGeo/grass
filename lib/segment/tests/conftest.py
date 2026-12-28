@@ -1,6 +1,8 @@
-import ctypes.util
+# SPDX-FileCopyrightText: 2026 Jal Patel
+# SPDX-FileCopyrightText: GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
+
 import os
-import sys
 from ctypes import CFUNCTYPE, byref, c_int
 
 import pytest
@@ -95,36 +97,22 @@ def make_segment_fd(tmp_path):
     for reading and writing at offset 0. Segment_release() does not close it,
     so every descriptor handed out is closed when the test ends.
 
-    The descriptor is opened by the C runtime that the segment library uses.
-    On Windows, the MinGW build of GRASS uses msvcrt, not the runtime Python
-    uses, and the two have separate descriptor tables. That is why msvcrt is
-    loaded here in the same way as in lib/gis/testsuite/test_gis_lib_getl.py,
-    see commit 7f80082aa3 (#5546).
+    The descriptor is passed to the segment library, so it has to be valid in
+    the C runtime the library uses. Both Windows builds in CI, MSVC and MinGW
+    UCRT64 (see #8475), use UCRT, the same C runtime as Python, so a
+    descriptor from os.open() is valid there too. O_BINARY, which exists only
+    on Windows, keeps that runtime from translating line endings and Ctrl-Z
+    in what the library writes and reads.
     """
-    if sys.platform == "win32":
-        msvcrt = ctypes.cdll.LoadLibrary(ctypes.util.find_library("msvcrt"))
-
-        def open_fd(path):
-            return msvcrt._open(os.fsencode(path), os.O_RDWR | os.O_BINARY)
-
-        close_fd = msvcrt._close
-    else:
-
-        def open_fd(path):
-            return os.open(path, os.O_RDWR)
-
-        close_fd = os.close
-
     handed_out = []
 
     def make(contents=b""):
         path = tmp_path / f"segment_file_{len(handed_out)}"
         path.write_bytes(contents)
-        fd = open_fd(path)
-        assert fd >= 0
+        fd = os.open(path, os.O_RDWR | getattr(os, "O_BINARY", 0))
         handed_out.append(fd)
         return fd
 
     yield make
     for fd in handed_out:
-        close_fd(fd)
+        os.close(fd)
