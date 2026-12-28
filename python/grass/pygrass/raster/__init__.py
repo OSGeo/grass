@@ -513,7 +513,8 @@ class RasterSegment(RasterAbstractBase):
 
         if self.exist():
             self.info.read()
-            self.cats.mtype = self.info.mtype
+            # In the "w" mode, the new map can have a different type.
+            self.cats.mtype = self.mtype if self.mode == "w" else self.info.mtype
             self.cats.read()
             self.hist.read()
 
