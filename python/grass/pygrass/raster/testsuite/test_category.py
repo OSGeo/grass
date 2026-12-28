@@ -8,7 +8,7 @@ from grass.gunittest.case import TestCase
 from grass.gunittest.main import test
 from grass.gunittest.utils import xfail_windows
 
-from grass.pygrass.raster import RasterRow
+from grass.pygrass.raster import RasterRow, RasterSegment
 from grass.pygrass.raster.category import Category
 from grass.pygrass.utils import decode
 from grass.script.core import tempfile
@@ -171,6 +171,81 @@ class RasterCategoryTestCase(TestCase):
         cats.read()
         cats.write_rules(tmpfile)
         self.assertFilesEqualMd5(tmpfile, "data/geology_cats")
+
+
+class FloatRasterCategoryTestCase(TestCase):
+    maps = (("FCELL", "fcell_cats_map", "float"), ("DCELL", "dcell_cats_map", "double"))
+    cats = [("low", 0.0, 0.75), ("mid", 0.75, 1.25), ("high", 1.25, 2.0)]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        """Create floating point maps with category ranges"""
+        cls.use_temp_region()
+        cls.runModule("g.region", n=4, s=0, e=4, w=0, res=1)
+        for _mtype, name, function in cls.maps:
+            cls.runModule(
+                "r.mapcalc",
+                expression=f"{name} = {function}(row()) / 2",
+                overwrite=True,
+            )
+            cls.runModule(
+                "r.category",
+                rules="-",
+                map=name,
+                stdin_="0:0.75:low\n0.75:1.25:mid\n1.25:2:high",
+                separator=":",
+            )
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.runModule(
+            "g.remove",
+            flags="f",
+            type="raster",
+            name=[name for _mtype, name, _function in cls.maps],
+        )
+        cls.del_temp_region()
+
+    def test_open_reads_float_cats(self) -> None:
+        for mtype, name, _function in self.maps:
+            for raster_class in (RasterRow, RasterSegment):
+                with (
+                    self.subTest(mtype=mtype, raster_class=raster_class.__name__),
+                    raster_class(name) as r,
+                ):
+                    self.assertEqual(r.cats.mtype, mtype)
+                    self.assertEqual(list(r.cats), self.cats)
+                    self.assertEqual(list(r.get_cats()), self.cats)
+
+    def test_write_float_cats(self) -> None:
+        for mtype, name, _function in self.maps:
+            copy = f"{name}_copy"
+            self.runModule("g.copy", raster=[name, copy])
+            self.addCleanup(
+                self.runModule, "g.remove", flags="f", type="raster", name=copy
+            )
+            with self.subTest(mtype=mtype):
+                with RasterRow(copy) as r:
+                    r.write_cats()
+                cats = Category(copy, mtype=mtype)
+                cats.read()
+                self.assertEqual(list(cats), self.cats)
+
+    def test_write_mode_uses_new_map_type(self) -> None:
+        """Categories follow the type of the new map, not of the overwritten one"""
+        for raster_class in (RasterRow, RasterSegment):
+            for exists in (True, False):
+                name = f"{raster_class.__name__}_{exists}_cats_map"
+                if exists:
+                    self.runModule("r.mapcalc", expression=f"{name} = 1")
+                self.addCleanup(
+                    self.runModule, "g.remove", flags="f", type="raster", name=name
+                )
+                with (
+                    self.subTest(raster_class=raster_class.__name__, exists=exists),
+                    raster_class(name, mode="w", mtype="DCELL", overwrite=True) as r,
+                ):
+                    self.assertEqual(r.cats.mtype, "DCELL")
 
 
 if __name__ == "__main__":
