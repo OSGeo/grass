@@ -215,6 +215,7 @@ class FloatRasterCategoryTestCase(TestCase):
                 ):
                     self.assertEqual(r.cats.mtype, mtype)
                     self.assertEqual(list(r.cats), self.cats)
+                    self.assertEqual(list(r.get_cats()), self.cats)
 
     def test_write_float_cats(self) -> None:
         for mtype, name, _function in self.maps:
