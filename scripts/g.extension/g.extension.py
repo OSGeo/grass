@@ -499,6 +499,16 @@ def urlopen(url, *args, **kwargs):
     return urlrequest.urlopen(request, *args, **kwargs)  # nosec B310
 
 
+def close_http_error(error):
+    """Close the response held by an HTTPError, if the error is one
+
+    An HTTPError is also the response of the server, with its own connection,
+    so a caught one is to be closed like a response which was returned.
+    """
+    if isinstance(error, HTTPError):
+        error.close()
+
+
 def url_error(url):
     """Return None when the file at the URL can be opened, else the error
 
@@ -513,6 +523,7 @@ def url_error(url):
     try:
         urlopen(url, timeout=30).close()
     except HTTPError as error:
+        error.close()
         if error.code in {403, 404, 410}:
             return error
         gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
@@ -583,7 +594,8 @@ def get_default_branch(full_url):
         # For bitbucket
         if not default_branch:
             default_branch = content.get("development").get("name")
-    except URLError:
+    except URLError as error:
+        close_http_error(error)
         default_branch = "main"
     return default_branch
 
@@ -597,7 +609,8 @@ def etree_fromurl(url):
     """Create XML element tree from a given URL"""
     try:
         file_ = urlopen(url)
-    except URLError:
+    except URLError as error:
+        close_http_error(error)
         gs.fatal(
             _(
                 "Download file from <{url}>,"
@@ -979,7 +992,8 @@ def list_available_extensions_svn(url):
         gs.debug("url = %s" % file_url, debug=2)
         try:
             file_ = urlopen(url)
-        except (HTTPError, OSError):
+        except OSError as error:
+            close_http_error(error)
             gs.debug(_("Unable to fetch '%s'") % file_url, debug=1)
             continue
 
@@ -2052,7 +2066,8 @@ def download_source_code(
         zip_name = os.path.join(tmpdir, "extension.zip")
         try:
             response = urlopen(url)
-        except URLError:
+        except URLError as error:
+            close_http_error(error)
             # Try download add-on from 'master' branch if default "main" fails
             if not branch:
                 try:
@@ -2064,7 +2079,8 @@ def download_source_code(
                         ).format(url=url)
                     )
                     response = urlopen(url)
-                except URLError:
+                except URLError as error:
+                    close_http_error(error)
                     gs.fatal(
                         _(
                             "Extension <{name}> not found. Please check "
@@ -2759,23 +2775,23 @@ def validate_url(url):
         message = None
         if url.startswith("http"):
             try:
-                open_url = urlopen(url)
-                open_url.close()
+                urlopen(url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
         else:
             try:
-                open_url = urlopen("http://" + url)
-                open_url.close()
+                urlopen("http://" + url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
             try:
-                open_url = urlopen("https://" + url)
-                open_url.close()
+                urlopen("https://" + url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
         if not url_validated:
             gs.fatal(
