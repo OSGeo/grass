@@ -474,6 +474,7 @@ from .temporal_granularity import (
     compute_common_relative_time_granularity,
 )
 from .temporal_operator import TemporalOperatorParser
+from .utils import qualify_id
 
 
 class TemporalAlgebraLexer:
@@ -1236,7 +1237,7 @@ class TemporalAlgebraParser:
         """
         if isinstance(input, str):
             # Check for mapset in given stds input.
-            id_input = input if input.find("@") >= 0 else input + "@" + self.mapset
+            id_input = qualify_id(input, self.mapset)
             # Create empty spacetime dataset.
             if stds_type:
                 stds = dataset_factory(stds_type, id_input)
@@ -2636,7 +2637,7 @@ class TemporalAlgebraParser:
             input = t[3]
             if not isinstance(input, list):
                 # Check for mapset in given stds input.
-                id_input = input if input.find("@") >= 0 else input + "@" + self.mapset
+                id_input = qualify_id(input, self.mapset)
                 # Create empty map dataset.
                 map_i = dataset_factory(self.maptype, id_input)
                 # Check for occurrence of space time dataset.

@@ -174,7 +174,7 @@ def main():
         gs.warning(_("%s failed to set units.") % "r3.support")
 
     # Register the space time voxel cube in the temporal GIS
-    id = output if output.find("@") >= 0 else output + "@" + mapset
+    id = tgis.qualify_id(output, mapset)
 
     start, end = sp.get_temporal_extent_as_tuple()
     r3ds = tgis.Raster3DDataset(id)

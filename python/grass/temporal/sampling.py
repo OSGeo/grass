@@ -22,6 +22,7 @@ from .core import (
 )
 from .datetime_math import time_delta_to_relative_time
 from .factory import dataset_factory
+from .utils import qualify_id
 
 
 def sample_stds_by_stds_topology(
@@ -78,11 +79,11 @@ def sample_stds_by_stds_topology(
     sts = []
 
     for input in inputs:
-        id = input if input.find("@") >= 0 else input + "@" + mapset
+        id = qualify_id(input, mapset)
         st = dataset_factory(intype, id)
         sts.append(st)
 
-    sid = sampler if sampler.find("@") >= 0 else sampler + "@" + mapset
+    sid = qualify_id(sampler, mapset)
     sst = dataset_factory(sampletype, sid)
 
     dbif = SQLDatabaseInterfaceConnection()

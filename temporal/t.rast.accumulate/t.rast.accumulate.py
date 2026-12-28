@@ -176,7 +176,7 @@ def main():
 
     mapset = tgis.get_current_mapset()
 
-    id = input if input.find("@") >= 0 else input + "@" + mapset
+    id = tgis.qualify_id(input, mapset)
     input_strds = tgis.SpaceTimeRasterDataset(id)
 
     if not input_strds.is_in_db():
@@ -185,7 +185,7 @@ def main():
 
     input_strds.select(dbif)
 
-    out_id = output if output.find("@") >= 0 else output + "@" + mapset
+    out_id = tgis.qualify_id(output, mapset)
 
     # The output space time raster dataset
     output_strds = tgis.SpaceTimeRasterDataset(out_id)
@@ -226,7 +226,7 @@ def main():
 
     # The lower threshold space time raster dataset
     if lower:
-        lower_id = lower if lower.find("@") >= 0 else lower + "@" + mapset
+        lower_id = tgis.qualify_id(lower, mapset)
 
         lower_strds = tgis.SpaceTimeRasterDataset(lower_id)
         if not lower_strds.is_in_db():
@@ -249,7 +249,7 @@ def main():
                 _("The upper option works only in conjunction with the lower option")
             )
 
-        upper_id = upper if upper.find("@") >= 0 else upper + "@" + mapset
+        upper_id = tgis.qualify_id(upper, mapset)
         upper_strds = tgis.SpaceTimeRasterDataset(upper_id)
         if not upper_strds.is_in_db():
             dbif.close()

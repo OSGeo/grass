@@ -57,6 +57,7 @@ from .temporal_algebra import (
     TemporalAlgebraLexer,
     TemporalAlgebraParser,
 )
+from .utils import qualify_id
 
 
 class TemporalVectorAlgebraLexer(TemporalAlgebraLexer):
@@ -441,8 +442,7 @@ class TemporalVectorAlgebraParser(TemporalAlgebraParser):
                                     ):
                                         # self.msgr.message("Check if map <" + name +
                                         # "> exists")
-                                        if name.find("@") < 0:
-                                            name = name + "@" + get_current_mapset()
+                                        name = qualify_id(name, get_current_mapset())
                                         tmp_map = map_i.get_new_instance(name)
                                         if not tmp_map.map_exists():
                                             raise Exception
@@ -466,12 +466,9 @@ class TemporalVectorAlgebraParser(TemporalAlgebraParser):
                                     % (cmd.get_bash(), cmd.outputs.stderr)
                                 )
                             mapname = cmd.outputs["output"].value
-                            if mapname.find("@") >= 0:
-                                map_test = map_i.get_new_instance(mapname)
-                            else:
-                                map_test = map_i.get_new_instance(
-                                    mapname + "@" + self.mapset
-                                )
+                            map_test = map_i.get_new_instance(
+                                qualify_id(mapname, self.mapset)
+                            )
                             if not map_test.map_exists():
                                 returncode = 1
                                 break

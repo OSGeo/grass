@@ -28,6 +28,7 @@ from .datetime_math import (
     increment_datetime_by_string,
 )
 from .temporal_extent import AbsoluteTemporalExtent, RelativeTemporalExtent
+from .utils import build_id, split_name
 
 
 class AbstractMapDataset(AbstractDataset):
@@ -185,15 +186,7 @@ class AbstractMapDataset(AbstractDataset):
                  layer is optional
         """
 
-        # Check if the name includes any mapset
-        if name.find("@") >= 0:
-            name, mapset = name.split("@")[0:2]
-
-        # Check for layer number in map name
-        if name.find(":") >= 0:
-            name, layer = name.split(":")[0:2]
-
-        return name, layer, mapset
+        return split_name(name, layer=layer, mapset=mapset)
 
     @staticmethod
     def build_id_from_search_path(name: str, element) -> str:
@@ -250,14 +243,7 @@ class AbstractMapDataset(AbstractDataset):
         :return: the id of the map as "name(:layer)@mapset" where layer is optional
         """
 
-        # Split given name into relevant parts
-        name, layer, mapset = AbstractMapDataset.split_name(
-            name, layer=layer, mapset=mapset
-        )
-
-        if layer is not None:
-            return f"{name}:{layer}@{mapset}"
-        return f"{name}@{mapset}"
+        return build_id(name, mapset, layer)
 
     def get_layer(self):
         """Return the layer of the map
