@@ -233,8 +233,13 @@ import subprocess
 import sys
 
 SCRIPT = """
-from grass.lib.vector import Vect_new_cat_list
-...
+from ctypes import POINTER, byref, c_int
+
+from grass.lib.vector import Vect_cat_list_to_array, Vect_new_cat_list
+
+values = POINTER(c_int)()
+count = c_int()
+Vect_cat_list_to_array(Vect_new_cat_list(), byref(values), byref(count))
 """
 
 
