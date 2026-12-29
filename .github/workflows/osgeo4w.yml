@@ -188,7 +188,6 @@ jobs:
       - name: Run pytest for the tests which need the wx.App
         run: |
           call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
-          set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
             @.github/workflows/pytest_args_ci.txt ^
