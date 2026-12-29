@@ -187,7 +187,7 @@ jobs:
         shell: cmd /D /E:ON /V:OFF /S /C "CALL C:/OSGeo4W/OSGeo4W.bat "{0}"" # zizmor: ignore[misfeature]
       - name: Run pytest for the tests which need the wx.App
         run: |
-          call %OSGEO4W_ROOT%\opt\grass\etc\env.bat
+          call %OSGEO4W_ROOT%\apps\grass\grass%GRASS_POSTFIX%\etc\env.bat
           set PYTHONPATH=%GISBASE%\etc\python;%PYTHONPATH%
           path %GISBASE%\lib;%GISBASE%\bin;%PATH%
           pytest ^
