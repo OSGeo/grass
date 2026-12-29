@@ -22,9 +22,14 @@ class TestVDToLines(TestCase):
     def setUpClass(cls) -> None:
         """Create a small point map"""
         # Converting all 29,939 points of geodetic_pts took most of the test
-        # time, and 100 of them are enough to test the conversion.
+        # time. Use the first 100 points, plus 439 and 817, which are at the
+        # same place, and 6243, 6323 and 6324, which give the thinnest
+        # triangle of the full map.
         cls.runModule(
-            "v.extract", input="geodetic_pts", output=cls.inputMap2, where="cat <= 100"
+            "v.extract",
+            input="geodetic_pts",
+            output=cls.inputMap2,
+            where="cat <= 100 OR cat IN (439, 817, 6243, 6323, 6324)",
         )
 
     @classmethod
@@ -53,7 +58,7 @@ class TestVDToLines(TestCase):
 
         self.assertVectorExists(self.outputMap2)
         self.assertVectorFitsTopoInfo(
-            self.outputMap2, {"points": 0, "lines": 285, "boundaries": 0}
+            self.outputMap2, {"points": 0, "lines": 300, "boundaries": 0}
         )
 
 
