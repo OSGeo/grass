@@ -21,8 +21,8 @@ class TestVDToLines(TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         """Create a small point map"""
-        # Triangulating all 29,939 points of geodetic_pts took most of the
-        # test time, and 100 of them are enough to test the conversion.
+        # Converting all 29,939 points of geodetic_pts took most of the test
+        # time, and 100 of them are enough to test the conversion.
         cls.runModule(
             "v.extract", input="geodetic_pts", output=cls.inputMap2, where="cat <= 100"
         )
