@@ -72,12 +72,11 @@ def wx_app_instance():
     app = wx.App()
     # Like the GUI, don't show the wxWidgets log messages: their dialog would
     # block a test or crash pytest at exit.
-    log_was_enabled = wx.Log.EnableLogging(False)
+    wx.Log.EnableLogging(False)
     yield app
     # The destroyed windows are deleted by the wx cleanup at exit.
     for window in wx.GetTopLevelWindows():
         window.Destroy()
-    wx.Log.EnableLogging(log_was_enabled)
 
 
 @pytest.fixture
