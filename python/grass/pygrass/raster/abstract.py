@@ -605,7 +605,7 @@ class RasterAbstractBase:
     @must_be_open
     def get_cats(self):
         """Return a category object"""
-        cat = Category(name=self.name, mapset=self.mapset)
+        cat = Category(name=self.name, mapset=self.mapset, mtype=self.mtype)
         cat.read()
         return cat
 
