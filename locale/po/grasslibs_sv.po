@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 11:51+0000\n"
-"PO-Revision-Date: 2026-10-05 10:32+0000\n"
+"PO-Revision-Date: 2026-12-29 23:39+0000\n"
 "Last-Translator: Daniel Nylander <daniel@danielnylander.se>\n"
 "Language-Team: Swedish <https://weblate.osgeo.org/projects/grass-gis/grasslibs-8-5/sv/>\n"
 "Language: sv\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.16.2\n"
+"X-Generator: Weblate 2026.10.1\n"
 
 #, c-format
 msgid "Unknown algorithm '%s'"
@@ -39,7 +39,7 @@ msgid "Unable to open display"
 msgstr "Det går inte att öppna displayen"
 
 msgid "Unable to obtain visual"
-msgstr "Det går inte att få en visuell bild"
+msgstr "Det går inte att hämta visuell information från bildskärmen"
 
 #, c-format
 msgid "Unknown file extension: %s"
@@ -826,7 +826,7 @@ msgstr "Använda <%s@%s>..."
 
 #, c-format
 msgid "Unable to open ellipsoid table file <%s>"
-msgstr "Det går inte att öppna filen ellipsoid table <%s>"
+msgstr "Det går inte att öppna ellipsoidtabellfilen <%s>"
 
 #, c-format
 msgid "Invalid a: field '%s' in file %s in <%s>"
@@ -1475,13 +1475,13 @@ msgid "Name of vector map(s)"
 msgstr "Namn på vektorkarta(n)"
 
 msgid "Input feature type"
-msgstr "Typ av inmatningsfunktion"
+msgstr "Typ av indataobjekt"
 
 msgid "Layer number or name"
 msgstr "Lagrets nummer eller namn"
 
 msgid "Vector features can have category values in different layers. This number determines which layer to use. When used with direct OGR access this is the layer name."
-msgstr "Vektorfunktioner kan ha kategorivärden i olika lager. Detta nummer avgör vilket lager som ska användas. När det används med direkt OGR-åtkomst är detta lagrets namn."
+msgstr "Vektorobjekt kan ha kategorivärden i olika lager. Detta nummer avgör vilket lager som ska användas. När det används med direkt OGR-åtkomst är detta lagrets namn."
 
 msgid "Layer number or name ('-1' for all layers)"
 msgstr "Nummer eller namn på lagret ('-1' för alla lager)"
@@ -1499,10 +1499,10 @@ msgid "Example: 1,3,7-9,13"
 msgstr "Exempel: 1,3,7-9,13"
 
 msgid "Feature id"
-msgstr "Funktion id"
+msgstr "Objekt-ID"
 
 msgid "Feature ids"
-msgstr "Funktionens id"
+msgstr "Objekt-ID:n"
 
 msgid "Name of input file"
 msgstr "Namn på inmatningsfilen"
@@ -1517,7 +1517,7 @@ msgid "Special characters: pipe, comma, space, tab, newline"
 msgstr "Specialtecken: pipe, kommatecken, mellanslag, tabb, ny rad"
 
 msgid "Output format"
-msgstr "Utdata format"
+msgstr "Utdataformat"
 
 msgid "plain;Plain text output;json;JSON (JavaScript Object Notation);"
 msgstr "plain;Vanlig textutskrift;json;JSON (JavaScript Object Notation);"
@@ -1931,7 +1931,7 @@ msgid "Invalid timestamp specified for vector map <%s@%s>"
 msgstr "Ogiltig tidsstämpel angiven för vektormapp <%s@%s>"
 
 msgid "parse error"
-msgstr "parse-fel"
+msgstr "Tolkningsfel"
 
 #. GTC: localized area units
 msgid "square units"
@@ -2643,7 +2643,7 @@ msgstr "signatur: perimeterpunkter i oordning."
 
 #, c-format
 msgid "Data error preparing signatures: value (%d) > num of cats (%d)"
-msgstr "Datafel vid förberedelse av signaturer: värde (%d) > antal katter (%d)"
+msgstr "Datafel vid förberedelse av signaturer: värde (%d) > antal kategorier (%d)"
 
 msgid "Band index out of range"
 msgstr "Bandindex utanför intervallet"
@@ -2653,7 +2653,7 @@ msgstr "Cellkategorivärde utanför intervallet"
 
 #, c-format
 msgid "Unable to write header into category raster condition file <%s>."
-msgstr "Det går inte att skriva header till kategorin raster condition file <%s>."
+msgstr "Det går inte att skriva filhuvudet till villkorsfilen för rasterkategorier <%s>."
 
 #, c-format
 msgid "Unable to write into category raster condition file <%s>."
@@ -2680,10 +2680,10 @@ msgid "Unable to write into category raster conditions file <%s>"
 msgstr "Det går inte att skriva till kategorin rastervillkor fil <%s>"
 
 msgid "Unable to read from category raster condition file."
-msgstr "Det går inte att läsa från kategorin raster condition file."
+msgstr "Det går inte att läsa villkorsfilen för rasterkategorier."
 
 msgid "Invalid size of category raster conditions file."
-msgstr "Ogiltig storlek på kategorin raster conditions file."
+msgstr "Villkorsfilen för rasterkategorier har ogiltig storlek."
 
 msgid "Data inconsistent. Value computed for scatter plot is out of initialized range."
 msgstr "Data är inkonsekventa. Värdet som beräknats för spridningsdiagrammet ligger utanför det initialiserade intervallet."
@@ -2786,7 +2786,7 @@ msgid "WARNING"
 msgstr "VARNING"
 
 msgid "Exiting..."
-msgstr "Spännande..."
+msgstr "Avslutar …"
 
 msgid "Usage"
 msgstr "Användning"
@@ -3413,7 +3413,7 @@ msgstr "Ogiltig färgdefinition (%s)"
 
 #, c-format
 msgid "%d points without category. Unable to determine color rules for features without category."
-msgstr "%d punkter utan kategori. Det går inte att fastställa färgregler för funktioner utan kategori."
+msgstr "%d punkter utan kategori. Det går inte att fastställa färgregler för objekt utan kategori."
 
 #, c-format
 msgid "no category info"
@@ -3431,7 +3431,7 @@ msgid "GS_load_att_map(): Out of memory. Unable to load map"
 msgstr "GS_load_att_map(): Slut på minne. Det går inte att ladda kartan"
 
 msgid "Loading failed"
-msgstr "Misslyckades ladda"
+msgstr "Inläsningen misslyckades"
 
 msgid "Error finding range"
 msgstr "Område för felsökning"
@@ -3514,7 +3514,7 @@ msgstr "Inga objekt från vektorkarta <%s> faller inom aktuell region"
 
 #, c-format
 msgid "Vector map <%s> loaded (%d features)"
-msgstr "Vektorkarta <%s> laddad (%d funktioner)"
+msgstr "Vektorkarta <%s> laddad (%d objekt)"
 
 #, c-format
 msgid "Loading thematic vector layer <%s>..."
@@ -3522,7 +3522,7 @@ msgstr "Laddar tematiskt vektorlager <%s>..."
 
 #, c-format
 msgid "%d features without category. Unable to determine color rules for features without category."
-msgstr "%d funktioner utan kategori. Det går inte att fastställa färgregler för funktioner utan kategori."
+msgstr "%d objekt utan kategori. Det går inte att fastställa färgregler för objekt utan kategori."
 
 #, c-format
 msgid "Loading 3d raster map <%s>..."
@@ -4120,7 +4120,7 @@ msgstr "Det går inte att öppna rasterkarta <%s@%s> eftersom det är en omklass
 
 #, c-format
 msgid "Error reading reclass file for raster map <%s>"
-msgstr "Fel vid läsning av reclass-fil för rasterkarta <%s>"
+msgstr "Fel vid läsning av omklassificeringsfilen för rasterkartan <%s>"
 
 #, c-format
 msgid "Error reading map type for raster map <%s>"
@@ -4128,7 +4128,7 @@ msgstr "Fel vid läsning av karttyp för rasterkarta <%s>"
 
 #, c-format
 msgid "Raster map <%s@%s>: format field in header file invalid"
-msgstr "Rasterkarta <%s@%s>: formatfältet i header-filen är ogiltigt"
+msgstr "Rasterkarta <%s@%s>: formatfältet i huvudfilen är ogiltigt"
 
 #, c-format
 msgid "Compression with %s is not supported in this GRASS GIS installation"
@@ -4201,7 +4201,7 @@ msgstr "Rast_set_quant_rules() kan endast anropas för rasterkartor som öppnats
 
 #, c-format
 msgid "Unable to create header file for <%s>"
-msgstr "Det går inte att skapa en header-fil för <%s>"
+msgstr "Det går inte att skapa en huvudfil för <%s>"
 
 #, c-format
 msgid "Error writing uncompressed FP data for row %d of <%s>: %s"
@@ -4401,7 +4401,7 @@ msgstr "Olaglig typ av omklassificering"
 
 #, c-format
 msgid "Unable to create header file for <%s@%s>"
-msgstr "Det går inte att skapa en header-fil för <%s@%s>"
+msgstr "Det går inte att skapa en huvudfil för <%s@%s>"
 
 #, c-format
 msgid "Unable to create dependency file in <%s@%s>"
@@ -4437,7 +4437,7 @@ msgstr "Utmatningsfönstret ändras medan kartorna är öppna för skrivning. Na
 
 #, c-format
 msgid "Tile raster map <%s> not found"
-msgstr "Tile raster map <%s> hittades inte"
+msgstr "Rasterkarta med rutor <%s> hittades inte"
 
 msgid "A virtual raster can not contain itself"
 msgstr "Ett virtuellt raster kan inte innehålla sig självt"
@@ -4457,7 +4457,7 @@ msgstr "Det går inte att skriva historik för 3D-rasterkarta <%s>"
 
 #, c-format
 msgid "Unable to move temp raster map <%s> to 3D raster map <%s>"
-msgstr "Det går inte att flytta temp raster map <%s> till 3D raster map <%s>"
+msgstr "Det går inte att flytta tillfällig rasterkarta <%s> till 3D-rasterkarta <%s>"
 
 msgid "Unable to flush all tiles"
 msgstr "Det går inte att spola alla plattor"
@@ -4575,7 +4575,7 @@ msgid "raster3d"
 msgstr "raster3d"
 
 msgid "Out of memory"
-msgstr "Ut ur minnet"
+msgstr "Minnet är slut"
 
 #, c-format
 msgid "Mask raster map <%s> not found"
@@ -4635,11 +4635,11 @@ msgid "Data type of column <%s> must be numeric"
 msgstr "Datatyp för kolumn <%s> måste vara numerisk"
 
 msgid "Reading features from vector map ..."
-msgstr "Läsa funktioner från vektorkarta ..."
+msgstr "Läsa objekt från vektorkarta ..."
 
 #, c-format
 msgid "Database record for cat %d not found"
-msgstr "Databaspost för katt %d hittades inte"
+msgstr "Databaspost för kategori %d hittades inte"
 
 msgid "Negative value of smoothing detected: sm must be >= 0"
 msgstr "Negativt värde för utjämning upptäckt: sm måste vara >= 0"
@@ -4821,7 +4821,7 @@ msgstr "Det går inte att kopiera punkter"
 
 #, c-format
 msgid "Vector map <%s> is 2D. %d 3D features (faces or kernels) skipped."
-msgstr "Vektorkarta <%s> är 2D. %d 3D-funktioner (ytor eller kärnor) hoppas över."
+msgstr "Vektorkarta <%s> är 2D. %d 3D-objekt (ytor eller kärnor) hoppas över."
 
 #, c-format
 msgid ""
@@ -4855,11 +4855,11 @@ msgstr "Det går inte att välja post från tabell <%s> (nyckel %s, kolumn %s)"
 
 #, c-format
 msgid "Unknown feature type %d"
-msgstr "Okänd typ av funktion %d"
+msgstr "Okänd typ av objekt %d"
 
 #, c-format
 msgid "Feature has more categories. Only one category (%d) is exported."
-msgstr "Funktionen har fler kategorier. Endast en kategori (%d) exporteras."
+msgstr "Objektet har fler kategorier. Endast en kategori (%d) exporteras."
 
 #, c-format
 msgid "Cannot select attributes for cat = %d"
@@ -4892,15 +4892,15 @@ msgstr "Det går inte att få fram gränsen för ö-id %d (områdes-id %d)"
 
 #, c-format
 msgid "%d features without category skipped. To export also features without category use '%s=-1'."
-msgstr "%d funktioner utan kategori överhoppade. För att exportera även funktioner utan kategori, använd '%s=-1'."
+msgstr "%d objekt utan kategori överhoppade. För att exportera även objekt utan kategori, använd '%s=-1'."
 
 #, c-format
 msgid "Attempt to access feature with invalid id (%d)"
-msgstr "Försök att komma åt funktion med ogiltigt id (%d)"
+msgstr "Försök att komma åt objekt med ogiltigt id (%d)"
 
 #, c-format
 msgid "Unable to determine bbox for feature %d"
-msgstr "Det går inte att bestämma bbox för funktionen %d"
+msgstr "Det går inte att bestämma bbox för objektet %d"
 
 #, c-format
 msgid "Attempt to access area with invalid id (%d)"
@@ -4971,7 +4971,7 @@ msgid "Next edge was visited (left) but it is not the first one !!! breaking loo
 msgstr "Nästa kant besöktes (vänster) men det är inte den första!!! brytande slinga"
 
 msgid "side != 0 feature not implemented"
-msgstr "side != 0 funktionen inte implementerad"
+msgstr "Objekt med side != 0 är inte implementerat"
 
 msgid "zero area size"
 msgstr "nollområdets storlek"
@@ -5167,14 +5167,14 @@ msgstr "Tomt OGR-lager, inget att bygga"
 
 #, c-format
 msgid "Feature table <%s> has no primary key defined"
-msgstr "Feature-tabellen <%s> har ingen definierad primärnyckel"
+msgstr "Objekttabellen <%s> har ingen definierad primärnyckel"
 
 msgid "Random read is not supported by OGR for this layer. Unable to build topology."
 msgstr "Slumpmässig läsning stöds inte av OGR för detta lager. Det går inte att bygga en topologi."
 
 #, c-format
 msgid "Using external data format '%s' (feature type '%s')"
-msgstr "Använda externt dataformat '%s' (funktionstyp '%s')"
+msgstr "Använder externt dataformat '%s' (objekttyp '%s')"
 
 #, c-format
 msgid "Unable to open fidx file for write <%s>"
@@ -5187,7 +5187,7 @@ msgid "Random read is not supported for this layer. Unable to build topology."
 msgstr "Slumpmässig läsning stöds inte för detta lager. Det går inte att bygga en topologi."
 
 msgid "Building pseudo-topology over simple features..."
-msgstr "Bygga pseudotopologi över enkla funktioner..."
+msgstr "Bygga pseudotopologi över enkla objekt..."
 
 #, c-format
 msgid "Building topology from PostGIS topology schema <%s>..."
@@ -5241,11 +5241,11 @@ msgid "Topology for centroid %d not available. Area %d skipped"
 msgstr "Topologi för centroid %d inte tillgänglig. Område %d hoppades över"
 
 msgid "Create simple features topology from topogeometry data..."
-msgstr "Skapa enkel topologi för funktioner från topogeometridata..."
+msgstr "Skapa topologi för enkla objekt från topogeometridata..."
 
 #, c-format
 msgid "Unable to build simple features from topogeometry data. Unsupported type %d."
-msgstr "Det går inte att bygga enkla funktioner från topogeometridata. Typ som inte stöds %d."
+msgstr "Det går inte att bygga enkla objekt från topogeometridata. Typ %d stöds inte."
 
 #, c-format
 msgid "Unable to calculate centroid for area %d"
@@ -5253,15 +5253,15 @@ msgstr "Det går inte att beräkna centroid för området %d"
 
 #, c-format
 msgid "Feature type %d not supported"
-msgstr "Funktionstyp %d stöds inte"
+msgstr "Objekttyp %d stöds inte"
 
 #, c-format
 msgid "Feature %d without geometry skipped"
-msgstr "Funktion %d utan geometri överhoppad"
+msgstr "Objekt %d utan geometri överhoppad"
 
 #, c-format
 msgid "OGR feature type %d not supported"
-msgstr "OGR-funktionstyp %d stöds inte"
+msgstr "OGR-objekttyp %d stöds inte"
 
 #, c-format
 msgid "One feature without geometry skipped"
@@ -5274,7 +5274,7 @@ msgid "%s: Native format unsupported"
 msgstr "%s: Ursprungligt format stöds inte"
 
 msgid "Feature index is built only for non-native formats. Nothing to dump."
-msgstr "Funktionsindex byggs endast för icke-inhemska format. Inget att dumpa."
+msgstr "Objektindex byggs endast för format som inte är interna. Inget att skriva ut."
 
 msgid "Vect_new_cats_struct(): Out of memory"
 msgstr "Vect_new_cats_struct(): Slut på minne"
@@ -5292,7 +5292,7 @@ msgstr "Lagernumret måste vara > 0 för kategoribegränsningar"
 
 #, c-format
 msgid "'%s' and '%s' parameters were supplied, cats will be ignored"
-msgstr "om parametrarna '%s' och '%s' har angetts, ignoreras katterna"
+msgstr "Parametrarna '%s' och '%s' angavs, så kategorierna ignoreras"
 
 #, c-format
 msgid "Loading categories from table <%s>..."
@@ -5333,7 +5333,7 @@ msgstr "Fel vid utskrivning av kategoriindexfil"
 
 #, c-format
 msgid "Unable to open category index file for vector map <%s>"
-msgstr "Det går inte att öppna kategoriindexfilen för vector map <%s>"
+msgstr "Det går inte att öppna kategoriindexfilen för vektorkarta <%s>"
 
 #, c-format
 msgid "Modifications: %d"
@@ -5344,7 +5344,7 @@ msgid "Unable to create vector map <%s>"
 msgstr "Det gick inte att skapa en vektorkarta <%s>"
 
 msgid "Copying features failed"
-msgstr "Kopieringsfunktioner misslyckades"
+msgstr "Det gick inte att kopiera objekten"
 
 #, c-format
 msgid "Unable to open %s file"
@@ -5395,7 +5395,7 @@ msgstr "Lagerbegränsning ignoreras för icke-nativa vektorformat"
 
 #, c-format
 msgid "Unable to copy features. Input vector map <%s> is not open"
-msgstr "Det går inte att kopiera funktioner. Inmatningsvektorkarta <%s> är inte öppen"
+msgstr "Det går inte att kopiera objekt. Inmatningsvektorkarta <%s> är inte öppen"
 
 #, c-format
 msgid "Unable to create PostGIS layer <%s>"
@@ -5413,11 +5413,11 @@ msgid "Copying features (%s)..."
 msgstr "Kopieringsfunktioner (%s)..."
 
 msgid "Writing new feature failed"
-msgstr "Skrivning av ny funktion misslyckades"
+msgstr "Det gick inte att skriva det nya objektet"
 
 #, c-format
 msgid "%d features without category or from different layer skipped"
-msgstr "%d funktioner utan kategori eller från annat lager hoppas över"
+msgstr "%d objekt utan kategori eller från annat lager hoppas över"
 
 msgid "Exporting nodes..."
 msgstr "Exportera noder..."
@@ -5539,7 +5539,7 @@ msgstr "Det går inte att öppna OGR-lagret <%s>"
 
 #, c-format
 msgid "Feature table <%s> has no primary key defined. Unable to define DB links."
-msgstr "Feature-tabellen <%s> har ingen definierad primärnyckel. Det går inte att definiera DB-länkar."
+msgstr "Objekttabellen <%s> har ingen definierad primärnyckel. Det går inte att definiera DB-länkar."
 
 msgid "GRASS not compiled with PostgreSQL support"
 msgstr "GRASS inte kompilerad med PostgreSQL-stöd"
@@ -5559,7 +5559,7 @@ msgstr "vektorkartan öppnas inte"
 
 #, c-format
 msgid "Vect_read_line_geos(): feature id %d is not reasonable (max features in vector map <%s>: %d)"
-msgstr "Vect_read_line_geos(): funktions-ID %d är inte rimligt (max funktioner i vektorkarta <%s>: %d)"
+msgstr "Vect_read_line_geos(): objekt-ID %d är inte rimligt (max objekt i vektorkarta <%s>: %d)"
 
 msgid "only native format supported"
 msgstr "endast native-format stöds"
@@ -5585,7 +5585,7 @@ msgstr "Försök att läsa punkter i icke-existerande områdes-ID %d"
 
 #, c-format
 msgid "Unable to read feature id %d"
-msgstr "Det går inte att läsa funktions-ID %d"
+msgstr "Det går inte att läsa objekt-ID %d"
 
 msgid "GngFlatten error"
 msgstr "GngFlatten fel"
@@ -5599,11 +5599,11 @@ msgstr "dglShortestPath-fel: %s"
 
 #, c-format
 msgid "Unable to create header file for vector map <%s>"
-msgstr "Det gick inte att skapa en header-fil för vector map <%s>"
+msgstr "Det gick inte att skapa en huvudfil för vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to open header file of vector <%s>"
-msgstr "Det gick inte att öppna header-filen för vektor <%s>"
+msgstr "Det gick inte att öppna huvudfilen för vektor <%s>"
 
 #, c-format
 msgid "Corrupted row in head: %s"
@@ -5623,7 +5623,7 @@ msgid "Vect_segment_intersection() ERROR (collinear non vertical segments)"
 msgstr "Vect_segment_intersection() ERROR (kollinjära icke vertikala segment)"
 
 msgid "Error while adding point to array. Out of memory"
-msgstr "Fel när punkt läggs till i array. Ut ur minnet"
+msgstr "Fel när en punkt skulle läggas till i arrayen. Minnet är slut"
 
 #, c-format
 msgid "Illegal vector map name <%s>. May not contain '.' or 'NULL'."
@@ -5681,7 +5681,7 @@ msgstr "Linje %d är inte en gräns"
 
 #, c-format
 msgid "Topology info not available for feature %d"
-msgstr "Topologiinformation är inte tillgänglig för funktionen %d"
+msgstr "Topologiinformation är inte tillgänglig för objektet %d"
 
 msgid "Index out of range in"
 msgstr "Index utanför intervallet i"
@@ -5726,7 +5726,7 @@ msgstr "Ogiltigt namn på vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to open header file for vector map <%s>"
-msgstr "Det gick inte att öppna header-filen för vector map <%s>"
+msgstr "Det gick inte att öppna huvudfilen för vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to find table <%s> linked to vector map <%s>"
@@ -5855,7 +5855,7 @@ msgstr ""
 
 #, c-format
 msgid "Database record for turn with cat = %d is not found. (The turn was skipped."
-msgstr "Databasposten för tur med katt = %d hittades inte. (Svängen hoppades över."
+msgstr "Databasposten för svängen med kategori = %d hittades inte. (Svängen hoppades över.)"
 
 msgid "Cannot add network arc representing turn."
 msgstr "Kan inte lägga till nätverksbåge som representerar tur."
@@ -5915,7 +5915,7 @@ msgstr "Vektorkarta som inte finns i den aktuella kartuppsättningen kan inte ö
 
 #, c-format
 msgid "Unable to read header file of vector map <%s>"
-msgstr "Det gick inte att läsa header-filen för vector map <%s>"
+msgstr "Det gick inte att läsa huvudfilen för vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to open topology file for vector map <%s>"
@@ -5935,7 +5935,7 @@ msgstr "Det går inte att öppna vektorkarta <%s> på nivå %d"
 
 #, c-format
 msgid "Unable to open history file for vector map <%s>"
-msgstr "Det gick inte att öppna historikfilen för vector map <%s>"
+msgstr "Det gick inte att öppna historikfilen för vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to create vector map: <%s> is not in the current mapset (%s)"
@@ -5988,7 +5988,7 @@ msgstr "OGR-utdata upptäcks också, med hjälp av OGR"
 
 #, c-format
 msgid "Unable to open coor file for vector map <%s>"
-msgstr "Det går inte att öppna filen coor för vector map <%s>"
+msgstr "Det går inte att öppna filen coor för vektorkarta <%s>"
 
 #, c-format
 msgid "Coor file of vector map <%s@%s> is larger than it should be (%<PRId64> bytes excess)"
@@ -6014,7 +6014,7 @@ msgstr "OGR-transaktion med lager <%s> kunde inte starta"
 
 #, c-format
 msgid "Unable to open feature index file for vector map <%s>"
-msgstr "Det gick inte att öppna feature index-filen för vector map <%s>"
+msgstr "Det gick inte att öppna objektindexfilen för vektorkarta <%s>"
 
 #, c-format
 msgid "Unable to get OGR driver <%s>"
@@ -6038,24 +6038,24 @@ msgstr "OGR-lagret <%s> finns redan i datakällan '%s'"
 
 #, c-format
 msgid "Feature index format version %d.%d is not supported by this release. Try to rebuild topology or upgrade GRASS."
-msgstr "Feature index format version %d.%d stöds inte av denna utgåva. Försök att bygga om topologin eller uppgradera GRASS."
+msgstr "Objektindexformatets version %d.%d stöds inte av denna utgåva. Försök att bygga om topologin eller uppgradera GRASS."
 
 #, c-format
 msgid "Your GRASS version does not fully support feature index format %d.%d of the vector. Consider to rebuild topology or upgrade GRASS."
-msgstr "Din GRASS-version har inte fullt stöd för vektorernas feature index-format %d.%d. Överväg att bygga om topologin eller uppgradera GRASS."
+msgstr "Din GRASS-version har inte fullt stöd för vektorkartans objektindexformat %d.%d. Överväg att bygga om topologin eller uppgradera GRASS."
 
 msgid "Connection string not defined"
 msgstr "Anslutningssträngen är inte definierad"
 
 msgid "PostGIS feature table not defined"
-msgstr "PostGIS-funktionstabell inte definierad"
+msgstr "PostGIS-objekttabell inte definierad"
 
 msgid "No feature tables found in database."
-msgstr "Inga funktionstabeller hittades i databasen."
+msgstr "Inga objekttabeller hittades i databasen."
 
 #, c-format
 msgid "Feature table <%s> not found in 'geometry_columns'"
-msgstr "Feature-tabellen <%s> hittades inte i 'geometry_columns'"
+msgstr "Objekttabellen <%s> hittades inte i 'geometry_columns'"
 
 msgid "Topology schema not found."
 msgstr "Topologischema hittades inte."
@@ -6106,7 +6106,7 @@ msgstr "Inkonsekvens i topologin: det går inte att läsa nod %d"
 
 #, c-format
 msgid "Inconsistency in topology: node %d - unexpected feature type %d"
-msgstr "Inkonsekvens i topologin: nod %d - oväntad funktionstyp %d"
+msgstr "Inkonsekvens i topologin: nod %d - oväntad objekttyp %d"
 
 #, c-format
 msgid "Area %d without boundary detected"
@@ -6157,7 +6157,7 @@ msgid "Overlay: line/boundary types not supported by AND operator"
 msgstr "Överlagring: linje-/gränstyper som inte stöds av AND-operatorn"
 
 msgid "Overlay: area x area types not supported by AND operator"
-msgstr "Overlay: område x område typer som inte stöds av AND-operatorn"
+msgstr "Överlagring: areal × areal stöds inte av AND-operatorn"
 
 msgid "Unable to find point in polygon"
 msgstr "Det går inte att hitta en punkt i en polygon"
@@ -6173,7 +6173,7 @@ msgstr "Vektorkartan är inte öppen för läsning"
 
 #, c-format
 msgid "Unable to read feature %d from vector map <%s>"
-msgstr "Det gick inte att läsa feature %d från vector map <%s>"
+msgstr "Det gick inte att läsa objekt %d från vektorkarta <%s>"
 
 msgid "Line index is out of range"
 msgstr "Linjeindex är utanför intervallet"
@@ -6193,33 +6193,33 @@ msgstr "Försök att komma åt dödfunktionen %d"
 
 #, c-format
 msgid "Unable to get feature geometry, fid %ld"
-msgstr "Det går inte att få fram geometrin för funktionen, fid %ld"
+msgstr "Det går inte att få fram geometrin för objektet, fid %ld"
 
 msgid "Feature without geometry. Skipped."
-msgstr "Funktion utan geometri. Hoppa över."
+msgstr "Objekt utan geometri. Hoppar över."
 
 msgid "OGR feature without ID"
-msgstr "OGR-funktion utan ID"
+msgstr "OGR-objekt utan ID"
 
 #, c-format
 msgid "OGR feature type '%s' not supported"
-msgstr "OGR-funktionstyp '%s' stöds inte"
+msgstr "OGR-objekttyp '%s' stöds inte"
 
 #, c-format
 msgid "Unexpected feature type (%d) - should be (%d)"
-msgstr "Oväntad typ av funktion (%d) - borde vara (%d)"
+msgstr "Oväntad typ av objekt (%d) - borde vara (%d)"
 
 #, c-format
 msgid "Feature %ld without geometry skipped"
-msgstr "Funktion %ld utan geometri överhoppad"
+msgstr "Objekt %ld saknar geometri. Hoppar över."
 
 #, c-format
 msgid "Requesting invalid feature from cache (%d). Number of features in cache: %d"
-msgstr "Begär ogiltig funktion från cacheminnet (%d). Antal funktioner i cacheminnet: %d"
+msgstr "Begär ogiltigt objekt från cacheminnet (%d). Antal objekt i cacheminnet: %d"
 
 #, c-format
 msgid "Feature %d: unexpected type (%d) - should be %d"
-msgstr "Funktion %d: oväntad typ (%d) - borde vara %d"
+msgstr "Objekt %d: oväntad typ (%d) - borde vara %d"
 
 msgid "No geometry or topo geometry column defined"
 msgstr "Ingen geometri eller kolumn för topogeometri definierad"
@@ -6242,7 +6242,7 @@ msgstr "Läsning av EWKB med 4-dimensionella koordinater (XYZM) stöds inte"
 
 #, c-format
 msgid "Unsupported feature type %d"
-msgstr "Typ av funktion som inte stöds %d"
+msgstr "Typ av objekt som inte stöds %d"
 
 msgid "Length of input WKB is too small"
 msgstr "Längden på inmatningen WKB är för liten"
@@ -6283,7 +6283,7 @@ msgid ""
 "Unable to read features. Reason:\n"
 "%s"
 msgstr ""
-"Kan inte läsa funktioner. Anledning:\n"
+"Kan inte läsa objekt. Anledning:\n"
 "%s"
 
 #, c-format
@@ -6332,17 +6332,17 @@ msgstr "Det går inte att ta bort objektet %d från det spatiala indexet"
 
 #, c-format
 msgid "Unknown Simple Features type (%d)"
-msgstr "Okänd Typ av enkla funktioner (%d)"
+msgstr "Okänd typ av Simple Features (%d)"
 
 msgid "No connection defined"
 msgstr "Ingen anslutning definierad"
 
 msgid "Unable to get number of simple features"
-msgstr "Det går inte att få ett antal enkla funktioner"
+msgstr "Det går inte att få fram antalet enkla objekt"
 
 #, c-format
 msgid "Unable to report simple features for vector map <%s>"
-msgstr "Det går inte att rapportera enkla funktioner för vektorkarta <%s>"
+msgstr "Det går inte att rapportera enkla objekt för vektorkarta <%s>"
 
 msgid "Snap vertices Pass 1: select points"
 msgstr "Snap vertices Pass 1: välj punkter"
@@ -6370,11 +6370,11 @@ msgid "Unable to remove temporary file <%s>: %s"
 msgstr "Det gick inte att ta bort temporära filen <%s>: %s"
 
 msgid "Reading features..."
-msgstr "Läsning av funktioner..."
+msgstr "Läsning av objekt..."
 
 #, c-format
 msgid "Unable to write feature in vector map <%s>"
-msgstr "Det går inte att skriva in en funktion i vektormapp <%s>"
+msgstr "Det går inte att skriva ett objekt i vektorkartan <%s>"
 
 #, c-format
 msgid "Unable to rewrite feature/offset %<PRId64> in vector map <%s>"
@@ -6398,11 +6398,11 @@ msgstr "Vektorkarta <%s> öppnas inte i skrivläge"
 
 #, c-format
 msgid "Attempt to access feature with invalid id (%<PRId64>)"
-msgstr "Försök att komma åt funktionen med ogiltigt id (%<PRId64>)"
+msgstr "Försök att komma åt objektet med ogiltigt id (%<PRId64>)"
 
 #, c-format
 msgid "Attempt to access alive feature %d"
-msgstr "Försök att få tillgång till levande funktion %d"
+msgstr "Försök att få tillgång till levande objekt %d"
 
 #, c-format
 msgid "%s: Area %d does not exist"
@@ -6413,14 +6413,14 @@ msgid "Attempt to access dead area %d"
 msgstr "Försök att komma åt ett dött område %d"
 
 msgid "Unable to rewrite feature (incompatible feature types)"
-msgstr "Det går inte att skriva om funktionen (inkompatibla funktionstyper)"
+msgstr "Det går inte att skriva om objektet (inkompatibla objekttyper)"
 
 #, c-format
 msgid "Invalid offset (%<PRId64>)"
 msgstr "Ogiltig offset (%<PRId64>)"
 
 msgid "Unable to delete feature"
-msgstr "Det går inte att ta bort funktionen"
+msgstr "Det går inte att ta bort objektet"
 
 #, c-format
 msgid "Creating field <%s> failed"
@@ -6447,33 +6447,33 @@ msgstr "Ingen kategori definierad för lagret %d"
 
 #, c-format
 msgid "Feature has more categories, using category %d (from layer %d)"
-msgstr "Funktionen har fler kategorier, använd kategori %d (från lager %d)"
+msgstr "Objektet har fler kategorier, använd kategori %d (från lager %d)"
 
 msgid "Feature is not a point. Skipping."
-msgstr "Feature är inte en punkt. Hoppar över."
+msgstr "Objekt är inte en punkt. Hoppar över."
 
 msgid "Feature is not a line. Skipping."
-msgstr "Feature är inte en linje. Hoppar över."
+msgstr "Objekt är inte en linje. Hoppar över."
 
 msgid "Feature is not a polygon. Skipping."
 msgstr "Objektet är inte en polygon. Hoppar över."
 
 msgid "Feature is not a face. Skipping."
-msgstr "Funktionen är inte en yta. Hoppar över."
+msgstr "Objektet är inte en yta. Hoppar över."
 
 #, c-format
 msgid "Unsupported feature type (%d)"
-msgstr "Typ av funktion som inte stöds (%d)"
+msgstr "Typ av objekt som inte stöds (%d)"
 
 msgid "Boundary is not closed. Feature skipped."
-msgstr "Gränsen är inte stängd. Funktion överhoppad."
+msgstr "Gränsen är inte sluten. Hoppar över objektet."
 
 msgid "Unable to writes feature attributes"
-msgstr "Det går inte att skriva funktionsattribut"
+msgstr "Det går inte att skriva objektattribut"
 
 #, c-format
 msgid "Feature without category of layer %d"
-msgstr "Funktion utan kategori av lager %d"
+msgstr "Objekt utan kategori i lager %d"
 
 #, c-format
 msgid "Unable to select attributes for category %d"
@@ -6493,11 +6493,11 @@ msgstr "Kolumntyp som inte stöds %d"
 
 #, c-format
 msgid "Unable to rewrite feature %d"
-msgstr "Det går inte att skriva om funktionen %d"
+msgstr "Det går inte att skriva om objektet %d"
 
 #, c-format
 msgid "Unable to delete feature (%s) %d"
-msgstr "Det går inte att ta bort funktionen (%s) %d"
+msgstr "Det går inte att ta bort objektet (%s) %d"
 
 msgid "Boundary is not closed. Skipping."
 msgstr "Gränsen är inte stängd. Hoppar över."
@@ -6519,7 +6519,7 @@ msgid "Adding new topology column <%s>..."
 msgstr "Lägger till ny topologikolumn <%s>..."
 
 msgid "Unable to create new PostGIS feature table"
-msgstr "Det går inte att skapa en ny PostGIS-funktionstabell"
+msgstr "Det går inte att skapa en ny PostGIS-objekttabell"
 
 msgid "Unable to create new PostGIS topology schema"
 msgstr "Det går inte att skapa ett nytt PostGIS-topologischema"
@@ -6546,7 +6546,7 @@ msgstr "Ytan hoppades över (typ av utmatningsfunktion: %s)"
 
 #, c-format
 msgid "Invalid feature type (%d) for nodes"
-msgstr "Ogiltig funktionstyp (%d) för noder"
+msgstr "Ogiltig objekttyp (%d) för noder"
 
 msgid "PostGIS topology schema not defined"
 msgstr "PostGIS topologi-schema inte definierat"
@@ -6569,11 +6569,11 @@ msgstr "Ogiltigt värde för FID-kolumnen: NULL"
 
 #, c-format
 msgid "Invalid feature %d (max: %d)"
-msgstr "Ogiltig funktion %d (max: %d)"
+msgstr "Ogiltigt objekt %d (max: %d)"
 
 #, c-format
 msgid "Invalid feature type (%d) for node"
-msgstr "Ogiltig funktionstyp (%d) för nod"
+msgstr "Ogiltig objekttyp (%d) för nod"
 
 #, c-format
 msgid "Invalid node %d (%d)"
@@ -6591,7 +6591,7 @@ msgstr "Ogiltig topologi"
 
 #, c-format
 msgid "Attempt to access non-existing feature %d"
-msgstr "Försök att få åtkomst till en icke-existerande funktion %d"
+msgstr "Försök att komma åt ett objekt som inte finns: %d"
 
 msgid "Unable to determine next left/right edge"
 msgstr "Kan inte bestämma nästa vänster/högerkant"
@@ -6607,7 +6607,7 @@ msgid "Unable to calculate centroid for area"
 msgstr "Det går inte att beräkna centroid för området"
 
 msgid "Attempt to delete dead feature"
-msgstr "Försök att ta bort död funktion"
+msgstr "Försök att ta bort ett inaktivt objekt"
 
 #, c-format
 msgid "Unsupported vector map format (%d)"
@@ -6860,11 +6860,11 @@ msgstr "Enhetstester för vektorbiblioteket rtree"
 
 #, c-format
 msgid "Unable to set category %d for (feature id %d)"
-msgstr "Det går inte att ange kategori %d för (feature id %d)"
+msgstr "Det går inte att ange kategori %d för objekt-id %d"
 
 #, c-format
 msgid "Attempt to delete dead feature (%d)"
-msgstr "Försök att ta bort död funktion (%d)"
+msgstr "Försök att ta bort ett inaktivt objekt (%d)"
 
 #, c-format
 msgid "No area found for centroid %d"
@@ -6886,37 +6886,33 @@ msgid "Unknown query tool"
 msgstr "Okänt frågeverktyg"
 
 msgid "process ID of the process locking the mapset (a mapset can be automatically unlocked if there is no process with this PID)"
-msgstr ""
+msgstr "Process-id för processen som låser kartuppsättningen (den kan låsas upp automatiskt om ingen process har detta id)"
 
-#, fuzzy
-#| msgid "Error creating project: {}"
 msgid "Error creating mapset: {}"
-msgstr "Fel vid skapande av projekt: {}"
+msgstr "Fel när kartuppsättningen skapades: {}"
 
 #, python-brace-format
 msgid "Mapset <{mapset}> locked (attempt {try_number}), but will retry in {sleep_time:.2f} seconds..."
-msgstr ""
+msgstr "Kartuppsättningen <{mapset}> är låst (försök {try_number}), men ett nytt försök görs om {sleep_time:.2f} sekunder..."
 
-#, fuzzy
-#| msgid "Location <%s> doesn't exist"
 msgid "Path '{}' doesn't exist"
-msgstr "Plats <%s> finns inte"
+msgstr "Sökvägen '{}' finns inte"
 
 msgid "Path '{}' not accessible."
-msgstr ""
+msgstr "Sökvägen '{}' är inte tillgänglig."
 
 msgid "You are not the owner of '{}'."
-msgstr ""
+msgstr "Du äger inte '{}'."
 
 #, python-brace-format
 msgid "File {file} owned by {user} found."
-msgstr ""
+msgstr "Filen {file}, som ägs av {user}, hittades."
 
 msgid "On the command line, you can force GRASS to start by using the -f flag."
-msgstr ""
+msgstr "På kommandoraden kan du tvinga GRASS att starta med flaggan -f."
 
 msgid "In Python, you can start a session with force_unlock=True."
-msgstr ""
+msgstr "I Python kan du starta en session med force_unlock=True."
 
 #, python-brace-format
 msgid ""
@@ -6925,554 +6921,483 @@ msgid ""
 "{python_solution}\n"
 "Make sure you have sufficient access permissions to remove the lock file. You may want to use a process manager to check that no other process is using the mapset."
 msgstr ""
+"Den valda kartuppsättningen används redan av en annan GRASS-session. {lock_info} Samtidig åtkomst till en kartuppsättning är inte tillåten. Använd en annan kartuppsättning i samma projekt eller ta bort låset om du är säker på att ingen annan session är aktiv.\n"
+"{cli_solution}\n"
+"{python_solution}\n"
+"Kontrollera att du har tillräcklig behörighet att ta bort låsfilen. Du kan använda en processhanterare för att kontrollera att ingen annan process använder kartuppsättningen."
 
 #, python-brace-format
 msgid "Removing lock in the selected mapset: {lock_info}"
-msgstr ""
+msgstr "Tar bort låset i den valda kartuppsättningen: {lock_info}"
 
 #, python-brace-format
 msgid ""
 "Unable to properly access lock file '{name}' or run the lock program.\n"
 "Please resolve this with your system administrator. (Lock program return code: {returncode})"
 msgstr ""
+"Det går inte att komma åt låsfilen '{name}' eller köra låsprogrammet korrekt.\n"
+"Kontakta systemadministratören för att lösa problemet. (Låsprogrammets returkod: {returncode})"
 
 msgid "Provide only path or all three parameters, not two"
-msgstr ""
+msgstr "Ange endast sökvägen eller alla tre parametrarna, inte två"
 
 #, python-brace-format
 msgid "Mapset <{mapset}> doesn't exist in GRASS project <{location}>"
-msgstr ""
+msgstr "Kartuppsättningen <{mapset}> finns inte i GRASS-projektet <{location}>"
 
-#, fuzzy, python-format
-#| msgid "initial GRASS database directory"
+#, python-format
 msgid "<%s> is not a GRASS Mapset because it is not a directory"
-msgstr "initial GRASS-databas katalog"
+msgstr "<%s> är inte en giltig GRASS-kartuppsättning eftersom den inte är en katalog"
 
 #, python-format
 msgid "<%s> is not a valid GRASS Mapset because it does not have a WIND file"
-msgstr ""
+msgstr "<%s> är inte en giltig GRASS-kartuppsättning eftersom den saknar en WIND-fil"
 
 #, python-format
 msgid "<%s> is not a valid GRASS Mapset because its WIND file is not readable"
-msgstr ""
+msgstr "<%s> är inte en giltig GRASS-kartuppsättning eftersom dess WIND-fil inte går att läsa"
 
 #, python-brace-format
 msgid "Mapset <{mapset}> or project <{location}> is invalid for an unknown reason"
-msgstr ""
+msgstr "Kartuppsättningen <{mapset}> eller projektet <{location}> är ogiltigt av okänd anledning"
 
 #, python-format
 msgid "<%s> is not a valid GRASS project because PERMANENT mapset is missing"
-msgstr ""
+msgstr "<%s> är inte ett giltigt GRASS-projekt eftersom kartuppsättningen PERMANENT saknas"
 
 #, python-format
 msgid "<%s> is not a valid GRASS project because PERMANENT is not a directory"
-msgstr ""
+msgstr "<%s> är inte ett giltigt GRASS-projekt eftersom PERMANENT inte är en katalog"
 
 #, python-format
 msgid "<%s> is not a valid GRASS project because PERMANENT mapset does not have a DEFAULT_WIND file (default computational region)"
-msgstr ""
+msgstr "<%s> är inte ett giltigt GRASS-projekt eftersom kartuppsättningen PERMANENT saknar en DEFAULT_WIND-fil (standardberäkningsområde)"
 
 #, python-brace-format
 msgid "Project <{location_path}> is invalid for an unknown reason"
-msgstr ""
+msgstr "Projektet <{location_path}> är ogiltigt av okänd anledning"
 
 #, python-brace-format
 msgid "<{location}> looks like a mapset, not a project. Did you mean just <{one_dir_up}>?"
-msgstr ""
+msgstr "<{location}> verkar vara en kartuppsättning, inte ett projekt. Menade du <{one_dir_up}>?"
 
 #, python-brace-format
 msgid "It looks like <{location}> contains projects. Did you mean to specify one of them?"
-msgstr ""
+msgstr "<{location}> verkar innehålla projekt. Menade du att ange ett av dem?"
 
 msgid "Name '{}' is not a valid name for location or mapset. Please use only ASCII characters excluding characters {} and space."
-msgstr ""
+msgstr "Namnet '{}' är inte giltigt för en plats eller kartuppsättning. Använd endast ASCII-tecken utom tecknen {} och blanksteg."
 
 msgid "Name '{}' is reserved for direct read access to OGR layers. Please use another name for your mapset."
-msgstr ""
+msgstr "Namnet '{}' är reserverat för direkt läsåtkomst till OGR-lager. Välj ett annat namn på kartuppsättningen."
 
-#, fuzzy, python-brace-format
-#| msgid "Mapset <{}> already exists. Unable to create a new temporary mapset of that name."
+#, python-brace-format
 msgid "Mapset  <{mapset}> already exists. Please consider using another name for your mapset."
-msgstr "Mapset <{}> finns redan. Det går inte att skapa en ny tillfällig mapset med det namnet."
+msgstr "Kartuppsättningen <{mapset}> finns redan. Välj ett annat namn för kartuppsättningen."
 
 msgid "Name '{}' is not a valid name for project or mapset. Please use only ASCII characters excluding characters {} and space."
-msgstr ""
+msgstr "Namnet '{}' är inte giltigt för ett projekt eller en kartuppsättning. Använd endast ASCII-tecken utom tecknen {} och blanksteg."
 
 #, python-brace-format
 msgid "Project <{location}> already exists. Please consider using another name for your project."
-msgstr ""
+msgstr "Projektet <{location}> finns redan. Välj gärna ett annat projektnamn."
 
 #, python-brace-format
 msgid "Mapset <{mapset}> is required for a valid project."
-msgstr ""
+msgstr "Kartuppsättningen <{mapset}> krävs för ett giltigt projekt."
 
-#, fuzzy, python-brace-format
-#| msgid "mapset <%s> is not the current mapset"
+#, python-brace-format
 msgid "Mapset <{mapset}> is the current mapset."
-msgstr "mapset <%s> är inte det aktuella mapsetet"
+msgstr "<{mapset}> är den aktuella kartuppsättningen."
 
-#, fuzzy, python-brace-format
-#| msgid "Mapset <%s> does not exist."
+#, python-brace-format
 msgid "Mapset <{mapset}> is in use."
-msgstr "Mapset <%s> finns inte."
+msgstr "Kartuppsättningen <{mapset}> används."
 
 #, python-brace-format
 msgid "Mapset <{mapset}> is owned by a different user."
-msgstr ""
+msgstr "Kartuppsättningen <{mapset}> ägs av en annan användare."
 
-#, fuzzy, python-brace-format
-#| msgid "location was renamed to project"
+#, python-brace-format
 msgid "Project <{location}> is the current project."
-msgstr "platsen döptes om till projekt"
+msgstr "Projektet <{location}> är det aktuella projektet."
 
 #, python-brace-format
 msgid "GRASS database <{grassdb}> is the current database."
-msgstr ""
+msgstr "GRASS-databasen <{grassdb}> är den aktuella databasen."
 
-#, fuzzy
-#| msgid "Unable to create histogram file for <%s>"
 msgid "Unable to create history file {}"
-msgstr "Det går inte att skapa en histogramfil för <%s>"
+msgstr "Det går inte att skapa historikfilen {}"
 
-#, fuzzy
-#| msgid "Unable to read from category raster condition file."
 msgid "Unable to read from plain text history file {}"
-msgstr "Det går inte att läsa från kategorin raster condition file."
+msgstr "Det går inte att läsa historikfilen {} i klartext"
 
 msgid "Error decoding content of JSON history file {}"
-msgstr ""
+msgstr "Fel vid avkodning av innehållet i JSON-historikfilen {}"
 
-#, fuzzy
-#| msgid "Unable to read PNG file"
 msgid "Unable to read from JSON history file {}"
-msgstr "PNG-filen kan inte läsas"
+msgstr "Det går inte att läsa historikfilen {} i JSON-format"
 
-#, fuzzy
-#| msgid "Unable to remove temporary file <%s>: %s"
 msgid "Unable to remove entry from plain text history file {}"
-msgstr "Det gick inte att ta bort temporära filen <%s>: %s"
+msgstr "Det går inte att ta bort posten från historikfilen {} i klartext"
 
-#, fuzzy
-#| msgid "Unable to remove temporary file <%s>: %s"
 msgid "Unable to remove entry from JSON history file {}"
-msgstr "Det gick inte att ta bort temporära filen <%s>: %s"
+msgstr "Det går inte att ta bort posten från historikfilen {} i JSON-format"
 
-#, fuzzy
-#| msgid "Unable to open history file of vector map <%s>"
 msgid "Unable to convert plain text history file {} to JSON format"
-msgstr "Det gick inte att öppna historikfilen för vektorkartan <%s>"
+msgstr "Det går inte att konvertera historikfilen {} från klartext till JSON"
 
-#, fuzzy
-#| msgid "Unable to load file to memory, file not open"
 msgid "Unable to add entry to JSON history file {}"
-msgstr "Det går inte att ladda filen till minnet, filen är inte öppen"
+msgstr "Det går inte att lägga till en post i historikfilen {} i JSON-format"
 
-#, fuzzy
-#| msgid "Unable to determine bbox for isle %d"
 msgid "Unable to update entry in JSON history file {}"
-msgstr "Det går inte att bestämma bbox för isle %d"
+msgstr "Det går inte att uppdatera en post i historikfilen {} i JSON-format"
 
-#, fuzzy
-#| msgid "Unable to open history file of vector map <%s>"
 msgid "Unable to copy history file {} to {}"
-msgstr "Det gick inte att öppna historikfilen för vektorkartan <%s>"
+msgstr "Det går inte att kopiera historikfilen {} till {}"
 
 msgid "Mapset PERMANENT cannot be deleted (a whole location can be)"
-msgstr ""
+msgstr "Kartuppsättningen PERMANENT kan inte tas bort (hela platsen kan tas bort)"
 
 msgid "Mapset PERMANENT cannot be renamed"
-msgstr ""
+msgstr "Kartuppsättningen PERMANENT kan inte byta namn"
 
 msgid "Mapset path '{}' needs at least three components"
-msgstr ""
+msgstr "Sökvägen till kartuppsättningen '{}' behöver minst tre delar"
 
 msgid "Provide only path, or path and location, or path, location, and mapset, but not mapset without location"
-msgstr ""
+msgstr "Ange endast sökväg, sökväg och plats eller sökväg, plats och kartuppsättning. Kartuppsättning får inte anges utan plats."
 
 msgid "Parameter path needs to be 'path/to/location/mapset' or location and mapset need to be set"
-msgstr ""
+msgstr "Parametern path måste vara 'path/to/location/mapset', eller så måste location och mapset anges"
 
 msgid "input='-' must be used when stdin is specified"
-msgstr ""
+msgstr "input='-' måste användas när stdin anges"
 
 msgid "stdin must be string or buffer, not PIPE"
-msgstr ""
+msgstr "stdin måste vara en sträng eller buffert, inte PIPE"
 
 msgid "stdin must be used when input='-'"
-msgstr ""
+msgstr "stdin måste användas när input='-'"
 
 msgid "You cannot merge stdout and stderr and not capture them"
-msgstr ""
+msgstr "Du kan inte slå samman stdout och stderr utan att fånga upp dem"
 
 msgid "stdout argument not allowed, it could be overridden"
-msgstr ""
+msgstr "Argumentet stdout är inte tillåtet eftersom det kan åsidosättas"
 
 msgid "stderr argument not allowed, it could be overridden"
-msgstr ""
+msgstr "Argumentet stderr är inte tillåtet eftersom det kan åsidosättas"
 
 msgid "Invalid duration parameter for writeAvi."
-msgstr ""
+msgstr "Ogiltig varaktighetsparameter för writeAvi."
 
-#, fuzzy
-#| msgid "Could not write segment file"
 msgid "Could not write avi."
-msgstr "Kunde inte skriva segmentfil"
+msgstr "Det gick inte att skriva AVI-filen."
 
 msgid "Install PIL or Pillow to use this function"
-msgstr ""
+msgstr "Installera PIL eller Pillow för att använda den här funktionen"
 
 msgid "Install a newer version of PIL or Pillow to use this function (missing ImageOps module)"
-msgstr ""
+msgstr "Installera en nyare version av PIL eller Pillow för att använda den här funktionen (modulen ImageOps saknas)"
 
 msgid "Module must begin with 'd_'"
-msgstr ""
+msgstr "Modulnamnet måste börja med 'd_'"
 
 msgid "Cannot find GRASS module {}"
-msgstr ""
+msgstr "GRASS-modulen {} hittades inte"
 
 msgid "Neither ipyleaflet nor folium found."
-msgstr ""
+msgstr "Varken ipyleaflet eller folium hittades."
 
 msgid "Invalid map backend, use 'folium' or 'ipyleaflet'"
-msgstr ""
+msgstr "Ogiltig kartmotor, använd 'folium' eller 'ipyleaflet'"
 
 msgid "Click to draw geometries"
-msgstr ""
+msgstr "Klicka för att rita geometrier"
 
 msgid "Click to show and edit computational region"
-msgstr ""
+msgstr "Klicka för att visa och redigera beräkningsområdet"
 
-#, fuzzy
-#| msgid "Unable to read vector map"
 msgid "Click to query raster and vector maps"
-msgstr "Det går inte att läsa vektorkartan"
+msgstr "Klicka för att fråga efter raster- och vektorkartor"
 
 #, python-brace-format
 msgid "Region changed to: n={north}, s={south}, e={east}, w={west} nsres={nsres} ewres={ewres}"
-msgstr ""
+msgstr "Området ändrades till: n={north}, s={south}, e={east}, w={west} nsres={nsres} ewres={ewres}"
 
-#, fuzzy
-#| msgid "Name of vector map"
 msgid "New vector map name:"
-msgstr "Namn på vektorkarta"
+msgstr "Namn på ny vektorkarta:"
 
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 msgid "Could not find a raster named {}"
-msgstr ""
+msgstr "Ingen rasterkarta med namnet {} hittades"
 
 msgid "Number of rasters in series must match"
-msgstr ""
+msgstr "Antalet rasterkartor i serierna måste stämma överens"
 
 msgid "Could not find a vector named {}"
-msgstr ""
+msgstr "Ingen vektor med namnet {} hittades"
 
 msgid "Number of vectors in series must match"
-msgstr ""
+msgstr "Antalet vektorer i serierna måste stämma överens"
 
 msgid "Number of names must match number of added layers"
-msgstr ""
+msgstr "Antalet namn måste motsvara antalet tillagda lager"
 
 #, python-brace-format
 msgid "Mapset {path} is not valid: {reason}"
-msgstr ""
+msgstr "Kartuppsättningen {path} är ogiltig: {reason}"
 
 msgid "Dataset {} must be element type 'strds' or 'stvds'"
-msgstr ""
+msgstr "Datauppsättningen {} måste vara av typen 'strds' eller 'stvds'"
 
 msgid "Could not find space time dataset named {} of type {}"
-msgstr ""
+msgstr "Ingen rumtidsdatauppsättning av typen {} med namnet {} hittades"
 
 msgid "Date/Time"
-msgstr ""
+msgstr "Datum/tid"
 
 msgid "Encountered error while running m.proj: {}"
-msgstr ""
+msgstr "Fel vid körning av m.proj: {}"
 
 msgid "filename must end in '.gif'"
-msgstr ""
+msgstr "filnamnet måste sluta med '.gif'"
 
 msgid "The map is close!"
-msgstr ""
+msgstr "Kartan är stängd!"
 
 msgid "The self.c_mapinfo pointer must be correctly initiated"
-msgstr ""
+msgstr "Pekaren self.c_mapinfo måste initieras korrekt"
 
-#, fuzzy
-#| msgid "Vector map <%s> not found in current mapset"
 msgid "Map <{}> not found in current mapset"
-msgstr "Vektorkarta <%s> finns inte i aktuell kartuppsättning"
+msgstr "Karta <{}> finns inte i aktuell kartuppsättning"
 
 msgid "Parameter patch_backend must be 'r.patch' or 'RasterRow'"
-msgstr ""
+msgstr "Parametern patch_backend måste vara 'r.patch' eller 'RasterRow'"
 
 msgid "Patching backend 'r.patch' doesn't work for overlap > 0"
-msgstr ""
+msgstr "Motorn 'r.patch' fungerar inte för överlappning > 0"
 
 msgid "Execution of subprocesses was not successful"
-msgstr ""
+msgstr "Körningen av underprocesserna misslyckades"
 
-#, fuzzy
-#| msgid "Vector map <%s> is not opened in write mode"
 msgid "The map does not exist, I can't open in 'r' mode"
-msgstr "Vektorkarta <%s> öppnas inte i skrivläge"
+msgstr "Kartan finns inte, jag kan inte öppna den i läget 'r'"
 
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
+#, python-brace-format
 msgid "Raster map <{0}> already exists and will be not overwritten"
-msgstr "Vektorkarta <%s> finns redan och kommer att skrivas över"
+msgstr "Rasterkartan <{0}> finns redan och skrivs inte över"
 
-#, fuzzy
-#| msgid "OGR layer not defined"
 msgid "Raster type not defined"
-msgstr "OGR-lager inte definierat"
+msgstr "Rastertypen är inte definierad"
 
 #, python-brace-format
 msgid "Mode type: {0} not supported ('r', 'w','rw')"
-msgstr ""
+msgstr "Lägestypen {0} stöds inte ('r', 'w','rw')"
 
-#, fuzzy, python-format
-#| msgid "Index out of range in"
+#, python-format
 msgid "Index out of range: %r."
-msgstr "Index utanför intervallet i"
+msgstr "Index utanför intervallet: %r."
 
-#, fuzzy, python-brace-format
-#| msgid "Vector map <%s> already exists and will be overwritten"
+#, python-brace-format
 msgid "Raster map <{0}> already exists. Use overwrite."
-msgstr "Vektorkarta <%s> finns redan och kommer att skrivas över"
+msgstr "Rasterkartan <{0}> finns redan. Använd överskrivning."
 
-#, fuzzy, python-brace-format
-#| msgid "Mapset <%s> does not exist."
+#, python-brace-format
 msgid "Raster map <{0}> does not exist"
-msgstr "Mapset <%s> finns inte."
+msgstr "Rasterkartan <{0}> finns inte"
 
-#, fuzzy
-#| msgid "Invalid signature file"
 msgid "Invalid semantic label"
-msgstr "Ogiltig signaturfil"
+msgstr "Ogiltig semantisk etikett"
 
-#, fuzzy, python-brace-format
-#| msgid "Feature type %d not supported"
+#, python-brace-format
 msgid "Mode type: {0} not supported ('r', 'w')"
-msgstr "Funktionstyp %d stöds inte"
+msgstr "Lägestypen {0} stöds inte ('r', 'w')"
 
-#, fuzzy, python-brace-format
-#| msgid "Feature type %d not supported"
+#, python-brace-format
 msgid "Overwrite type: {0} not supported (True/False)"
-msgstr "Funktionstyp %d stöds inte"
+msgstr "Överskrivningstypen {0} stöds inte (True/False)"
 
 #, python-brace-format
 msgid "Map name {0} not valid"
-msgstr ""
+msgstr "Kartnamnet {0} är ogiltigt"
 
-#, fuzzy, python-brace-format
-#| msgid "Feature type %d not supported"
+#, python-brace-format
 msgid "Raster type: {0} not supported"
-msgstr "Funktionstyp %d stöds inte"
+msgstr "Rastertypen {0} stöds inte"
 
 msgid "Error executing: Rast_get_ith_cat"
-msgstr ""
+msgstr "Fel vid körning: Rast_get_ith_cat"
 
-#, fuzzy
-#| msgid "No key column detected."
 msgid "Null value detected"
-msgstr "Ingen nyckelkolumn har upptäckts."
+msgstr "NULL-värde upptäcktes"
 
 msgid "Error executing: Rast_set_cat"
-msgstr ""
+msgstr "Fel vid körning: Rast_set_cat"
 
-#, fuzzy
-#| msgid "Signature file does not contain bands"
 msgid "Vector doesn't contain points"
-msgstr "Signaturfilen innehåller inte band"
+msgstr "Vektorn innehåller inga punkter"
 
-#, fuzzy, python-format
-#| msgid "Unable to read line offset %ld"
+#, python-format
 msgid "Unable to read line of feature %i"
-msgstr "Det går inte att läsa radoffset %ld"
+msgstr "Det går inte att läsa linjen för objekt %i"
 
-#, fuzzy, python-format
-#| msgid "Unable to read feature id %d"
+#, python-format
 msgid "Unable to read area with id %i"
-msgstr "Det går inte att läsa funktions-ID %d"
+msgstr "Det går inte att läsa området med id %i"
 
-#, fuzzy
-#| msgid "No temp files available: %s"
 msgid "No links available."
-msgstr "Inga temporära filer tillgängliga: %s"
+msgstr "Inga länkar tillgängliga."
 
 #, python-brace-format
 msgid "Index out of bounds. The maximum index allowed is {max_link_indx}, the queried index is {indx}"
-msgstr ""
+msgstr "Index utanför intervallet. Högsta tillåtna index är {max_link_indx}, det begärda indexet är {indx}"
 
 #, python-format
 msgid "Deleting table <%s> which is attached to following map(s):"
-msgstr ""
+msgstr "Tar bort tabellen <%s> som är kopplad till följande kartor:"
 
 msgid "You must use the force flag to actually remove it. Exiting."
-msgstr ""
+msgstr "Du måste använda force-flaggan för att faktiskt ta bort den. Avslutar."
 
-#, fuzzy, python-format
-#| msgid "Invalid top field: %s"
+#, python-format
 msgid "Invalid kind <%s>"
-msgstr "Ogiltigt övre fält: %s"
+msgstr "Ogiltig typ <%s>"
 
-#, fuzzy, python-format
-#| msgid "Invalid read size %d"
+#, python-format
 msgid "Invalid size <%d>"
-msgstr "Ogiltig läsningsstorlek %d"
+msgstr "Ogiltig storlek <%d>"
 
-#, fuzzy, python-format
-#| msgid "Invalid read size %d"
+#, python-format
 msgid "Invalid FP size <%d>"
-msgstr "Ogiltig läsningsstorlek %d"
+msgstr "Ogiltig flyttalsstorlek <%d>"
 
-#, fuzzy, python-format
-#| msgid "Invalid read size %d"
+#, python-format
 msgid "Invalid integer size <%d>"
-msgstr "Ogiltig läsningsstorlek %d"
+msgstr "Ogiltig heltalsstorlek <%d>"
 
-#, fuzzy, python-brace-format
-#| msgid "parameters of the executable"
+#, python-brace-format
 msgid "Cannot find the executable {0}"
-msgstr "parametrar för den körbara filen"
+msgstr "Det går inte att hitta den körbara filen {0}"
 
 #, python-format
 msgid "To run the module <%s> add underscore at the end of the option <%s> to avoid conflict with Python keywords. Underscore at the beginning is deprecated in GRASS 7.0 and has been removed in version 7.1."
-msgstr ""
+msgstr "Lägg till ett understreck sist i alternativet <%s> för att köra modulen <%s> och undvika konflikt med Pythons nyckelord. Understreck i början blev föråldrat i GRASS 7.0 och togs bort i version 7.1."
 
 #, python-brace-format
 msgid "Module {module} ({code}) failed with non-zero return code {returncode}"
-msgstr ""
+msgstr "Modulen {module} ({code}) misslyckades med returkoden {returncode} (skild från noll)"
 
 #, python-brace-format
 msgid "{message} (Additionally, there was an error: {additional_error})"
-msgstr ""
+msgstr "{message} (Dessutom inträffade ett fel: {additional_error})"
 
 msgid "Mixing value types. Will try to compare after integer conversion"
-msgstr ""
+msgstr "Värdetyperna skiljer sig åt. Försöker jämföra efter heltalskonvertering"
 
 #, python-format
 msgid "Element type should be \"raster\" and not \"%s\""
-msgstr ""
+msgstr "Elementtypen ska vara \"raster\" och inte \"%s\""
 
-#, fuzzy, python-format
-#| msgid "Invalid top field: %s"
+#, python-format
 msgid "Invalid element '%s'"
-msgstr "Ogiltigt övre fält: %s"
+msgstr "Ogiltigt element '%s'"
 
-#, fuzzy
-#| msgid "Unable to write nodes"
 msgid "Unable to list mapsets"
-msgstr "Det går inte att skriva noder"
+msgstr "Det går inte att lista kartuppsättningar"
 
 #, python-brace-format
 msgid "Debug level {0}"
-msgstr ""
+msgstr "Felsökningsnivå {0}"
 
 msgid "WARNING: Ignoring unsupported debug level (must be >=0 and <=5): {}\n"
-msgstr ""
+msgstr "VARNING: Ignorerar felsökningsnivå som inte stöds (måste vara >=0 och <=5): {}\n"
 
-#, fuzzy, python-format
-#| msgid "Illegal filename <%s>. Cannot start with '.' or be 'NULL'."
+#, python-format
 msgid "Illegal filename <%s>. Cannot be 'NULL' or start with '.'."
-msgstr "Olagligt filnamn <%s>. Kan inte börja med '.' eller vara 'NULL'."
+msgstr "Otillåtet filnamn <%s>. Det får inte vara 'NULL' eller börja med '.'."
 
-#, fuzzy, python-format
-#| msgid "Illegal filename <%s>. Character <%c> not allowed.\n"
+#, python-format
 msgid "Illegal filename <%(s)s>. <%(il)s> not allowed.\n"
-msgstr "Olagligt filnamn <%s>. Tecken <%c> är inte tillåtet.\n"
+msgstr "Otillåtet filnamn <%(s)s>. <%(il)s> är inte tillåtet.\n"
 
 #, python-format
 msgid "Programmer error: '%(sql)s', '%(filename)s', or '%(table)s' must be                     provided"
-msgstr ""
+msgstr "Programmeringsfel: '%(sql)s', '%(filename)s' eller '%(table)s' måste anges"
 
-#, fuzzy
-#| msgid "Writing area %d failed"
 msgid "Fetching data failed"
-msgstr "Skrivning av område %d misslyckades"
+msgstr "Det gick inte att hämta data"
 
 #, python-brace-format
 msgid "Empty result returned for subgroup <{sg}> in group <{g}>"
-msgstr ""
+msgstr "Tomt resultat för undergruppen <{sg}> i gruppen <{g}>"
 
 #, python-brace-format
 msgid "Semantic label missing for raster map {m} in group <{g}>."
-msgstr ""
+msgstr "Semantisk etikett saknas för rasterkartan {m} i gruppen <{g}>."
 
 #, python-brace-format
 msgid "Key {k} from raster map {m} already present in group dictionary.Overwriting existing entry..."
-msgstr ""
+msgstr "Nyckeln {k} från rasterkartan {m} finns redan i gruppordboken. Skriver över befintlig post..."
 
-#, fuzzy, python-format
-#| msgid "Unable to write history for 3D raster map <%s>"
+#, python-format
 msgid "Unable to write history for <%(map)s>. Raster map <%(map)s> not found in current mapset."
-msgstr "Det går inte att skriva historik för 3D-rasterkarta <%s>"
+msgstr "Det går inte att skriva historik för <%(map)s>. Rasterkartan <%(map)s> finns inte i den aktuella kartuppsättningen."
 
 #, python-format
 msgid "An error occurred while running r.mapcalc with expression: %s"
-msgstr ""
+msgstr "Ett fel inträffade vid körning av r.mapcalc med uttrycket: %s"
 
-#, fuzzy
-#| msgid "no data"
 msgid "No data"
-msgstr "ingen data"
+msgstr "Ingen data"
 
-#, fuzzy
-#| msgid "Color"
 msgid "color"
-msgstr "Färg"
+msgstr "färg"
 
 msgid "label"
-msgstr ""
+msgstr "etikett"
 
 msgid "value"
-msgstr ""
+msgstr "värde"
 
 #, python-format
 msgid "An error occurred while running r3.mapcalc with expression: %s"
-msgstr ""
+msgstr "Ett fel inträffade vid körning av r3.mapcalc med uttrycket: %s"
 
-#, fuzzy
-#| msgid "No active GRASS session: GISRC environment variable not set"
 msgid "Parameter grass_path or GISBASE environmental variable must be set"
-msgstr "Ingen aktiv GRASS-session: Miljövariabeln GISRC är inte inställd"
+msgstr "Parametern grass_path eller miljövariabeln GISBASE måste anges"
 
-#, fuzzy, python-brace-format
-#| msgid "Mapset <%s> does not exist."
+#, python-brace-format
 msgid "Path '{path}' does not exist"
-msgstr "Mapset <%s> finns inte."
+msgstr "Sökvägen '{path}' finns inte"
 
 #, python-brace-format
 msgid "Path '{path}' is a file, but a directory is needed"
-msgstr ""
+msgstr "Sökvägen '{path}' är en fil, men en katalog krävs"
 
-#, fuzzy
-#| msgid "Loading data from attribute table ..."
 msgid "Cleaning up SQLite attribute database..."
-msgstr "Läser in data från attributtabellen ..."
+msgstr "Städar upp SQLite-attributdatabasen..."
 
-#, fuzzy
-#| msgid "Cleaning-up topology schema..."
 msgid "Cleaning up temporary files..."
-msgstr "Städning av topologi-schema..."
+msgstr "Rensar temporära filer..."
 
 #, python-format
 msgid "Parameter element '%(element)s' not found: '%(value)s'"
-msgstr ""
+msgstr "Parameterelementet '%(element)s' hittades inte: '%(value)s'"
 
-#, fuzzy, python-format
-#| msgid "MAPSET %s not found at %s"
+#, python-format
 msgid "Flag not found: %s"
-msgstr "MAPSET %s hittades inte på %s"
+msgstr "Flaggan hittades inte: %s"
 
 #, python-format
 msgid "Parameter '%(name)s' (%(desc)s) is missing."
-msgstr ""
+msgstr "Parametern '%(name)s' (%(desc)s) saknas."
 
 msgid "<required>"
-msgstr ""
+msgstr "<obligatorisk>"
 
 #, python-brace-format
 msgid ""
@@ -7480,311 +7405,296 @@ msgid ""
 "\n"
 "Details: <{det}>"
 msgstr ""
+"Det går inte att hämta gränssnittsbeskrivningen för kommandot '<{cmd}>'.\n"
+"\n"
+"Detaljer: <{det}>"
 
 #, python-brace-format
 msgid "Cannot parse interface description of <{name}> module: {error}"
-msgstr ""
+msgstr "Det går inte att tolka gränssnittsbeskrivningen för modulen <{name}>: {error}"
 
-#, fuzzy, python-format
-#| msgid "Database connection not defined for layer %d"
+#, python-format
 msgid "Database connection not defined for layer %s"
-msgstr "Databasanslutning inte definierad för lagret %d"
+msgstr "Databasanslutningen är inte definierad för lagret %s"
 
-#, fuzzy, python-format
-#| msgid "Error loading vector map <%s>"
+#, python-format
 msgid "Missing layer %(layer)d in vector map <%(map)s>"
-msgstr "Fel vid laddning av vektorkarta <%s>"
+msgstr "Lager %(layer)d saknas i vektorkartan <%(map)s>"
 
 msgid "vector_db_select() failed"
-msgstr ""
+msgstr "vector_db_select() misslyckades"
 
 #, python-brace-format
 msgid "Number of given vector maps ({m}) differs from number of layers ({l})"
-msgstr ""
+msgstr "Antalet angivna vektorkartor ({m}) skiljer sig från antalet lager ({l})"
 
 #, python-brace-format
 msgid ""
 "v.what output is not valid JSON format:\n"
 " {ret}"
 msgstr ""
+"Utdata från v.what är inte giltigt JSON-format:\n"
+" {ret}"
 
 #, python-brace-format
 msgid "Map <{map_name}> of element type '{element}' not found on                             search path"
-msgstr ""
+msgstr "Kartan <{map_name}> av elementtypen '{element}' hittades inte på sökvägen"
 
 #, python-format
 msgid "Start time must be of type datetime for %(type)s map <%(id)s> with layer: %(l)s"
-msgstr ""
+msgstr "Starttiden måste vara av typen datetime för kartan av typen %(type)s <%(id)s> med lager: %(l)s"
 
 #, python-format
 msgid "Start time must be of type datetime for %(type)s map <%(id)s>"
-msgstr ""
+msgstr "Starttiden måste vara av typen datetime för kartan av typen %(type)s <%(id)s>"
 
 #, python-format
 msgid "End time must be of type datetime for %(type)s map <%(id)s> with layer: %(l)s"
-msgstr ""
+msgstr "Sluttiden måste vara av typen datetime för kartan av typen %(type)s <%(id)s> med lager: %(l)s"
 
 #, python-format
 msgid "End time must be of type datetime for %(type)s map <%(id)s>"
-msgstr ""
+msgstr "Sluttiden måste vara av typen datetime för kartan av typen %(type)s <%(id)s>"
 
 #, python-format
 msgid "End time must be greater than start time for %(type)s map <%(id)s> with layer: %(l)s"
-msgstr ""
+msgstr "Sluttiden måste vara senare än starttiden för kartan av typen %(type)s <%(id)s> med lager: %(l)s"
 
 #, python-format
 msgid "End time must be greater than start time for %(type)s map <%(id)s>"
-msgstr ""
+msgstr "Sluttiden måste vara senare än starttiden för kartan av typen %(type)s <%(id)s>"
 
 #, python-format
 msgid "Unable to update dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the dataset does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att uppdatera datauppsättningen <%(ds)s> av typen %(type)s i den temporala databasen. Datauppsättningens kartuppsättning stämmer inte med den aktuella."
 
 #, python-format
 msgid "Unsupported relative time unit type for %(type)s map <%(id)s> with layer %(l)s: %(u)s"
-msgstr ""
+msgstr "Relativ tidsenhet stöds inte för kartan av typen %(type)s <%(id)s> med lager %(l)s: %(u)s"
 
 #, python-format
 msgid "Unsupported relative time unit type for %(type)s map <%(id)s>: %(u)s"
-msgstr ""
+msgstr "Relativ tidsenhet stöds inte för kartan av typen %(type)s <%(id)s>: %(u)s"
 
 #, python-format
 msgid "End time must be greater than start time for %(typ)s map <%(id)s> with layer %(l)s"
-msgstr ""
+msgstr "Sluttiden måste vara senare än starttiden för kartan av typen %(typ)s <%(id)s> med lager %(l)s"
 
 #, python-format
 msgid "Map <%s> has incorrect start time"
-msgstr ""
+msgstr "Kartan <%s> har felaktig starttid"
 
 #, python-format
 msgid "Map <%(id)s> with layer %(layer)s has incorrect time interval, start time is greater than end time"
-msgstr ""
+msgstr "Kartan <%(id)s> med lager %(layer)s har ett ogiltigt tidsintervall, starttiden är senare än sluttiden"
 
 #, python-format
 msgid "Map <%s> has incorrect time interval, start time is greater than end time"
-msgstr ""
+msgstr "Kartan <%s> har ett ogiltigt tidsintervall, starttiden är senare än sluttiden"
 
 #, python-format
 msgid "Delete %s dataset <%s> from temporal database"
-msgstr ""
+msgstr "Ta bort datauppsättningen av typen %s <%s> från den temporala databasen"
 
 msgid "semantic labels can only be assigned to raster maps"
-msgstr ""
+msgstr "Semantiska etiketter kan bara tilldelas rasterkartor"
 
-#, fuzzy, python-format
-#| msgid "Unknown vector type."
+#, python-format
 msgid "Unknown temporal type \"%s\""
-msgstr "Okänd vektortyp."
+msgstr "Okänd temporal typ \"%s\""
 
 #, python-format
 msgid "Wrong granularity: \"%s\""
-msgstr ""
+msgstr "Felaktig granularitet: \"%s\""
 
-#, fuzzy, python-format
-#| msgid "Unsupported column type %d"
+#, python-format
 msgid "Unsupported temporal unit: %s"
-msgstr "Kolumntyp som inte stöds %d"
+msgstr "Temporal enhet som inte stöds: %s"
 
 #, python-format
 msgid "Created register table <%s> for space time %s  dataset <%s>"
-msgstr ""
+msgstr "Skapade registertabellen <%s> för rumtidsdatauppsättningen av typen %s  <%s>"
 
 msgid "The space time datasets must be of the same temporal type"
-msgstr ""
+msgstr "Rumtidsdatauppsättningarna måste ha samma temporala typ"
 
-#, fuzzy
-#| msgid "The temporal type of the space time dataset"
 msgid "The temporal map type of the sample dataset must be interval"
-msgstr "Den temporala typen av rumtidsdataset"
+msgstr "Det samplade datasetets temporala karttyp måste vara intervall"
 
 msgid "Invalid spatial relation <{}> requested.Only values 'overlaps', 'is_contained', and 'contains' are                         allowed."
-msgstr ""
+msgstr "Ogiltig rumslig relation <{}>. Endast värdena 'overlaps', 'is_contained' och 'contains' är tillåtna."
 
-#, fuzzy
-#| msgid "Unable to fetch data from table <%s>"
 msgid "Unable to get map ids from register table <{}>"
-msgstr "Det går inte att hämta data från tabell <%s>"
+msgstr "Det går inte att hämta kart-id:n från registertabellen <{}>"
 
 #, python-format
 msgid "Unable to shift dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att förskjuta datauppsättningen <%(ds)s> av typen %(type)s i den temporala databasen. Databasens kartuppsättning stämmer inte med den aktuella."
 
 #, python-format
 msgid "Wrong granularity format: %s"
-msgstr ""
+msgstr "Felaktigt granularitetsformat: %s"
 
 #, python-format
 msgid "Unable to snap dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att synkronisera datauppsättningen <%(ds)s> av typen %(type)s i den temporala databasen. Databasens kartuppsättning stämmer inte med den aktuella."
 
 #, python-format
 msgid "Unable to rename dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att byta namn på datauppsättningen <%(ds)s> av typen %(type)s i den temporala databasen. Databasens kartuppsättning stämmer inte med den aktuella."
 
 msgid "Renaming of space time datasets is not supported for PostgreSQL."
-msgstr ""
+msgstr "Namnbyte för rumtidsdatauppsättningar stöds inte för PostgreSQL."
 
 #, python-format
 msgid "Delete space time %s  dataset <%s> from temporal database"
-msgstr ""
+msgstr "Ta bort rumtidsdatauppsättningen av typen %s  <%s> från den temporala databasen"
 
 #, python-format
 msgid "Unable to delete dataset <%(ds)s> of type %(type)s from the temporal database. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att ta bort datauppsättningen <%(ds)s> av typen %(type)s från den temporala databasen. Databasens kartuppsättning stämmer inte med den aktuella."
 
 #, python-format
 msgid "Drop map register table: %s"
-msgstr ""
+msgstr "Ta bort kartregistertabell: %s"
 
 msgid "Error in register table request"
-msgstr ""
+msgstr "Fel i begäran om registertabell"
 
 #, python-format
 msgid "Unable to register map in dataset <%(ds)s> of type %(type)s. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att registrera kartan i datauppsättningen <%(ds)s> av typen %(type)s. Databasens kartuppsättning stämmer inte med den aktuella."
 
 msgid "Only a map that was inserted in the temporal database can be registered in a space time dataset"
-msgstr ""
+msgstr "Endast en karta som lagts in i den temporala databasen kan registreras i en rumtidsdatauppsättning"
 
 #, python-format
 msgid "Map <%(id)s> with layer %(l)s has invalid time"
-msgstr ""
+msgstr "Kartan <%(id)s> med lager %(l)s har ogiltig tid"
 
 #, python-format
 msgid "Map <%s> has invalid time"
-msgstr ""
+msgstr "Kartan <%s> har ogiltig tid"
 
 #, python-format
 msgid "Temporal type of space time dataset <%(id)s> and map <%(map)s> with layer %(l)s are different"
-msgstr ""
+msgstr "Den temporala typen för rumtidsdatauppsättningen <%(id)s> och kartan <%(map)s> med lager %(l)s skiljer sig åt"
 
 #, python-format
 msgid "Temporal type of space time dataset <%(id)s> and map <%(map)s> are different"
-msgstr ""
+msgstr "Den temporala typen för rumtidsdatauppsättningen <%(id)s> och kartan <%(map)s> skiljer sig åt"
 
-#, fuzzy, python-format
-#| msgid "The temporal type of the space time dataset"
+#, python-format
 msgid "Set temporal unit for space time %s dataset <%s> to %s"
-msgstr "Den temporala typen av rumtidsdataset"
+msgstr "Ange temporal enhet för rumtidsdatauppsättningen av typen %s <%s> till %s"
 
 #, python-format
 msgid "Relative time units of space time dataset <%(id)s> and map <%(map)s> with layer %(l)s are different"
-msgstr ""
+msgstr "De relativa tidsenheterna för rumtidsdatauppsättningen <%(id)s> och kartan <%(map)s> med lager %(l)s skiljer sig åt"
 
 #, python-format
 msgid "Relative time units of space time dataset <%(id)s> and map <%(map)s> are different"
-msgstr ""
+msgstr "De relativa tidsenheterna för rumtidsdatauppsättningen <%(id)s> och kartan <%(map)s> skiljer sig åt"
 
-#, fuzzy
-#| msgid "map <%s> is not in the current mapset"
 msgid "Maps can only registered in a database in the current mapset"
-msgstr "karta <%s> finns inte i den aktuella kartuppsättningen"
+msgstr "Kartor kan bara registreras i en databas i den aktuella kartuppsättningen"
 
 #, python-format
 msgid "Map <%(map)s> with layer %(l)s is already registered."
-msgstr ""
+msgstr "Kartan <%(map)s> med lager %(l)s är redan registrerad."
 
-#, fuzzy, python-format
-#| msgid "Mapset <{}> already exists."
+#, python-format
 msgid "Map <%s> is already registered."
-msgstr "Mapset <{}> finns redan."
+msgstr "Kartan <%s> är redan registrerad."
 
-#, fuzzy
-#| msgid "map <%s> is not in the current mapset"
 msgid "Maps can only unregistered in a database in the current mapset"
-msgstr "karta <%s> finns inte i den aktuella kartuppsättningen"
+msgstr "Kartor kan bara avregistreras i en databas i den aktuella kartuppsättningen"
 
 #, python-format
 msgid "Map <%(map)s> with layer %(l)s is not registered in space time dataset <%(base)s>"
-msgstr ""
+msgstr "Kartan <%(map)s> med lager %(l)s är inte registrerad i rumtidsdatauppsättningen <%(base)s>"
 
 #, python-format
 msgid "Map <%(map)s> is not registered in space time dataset <%(base)s>"
-msgstr ""
+msgstr "Kartan <%(map)s> är inte registrerad i rumtidsdatauppsättningen <%(base)s>"
 
 #, python-format
 msgid "Unable to update dataset <%(ds)s> of type %(type)s in the temporal database. The mapset of the database does not match the current mapset"
-msgstr ""
+msgstr "Det går inte att uppdatera datauppsättningen <%(ds)s> av typen %(type)s i den temporala databasen. Databasens kartuppsättning stämmer inte med den aktuella."
 
 #, python-format
 msgid "Update metadata, spatial and temporal extent from all registered maps of <%s>"
-msgstr ""
+msgstr "Uppdatera metadata samt rumslig och temporal utbredning från alla registrerade kartor i <%s>"
 
-#, fuzzy, python-format
-#| msgid "Error loading 3d raster map <%s>"
+#, python-format
 msgid "Aggregating %s raster maps"
-msgstr "Fel vid inläsning av 3d-rasterkarta <%s>"
+msgstr "Aggregerar %s rasterkartor"
 
 #, python-format
 msgid "Raster map <%(name)s> is already in temporal database, use overwrite flag to overwrite"
-msgstr ""
+msgstr "Rasterkartan <%(name)s> finns redan i den temporala databasen. Använd överskrivningsflaggan för att skriva över den"
 
 #, python-format
 msgid "Computing aggregation of maps between %(st)s - %(end)s"
-msgstr ""
+msgstr "Beräknar aggregering av kartor mellan %(st)s och %(end)s"
 
 msgid "Error occurred in r.series computation"
-msgstr ""
+msgstr "Ett fel inträffade vid beräkningen i r.series"
 
 #, python-format
 msgid "Aggregating %(len)i raster maps from %(start)s to %(end)s"
-msgstr ""
+msgstr "Aggregerar %(len)i rasterkartor från %(start)s till %(end)s"
 
 #, python-format
 msgid "Unable to perform aggregation. Output raster map <%(name)s> exists and overwrite flag was not set"
-msgstr ""
+msgstr "Det går inte att aggregera. Rasterkartan för utdata <%(name)s> finns och överskrivningsflaggan angavs inte"
 
 #, python-format
 msgid "The limit of open files (%i) was reached (%i). The module r.series will be run with flag z, to avoid open files limit exceeding."
-msgstr ""
+msgstr "Gränsen för öppna filer (%i) nåddes (%i). Modulen r.series körs med flaggan z för att undvika att gränsen överskrids."
 
 msgid "Object not found in the temporal database"
-msgstr ""
+msgstr "Objektet hittades inte i den temporala databasen"
 
 msgid "Missing identifier"
-msgstr ""
+msgstr "Identifierare saknas"
 
-#, fuzzy
-#| msgid "Quantization file for raster map <%s> is missing"
 msgid "Wrong identifier, the mapset is missing"
-msgstr "Kvantiseringsfil för rasterkarta <%s> saknas"
+msgstr "Felaktig identifierare, kartuppsättningen saknas"
 
-#, fuzzy
-#| msgid "Unable to read range file for <%s>"
 msgid "Unable to read range file"
-msgstr "Det går inte att läsa intervallfilen för <%s>"
+msgstr "Det går inte att läsa intervallfilen"
 
-#, fuzzy
-#| msgid "Raster map <%s> is empty"
 msgid "Raster range file is empty"
-msgstr "Rasterkarta <%s> är tom"
+msgstr "Rasterfilens intervall är tomt"
 
-#, fuzzy, python-format
-#| msgid "Unable to read range of 3D raster map <%s>"
+#, python-format
 msgid "Unable to load range of 3D raster map <%s>"
-msgstr "Det gick inte att läsa intervallet för 3D-rasterkartan <%s>"
+msgstr "Det går inte att läsa intervallet för 3D-rasterkartan <%s>"
 
-#, fuzzy
-#| msgid "Unable to read PNG file"
 msgid "Unable to read history file"
-msgstr "PNG-filen kan inte läsas"
+msgstr "Det går inte att läsa historikfilen"
 
 msgid "Unable to initialize the temporal DBMI interface. Please use t.connect to specify the driver and the database string"
-msgstr ""
+msgstr "Det går inte att initiera det temporala DBMI-gränssnittet. Använd t.connect för att ange drivrutinen och databassträngen"
 
 msgid ""
 "Run t.upgrade command to upgrade your temporal database.\n"
 "Consider creating a backup of your temporal database to avoid losing data in case something goes wrong.\n"
 msgstr ""
+"Kör t.upgrade för att uppgradera den temporala databasen.\n"
+"Överväg att säkerhetskopiera den temporala databasen för att undvika dataförlust om något går fel.\n"
 
 msgid "You need to export it by restoring the GRASS version used for creating this DB.Notes: Use t.rast.export and t.vect.export to make a backup of your existing space time datasets. To save the timestamps of your existing maps and space time datasets, use t.rast.list, t.vect.list and t.rast3d.list. You can register the existing time stamped maps easily if you export columns=id,start_time,end_time into text files and use t.register to register them again in new created space time datasets (t.create). After the backup remove the existing temporal database, a new one will be created automatically.\n"
-msgstr ""
+msgstr "Återställ den GRASS-version som användes när databasen skapades för att exportera den. Observera att du kan använda t.rast.export och t.vect.export för att säkerhetskopiera befintliga rumtidsdatauppsättningar. Spara tidsstämplarna för befintliga kartor och datauppsättningar med t.rast.list, t.vect.list och t.rast3d.list. Du kan registrera de tidsstämplade kartorna på nytt genom att exportera columns=id,start_time,end_time till textfiler och använda t.register för att registrera dem i nyskapade rumtidsdatauppsättningar (t.create). Ta bort den befintliga temporala databasen efter säkerhetskopieringen så skapas en ny automatiskt.\n"
 
 #, python-format
 msgid ""
 "Unable to receive temporal database metadata.\n"
 "Current temporal database info:%(info)s"
 msgstr ""
+"Det går inte att hämta den temporala databasens metadata.\n"
+"Aktuell information om den temporala databasen:%(info)s"
 
 #, python-format
 msgid ""
@@ -7793,6 +7703,10 @@ msgid ""
 "Please update your GRASS installation.\n"
 "Current temporal database info:%(info)s"
 msgstr ""
+"Temporal databas stöds inte: versionskonflikt.\n"
+" %(backup)s Temporal API-version som stöds är: %(api)i.\n"
+"Uppdatera GRASS-installationen.\n"
+"Aktuell information om den temporala databasen:%(info)s"
 
 #, python-brace-format
 msgid ""
@@ -7801,15 +7715,18 @@ msgid ""
 "Your existing temporal database version: {ctdb}\n"
 "Current temporal database info: {info}"
 msgstr ""
+"Versionskonflikt i den temporala databasen upptäcktes.\n"
+"{backup}Temporal databasversion som stöds är: {tdb}\n"
+"Din befintliga temporala databasversion: {ctdb}\n"
+"Aktuell information om den temporala databasen: {info}"
 
 #, python-brace-format
 msgid "The format of your actual temporal database is not supported any more. {m}"
-msgstr ""
+msgstr "Formatet för din nuvarande temporala databas stöds inte längre. {m}"
 
-#, fuzzy, python-format
-#| msgid "Creating topology schema <%s>..."
+#, python-format
 msgid "Creating temporal database: %s"
-msgstr "Skapar topologischema <%s>..."
+msgstr "Skapar temporal databas: %s"
 
 #, python-format
 msgid ""
@@ -7817,47 +7734,38 @@ msgid ""
 "Exception: %s\n"
 "Please use t.connect to set a read- and writable temporal database path"
 msgstr ""
+"Det går inte att skapa temporal SQLite-databas\n"
+"Undantag: %s\n"
+"Använd t.connect för att ange en läs- och skrivbar sökväg till den temporala databasen"
 
 msgid "Temporal database is up-to-date. Operation canceled"
-msgstr ""
+msgstr "Den temporala databasen är aktuell. Åtgärden avbröts"
 
 #, python-format
 msgid "Unsupported TGIS DB upgrade scenario: from version %s to %s"
-msgstr ""
+msgstr "Uppgraderingsscenariot för TGIS-databasen stöds inte: från version %s till %s"
 
 #, python-format
 msgid "Upgrading temporal database <%s> from version %s to %s..."
-msgstr ""
+msgstr "Uppgraderar temporal databas <%s> från version %s till %s..."
 
-#, fuzzy
-#| msgid "Unable to remove %s element"
 msgid "Unable to mogrify sql statement. "
-msgstr "Det går inte att ta bort %s-elementet"
+msgstr "Det går inte att formatera SQL-satsen. "
 
-#, fuzzy
-#| msgid "Unable to create table <%s>"
 msgid "Unable to check table. "
-msgstr "Det går inte att skapa tabellen <%s>"
+msgstr "Det går inte att kontrollera tabellen. "
 
-#, fuzzy
-#| msgid "Unable to create segment file"
 msgid "Unable to execute sql statement. "
-msgstr "Det går inte att skapa en segmentfil"
+msgstr "Det går inte att köra SQL-satsen. "
 
-#, fuzzy
-#| msgid "Unable to flush index"
 msgid "Unable to fetch one. "
-msgstr "Det går inte att spola index"
+msgstr "Det går inte att hämta en post. "
 
-#, fuzzy
-#| msgid "Unable to flush all tiles"
 msgid "Unable to fetch all. "
-msgstr "Det går inte att spola alla plattor"
+msgstr "Det går inte att hämta alla poster. "
 
-#, fuzzy
-#| msgid "Unable to set projection"
 msgid "Unable to execute transaction. "
-msgstr "Det går inte att ställa in projektion"
+msgstr "Det går inte att genomföra transaktionen. "
 
 #, python-format
 msgid ""
@@ -7865,674 +7773,591 @@ msgid ""
 "Exception: \"%(ex)s\"\n"
 "Please use t.connect to set a read- and writable temporal database backend"
 msgstr ""
+"Det går inte att ansluta till databasen %(db)s: %(string)s\n"
+"Undantag: \"%(ex)s\"\n"
+"Använd t.connect för att ange en läs- och skrivbar temporal databasmotor"
 
-#, fuzzy, python-format
-#| msgid "Unable to execute command '%s': %s"
+#, python-format
 msgid ""
 "Unable to execute :\n"
 " %(sql)s"
-msgstr "Det går inte att utföra kommandot '%s': %s"
+msgstr ""
+"Det går inte att köra:\n"
+" %(sql)s"
 
-#, fuzzy, python-format
-#| msgid "Unable to execute command '%s': %s"
+#, python-format
 msgid ""
 "Unable to execute transaction:\n"
 " %(sql)s"
-msgstr "Det går inte att utföra kommandot '%s': %s"
+msgstr ""
+"Det går inte att utföra transaktionen:\n"
+" %(sql)s"
 
 #, python-format
 msgid "Wrong increment format: %s"
-msgstr ""
+msgstr "Felaktigt ökningsformat: %s"
 
 msgid "Time string seems to specify relative time"
-msgstr ""
+msgstr "Tidssträngen verkar ange relativ tid"
 
-#, fuzzy
-#| msgid "for this format/level not supported"
 msgid "Dates Before Christ (BC) are not supported"
-msgstr "för detta format/denna nivå stöds inte"
+msgstr "Datum före Kristus (f.Kr.) stöds inte"
 
-#, fuzzy
-#| msgid "Parameter <%s> not supported"
 msgid "Time zones are not supported"
-msgstr "Parameter <%s> stöds inte"
+msgstr "Tidszoner stöds inte"
 
-#, fuzzy, python-format
-#| msgid ""
-#| "Unable to parse map bounding box:\n"
-#| "%s"
+#, python-format
 msgid "Unable to parse time string: %s"
-msgstr ""
-"Det går inte att analysera kartans avgränsande box:\n"
-"%s"
+msgstr "Det går inte att tolka tidssträngen: %s"
 
 msgid "You need to specify the base name of new created maps"
-msgstr ""
+msgstr "Du måste ange basnamnet för de nya kartorna"
 
 #, python-brace-format
 msgid "Nothing found in the database for space time dataset <{name}> (type: {element_type}): {detail}"
-msgstr ""
+msgstr "Inget hittades i databasen för rumtidsdatauppsättningen <{name}> (typ: {element_type}): {detail}"
 
 msgid "Dataset is empty or where clause is too constrained or incorrect"
-msgstr ""
+msgstr "Datauppsättningen är tom eller så är where-villkoret för snävt eller felaktigt"
 
-#, fuzzy
-#| msgid "Raster map <%s> is empty"
 msgid "Dataset is empty"
-msgstr "Rasterkarta <%s> är tom"
+msgstr "Datauppsättningen är tom"
 
-#, fuzzy, python-format
-#| msgid "Table <%s> already exists in database and will be overwritten"
+#, python-format
 msgid "Map <%s> is already in temporal database, use overwrite flag to overwrite"
-msgstr "Tabell <%s> finns redan i databasen och kommer att skrivas över"
+msgstr "Kartan <%s> finns redan i den temporala databasen. Använd överskrivningsflaggan för att skriva över den"
 
 #, python-format
 msgid "Applying r.mapcalc expression: \"%s\""
-msgstr ""
+msgstr "Tillämpar r.mapcalc-uttrycket: \"%s\""
 
 #, python-format
 msgid "Applying r3.mapcalc expression: \"%s\""
-msgstr ""
+msgstr "Tillämpar r3.mapcalc-uttrycket: \"%s\""
 
 #, python-format
 msgid "Applying v.extract where statement: \"%s\""
-msgstr ""
+msgstr "Tillämpar v.extract-villkoret: \"%s\""
 
-#, fuzzy
-#| msgid "Error in cache"
 msgid "Error in computation process"
-msgstr "Fel i cache"
+msgstr "Fel i beräkningsprocessen"
 
-#, fuzzy, python-format
-#| msgid "Unknown feature type %d"
+#, python-format
 msgid "Unknown dataset type: %s"
-msgstr "Okänd typ av funktion %d"
+msgstr "Okänd typ av datauppsättning: %s"
 
 msgid "Empty map list"
-msgstr ""
+msgstr "Tom kartlista"
 
 msgid "Empty entry in map list, this should not happen"
-msgstr ""
+msgstr "Tom kartlista, detta ska inte kunna inträffa"
 
 msgid "Starting spatio-temporal sampling..."
-msgstr ""
+msgstr "Påbörjar rumslig och temporal sampling..."
 
 msgid "Starting temporal sampling..."
-msgstr ""
+msgstr "Påbörjar temporal sampling..."
 
 msgid "No samples found for map calculation"
-msgstr ""
+msgstr "Inga sampel hittades för kartberäkningen"
 
 msgid "Found more than a single map in a sample granule. Only the first map is used for computation. Use t.rast.aggregate.ds to create synchronous raster datasets."
-msgstr ""
+msgstr "Fler än en karta hittades i en samplingsgranul. Bara den första används i beräkningen. Använd t.rast.aggregate.ds för att skapa synkrona rasterdatauppsättningar."
 
 msgid "No maps registered in input dataset <{}>"
-msgstr ""
+msgstr "Inga kartor är registrerade i indatauppsättningen <{}>"
 
 msgid "Starting mapcalc computation..."
-msgstr ""
+msgstr "Påbörjar mapcalc-beräkning..."
 
 #, python-format
 msgid "Apply mapcalc expression: \"%s\""
-msgstr ""
+msgstr "Tillämpar mapcalc-uttrycket: \"%s\""
 
 msgid "Error while mapcalc computation"
-msgstr ""
+msgstr "Fel vid mapcalc-beräkning"
 
 msgid "Starting map registration in temporal database..."
-msgstr ""
+msgstr "Påbörjar kartregistrering i den temporala databasen..."
 
 msgid "Removing {}/{} ({}%) maps because empty..."
-msgstr ""
+msgstr "Tar bort {}/{} ({}%) kartor eftersom de är tomma..."
 
-#, fuzzy, python-format
-#| msgid "Unknown key at line: %s"
+#, python-format
 msgid "Unknown type: %s"
-msgstr "Okänd nyckel på rad: %s"
+msgstr "Okänd typ: %s"
 
 #, python-format
 msgid "Space time %(sp)s dataset <%(id)s> not found"
-msgstr ""
+msgstr "Rumtidsdatauppsättningen %(sp)s <%(id)s> hittades inte"
 
-#, fuzzy
-#| msgid "Temporary vector maps can be accessed only in the current mapset"
 msgid "Space time datasets can only be created in the current mapset"
-msgstr "Temporära vektorkartor kan endast nås i den aktuella kartuppsättningen"
+msgstr "Rumtidsdatauppsättningar kan bara skapas i den aktuella kartuppsättningen"
 
-#, fuzzy
-#| msgid "Illegal vector map name <%s>. Character '%c' not allowed."
 msgid "Illegal dataset name <{}>. Character '.' not allowed."
-msgstr "Olagligt namn på vektorkarta <%s>. Tecknet '%c' är inte tillåtet."
+msgstr "Otillåtet namn på datauppsättning <{}>. Tecknet '.' är inte tillåtet."
 
 #, python-format
 msgid "Space time %(sp)s dataset <%(name)s> is already in the database. Use the overwrite flag."
-msgstr ""
+msgstr "Rumtidsdatauppsättningen %(sp)s <%(name)s> finns redan i databasen. Använd överskrivningsflaggan."
 
 #, python-format
 msgid "Overwriting space time %(sp)s dataset <%(name)s> and unregistering all maps"
-msgstr ""
+msgstr "Skriver över rumtidsdatauppsättningen %(sp)s <%(name)s> och avregistrerar alla kartor"
 
-#, fuzzy, python-format
-#| msgid "Name of the input space time dataset"
+#, python-format
 msgid "Creating a new space time %s dataset"
-msgstr "Namn på den ingående datasetet för rymdtid"
+msgstr "Skapar en ny rumtidsdatauppsättning av typen %s"
 
-#, fuzzy
-#| msgid "Options %s are mutually exclusive"
 msgid "maps and file are mutually exclusive"
-msgstr "Alternativ %s är ömsesidigt uteslutande"
+msgstr "maps och file utesluter varandra"
 
-#, fuzzy
-#| msgid "Options %s are mutually exclusive"
 msgid "end and increment are mutually exclusive"
-msgstr "Alternativ %s är ömsesidigt uteslutande"
+msgstr "end och increment utesluter varandra"
 
-#, fuzzy
-#| msgid "Options %s are mutually exclusive"
 msgid "end and the interval flag are mutually exclusive"
-msgstr "Alternativ %s är ömsesidigt uteslutande"
+msgstr "end och intervallflaggan utesluter varandra"
 
 msgid "The increment option requires the start option"
-msgstr ""
+msgstr "Alternativet increment kräver alternativet start"
 
 msgid "The interval flag requires the start option"
-msgstr ""
+msgstr "Intervallflaggan kräver alternativet start"
 
 msgid "Please specify start_time and end_time"
-msgstr ""
+msgstr "Ange start_time och end_time"
 
 msgid "Please specify maps or file"
-msgstr ""
+msgstr "Ange maps eller file"
 
 #, python-brace-format
 msgid "Space time {sp} dataset <{name}> with relative time found, but no relative unit set for {sp} maps"
-msgstr ""
+msgstr "Rumtidsdatauppsättningen {sp} <{name}> har relativ tid, men ingen relativ enhet har angetts för {sp}-kartorna"
 
 msgid "The increment option will be ignored because of time stamps in input file"
-msgstr ""
+msgstr "Alternativet increment ignoreras på grund av tidsstämplar i indatafilen"
 
 msgid "The interval flag will be ignored because of time stamps in input file"
-msgstr ""
+msgstr "Intervallflaggan ignoreras på grund av tidsstämplar i indatafilen"
 
 #, python-brace-format
 msgid "Unable to update {t} map <{mid}>. The map does not exist."
-msgstr ""
+msgstr "Det går inte att uppdatera {t}-kartan <{mid}>. Kartan finns inte."
 
 #, python-brace-format
 msgid "Unable to register {t} map <{mid}> with layer {l}. The map has timestamp and the start time is not set."
-msgstr ""
+msgstr "Det går inte att registrera {t}-kartan <{mid}> med lager {l}. Kartan har en tidsstämpel men starttiden saknas."
 
 #, python-brace-format
 msgid "Unable to register {t} map <{mid}>. The map has no timestamp and the start time is not set."
-msgstr ""
+msgstr "Det går inte att registrera {t}-kartan <{mid}>. Kartan saknar tidsstämpel och starttiden är inte angiven."
 
 msgid "unit can only be set for relative time"
-msgstr ""
+msgstr "unit kan bara anges för relativ tid"
 
 msgid "unit must be set in case of relative time stamps"
-msgstr ""
+msgstr "unit måste anges för relativa tidsstämplar"
 
 #, python-brace-format
 msgid "Map is already registered in temporal database. Unable to update {t} map <{mid}> with layer {l}. Overwrite flag is not set."
-msgstr ""
+msgstr "Kartan är redan registrerad i den temporala databasen. Det går inte att uppdatera {t}-kartan <{mid}> med lager {l}. Överskrivningsflaggan är inte satt."
 
 #, python-brace-format
 msgid "Map is already registered in temporal database. Unable to update {t} map <{mid}>. Overwrite flag is not set."
-msgstr ""
+msgstr "Kartan är redan registrerad i den temporala databasen. Det går inte att uppdatera {t}-kartan <{mid}>. Överskrivningsflaggan är inte satt."
 
 #, python-brace-format
 msgid "Unable to update {t} map <{id}> with layer {l}. The temporal types are different."
-msgstr ""
+msgstr "Det går inte att uppdatera {t}-kartan <{id}> med lager {l}. De temporala typerna skiljer sig åt."
 
 #, python-brace-format
 msgid "Unable to update {t} map <{mid}>. The temporal types are different."
-msgstr ""
+msgstr "Det går inte att uppdatera {t}-kartan <{mid}>. De temporala typerna skiljer sig åt."
 
 msgid "Unable to convert string \"{}\" into a datetime object"
-msgstr ""
+msgstr "Det går inte att konvertera strängen \"{}\" till ett datetime-objekt"
 
 msgid "Error occurred in increment computation"
-msgstr ""
+msgstr "Ett fel inträffade vid beräkning av tidssteget"
 
 #, python-brace-format
 msgid "Set absolute valid time for map <{id}> with layer {layer} to {start} - {end}"
-msgstr ""
+msgstr "Ange absolut giltighetstid för kartan <{id}> med lager {layer} till {start} - {end}"
 
 #, python-brace-format
 msgid "Set absolute valid time for map <{mid}> to {start_time} - {end_time}"
-msgstr ""
+msgstr "Ange absolut giltighetstid för kartan <{mid}> till {start_time} - {end_time}"
 
 #, python-brace-format
 msgid "Set relative valid time for map <{mid}> with layer {layer} to {start} - {end} with unit {unit}"
-msgstr ""
+msgstr "Ange relativ giltighetstid för kartan <{mid}> med lager {layer} till {start} - {end} med enheten {unit}"
 
 #, python-brace-format
 msgid "Set relative valid time for map <{mid}> to {start} - {end} with unit {unit}"
-msgstr ""
+msgstr "Ange relativ giltighetstid för kartan <{mid}> till {start} - {end} med enheten {unit}"
 
-#, fuzzy, python-format
-#| msgid "Raster map <%s> not found in mapset <%s>"
+#, python-format
 msgid "Dataset <%s> not found in temporal database"
-msgstr "Rasterkarta <%s> finns inte i kartuppsättning <%s>"
+msgstr "Datasetet <%s> hittades inte i den temporala databasen"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Unable to read timestamp file for raster map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Det går inte att läsa tidsstämpelfilen för rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Unable to create timestamp file for raster map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Det går inte att skapa tidsstämpelfilen för rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Invalid timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Invalid datetime in timestamp for raster map <%s>"
-msgstr "Ogiltig tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Ogiltigt datum eller klockslag i tidsstämpeln för rasterkartan <%s>"
 
-#, fuzzy
-#| msgid "Input format error"
 msgid "Internal error"
-msgstr "Fel i inmatningsformat"
+msgstr "Internt fel"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Unable to remove timestamp for raster map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Det går inte att ta bort tidsstämpeln för rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to write quant rules for raster map <%s>"
+#, python-format
 msgid "Unable to write semantic label for raster map <%s>"
-msgstr "Det går inte att skriva kvantregler för rasterkarta <%s>"
+msgstr "Det går inte att skriva den semantiska etiketten för rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Unable to read timestamp file for 3D raster map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Det går inte att läsa tidsstämpelfilen för 3D-rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for %s map <%s@%s>"
+#, python-format
 msgid "Unable to create timestamp file for 3D raster map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för %s-kartan <%s@%s>"
+msgstr "Det går inte att skapa tidsstämpelfilen för 3D-rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to write history for 3D raster map <%s>"
+#, python-format
 msgid "Invalid datetime in timestamp for 3D raster map <%s>"
-msgstr "Det går inte att skriva historik för 3D-rasterkarta <%s>"
+msgstr "Ogiltigt datum eller klockslag i tidsstämpeln för 3D-rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for vector map <%s@%s>"
+#, python-format
 msgid "Unable to read timestamp file for vector map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för vektorkartan <%s@%s>"
+msgstr "Det går inte att läsa tidsstämpelfilen för vektorkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for vector map <%s@%s>"
+#, python-format
 msgid "Unable to create timestamp file for vector map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för vektorkartan <%s@%s>"
+msgstr "Det går inte att skapa tidsstämpelfilen för vektorkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Invalid timestamp file for vector map <%s@%s>"
+#, python-format
 msgid "Invalid datetime in timestamp for vector map <%s>"
-msgstr "Ogiltig tidsstämpelfil för vektorkarta <%s@%s>"
+msgstr "Ogiltigt datum eller klockslag i tidsstämpeln för vektorkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to create timestamp file for vector map <%s@%s>"
+#, python-format
 msgid "Unable to remove timestamp for vector map <%s>"
-msgstr "Det gick inte att skapa en tidsstämpelfil för vektorkartan <%s@%s>"
+msgstr "Det går inte att ta bort tidsstämpeln för vektorkartan <%s>"
 
 msgid "Projections are different. Unable to compute overlapping_2d for spatial extents"
-msgstr ""
+msgstr "Projektionerna skiljer sig åt. Det går inte att beräkna overlapping_2d för de rumsliga utbredningarna"
 
 msgid "Projections are different. Unable to compute is_in_2d for spatial extents"
-msgstr ""
+msgstr "Projektionerna skiljer sig åt. Det går inte att beräkna is_in_2d för de rumsliga utbredningarna"
 
 msgid "Projections are different. Unable to compute equivalent_2d for spatial extents"
-msgstr ""
+msgstr "Projektionerna skiljer sig åt. Det går inte att beräkna equivalent_2d för de rumsliga utbredningarna"
 
 msgid "Projections are different. Unable to compute cover_2d for spatial extents"
-msgstr ""
+msgstr "Projektionerna skiljer sig åt. Det går inte att beräkna cover_2d för de rumsliga utbredningarna"
 
 msgid "Projections are different. Unable to compute cover for spatial extents"
-msgstr ""
+msgstr "Projektionerna skiljer sig åt. Det går inte att beräkna cover för de rumsliga utbredningarna"
 
 msgid "Volume computation is not supported for LL projections"
-msgstr ""
+msgstr "Volymberäkning stöds inte för LL-projektioner"
 
-#, fuzzy
-#| msgid "Opening multiple files not supported for %s="
 msgid "Area computation is not supported for LL projections"
-msgstr "Öppning av flera filer stöds inte för %s="
+msgstr "Areaberäkning stöds inte för LL-projektioner"
 
-#, fuzzy, python-format
-#| msgid "Unable to create 3D raster map <%s>"
+#, python-format
 msgid "Unable to export raster map <%s>"
-msgstr "Det går inte att skapa en 3D-rasterkarta <%s>"
+msgstr "Det går inte att exportera rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to read color file of raster map <%s>"
+#, python-format
 msgid "Unable to export color rules for raster map <%s> r.out.gdal"
-msgstr "Det gick inte att läsa färgfilen för rasterkartan <%s>"
+msgstr "Det går inte att exportera färgregler för rasterkartan <%s> med r.out.gdal"
 
-#, fuzzy, python-format
-#| msgid "Unable to create 3D raster map <%s>"
+#, python-format
 msgid "Unable to export raster map <%s> with r.pack"
-msgstr "Det går inte att skapa en 3D-rasterkarta <%s>"
+msgstr "Det går inte att exportera rasterkartan <%s> med r.pack"
 
-#, fuzzy, python-format
-#| msgid "Unable to copy vector map <%s> to <%s>"
+#, python-format
 msgid "Unable to export vector map <%s> as GML with v.out.ogr"
-msgstr "Det går inte att kopiera vektormapp <%s> till <%s>"
+msgstr "Det går inte att exportera vektorkartan <%s> som GML med v.out.ogr"
 
-#, fuzzy, python-format
-#| msgid "Unable to copy vector map <%s> to <%s>"
+#, python-format
 msgid "Unable to export vector map <%s> as GPKG with v.out.ogr"
-msgstr "Det går inte att kopiera vektormapp <%s> till <%s>"
+msgstr "Det går inte att exportera vektorkartan <%s> som GPKG med v.out.ogr"
 
-#, fuzzy, python-format
-#| msgid "Unable to create vector map <%s>"
+#, python-format
 msgid "Unable to export vector map <%s> with v.pack"
-msgstr "Det gick inte att skapa en vektorkarta <%s>"
+msgstr "Det går inte att exportera vektorkartan <%s> med v.pack"
 
-#, fuzzy, python-format
-#| msgid "Unable to create 3D raster map <%s>"
+#, python-format
 msgid "Unable to export raster map <%s> with r3.pack"
-msgstr "Det går inte att skapa en 3D-rasterkarta <%s>"
+msgstr "Det går inte att exportera rasterkartan <%s> med r3.pack"
 
-#, fuzzy, python-format
-#| msgid "Unable to move temp raster map <%s> to 3D raster map <%s>"
+#, python-format
 msgid "Unable to import/link raster map <%s> from file %s."
-msgstr "Det går inte att flytta temp raster map <%s> till 3D raster map <%s>"
+msgstr "Det går inte att importera eller länka rasterkartan <%s> från filen %s."
 
-#, fuzzy, python-format
-#| msgid "Unable to read quant rules for raster map <%s>"
+#, python-format
 msgid "Unable to set the color rules for raster map <%s>."
-msgstr "Det går inte att läsa kvantregler för rasterkarta <%s>"
+msgstr "Det går inte att ange färgregler för rasterkartan <%s>."
 
-#, fuzzy, python-format
-#| msgid "Unable to open 3D raster map <%s>"
+#, python-format
 msgid "Unable to unpack raster map <%s> from file %s."
-msgstr "Det går inte att öppna en 3D-rasterkarta <%s>"
+msgstr "Det går inte att packa upp rasterkartan <%s> från filen %s."
 
-#, fuzzy, python-format
-#| msgid "Unable to open vector map <%s> on level %d"
+#, python-format
 msgid "Unable to import vector map <%s> from file %s."
-msgstr "Det går inte att öppna vektorkarta <%s> på nivå %d"
+msgstr "Det går inte att importera vektorkartan <%s> från filen %s."
 
-#, fuzzy, python-format
-#| msgid "Unable to open vector map <%s> on level %d"
+#, python-format
 msgid "Unable to unpack vector map <%s> from file %s."
-msgstr "Det går inte att öppna vektorkarta <%s> på nivå %d"
+msgstr "Det går inte att packa upp vektorkartan <%s> från filen %s."
 
-#, fuzzy, python-format
-#| msgid "Tile raster map <%s> not found"
+#, python-format
 msgid "Space time raster dataset archive <%s> not found"
-msgstr "Tile raster map <%s> hittades inte"
+msgstr "Arkivet för rumtidsdatauppsättningen med raster <%s> hittades inte"
 
-#, fuzzy, python-format
-#| msgid "Vector map <%s> not found"
+#, python-format
 msgid "Extraction directory <%s> not found"
-msgstr "Vektorkarta <%s> hittades inte"
+msgstr "Uppackningskatalogen <%s> hittades inte"
 
 #, python-format
 msgid "Checking validity of input file (size: %0.1f MB). Make take a while..."
-msgstr ""
+msgstr "Kontrollerar indatafilens giltighet (storlek: %0.1f MB). Det kan ta en stund..."
 
-#, fuzzy, python-format
-#| msgid "Unable to read input file <%s>"
+#, python-format
 msgid "Unable to find init file <%s>"
-msgstr "Det gick inte att läsa inmatningsfilen <%s>"
+msgstr "Det går inte att hitta initieringsfilen <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to find raster <%s>"
+#, python-format
 msgid "Unable to find list file <%s>"
-msgstr "Det går inte att hitta raster <%s>"
+msgstr "Det går inte att hitta listfilen <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to parse input file <%s>"
+#, python-format
 msgid "Unable to find projection file <%s>"
-msgstr "Det gick inte att tolka indatafilen <%s>"
+msgstr "Det går inte att hitta projektionsfilen <%s>"
 
-#, fuzzy
-#| msgid "Exporting areas..."
 msgid "Extracting data..."
-msgstr "Exporterande områden..."
+msgstr "Packar upp data..."
 
 msgid "Extracting may be unsafe; consider updating Python"
-msgstr ""
+msgstr "Uppackning kan vara osäker. Överväg att uppdatera Python"
 
 msgid "Projection information does not match. Proceeding..."
-msgstr ""
+msgstr "Projektionsinformationen stämmer inte. Fortsätter..."
 
 #, python-brace-format
 msgid ""
 "Difference between PROJ_INFO file of imported map and of current location:\n"
 "{diff}"
 msgstr ""
+"Skillnad mellan PROJ_INFO-filen för den importerade kartan och den aktuella platsen:\n"
+"{diff}"
 
 msgid "Projection information does not match. Aborting."
-msgstr ""
+msgstr "Projektionsinformationen stämmer inte överens. Avbryter."
 
-#, fuzzy, python-format
-#| msgid ""
-#| "Unable to read features. Reason:\n"
-#| "%s"
+#, python-format
 msgid "Unable to create location %(l)s. Reason: %(e)s"
-msgstr ""
-"Kan inte läsa funktioner. Anledning:\n"
-"%s"
+msgstr "Det går inte att skapa platsen %(l)s. Orsak: %(e)s"
 
-#, fuzzy, python-format
-#| msgid "Unable to write history information for <%s>"
+#, python-format
 msgid "Unable to switch to location %s"
-msgstr "Det gick inte att skriva historikinformation för <%s>"
+msgstr "Det går inte att byta till platsen %s"
 
-#, fuzzy, python-format
-#| msgid "Unable to create database definition file for vector map <%s>"
+#, python-format
 msgid "Unable to create default temporal database in new location %s"
-msgstr "Det gick inte att skapa en databasdefinitionsfil för vektorkarta <%s>"
+msgstr "Det går inte att skapa standarddatabasen för temporal data i den nya platsen %s"
 
 #, python-format
 msgid "Key words %(t)s, %(s)s or %(n)s not found in init file."
-msgstr ""
+msgstr "Nyckelorden %(t)s, %(s)s eller %(n)s hittades inte i initieringsfilen."
 
 msgid "Number of maps mismatch in init and list file."
-msgstr ""
+msgstr "Antalet kartor stämmer inte överens i initierings- och listfilerna."
 
-#, fuzzy
-#| msgid "The temporal type of the space time dataset"
 msgid "The archive file is of wrong space time dataset type"
-msgstr "Den temporala typen av rumtidsdataset"
+msgstr "Arkivfilen har fel typ av rumtidsdatauppsättning"
 
-#, fuzzy, python-format
-#| msgid "Unable to find raster <%s>"
+#, python-format
 msgid "Unable to find GeoTIFF raster file <%s> in archive."
-msgstr "Det går inte att hitta raster <%s>"
+msgstr "Det går inte att hitta GeoTIFF-rasterfilen <%s> i arkivet."
 
-#, fuzzy, python-format
-#| msgid "Unable to find raster <%s>"
+#, python-format
 msgid "Unable to find AAIGrid raster file <%s> in archive."
-msgstr "Det går inte att hitta raster <%s>"
+msgstr "Det går inte att hitta AAIGrid-rasterfilen <%s> i arkivet."
 
-#, fuzzy, python-format
-#| msgid "Unable to find vector map <%s> in <%s>"
+#, python-format
 msgid "Unable to find GML vector file <%s> in archive."
-msgstr "Det går inte att hitta vektorkartan <%s> i <%s>"
+msgstr "Det går inte att hitta GML-vektorfilen <%s> i arkivet."
 
-#, fuzzy, python-format
-#| msgid "Unable to find patch raster <%s>."
+#, python-format
 msgid "Unable to find GRASS package file <%s> in archive."
-msgstr "Det går inte att hitta patchraster <%s>."
+msgstr "Det går inte att hitta GRASS-paketfilen <%s> i arkivet."
 
-#, fuzzy
-#| msgid "Unsupported icon %d"
 msgid "Unsupported input format"
-msgstr "Ikon som inte stöds %d"
+msgstr "Indataformatet stöds inte"
 
 #, python-format
 msgid "Space time %(t)s dataset <%(sp)s> is already in the database. Use the overwrite flag."
-msgstr ""
+msgstr "Rumtidsdatauppsättningen %(t)s <%(sp)s> finns redan i databasen. Använd överskrivningsflaggan."
 
 #, python-format
 msgid "Overwrite space time %(sp)s dataset <%(id)s> and unregister all maps."
-msgstr ""
+msgstr "Skriv över rumtidsdatauppsättningen %(sp)s <%(id)s> och avregistrera alla kartor."
 
-#, fuzzy, python-format
-#| msgid "Vector map <%s> not found in current mapset"
+#, python-format
 msgid "Key word %s not found in init file."
-msgstr "Vektorkarta <%s> finns inte i aktuell kartuppsättning"
+msgstr "Nyckelordet %s hittades inte i initieringsfilen."
 
-#, fuzzy, python-format
-#| msgid "Name of the input space time dataset"
+#, python-format
 msgid "Create space time %s dataset."
-msgstr "Namn på den ingående datasetet för rymdtid"
+msgstr "Skapa en rumtidsdatauppsättning av typen %s."
 
 msgid "Switching to original location failed"
-msgstr ""
+msgstr "Det gick inte att återgå till den ursprungliga platsen"
 
 msgid "Spatio-temporal topological operators are not supported in granularity algebra mode"
-msgstr ""
+msgstr "Rumsliga och temporala topologiska operatorer stöds inte i granularitetsalgebraläget"
 
 msgid "All input space time datasets must have a valid temporal topology."
-msgstr ""
+msgstr "Alla rumtidsdatauppsättningar för indata måste ha giltig temporal topologi."
 
 msgid "All input space time datasets must have the same temporal type."
-msgstr ""
+msgstr "Alla rumtidsdatauppsättningar för indata måste ha samma temporala typ."
 
 #, python-format
 msgid "Removing un-needed or empty %s maps"
-msgstr ""
+msgstr "Tar bort onödiga eller tomma %s-kartor"
 
-#, fuzzy, python-format
-#| msgid "Raster map <%s> not found"
+#, python-format
 msgid "Space time %s dataset <%s> not found"
-msgstr "Rasterkarta <%s> hittades inte"
+msgstr "Rumtidsdatauppsättningen av typen %s <%s> hittades inte"
 
-#, fuzzy, python-format
-#| msgid "The temporal type of the space time dataset"
+#, python-format
 msgid "Wrong temporal type of space time dataset <%s> <%s> time is required"
-msgstr "Den temporala typen av rumtidsdataset"
+msgstr "Fel temporal typ för rumtidsdatauppsättningen <%s>. Tiden måste vara av typen <%s>"
 
-#, fuzzy
-#| msgid "Type of the input map"
 msgid "Wrong type of input "
-msgstr "Typ av inmatningskarta"
+msgstr "Felaktig indatatyp "
 
 #, python-format
 msgid "The resulting space time dataset type <%(a)s> is different from the requested type <%(b)s>"
-msgstr ""
+msgstr "Den resulterande rumtidsdatauppsättningens typ <%(a)s> skiljer sig från den begärda typen <%(b)s>"
 
 msgid "Maps that should be registered in the resulting space time dataset have different types."
-msgstr ""
+msgstr "Kartorna som ska registreras i den resulterande rumtidsdatauppsättningen har olika typer."
 
-#, fuzzy, python-format
-#| msgid "Raster map <%s> not found in mapset <%s>"
+#, python-format
 msgid "%s map <%s> not found in GRASS spatial database"
-msgstr "Rasterkarta <%s> finns inte i kartuppsättning <%s>"
+msgstr "%s-kartan <%s> hittades inte i GRASS rumsliga databas"
 
 msgid "Wrong map type. TMAP only supports single maps that are registered in the temporal GRASS database"
-msgstr ""
+msgstr "Felaktig karttyp. TMAP stöder bara enskilda kartor som registrerats i GRASS temporala databas"
 
 msgid "Merging empty map lists"
-msgstr ""
+msgstr "Slår samman tomma kartlistor"
 
 msgid "First Map list is empty, can't merge it. Return only last map list"
-msgstr ""
+msgstr "Den första kartlistan är tom och kan inte slås samman. Returnerar bara den sista kartlistan"
 
 msgid "Second Map list is empty, can't merge it. Return only first map list"
-msgstr ""
+msgstr "Den andra kartlistan är tom och kan inte slås samman. Returnerar bara den första kartlistan"
 
 msgid "Space time datasets to merge must have the same temporal type"
-msgstr ""
+msgstr "Rumtidsdatauppsättningarna som ska slås samman måste ha samma temporala typ"
 
 #, python-brace-format
 msgid "Output granularity seems not to be valid. Please use one of the following values : {gr}"
-msgstr ""
+msgstr "Granulariteten för utdata verkar ogiltig. Använd något av följande värden: {gr}"
 
-#, fuzzy
-#| msgid "Invalid south latitude %g"
 msgid "Invalid absolute granularity"
-msgstr "Ogiltig sydlig latitud %g"
+msgstr "Ogiltig absolut granularitet"
 
 msgid "Probably you need to invert 'from_gran' and 'to_gran'"
-msgstr ""
+msgstr "Du behöver antagligen byta plats på 'from_gran' och 'to_gran'"
 
-#, fuzzy, python-format
-#| msgid "Error opening g3d map <%s>"
+#, python-format
 msgid "Error computing map <%s>"
-msgstr "Fel vid öppning av g3d-mapp <%s>"
+msgstr "Fel vid beräkning av kartan <%s>"
 
 #, python-format
 msgid "Error vector maps with basename %s exist. Use --o flag to overwrite existing file"
-msgstr ""
+msgstr "Fel: vektorkartor med basnamnet %s finns. Använd flaggan --o för att skriva över befintlig fil"
 
-#, fuzzy, python-format
-#| msgid "Error writing file <%s>: %s"
+#, python-format
 msgid ""
 "Error starting %s : \n"
 "%s"
-msgstr "Fel vid skrivning av fil <%s>: %s"
+msgstr ""
+"Fel vid start av %s:\n"
+"%s"
 
 #, python-format
 msgid ""
 "Error vector map %s exist in temporal database. Use overwrite flag.  : \n"
 "%s"
 msgstr ""
+"Fel: vektorkartan %s finns i den temporala databasen. Använd överskrivningsflaggan. : \n"
+"%s"
 
-#, fuzzy, python-format
-#| msgid "Unable to read quant rules for raster map <%s>"
+#, python-format
 msgid "Unable to get statistics for raster map <%s>"
-msgstr "Det går inte att läsa kvantregler för rasterkarta <%s>"
+msgstr "Det går inte att hämta statistik för rasterkartan <%s>"
 
-#, fuzzy, python-format
-#| msgid "Unable to write history for 3D raster map <%s>"
+#, python-format
 msgid "Unable to get statistics for 3d raster map <%s>"
-msgstr "Det går inte att skriva historik för 3D-rasterkarta <%s>"
+msgstr "Det går inte att hämta statistik för 3D-rasterkartan <%s>"
 
 #, python-brace-format
 msgid "No maps found to process. Space time {type} dataset <{id}> is either empty or the where condition (if used) does not return any maps or no maps with the requested spatial relation to the computational region exist in the dataset."
-msgstr ""
+msgstr "Inga kartor hittades att bearbeta. Rumtidsdatauppsättningen {type} <{id}> är antingen tom, så returnerar where-villkoret (om det används) inga kartor, eller så saknas kartor med den begärda rumsliga relationen till beräkningsområdet."
 
 #, python-format
 msgid "Space time %(sp)s dataset <%(i)s> not found"
-msgstr ""
+msgstr "Rumtidsdatauppsättningen %(sp)s <%(i)s> hittades inte"
 
 #, python-format
 msgid "Space time %(sp)s dataset <%(i)s> is empty"
-msgstr ""
+msgstr "Rumtidsdatauppsättningen %(sp)s <%(i)s> är tom"
 
-#, fuzzy, python-format
-#| msgid "Unable to open history file for vector map <%s>"
+#, python-format
 msgid "Unable to get statistics for vector map <%s>"
-msgstr "Det gick inte att öppna historikfilen för vector map <%s>"
+msgstr "Det går inte att hämta statistik för vektorkartan <%s>"
 
 #, python-brace-format
 msgid "Archive file is unreadable: {0}"
-msgstr ""
+msgstr "Arkivfilen är oläslig: {0}"
 
 #, python-brace-format
 msgid "Archive file is incomplete: {0}"
-msgstr ""
+msgstr "Arkivfilen är ofullständig: {0}"
 
 #, python-brace-format
 msgid "ZIP file is unreadable: {0}"
-msgstr ""
+msgstr "ZIP-filen är oläslig: {0}"
 
 #, python-brace-format
 msgid "Download file from <{url}>, return status code {code}, "
-msgstr ""
+msgstr "Hämta filen från <{url}>, returkod {code}, "
 
 #, python-brace-format
 msgid "Download file from <{url}>, failed. Check internet connection."
-msgstr ""
+msgstr "Det gick inte att hämta filen från <{url}>. Kontrollera internetanslutningen."
 
 #, python-brace-format
 msgid "Download of <{url}> failed or file <{name}> is not a ZIP file"
-msgstr ""
+msgstr "Hämtningen av <{url}> misslyckades eller så är filen <{name}> inte en ZIP-fil"
 
-#, fuzzy
-#| msgid "Unknown format"
 msgid "Unknown format '{}'."
-msgstr "Okänt format"
+msgstr "Okänt format '{}'."
 
 #, c-format
 #~ msgid "Unable to create latlong equivalent for '%s'"
