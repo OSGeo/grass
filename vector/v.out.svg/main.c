@@ -44,7 +44,7 @@ static int print_escaped_for_xml(char *str);
 int main(int argc, char *argv[])
 {
     int i, j, precision, field, type, nlines;
-    int do_attr = 0, attr_cols[8], attr_size = 0, db_open = 0, cnt = 0;
+    int do_attr = 0, *attr_cols = NULL, attr_size = 0, db_open = 0, cnt = 0;
 
     double width, radius;
     struct Option *in_opt, *out_opt, *prec_opt, *type_opt, *attr_opt,
@@ -164,8 +164,10 @@ int main(int argc, char *argv[])
 
         /* define column-indices for columns to extract */
         dbColumn *Column;
+        int ncols = db_get_table_number_of_columns(Table);
 
-        for (i = 0; i < db_get_table_number_of_columns(Table); i++) {
+        attr_cols = G_malloc(ncols * sizeof(int));
+        for (i = 0; i < ncols; i++) {
             Column = db_get_table_column(Table, i);
             if (attr_opt->answer != NULL) {
                 for (j = 0; attr_opt->answers[j] != NULL; j++) {
@@ -336,6 +338,7 @@ int main(int argc, char *argv[])
         /* close database handle */
         db_close_database(Driver);
         db_shutdown_driver(Driver);
+        G_free(attr_cols);
     }
 
     /* close SVG-file */
