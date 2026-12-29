@@ -6,6 +6,7 @@
 import shutil
 import subprocess
 import sys
+import threading
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -45,7 +46,7 @@ def test_modal_dialogs_are_cancelled_and_reported(
 
     assert [str(error) for error in gui_errors] == [
         "Modal message box: first",
-        "Modal dialog: second",
+        "Modal dialog: second: text",
     ]
     gui_errors.clear()
 
@@ -59,6 +60,33 @@ def test_popup_menu_is_not_shown_and_reported(
     frame.Destroy()
 
     assert [str(error) for error in gui_errors] == ["Popup menu: Frame"]
+    gui_errors.clear()
+
+
+def test_print_dialog_is_not_shown_and_reported(
+    wx_app: wx.App, gui_errors: list[BaseException]
+) -> None:
+    """The print dialog, which is not opened with ShowModal, is not shown"""
+    assert not wx.Printer().Print(None, None, True)
+
+    assert [str(error) for error in gui_errors] == ["Modal print dialog"]
+    gui_errors.clear()
+
+
+def test_thread_exception_is_reported(
+    wx_app: wx.App, gui_errors: list[BaseException]
+) -> None:
+    """An exception in a thread is kept, but not the SystemExit of an abort"""
+
+    def fail(error: BaseException) -> None:
+        raise error
+
+    for error in (ValueError("thread failed"), SystemExit()):
+        thread = threading.Thread(target=fail, args=(error,))
+        thread.start()
+        thread.join()
+
+    assert [str(error) for error in gui_errors] == ["thread failed"]
     gui_errors.clear()
 
 
@@ -83,7 +111,17 @@ def test_error_left_in_the_list_fails_the_test(wx_app: wx.App, tmp_path: Path) -
     (tmp_path / "leftover_test.py").write_text(LEFTOVER_ERROR_TEST)
 
     result = subprocess.run(
-        [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "leftover_test.py"],
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-p",
+            "no:cacheprovider",
+            # pyproject.toml, which registers the marker, is not used here.
+            "-o",
+            "markers=needs_wx_app",
+            "leftover_test.py",
+        ],
         cwd=tmp_path,
         capture_output=True,
         text=True,
