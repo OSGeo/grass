@@ -6,18 +6,26 @@
 import pytest
 
 import grass.script as gs
+from grass.exceptions import CalledModuleError
 
 
-def test_raster_what_near_cell_boundary(empty_session):
+# With 8,000 points, a single coordinates= argument would exceed 128 KiB.
+@pytest.mark.parametrize("repeats", [1, 4000])
+def test_raster_what_near_cell_boundary(empty_session, repeats):
     """Query both sides of a cell boundary without rounding onto it."""
     env = empty_session.env
     gs.run_command("g.region", n=2, s=0, e=2, w=0, res=1, env=env)
     gs.run_command("r.mapcalc", expression="grid = 10 * row() + col()", env=env)
 
-    result = gs.raster_what(
-        "grid", coord=[(0.9999999, 1.0000001), (1.0000001, 0.9999999)], env=env
-    )
-    assert [item["grid"]["value"] for item in result] == ["11", "22"]
+    points = [(0.9999999, 1.0000001), (1.0000001, 0.9999999)] * repeats
+    result = gs.raster_what("grid", coord=points, env=env)
+    assert [item["grid"]["value"] for item in result] == ["11", "22"] * repeats
+
+
+def test_raster_what_missing_map(empty_session):
+    """Report r.what errors even when it returns no output."""
+    with pytest.raises(CalledModuleError):
+        gs.raster_what("missing_grid", coord=(0.5, 0.5), env=empty_session.env)
 
 
 @pytest.mark.parametrize(

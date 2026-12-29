@@ -20,10 +20,15 @@ from __future__ import annotations
 
 import os
 import string
+import sys
 from pathlib import Path
 
 from .core import (
+    PIPE,
     gisenv,
+    get_capture_stderr,
+    handle_errors,
+    pipe_command,
     find_file,
     tempfile,
     run_command,
@@ -259,15 +264,25 @@ def raster_what(map, coord, env=None, localized=False):
     # separator '|' not included in command
     # because | is causing problems on Windows
     # change separator?
-    ret = read_command(
+    options = {
+        "flags": "rf",
+        "map": ",".join(map_list),
+        "null": _("No data"),
+        "quiet": True,
+    }
+    # Send one point per line to avoid command-line length limits.
+    points = "".join(f"{east} {north}\n" for east, north in _query_coordinates(coord))
+    with pipe_command(
         "r.what",
-        flags="rf",
-        map=",".join(map_list),
-        coordinates=_query_coordinates(coord),
-        null=_("No data"),
-        quiet=True,
+        stdin=PIPE,
+        stderr=PIPE if get_capture_stderr() else None,
         env=env,
-    )
+        **options,
+    ) as process:
+        ret, stderr = process.communicate(points)
+    if process.returncode and stderr:
+        sys.stderr.write(stderr)
+    handle_errors(process.returncode, ret, ["r.what"], options)
     data = []
     if not ret:
         return data
