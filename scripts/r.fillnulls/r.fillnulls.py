@@ -655,6 +655,28 @@ def main():
         "r.patch", input=(input, prefix + "filled"), output=output, overwrite=True
     )
 
+    # RST reports the holes which were not filled on its own
+    if method != "rst":
+        unfilled = prefix + "unfilled"
+        tmp_rmaps.append(unfilled)
+        expression = '$unfilled = if(isnull("$output"), 1, null())'
+        if usermask:
+            # Cells hidden by the mask are not supposed to be filled.
+            expression = (
+                '$unfilled = if(isnull("$output") && '
+                "!($mask == 0 || isnull($mask)), 1, null())"
+            )
+        with gs.MaskManager():
+            gs.mapcalc(expression, unfilled=unfilled, output=output, mask=usermask)
+            count = gs.parse_command("r.univar", map=unfilled, format="json")["n"]
+        if count:
+            gs.warning(
+                _(
+                    "{count} NULL cells were not filled. Some holes may be too large "
+                    "for the {method} method."
+                ).format(count=count, method=method)
+            )
+
     # restore the real region
     gs.del_temp_region()
 
