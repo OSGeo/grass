@@ -10,6 +10,7 @@ is reported at all and e.g. v.clean cannot resolve the overlap.
 import ctypes
 import multiprocessing
 import os
+import sys
 
 import pytest
 
@@ -114,6 +115,9 @@ def segment_intersection(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2):
     return ret, x1, y1, x2, y2
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_near_collinear_overlap(xy_session):
     """Near-collinear overlapping segments are treated as collinear
 
@@ -130,6 +134,9 @@ def test_near_collinear_overlap(xy_session):
     assert y2 == NEAR_COLLINEAR_B[1]
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_exact_collinear_overlap(xy_session):
     """Exactly collinear overlapping segments still report the overlap"""
     ret, x1, y1, x2, y2 = segment_intersection(1, 1, 5, 5, 2, 2, 3, 3)
@@ -137,6 +144,9 @@ def test_exact_collinear_overlap(xy_session):
     assert (x1, y1, x2, y2) == (2, 2, 3, 3)
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_parallel_distinct(xy_session):
     """Parallel segments at a real distance do not intersect"""
     # same line as in test_near_collinear_overlap, shifted by 1e-3
@@ -152,6 +162,9 @@ def test_parallel_distinct(xy_session):
     assert ret == 0
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_near_collinear_overlap_negative_coordinates(xy_session):
     """Near-collinear detection works for negative coordinates too
 
@@ -176,6 +189,9 @@ def test_near_collinear_overlap_negative_coordinates(xy_session):
     assert y2 == -NEAR_COLLINEAR_B[3]
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_near_collinear_overlap_mixed_coordinate_magnitudes(xy_session):
     """Collinear detection uses the maximum absolute coordinate value
 
@@ -195,6 +211,9 @@ def test_near_collinear_overlap_mixed_coordinate_magnitudes(xy_session):
     assert y2 == 1.0000001
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_overlap_beyond_segment_end(xy_session):
     """An overlap extending a bit beyond a's endpoint is still found
 
@@ -212,6 +231,9 @@ def test_overlap_beyond_segment_end(xy_session):
     assert (x1, y1, x2, y2) == (0, 0, 10, 6)
 
 
+@pytest.mark.skipif(
+    sys.platform.startswith("win"), reason="No context for 'fork' on Windows."
+)
 def test_thin_real_crossing(xy_session):
     """A crossing at a small but real angle is still reported"""
     ret, x1, y1, x2, y2 = segment_intersection(0, 0, 10, 0.0001, 5, -1, 5, 1)
