@@ -195,7 +195,7 @@ class RasterRow(RasterAbstractBase):
                 str_err = _("The map does not exist, I can't open in 'r' mode")
                 raise OpenError(str_err)
             self.info.read()
-            self.cats.mtype = self.mtype
+            self.cats.mtype = self.info.mtype
             self.cats.read()
             self.hist.read()
             self._fd = libraster.Rast_open_old(self.name, self.mapset)
@@ -205,6 +205,7 @@ class RasterRow(RasterAbstractBase):
             self._check_overwrite()
             if self._gtype is None:
                 raise OpenError(_("Raster type not defined"))
+            self.cats.mtype = self.mtype
             self._fd = libraster.Rast_open_new(self.name, self._gtype)
         else:
             msg = "Open mode: %r not supported, valid mode are: r, w"
@@ -513,7 +514,8 @@ class RasterSegment(RasterAbstractBase):
 
         if self.exist():
             self.info.read()
-            self.cats.mtype = self.mtype
+            # In the "w" mode, the new map can have a different type.
+            self.cats.mtype = self.mtype if self.mode == "w" else self.info.mtype
             self.cats.read()
             self.hist.read()
 
@@ -547,6 +549,7 @@ class RasterSegment(RasterAbstractBase):
                 str_err = _("Raster map <{0}> does not exist")
                 raise OpenError(str_err.format(self.name))
 
+            self.cats.mtype = self.mtype
             self._gtype = RTYPE[self.mtype]["grass type"]
             self.segment.open(self)
             self._fd = libraster.Rast_open_new(self.name, self._gtype)
