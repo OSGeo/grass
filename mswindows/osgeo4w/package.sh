@@ -123,8 +123,8 @@ if ! [ -f mswindows/osgeo4w/configure-stamp ]; then
 
 
 	log configure
-	CFLAGS="$CFLAGS -pipe" \
-	CXXFLAGS="$CXXFLAGS -pipe" \
+	CFLAGS="-O2 $CFLAGS -pipe" \
+	CXXFLAGS="-O2 $CXXFLAGS -pipe" \
 	./configure \
 		--bindir=${OSGEO4W_ROOT_MSYS}/bin \
 		--enable-largefile \
