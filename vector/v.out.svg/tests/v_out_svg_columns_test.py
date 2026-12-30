@@ -11,7 +11,7 @@ import grass.script as gs
 from grass.tools import Tools
 
 
-def test_many_columns(tmp_path):
+def test_many_columns(tmp_path) -> None:
     """All requested columns are exported regardless of their number"""
     columns = [f"c{i}" for i in range(20)]
     values = [str(i * 10) for i in range(20)]
