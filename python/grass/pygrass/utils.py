@@ -283,6 +283,10 @@ def get_raster_for_points(poi_vector, raster, column=None, region=None):
     True
     >>> vect.close()
 
+    The function opens the vector map if it is not open, so close it.
+
+    >>> vect.close()
+
     Add a new column and sample again
 
     >>> vect.open("r")
