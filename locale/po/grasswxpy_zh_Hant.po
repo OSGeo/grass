@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -7510,7 +7510,7 @@ msgstr ""
 msgid "Manage maps"
 msgstr ""
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -7531,7 +7531,7 @@ msgstr ""
 msgid "Download project from web"
 msgstr ""
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 msgid "Rebuild or remove all addons"
@@ -7969,7 +7969,7 @@ msgstr ""
 msgid "Query mask status"
 msgstr ""
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -8437,7 +8437,7 @@ msgstr ""
 msgid "Random cells and vector points"
 msgstr ""
 
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr ""
 
 msgid "Generate surfaces"
@@ -8713,7 +8713,7 @@ msgstr ""
 msgid "Decimate points"
 msgstr ""
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -9313,13 +9313,13 @@ msgstr ""
 msgid "Input for supervised SVM"
 msgstr ""
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 msgid "Manage signature files"

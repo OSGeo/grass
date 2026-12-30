@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_ko\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:18+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2014-05-03 16:44-0400\n"
 "Last-Translator: Huidae Cho <grass4u@gmail.com>\n"
 "Language-Team: Korean <grass-translations@lists.osgeo.org>\n"
@@ -7767,7 +7767,7 @@ msgstr ""
 msgid "Manage maps"
 msgstr "지도 관리"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -7791,7 +7791,7 @@ msgstr "검색패턴을 이용해서 사용자의 현재 지도 세트로부터 
 msgid "Download project from web"
 msgstr "선택된 객체를 삭제합니다"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 #, fuzzy
@@ -8309,7 +8309,7 @@ msgstr "보간을 이용해서 래스터 지도를 더 작은 격자로 재추�
 msgid "Query mask status"
 msgstr ""
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -8809,7 +8809,7 @@ msgstr ""
 msgid "Random cells and vector points"
 msgstr ""
 
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr ""
 
 #, fuzzy
@@ -9147,7 +9147,7 @@ msgstr ""
 msgid "Decimate points"
 msgstr "최근접 점"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 #, fuzzy
@@ -9839,13 +9839,13 @@ msgstr ""
 msgid "Input for supervised SVM"
 msgstr "감독 SMAP을 위한 입력"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 msgid "Manage signature files"
