@@ -150,10 +150,6 @@ void heapsort_double(double *array, size_t n)
     return;
 }
 
-/* *************************************************************** */
-/* ****** selection of single positions, without a full sort ***** */
-/* *************************************************************** */
-
 /* select_int(), select_float() and select_double() leave at each index in pos
  * the value that sorting the whole array would put there. The other values are
  * only partly ordered. pos must be in ascending order. */
