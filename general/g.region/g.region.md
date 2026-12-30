@@ -80,14 +80,14 @@ or **tbres** parameters.
 
 ## NOTES
 
-After all updates have been applied, the current region's southern and
-western boundaries are (silently) adjusted so that the north/south
-distance is a multiple of the north/south resolution and that the
-east/west distance is a multiple of the east/west resolution.
+After all updates have been applied, the north/south and east/west
+resolutions are adjusted, when needed, so the distances between the region
+boundaries correspond to a whole number of rows and columns. The region
+boundaries are preserved.
 
 With the **-a** flag all four boundaries are adjusted to be even
 multiples of the resolution, aligning the region to the resolution
-supplied by the user. The default is to align the region resolution to
+supplied by the user. By default, the region resolution is adjusted to
 match the region boundaries.
 
 The **-m** flag will report the region resolution in meters. The

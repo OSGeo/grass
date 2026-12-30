@@ -1,4 +1,7 @@
 from datetime import datetime
+
+import pytest
+
 from grass.temporal.datetime_math import compute_datetime_delta, datetime_delta
 
 
@@ -287,3 +290,50 @@ def test_compute_datetime_delta_month_full() -> None:
     assert comp == datetime_delta(
         year=0, month=0, day=30, hour=0, minute=0, second=0, max_days=30
     )
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "expected"),
+    [
+        # Here each unit holds the whole interval in that unit, not a remainder after
+        # the coarser units. A unit is zero when it is zero in both the start and
+        # the end, because compute_common_absolute_time_granularity takes the
+        # finest non-zero unit as the granularity.
+        # 28 hours, both on the full hour: no minutes are counted.
+        (
+            datetime(2001, 1, 1, 22, 0),
+            datetime(2001, 1, 3, 2, 0),
+            datetime_delta(
+                year=0, month=0, day=1, hour=28, minute=0, second=0, max_days=1
+            ),
+        ),
+        # 26.5 hours: the interval is also counted in minutes.
+        (
+            datetime(2001, 1, 1, 10, 0),
+            datetime(2001, 1, 2, 12, 30),
+            datetime_delta(
+                year=0, month=0, day=1, hour=26, minute=1590, second=0, max_days=1
+            ),
+        ),
+        # Two days, both at hour zero but not at minute zero: no hours are
+        # counted, but the interval is counted in minutes.
+        (
+            datetime(2001, 1, 1, 0, 15),
+            datetime(2001, 1, 3, 0, 15),
+            datetime_delta(
+                year=0, month=0, day=2, hour=0, minute=2880, second=0, max_days=2
+            ),
+        ),
+        # 26 hours, both at minute 15: the minutes are counted although they
+        # are the same at the start and the end.
+        (
+            datetime(2001, 1, 1, 1, 15),
+            datetime(2001, 1, 2, 3, 15),
+            datetime_delta(
+                year=0, month=0, day=1, hour=26, minute=1560, second=0, max_days=1
+            ),
+        ),
+    ],
+)
+def test_compute_datetime_delta_spanning_days(start, end, expected) -> None:
+    assert compute_datetime_delta(start, end) == expected

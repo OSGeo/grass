@@ -2,9 +2,9 @@
 
 ## Assumptions
 
-Given the creation of a new release branch will typically happen right
-before RC1 of a new release series, please see assumptions in the
-`howto_release.md` document.
+The release branch is created from the tag of a major or minor release
+(e.g., 8.5.0 for `releasebranch_8_5`) right after the tag is pushed, so see
+the assumptions in the `howto_release.md` document.
 
 ## Create a New Branch
 
@@ -18,21 +18,7 @@ To bypass, go to _Settings > Rules > Rulesets > Rules for release branches_.
 Press _Add bypass_ and add the team or user who is creating the branch (e.g.,
 "Repository admin"). Then _Save_ the new settings.
 
-Use GitHub web interface to create a new branch:
-
-1. Go to _branches_ (<https://github.com/OSGeo/grass/branches>).
-2. Copy the name of one of the existing branches.
-3. Click _New branch_.
-4. Paste the name of the existing branch.
-5. Modify the name.
-6. Click _Create branch_.
-
-As an alternative to creation in GitHub, you can
-[create a new branch using command line](#create-in-command-line).
-
-Note down the latest commit hash on the branch to record it in the
-[release history overview](https://grass.osgeo.org/about/history/releases/).
-The instructions for updating the website come later in the procedure.
+[Create the new branch from the tag using command line](#create-in-command-line).
 
 Now remove the bypass in _Settings_ and _Save_.
 
@@ -43,9 +29,14 @@ git fetch upstream
 git switch releasebranch_8_5
 ```
 
+The branch has the version of the release. After the release is published,
+it gets the next micro version (e.g., 8.5.1dev), see `howto_release.md`.
+
 ## Increase Version on the main Branch
 
-The version number needs to be increased on the main branch.
+The version number needs to be increased on the main branch immediately after
+the release branch is created. Merges to main can continue after that. Then
+switch the cronjobs on the server (see `howto_release.md`).
 
 ```bash
 git switch main
@@ -87,27 +78,24 @@ the wrong version on the branch in case other PRs need to be merged.
 
 ## Server Updates
 
-On grass.osgeo.org (grasslxd), new version directories need to be created:
+On grass.osgeo.org (grasslxd), directories need to be created for the next
+version, which is now on main:
 
 ```bash
 cd /var/www/code_and_data/
-VER=grass86
+VER=grass87
 mkdir -p ${VER}/manuals \
                 ${VER}/source/snapshot \
                 ${VER}/binary/mswindows/native \
                 ${VER}/binary/linux/snapshot
+cd /var/www/html/
+ln -s /var/www/code_and_data/${VER} .
 ```
 
 ## Updates of grass-addon Repo
 
 * Add new branch into the build matrix ("jobs") in
 [`.github/workflows/ci.yml`](https://github.com/OSGeo/grass-addons/blob/grass8/.github/workflows/ci.yml).
-
-## Website Updates
-
-Add the branch creation to the release history (use the commit hash you saved earlier):
-
-<https://github.com/OSGeo/grass-website/blob/master/content/about/history/releases.md>
 
 ## Additional Notes
 
@@ -124,21 +112,20 @@ git push
 
 ### Create in Command Line
 
-Get the latest main branch:
+Get the tag:
 
 ```bash
-git switch main
-git fetch upstream
-git rebase upstream/main
+git fetch upstream --tags
 ```
 
-Create the branch:
+Create the branch from the tag:
 
 ```bash
-git switch -c releasebranch_8_5
+git switch -c releasebranch_8_5 8.5.0
 ```
 
-Push the version to the upstream repo:
+Push the branch to the upstream repo:
 
 ```bash
-git push upstream
+git push upstream releasebranch_8_5
+```

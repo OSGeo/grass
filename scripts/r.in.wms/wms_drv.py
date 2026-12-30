@@ -24,12 +24,13 @@ try:
     from osgeo import gdal
 
     gdal.DontUseExceptions()
-except ImportError:
+except ImportError as error:
     gs.fatal(
         _(
-            "Unable to load GDAL Python bindings (requires package 'python-gdal' "
-            "being installed)"
-        )
+            "Unable to load the GDAL Python bindings (Python package osgeo), "
+            "which r.in.wms requires: {}. The bindings are, for example, in the "
+            "package gdal or python3-gdal."
+        ).format(error)
     )
 
 from http.client import HTTPException

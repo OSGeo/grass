@@ -159,7 +159,7 @@ class CatalogReprojectionDialog(wx.Dialog):
         dialogSizer.Fit(self.panel)
 
         self.Layout()
-        self.SetSize(self.GetBestSize())
+        self.Fit()
 
     def _estimateResolution(self):
         output = RunCommand(

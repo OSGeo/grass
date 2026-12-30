@@ -1,7 +1,7 @@
-flex_target(mapcalc.yy.c mapcalc.l ${CMAKE_CURRENT_BINARY_DIR}/mapcalc.yy.c)
+flex_target(mapcalc_lex.c mapcalc.l ${CMAKE_CURRENT_BINARY_DIR}/mapcalc_lex.c)
 bison_target(mapcalc.tab.c mapcalc.y ${CMAKE_CURRENT_BINARY_DIR}/mapcalc.tab.c)
-add_flex_bison_dependency(mapcalc.yy.c mapcalc.tab.c)
-set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/mapcalc.yy.c GENERATED)
+add_flex_bison_dependency(mapcalc_lex.c mapcalc.tab.c)
+set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/mapcalc_lex.c GENERATED)
 set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/mapcalc.tab.c GENERATED)
 
 set(r_mapcalc_common_SRCS
@@ -12,7 +12,7 @@ set(r_mapcalc_common_SRCS
     main.c
     xrowcol.c
     ${CMAKE_CURRENT_BINARY_DIR}/mapcalc.tab.c
-    ${CMAKE_CURRENT_BINARY_DIR}/mapcalc.yy.c
+    ${CMAKE_CURRENT_BINARY_DIR}/mapcalc_lex.c
 )
 
 set(r_mapcalc_SRCS
@@ -48,6 +48,6 @@ build_program(
     OPTIONAL_DEPENDS Readline::History Readline::Readline Threads::Threads
 )
 
-# mapcalc.yy.c is attached to both targets, work around this with build
+# mapcalc_lex.c is attached to both targets, work around this with build
 # dependency chain
 add_dependencies(r3.mapcalc r.mapcalc)

@@ -132,12 +132,7 @@ int main(int argc, char *argv[])
     G_add_keyword(_("voxel"));
     module->description = _("Establishes the current working 3D raster mask.");
 
-    params.map = G_define_option();
-    params.map->key = "map";
-    params.map->type = TYPE_STRING;
-    params.map->required = YES;
-    params.map->multiple = NO;
-    params.map->gisprompt = "old,grid3,3d-raster";
+    params.map = G_define_standard_option(G_OPT_R3_MAP);
     params.map->description = _("3D raster map with reference values");
 
     params.maskVals = G_define_option();
