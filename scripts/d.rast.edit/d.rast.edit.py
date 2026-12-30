@@ -554,11 +554,10 @@ def wxGUI():
         def load_map(self):
             run("g.region", **self.wind)
 
-            p = gs.pipe_command("r.out.ascii", input=self.inmap, quiet=True)
-            self.wind = self.read_header(p.stdout)
-            self.values = self.read_data(p.stdout)
+            with gs.pipe_command("r.out.ascii", input=self.inmap, quiet=True) as p:
+                self.wind = self.read_header(p.stdout)
+                self.values = self.read_data(p.stdout)
             self.changed = [[False for c in row] for row in self.values]
-            p.wait()
 
             self.clear_changes()
 
@@ -583,10 +582,9 @@ def wxGUI():
             if not self.aspect:
                 return
 
-            p = gs.pipe_command("r.out.ascii", input=self.aspect, quiet=True)
-            self.read_header(p.stdout)
-            self.angles = self.read_data(p.stdout)
-            p.wait()
+            with gs.pipe_command("r.out.ascii", input=self.aspect, quiet=True) as p:
+                self.read_header(p.stdout)
+                self.angles = self.read_data(p.stdout)
 
         def clear_changes(self):
             for row in range(self.wind["rows"]):
