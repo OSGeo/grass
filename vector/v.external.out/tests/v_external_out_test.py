@@ -6,11 +6,15 @@
 import sqlite3
 from contextlib import closing
 from io import StringIO
+from pathlib import Path
 
+from grass.script.setup import SessionHandle
 from grass.tools import Tools
 
 
-def test_write_with_creation_options(xy_dataset_session, tmp_path):
+def test_write_with_creation_options(
+    xy_dataset_session: SessionHandle, tmp_path: Path
+) -> None:
     """Writing a vector map with creation options must apply all of them and not crash"""
     tools = Tools(session=xy_dataset_session)
     path = tmp_path / "output.gpkg"
