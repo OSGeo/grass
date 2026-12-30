@@ -304,6 +304,8 @@ class ListCtrlComboPopup(ComboPopup):
         inputText = self.GetComboCtrl().GetValue().strip()
         if inputText:
             root = self.seltree.GetRootItem()
+            if not root:
+                return
             match = self.FindItem(root, inputText, startLetters=True)
             if match.IsOk():
                 self.seltree.EnsureVisible(match)
@@ -478,11 +480,9 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
             if not root:
                 return
             item = self.FindItem(root, self.value[0])
-            try:
+            if item.IsOk():
                 self.seltree.EnsureVisible(item)
                 self.seltree.SelectItem(item)
-            except Exception:
-                pass
 
     def _getElementList(self, element, mapsets=None, elements=None, exclude=False):
         """Get list of GIS elements in accessible mapsets and display as tree
@@ -765,6 +765,8 @@ class TreeCtrlComboPopup(ListCtrlComboPopup):
 
     def _onItemConfirmed(self, event):
         item = event.GetItem()
+        if item is None or not item.IsOk():
+            return
         if self.seltree.GetItemData(item)["node"]:
             self.value = []
         else:
@@ -3209,7 +3211,7 @@ class SqlWhereSelect(wx.Panel):
 
     def SetData(self, vector, layer):
         self.vector_map = vector
-        self.vector_layer = int(layer)  # TODO: support layer names
+        self.vector_layer = 1 if layer is None else int(layer)  # TODO: support layer names
 
     def SetValue(self, value):
         self.sqlField.SetValue(value)
