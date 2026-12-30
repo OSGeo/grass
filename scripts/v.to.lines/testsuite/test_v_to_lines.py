@@ -23,8 +23,8 @@ class TestVDToLines(TestCase):
         """Create a small point map"""
         # Converting all 29,939 points of geodetic_pts took most of the test
         # time. Use the first 100 points, plus 439 and 817, which are at the
-        # same place, and 6243, 6323 and 6324, which give the thinnest
-        # triangle of the full map.
+        # same place, and 6243, 6323 and 6324, which give the triangle with
+        # the smallest angle when all the points are triangulated.
         cls.runModule(
             "v.extract",
             input="geodetic_pts",
