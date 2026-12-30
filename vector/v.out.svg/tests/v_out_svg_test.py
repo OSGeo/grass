@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 GRASS Development Team
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Test of exporting many attribute columns with v.out.svg"""
+"""Tests of v.out.svg"""
 
 import os
 import xml.etree.ElementTree as ET
