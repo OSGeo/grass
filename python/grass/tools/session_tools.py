@@ -268,7 +268,7 @@ class Tools:
         capture_stderr=None,
         consistent_return_value=False,
         use_cache=None,
-    ):
+    ) -> None:
         """
         If session is provided and has an env attribute, it is used to execute tools.
         If env is provided, it is used to execute tools. If both session and env are
