@@ -18,11 +18,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 import math
 from datetime import datetime
+from pathlib import Path
 
 import wx
 import wx.lib.scrolledpanel as SP
 
 from gui_core.wrap import SearchCtrl, StaticText, StaticBox, Button
+from history.python_export import export_history_as_python, get_api_flavor
 from history.tree import HistoryBrowserTree
 from icons.icon import MetaIcon
 
@@ -33,6 +35,7 @@ from grass.grassdb import history
 from grass.pydispatch.signal import Signal
 
 from core.gcmd import GError
+from core.settings import UserSettings
 
 
 TRANSLATION_KEYS = {
@@ -478,13 +481,13 @@ class HistoryBrowser(wx.SplitterWindow):
         history_path = history.get_current_mapset_gui_history_path()
         if history.get_history_file_extension(history_path) == ".json":
             defaultFile = "grass_cmd_log.json"
-            wildcard = _("{json} (*.json)|*.txt|{files} (*)|*").format(
-                json=_("JSON files"), files=_("Files")
-            )
+            wildcard = _(
+                "{json} (*.json)|*.json|{py} (*.py)|*.py|{files} (*)|*"
+            ).format(json=_("JSON files"), py=_("Python scripts"), files=_("Files"))
         else:
             defaultFile = "grass_cmd_log.txt"
-            wildcard = _("{txt} (*.txt)|*.txt|{files} (*)|*").format(
-                txt=_("Text files"), files=_("Files")
+            wildcard = _("{txt} (*.txt)|*.txt|{py} (*.py)|*.py|{files} (*)|*").format(
+                txt=_("Text files"), py=_("Python scripts"), files=_("Files")
             )
         dlg = wx.FileDialog(
             self,
@@ -496,11 +499,21 @@ class HistoryBrowser(wx.SplitterWindow):
         if dlg.ShowModal() == wx.ID_OK:
             target_path = dlg.GetPath()
             try:
-                history.copy(history_path, target_path)
+                if Path(target_path).suffix.lower() == ".py":
+                    api_index = UserSettings.Get(
+                        group="cmd", key="pythonAPI", subkey="selection"
+                    )
+                    export_history_as_python(
+                        history_path,
+                        target_path,
+                        api_flavor=get_api_flavor(api_index),
+                    )
+                else:
+                    history.copy(history_path, target_path)
                 self.showNotification.emit(
                     message=_("Command history saved to '{}'").format(target_path)
                 )
-            except OSError as e:
+            except (OSError, ValueError) as e:
                 GError(str(e))
 
         dlg.Destroy()
