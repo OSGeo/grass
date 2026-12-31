@@ -63,6 +63,7 @@
 import bz2
 import gzip
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from operator import itemgetter
@@ -330,12 +331,46 @@ def _read_manpage(name: str) -> str | None:
     return None
 
 
+def _manpage_text(source: str) -> str:
+    """Return the text of a man page without the roff markup
+
+    This undoes what utils/g.html2man/ggroff.py writes, so that words with
+    hyphens or quotes can be found, and the markup itself is not found.
+    """
+    # The table options and column formats are on the two lines after .TS,
+    # and the text of each cell is between T{ and T}.
+    text = re.sub(r"^\.TS\n.*\n.*\n", "", source, flags=re.MULTILINE)
+    text = re.sub(r"T\{\n|^T\}", "", text, flags=re.MULTILINE)
+    # Keep the arguments of requests like .SH or .IP, without the quotes which
+    # group them and without the indentation, e.g., .IP "\fBinput\fR" 4m.
+    text = re.sub(
+        r"^\.[A-Za-z]+ *(.*)$",
+        lambda match: re.sub(r"(^| +)\d+[mn]$", "", match.group(1)).replace('"', ""),
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(r"\\f[BCIR]", "", text)
+    # The backslash, written as \(rs, is restored last, so that the text after
+    # it is not taken as an escape.
+    for escape, char in (
+        (r"\&", ""),
+        (r"\-", "-"),
+        (r"\(bu", ""),
+        (r"\(ga", "`"),
+        (r"\(dq", '"'),
+        (r"\(cq", "'"),
+        (r"\(rs", "\\"),
+    ):
+        text = text.replace(escape, char)
+    return text
+
+
 def _manpage_search(pattern: str, name: str) -> bool:
     manpage = _read_manpage(name)
     if manpage is None:
         return False
 
-    return manpage.lower().find(pattern) > -1
+    return _manpage_text(manpage).lower().find(pattern) > -1
 
 
 if __name__ == "__main__":
