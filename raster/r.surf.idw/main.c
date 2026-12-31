@@ -281,6 +281,12 @@ int interpolate(MELEMENT rowlist[], int nrows, int ncols, int datarows,
                     search, lastrow, current_row, row, col, nbr_head,
                     npoints)) { /* otherwise, known data value assigned */
 
+                /* With -e, the only data cell has no neighbors */
+                if (!nbr_head->next) {
+                    Rast_set_c_null_value(&cell[col], 1);
+                    continue;
+                }
+
                 /* calculate value to be set for the cell from the data values
                  * of npoints closest neighboring points        */
                 sum1 = sum2 = 0.0;
@@ -422,7 +428,7 @@ int search(EW **ewptr, /* double-indirection !! */
 
     /* check if new row could contain a nearest neighbor */
     if ((*check_offset)(abs((int)(row - current->start->y))) >=
-        head->next->distance) {
+        (head->next ? head->next->distance : HUGE_VAL)) {
         if (prior && current != *ewptr)
             /* latter condition to assure prior set in this call to search */
             prior->next = prior;
