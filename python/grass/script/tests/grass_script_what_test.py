@@ -48,3 +48,30 @@ def test_vector_what_nearby_points(empty_session, coord, category):
         env=env,
     )
     assert result[0]["Category"] == category
+
+
+@pytest.mark.parametrize(
+    ("multiple", "categories"),
+    [(False, [2, None, 1, 2]), (True, [2, 1, 2])],
+)
+def test_vector_what_multiple_coordinates(empty_session, multiple, categories):
+    """Keep query order, duplicate hits and the usual handling of misses."""
+    env = empty_session.env
+    gs.write_command(
+        "v.in.ascii",
+        input="-",
+        output="sites",
+        cat=3,
+        stdin="1|1|1\n2|1|2\n",
+        env=env,
+    )
+
+    result = gs.vector_what(
+        "sites",
+        coord=[(2, 1), (9, 9), (1, 1), (2, 1)],
+        distance=0.1,
+        multiple=multiple,
+        skip_attributes=True,
+        env=env,
+    )
+    assert [item.get("Category") for item in result] == categories
