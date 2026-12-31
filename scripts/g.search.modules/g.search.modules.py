@@ -35,7 +35,7 @@
 # %end
 # %flag
 # % key: m
-# % description: Search in manual pages too (can be slow)
+# % description: Search in manual pages too
 # % guisection: Output
 # %end
 # %flag
