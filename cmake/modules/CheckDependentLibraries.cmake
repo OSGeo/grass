@@ -24,7 +24,17 @@ endif()
 
 find_package(PROJ 9.0.0 REQUIRED)
 
-find_package(GDAL 3.7.0 REQUIRED)
+# GDAL up to 3.10 only accepts a request for the same minor version
+find_package(GDAL REQUIRED CONFIG)
+if(GDAL_VERSION VERSION_LESS "3.7")
+    message(
+        FATAL_ERROR
+        "GDAL 3.7 or newer is required, but found ${GDAL_VERSION}."
+    )
+endif()
+message(STATUS "Found GDAL: ${GDAL_DIR} (found version \"${GDAL_VERSION}\")")
+get_target_property(GDAL_INCLUDE_DIRS GDAL::GDAL INTERFACE_INCLUDE_DIRECTORIES)
+set(GDAL_INCLUDE_DIR "${GDAL_INCLUDE_DIRS}")
 
 find_package(ZLIB REQUIRED)
 
@@ -52,7 +62,7 @@ find_package(Iconv)
 if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
     if(Iconv_FOUND)
         # LIBICONV_PLUG makes libiconv iconv.h act like libc iconv.h
-        add_compile_definitions(LIBICONV_PLUG)
+        target_compile_definitions(Iconv::Iconv INTERFACE LIBICONV_PLUG)
 
         # Use CMAKE_PREFIX_PATH to locate iconv (typically /usr/local on FreeBSD)
         if(NOT Iconv_INCLUDE_DIR AND CMAKE_PREFIX_PATH)
@@ -336,14 +346,6 @@ if(WITH_LIBLAS)
 endif()
 
 find_package(Python3 REQUIRED)
-if(Python3_FOUND)
-    set(PYTHON_EXECUTABLE ${Python3_EXECUTABLE})
-    set(PYTHON_SITEARCH ${Python3_SITEARCH})
-    #[[
-  find_package(PythonLibs REQUIRED)
-  find_package(Numpy)
-  #]]
-endif()
 
 check_target(ZLIB::ZLIB HAVE_ZLIB_H)
 check_target(Iconv::Iconv HAVE_ICONV_H)
@@ -367,7 +369,7 @@ check_target(ATLAS HAVE_LIBATLAS)
 check_target(CBLAS::CBLAS HAVE_LIBBLAS)
 check_target(LAPACKE::LAPACKE HAVE_LIBLAPACK)
 check_target(TIFF::TIFF HAVE_TIFFIO_H)
-check_target(NETCDF HAVE_NETCDF)
+check_target(NetCDF::NetCDF HAVE_NETCDF)
 check_target(GEOS::geos_c HAVE_GEOS)
 check_target(LibSVM::LibSVM HAVE_SVM_H)
 

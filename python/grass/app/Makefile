@@ -43,7 +43,7 @@ $(DSTDIR)/resource_paths.py: resource_paths.py | $(DSTDIR)
 	-e 's#@GRASS_ETCBINDIR@#etc#' \
 	-e 's#@GRASS_ETCDIR@#etc#' \
 	-e 's#@GRASS_FONTSDIR@#fonts#' \
-	-e 's#@GRASS_GRAPHICSDIR@#docs/html#' \
+	-e 's#@GRASS_GRAPHICSDIR@#gui/images#' \
 	-e 's#@GRASS_GUIRESDIR@#gui#' \
 	-e 's#@GRASS_GUISCRIPTDIR@#gui/scripts#' \
 	-e 's#@GRASS_GUIWXDIR@#gui/wxpython#' \

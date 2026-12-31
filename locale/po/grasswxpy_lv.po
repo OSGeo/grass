@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_lv\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2025-08-26 13:29+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Latvian <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/lv/>\n"
@@ -1179,6 +1179,10 @@ msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr ""
 
 #, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
+#, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
 msgstr ""
 
@@ -1306,6 +1310,11 @@ msgstr ""
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr ""
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Nebija iespējams izveidot vektoru karti <%s>."
+
 msgid "g.remove completed"
 msgstr ""
 
@@ -1370,9 +1379,6 @@ msgstr "Dzēš {name}..."
 #| msgid "Remove legend"
 msgid "t.remove completed"
 msgstr "Noņemt leģendu"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr ""
 
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
 msgstr ""
@@ -7916,7 +7922,7 @@ msgstr ""
 msgid "Manage maps"
 msgstr "Pārvaldīt kartes"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -7938,7 +7944,7 @@ msgstr ""
 msgid "Download project from web"
 msgstr "Lejupielādētais novietojums nav derīgs"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 msgid "Rebuild or remove all addons"
@@ -8463,7 +8469,7 @@ msgstr ""
 msgid "Query mask status"
 msgstr "Vaicājumi rastra kartēm"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -8976,7 +8982,7 @@ msgstr ""
 msgid "Random cells and vector points"
 msgstr "Gadījuma šūnas un vektoru punkti"
 
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr ""
 
 msgid "Generate surfaces"
@@ -9303,7 +9309,7 @@ msgstr ""
 msgid "Decimate points"
 msgstr "Ģenerēt punktus"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -9989,13 +9995,13 @@ msgstr ""
 msgid "Input for supervised SVM"
 msgstr ""
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy

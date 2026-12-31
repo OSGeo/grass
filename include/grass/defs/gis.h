@@ -235,7 +235,7 @@ char *G_compressor_name(int);
 int G_default_compressor(void);
 int G_check_compressor(int);
 int G_write_compressed(int, unsigned char *, int, int);
-int G_write_unompressed(int, unsigned char *, int);
+int G_write_uncompressed(int, const unsigned char *, int);
 int G_read_compressed(int, int, unsigned char *, int, int);
 int G_compress_bound(int, int);
 int G_compress(unsigned char *, int, unsigned char *, int, int);
@@ -623,6 +623,7 @@ char *G_fully_qualified_name(const char *, const char *);
 int G_unqualified_name(const char *, const char *, char *, char *);
 
 /* omp_threads.c */
+int G_nprocs_from_option(const struct Option *);
 int G_set_omp_num_threads(struct Option *);
 
 /* open.c */

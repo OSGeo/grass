@@ -16,6 +16,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from pathlib import Path
 
 # Note that unlike rest of GRASS, here we are using unittest package
 # directly. The grass.gunittest machinery for mapsets is not needed here.
@@ -26,21 +27,15 @@ import unittest
 class TestTmpMapset(unittest.TestCase):
     """Tests --tmp-mapset option of grass command"""
 
-    # On Windows, GISBASE itself (where the grass.bat launcher lives) is
-    # never added to PATH, only GISBASE\bin is, so a bare "grass.bat" is
-    # not found when this test runs inside an existing GRASS session (e.g.
-    # under grass.gunittest.main). Resolve the full path via GISBASE when
-    # available and fall back to the bare name otherwise.
-    # Note: on an OSGeo4W package install, the launcher name is versioned
-    # (e.g. grass86.bat instead of grass.bat), so this resolution does not
-    # apply there; it only covers a from-source build's layout.
-    _gisbase = os.environ.get("GISBASE")
-    if os.name != "nt":
-        executable = "grass"
-    elif _gisbase:
-        executable = os.path.join(_gisbase, "grass.bat")
-    else:
+    executable = "grass"
+    if os.name == "nt":
+        # The launcher is a batch file, which is found on PATH only when
+        # called with its extension. Some builds have it directly in GISBASE,
+        # which is not on PATH.
         executable = "grass.bat"
+        launcher_in_gisbase = Path(os.environ.get("GISBASE", ""), executable)
+        if launcher_in_gisbase.is_file():
+            executable = str(launcher_in_gisbase)
     # an arbitrary, but identifiable and fairly unique name
     location = "test_tmp_mapset_xy"
 

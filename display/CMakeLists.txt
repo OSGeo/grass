@@ -51,6 +51,9 @@ if(WITH_DOCS)
 endif()
 
 build_program_in_subdir(d.barscale DEPENDS grass_symb grass_display grass_gis)
+# The thumbnails in GRASS_GRAPHICSDIR are used by the GUI at runtime (the
+# barscale selection widget), so they are copied regardless of WITH_DOCS;
+# the documentation trees get their own copies.
 file(
     GLOB d_barscale_png
     ${CMAKE_CURRENT_SOURCE_DIR}/d.barscale/thumbnails/*.png
@@ -64,22 +67,29 @@ add_custom_command(
     COMMAND
         ${CMAKE_COMMAND} -E copy ${d_barscale_png}
         ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/barscales
-    COMMAND
-        ${CMAKE_COMMAND} -E make_directory
-        ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/barscales
-    COMMAND
-        ${CMAKE_COMMAND} -E copy ${d_barscale_png}
-        ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/barscales
     BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/barscales
 )
 install(
     DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/barscales
     DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
 )
-if(WITH_FHS AND WITH_DOCS)
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/barscales
-        DESTINATION ${GRASS_INSTALL_DOCDIR}
+if(WITH_DOCS)
+    add_custom_command(
+        TARGET d.barscale
+        POST_BUILD
+        COMMAND
+            ${CMAKE_COMMAND} -E make_directory
+            ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/barscales
+        COMMAND
+            ${CMAKE_COMMAND} -E copy ${d_barscale_png}
+            ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/barscales
+        COMMAND
+            ${CMAKE_COMMAND} -E make_directory
+            ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/barscales
+        COMMAND
+            ${CMAKE_COMMAND} -E copy ${d_barscale_png}
+            ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/barscales
+        BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/barscales
     )
 endif()
 
@@ -147,12 +157,22 @@ build_program_in_subdir(
     d.northarrow
     DEPENDS ${LIBM} grass_display grass_gis grass_symb
 )
+# The thumbnails in GRASS_GRAPHICSDIR are used by the GUI at runtime (the
+# north arrow selection widget), so they are copied regardless of WITH_DOCS;
+# the documentation trees get their own copies.
+file(
+    GLOB d_northarrow_png
+    ${CMAKE_CURRENT_SOURCE_DIR}/d.northarrow/thumbnails/*.png
+)
+file(
+    COPY ${d_northarrow_png}
+    DESTINATION ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/northarrows
+)
+install(
+    DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/northarrows
+    DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
+)
 if(WITH_DOCS)
-    file(MAKE_DIRECTORY ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/northarrows)
-    file(
-        GLOB d_northarrow_png
-        ${CMAKE_CURRENT_SOURCE_DIR}/d.northarrow/thumbnails/*.png
-    )
     file(
         COPY ${d_northarrow_png}
         DESTINATION ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/northarrows
@@ -161,16 +181,6 @@ if(WITH_DOCS)
         COPY ${d_northarrow_png}
         DESTINATION ${OUTDIR}/${GRASS_INSTALL_MKDOCSDIR}/source/northarrows
     )
-    install(
-        DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/northarrows
-        DESTINATION ${GRASS_INSTALL_GRAPHICSDIR}
-    )
-    if(WITH_FHS)
-        install(
-            DIRECTORY ${OUTDIR}/${GRASS_INSTALL_GRAPHICSDIR}/northarrows
-            DESTINATION ${GRASS_INSTALL_DOCDIR}
-        )
-    endif()
 endif()
 build_program_in_subdir(d.path DEPENDS grass_gis grass_display grass_vector)
 build_program_in_subdir(

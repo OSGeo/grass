@@ -1,109 +1,95 @@
-"""Benchmarking of r.param.scale
-raster (2D)
+"""Benchmarking of r.param.scale with different numbers of threads
+
+Computes slope (method=slope) in 3x3, 9x9, and 19x19 windows on the
+elevation raster of the North Carolina sample dataset (nc_spm_08_grass7)
+interpolated from 10 m to 3 m, with the number of threads (nprocs)
+doubling from 1 up to the number of available cores, and that number.
+
+Run in a temporary mapset of the dataset, for example:
+
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
+        --exec python benchmark_r_param_scale_nprocs.py
+
+Writes the results to r_param_scale_benchmark.json and a figure like the
+one in the Performance section to r_param_scale_benchmark_threads.png in
+the current directory.
 """
 
-from grass.exceptions import CalledModuleError, GrassError
-from grass.pygrass.modules import Module
-import grass.benchmark as bm
+import os
+from subprocess import DEVNULL
 
-# Baselines held fixed while one dimension is swept.
-BASE_MAPSIZE = 50e6  # cells
-BASE_WINDOW = 9  # window side, must be odd
-BASE_MEMORY = 300  # MB
-MAPSIZES = [10e6, 50e6, 100e6]
-WINDOWS = [3, 9, 19, 39]
-MEMORIES = [10, 100, 300, 1000]
-METRICS = ["time", "speedup", "efficiency"]
+import grass.benchmark as bm
+import grass.script as gs
+from grass.pygrass.modules import Module
+
+RESOLUTION = 3  # meters
+WINDOWS = [3, 9, 19]
+REPEAT = 3
+ELEVATION = "benchmark_r_param_scale_elevation"
+
+
+def nprocs_values():
+    """Powers of two up to the number of available cores, and that number"""
+    if hasattr(os, "sched_getaffinity"):
+        cores = len(os.sched_getaffinity(0))
+    else:
+        cores = os.cpu_count() or 1
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
 
 
 def main():
-    # Sweep raster size at the baseline window and memory.
-    results = []
-    for mapsize in MAPSIZES:
-        benchmark(
-            size=int(mapsize**0.5),
-            window=BASE_WINDOW,
-            memory=BASE_MEMORY,
-            label=f"r.param.scale_{int(mapsize / 1e6)}M",
-            results=results,
-        )
-    plot(results, "rastersize")
-
-    # Sweep window size at the baseline raster size and memory.
+    gs.run_command("g.region", raster="elevation", res=RESOLUTION, flags="a")
+    interpolated = "benchmark_r_param_scale_interpolated"
+    gs.run_command(
+        "r.resamp.interp",
+        input="elevation",
+        output=interpolated,
+        method="bicubic",
+        overwrite=True,
+        quiet=True,
+    )
+    # Single precision like the 10 m elevation it comes from.
+    gs.mapcalc(f"{ELEVATION} = float({interpolated})", overwrite=True, quiet=True)
+    cells = gs.region()["cells"]
+    nprocs = nprocs_values()
     results = []
     for window in WINDOWS:
-        benchmark(
-            size=int(BASE_MAPSIZE**0.5),
-            window=window,
-            memory=BASE_MEMORY,
-            label=f"r.param.scale_window_{window}",
-            results=results,
+        module = Module(
+            "r.param.scale",
+            input=ELEVATION,
+            output="benchmark_r_param_scale",
+            method="slope",
+            size=window,
+            overwrite=True,
+            run_=False,
+            stdout_=DEVNULL,
+            stderr_=DEVNULL,
         )
-    plot(results, "window")
-
-    # Sweep memory at the baseline raster size and window.
-    results = []
-    for memory in MEMORIES:
-        benchmark(
-            size=int(BASE_MAPSIZE**0.5),
-            window=BASE_WINDOW,
-            memory=memory,
-            label=f"r.param.scale_memory_{memory}MB",
-            results=results,
-        )
-    plot(results, "memory")
-
-
-def benchmark(size, window, memory, label, results):
-    reference = "benchmark_r_param_scale_reference"
-    output = "benchmark_r_param_scale"
-    generate_map(rows=size, cols=size, fname=reference)
-    module = Module(
-        "r.param.scale",
-        input=reference,
-        output=output,
-        method="feature",
-        size=window,
-        memory=memory,
-        run_=False,
-        overwrite=True,
-    )
-    results.append(
-        bm.benchmark_nprocs(
+        result = bm.benchmark_nprocs(
             module,
-            label=label,
-            max_nprocs=12,
-            repeat=3,
+            label=f"{window}\N{MULTIPLICATION SIGN}{window} window",
+            nprocs=nprocs,
+            repeat=REPEAT,
         )
-    )
-    Module(
+        # The input with 4 bytes per cell and the output with 8.
+        result.data_size = cells * 12 / 2**20
+        result.short_label = f"{window}\N{MULTIPLICATION SIGN}{window}"
+        results.append(result)
+    gs.run_command(
         "g.remove",
-        quiet=True,
-        flags="f",
         type="raster",
         pattern="benchmark_r_param_scale*",
+        flags="f",
+        quiet=True,
     )
-
-
-def plot(results, sweep):
-    for metric in METRICS:
-        bm.nprocs_plot(
-            results,
-            filename=f"r_param_scale_{sweep}_{metric}.svg",
-            title=f"r.param.scale {sweep} {metric}",
-            metric=metric,
-        )
-
-
-def generate_map(rows, cols, fname):
-    Module("g.region", flags="p", n=rows, e=cols, res=1, w=0, s=0)
-    # Generate using r.random.surface if r.surf.fractal fails
-    try:
-        print("Generating reference map using r.surf.fractal...")
-        Module("r.surf.fractal", output=fname, overwrite=True)
-    except (CalledModuleError, GrassError):
-        print("r.surf.fractal fails, using r.random.surface instead...")
-        Module("r.random.surface", output=fname, overwrite=True)
+    bm.save_results_to_file(results, "r_param_scale_benchmark.json")
+    bm.nprocs_overview_plot(results, filename="r_param_scale_benchmark_threads.png")
 
 
 if __name__ == "__main__":

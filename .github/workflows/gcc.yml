@@ -46,6 +46,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Get dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils

@@ -36,6 +36,7 @@ from .core import (
 )
 from grass.exceptions import CalledModuleError
 from .utils import (
+    _query_coordinates,
     float_or_dms,
     parse_key_val,
     try_remove,
@@ -254,13 +255,6 @@ def raster_what(map, coord, env=None, localized=False):
     """
     map_list = [map] if isinstance(map, (bytes, str)) else map
 
-    coord_list = []
-    if isinstance(coord, tuple):
-        coord_list.append("%f,%f" % (coord[0], coord[1]))
-    else:
-        for e, n in coord:
-            coord_list.append("%f,%f" % (e, n))
-
     sep = "|"
     # separator '|' not included in command
     # because | is causing problems on Windows
@@ -269,7 +263,7 @@ def raster_what(map, coord, env=None, localized=False):
         "r.what",
         flags="rf",
         map=",".join(map_list),
-        coordinates=",".join(coord_list),
+        coordinates=_query_coordinates(coord),
         null=_("No data"),
         quiet=True,
         env=env,
@@ -583,14 +577,15 @@ class RegionManager:
             self.env["WIND_OVERRIDE"] = self._original_value
         else:
             self.env.pop("WIND_OVERRIDE", None)
-            run_command(
-                "g.remove",
-                flags="f",
-                quiet=True,
-                type="region",
-                name=self.region_name,
-                env=self.env,
-            )
+
+        run_command(
+            "g.remove",
+            flags="f",
+            quiet=True,
+            type="region",
+            name=self.region_name,
+            env=self.env,
+        )
         self._active = False
 
     def __enter__(self):

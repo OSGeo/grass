@@ -164,12 +164,13 @@ static void resamp_unweighted(void)
 
     for (int row_start = 0; row_start < dst_w.rows; row_start += chunk_size) {
         int current_chunk_rows = chunk_size;
+        int i;
 
         if (row_start + current_chunk_rows > dst_w.rows)
             current_chunk_rows = dst_w.rows - row_start;
 
 #pragma omp parallel for schedule(static)
-        for (int i = 0; i < current_chunk_rows; i++) {
+        for (i = 0; i < current_chunk_rows; i++) {
             int global_row = row_start + i;
             int maprow0 = row_map[global_row + 0];
             int maprow1 = row_map[global_row + 1];
@@ -283,12 +284,13 @@ static void resamp_weighted(void)
 
     for (int row_start = 0; row_start < dst_w.rows; row_start += chunk_size) {
         int current_chunk_rows = chunk_size;
+        int i;
 
         if (row_start + current_chunk_rows > dst_w.rows)
             current_chunk_rows = dst_w.rows - row_start;
 
 #pragma omp parallel for schedule(static)
-        for (int i = 0; i < current_chunk_rows; i++) {
+        for (i = 0; i < current_chunk_rows; i++) {
             int global_row = row_start + i;
             double y0 = row_map[global_row + 0];
             double y1 = row_map[global_row + 1];

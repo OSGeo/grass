@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_it\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 19:34+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2026-10-31 15:39+0000\n"
 "Last-Translator: Edouard Choiniere <echoix@users.noreply.weblate.osgeo.org>\n"
 "Language-Team: Italian <https://weblate.osgeo.org/projects/grass-gis/grasswxpy/it/>\n"
@@ -1189,6 +1189,10 @@ msgstr ""
 msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr "Impossibile leggere il mapset dalla location <{l}>."
 
+#, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
 #, fuzzy, python-brace-format
 #| msgid "Map of type {elem} <{name}> already exists in mapset <{mapset}>. Do you want to overwrite it?"
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
@@ -1319,6 +1323,11 @@ msgstr "g.remove completato"
 msgid "Reprojection is not implemented for 3D rasters"
 msgstr "Riproiezione non è implementata per raster 3D"
 
+#, fuzzy
+#| msgid "Unable to create vector map <%s>."
+msgid "Unable to read vector map <{}>, so it was not removed."
+msgstr "Impossibile creare mappa vettoriale <%s>."
+
 msgid "g.remove completed"
 msgstr "g.remove completato"
 
@@ -1383,9 +1392,6 @@ msgstr "Cancellazione di {name}..."
 #| msgid "g.remove completed"
 msgid "t.remove completed"
 msgstr "g.remove completato"
-
-msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
-msgstr "Per muovere o copiare mappe in altri mapset, sbloccare la modifica di altri mapset"
 
 #, fuzzy
 msgid "To move or copy maps to other project, please drag them to a mapset in the destination project"
@@ -8078,7 +8084,7 @@ msgstr "Imposta il formato di output vettoriale utilizzando la libreria OGR"
 msgid "Manage maps"
 msgstr "Gestisci mappe"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -8102,7 +8108,7 @@ msgstr "Rinomina i file degli elementi nel corrente mapset nel database"
 msgid "Download project from web"
 msgstr "La location scaricata non è valida"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 #, fuzzy
@@ -8573,7 +8579,7 @@ msgstr "Crea una maschera per limitare le operazioni sui raster."
 msgid "Query mask status"
 msgstr "Interroga raster"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 msgid "Raster map calculator"
@@ -9063,7 +9069,7 @@ msgstr "Celle e punti vettoriale random"
 
 #, fuzzy
 #| msgid "Creates a raster map layer and vector point map containing randomly located points."
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr "Crea un raster e vettore puntuale contenenti punti posizionati casualmente."
 
 msgid "Generate surfaces"
@@ -9362,7 +9368,7 @@ msgstr "Crea label posizionate ottimalmente"
 msgid "Decimate points"
 msgstr "Genera punti"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 msgid "Topology maintenance"
@@ -9999,13 +10005,13 @@ msgstr "Esegue classificazione contestuale di immagini usando la stima sequentia
 msgid "Input for supervised SVM"
 msgstr "Input per SMAP controllato"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 #, fuzzy
@@ -15665,6 +15671,9 @@ msgid ""
 "Regression equation for raster map <%(rast1)s> vs. <%(rast2)s>:\n"
 "\n"
 msgstr ""
+
+#~ msgid "To move or copy maps to other mapsets, unlock editing of other mapsets"
+#~ msgstr "Per muovere o copiare mappe in altri mapset, sbloccare la modifica di altri mapset"
 
 #~ msgid "Downloading data "
 #~ msgstr "Scaricamento dati"

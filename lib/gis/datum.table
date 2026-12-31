@@ -74,7 +74,7 @@ hermannskogel "Militar_Geographische_Institut"	  bessel	dx=653	    dy=-212     d
 # From NIMA document
 ire65    "TM65"                   modif_airy    dx=506      dy=-122     dz=611
 ch1903   "CH1903"     bessel        dx=674.374  dy=15.056   dz=405.346
-# http://www.asprs.org/asprs/resources/grids/01-2001-france.pdf and http://crs.ifag.de/
+# https://my.asprs.org/Common/Uploaded%20files/PERS/Grids%20and%20Datums/GD%202019-01.pdf and http://crs.ifag.de/
 ntf      "Nouvelle_Triangulation_Francaise"                    clark80IGN       dx=-168     dy=-60      dz=320
 etrs89   "European_Terrestrial_Reference_System_1989"   grs80       dx=0        dy=0       dz=0
 # http://crs.ifag.de/

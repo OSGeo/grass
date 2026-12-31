@@ -36,7 +36,7 @@ Nix provides a development environment containing all required dependencies.
 
 ## Launch GRASS directly from the source code
 
-Nix allows to run a program directly from git source code repository using
+Nix allows running a program directly from git source code repository using
 following command:
 
 ```bash

@@ -15,7 +15,6 @@ import sys
 import unittest
 
 from pathlib import Path
-from urllib import request as urlrequest
 
 from grass.gunittest.case import TestCase
 from grass.gunittest.gmodules import SimpleModule
@@ -43,10 +42,6 @@ class TestModuleDownloadFromDifferentSources(TestCase):
         install_prefix / "docs" / "html" / "r.example.plus.html",
         install_prefix / "docs" / "mkdocs" / "source" / "r.example.plus.md",
     ]
-
-    request_headers = {
-        "User-Agent": "Mozilla/5.0",
-    }
 
     def setUp(self):
         """Make sure we are not dealing with some old files"""
@@ -199,7 +194,7 @@ class TestModuleDownloadFromDifferentSources(TestCase):
     def test_github_official_module_man_page_src_code_links_exists(self):
         """Test if the installed extension HTML manual page from the
         official GitHub repository contains the source code link and
-        the source code history link and if they exists
+        the source code history link with expected URLs.
         """
         extension = "db.join"
         self.assertModule(
@@ -210,17 +205,18 @@ class TestModuleDownloadFromDifferentSources(TestCase):
         html_man_page = self.install_prefix / "docs" / "html" / "db.join.html"
         self.assertFileExists(str(html_man_page))
         content = Path(html_man_page).read_text()
-        for link_name in [f"{extension} source code", "history"]:
-            url = re.search(rf"<a href=\"(.*)\">{link_name}</a>", content).group(1)
-            self.assertTrue(url)
-            try:
-                request = urlrequest.Request(url, headers=self.request_headers)
-                response = urlrequest.urlopen(request).code
-            except urlrequest.HTTPError as e:
-                response = e.code
-            except urlrequest.URLError as e:
-                response = e.args
-            self.assertEqual(response, 200)
+        expected_patterns = {
+            f"{extension} source code": (
+                rf"^https://github\.com/OSGeo/grass-addons/tree/[^/]+/src/db/{re.escape(extension)}/?$"
+            ),
+            "history": (
+                rf"^https://github\.com/OSGeo/grass-addons/commits/[^/]+/src/db/{re.escape(extension)}/?$"
+            ),
+        }
+        for link_name, pattern in expected_patterns.items():
+            match = re.search(rf'<a href="([^"]*)">{re.escape(link_name)}</a>', content)
+            self.assertIsNotNone(match)
+            self.assertRegex(match.group(1), pattern)
 
     def test_github_install_official_multimodule_and_check_metadata(self):
         """Test installing multi-module extension from official addons

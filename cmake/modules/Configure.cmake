@@ -111,8 +111,6 @@ if("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
     set(GDEBUG 1)
 endif()
 
-set(CMAKE_REQUIRED_FLAGS ${CMAKE_C_FLAGS})
-
 check_c_source_compiles(
     "
 int main(int argc, char *argv[])

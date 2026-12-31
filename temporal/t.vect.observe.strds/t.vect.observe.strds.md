@@ -13,8 +13,8 @@ The result is a new space time vector dataset that contains a single
 (new) vector map which links to as many time-stamped attribute tables as
 raster map layers are present in the input space time raster dataset.
 Hence, for each time step in the space time raster dataset a new
-attribute table is created. The GRASS Temporal Framework allows to
-time stamp attribute tables that can be linked to a single vector map
+attribute table is created. The GRASS Temporal Framework allows
+time stamping attribute tables that can be linked to a single vector map
 layer.
 
 The module *v.what.rast* is used internally for sampling the time

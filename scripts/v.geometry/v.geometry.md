@@ -46,6 +46,36 @@ by that metric. Categories that only appear in the count result are
 dropped so every merged record carries both values, and the reported
 count total reflects only the aligned features.
 
+### Performance
+
+*v.geometry* runs one *[v.to.db](v.to.db.md)* for each requested metric,
+up to **nprocs** of them at the same time, so more processes than
+metrics bring nothing. How to choose **nprocs** and other options for
+large data is described in
+[Performance and large data processing](performance_large_data.md).
+
+![Run time, speedup, and memory of v.geometry by number of processes. Five
+area metrics take 16 seconds with one process and 5.6 seconds with
+nprocs set to 8, which runs all five at the same time. Peak memory grows
+with the number of metrics, up to 608 MB for
+five.](v_geometry_benchmark_threads.png)
+
+**Several metrics are computed up to 2.9 times faster in parallel.**
+*Run time, speedup, and peak memory for two area metrics (`area` and
+`perimeter`) and five (the same with `compactness`, `fractal_dimension`,
+and `bbox`) of a grid of 160,000 squares, and for three line metrics
+(`length`, `sinuosity`, and `azimuth`) of 10,554 contour lines, each
+with its own category. Median of 3 runs on a node with 2× Intel Xeon Gold 6130
+(32 cores), with the data on an SSD.*
+
+The peak memory in the figure is that of the largest process, which is
+*v.geometry* itself collecting the results of all metrics. It grows with
+the number of processes, from 450 MB with one process to 608 MB with 8
+for five area metrics. Each *v.to.db* that runs at the same time needs
+its own memory, 275 to 325 MB each for the grid of 160,000 squares in a
+check on another machine, so five metrics at once need an estimated
+2 GB in total.
+
 ## EXAMPLES
 
 Report area sizes of geology polygons in hectares:
