@@ -585,12 +585,12 @@ class RasterAbstractBase:
     @must_be_open
     def read_cats(self):
         """Read category from the raster map file"""
-        self.cats.read(self)
+        self.cats.read()
 
     @must_be_open
     def write_cats(self):
         """Write category to the raster map file"""
-        self.cats.write(self)
+        self.cats.write()
 
     @must_be_open
     def read_cats_rules(self, filename, sep=":"):
@@ -605,7 +605,7 @@ class RasterAbstractBase:
     @must_be_open
     def get_cats(self):
         """Return a category object"""
-        cat = Category(name=self.name, mapset=self.mapset)
+        cat = Category(name=self.name, mapset=self.mapset, mtype=self.mtype)
         cat.read()
         return cat
 
