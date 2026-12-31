@@ -69,6 +69,22 @@ class TestSearchModule(TestCase):
         stdout = decode(module.outputs.stdout).split()
         self.assertEqual(len(stdout), 2)
 
+    def test_manual_pages_with_hyphen(self) -> None:
+        """Text with a hyphen, escaped in the man page source, is found"""
+        module = SimpleModule(
+            "g.search.modules", keyword="modules -m keyword=kapri", flags="gm"
+        )
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["g.search.modules"])
+
+    def test_manual_pages_with_quotes(self) -> None:
+        """Text with quotes, escaped in the man page source, is found"""
+        module = SimpleModule("g.search.modules", keyword="kapri = 'hodne'", flags="gm")
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["db.execute"])
+
 
 if __name__ == "__main__":
     test()
