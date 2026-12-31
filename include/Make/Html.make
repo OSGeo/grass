@@ -26,7 +26,9 @@ html:
 
 else
 
-html: $(HTMLDIR)/$(PGM).html $(MANDIR)/$(PGM).$(MANSECT) $(MDDIR)/source/$(PGM).md
+# An addon may have only the Markdown page.
+html: $(if $(wildcard $(PGM).html),$(HTMLDIR)/$(PGM).html) \
+	$(MANDIR)/$(PGM).$(MANSECT) $(MDDIR)/source/$(PGM).md
 
 endif
 

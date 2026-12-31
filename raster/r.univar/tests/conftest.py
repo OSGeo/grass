@@ -10,7 +10,7 @@ from grass.tools import Tools
 
 @pytest.fixture(scope="module")
 def session_with_maps(tmp_path_factory):
-    """A GRASS session with maps of null cells and of extreme values."""
+    """A GRASS session with maps of null cells, extreme and large values."""
     project = tmp_path_factory.mktemp("r_univar") / "project"
     gs.create_project(project)
     with gs.setup.init(project, env=os.environ.copy()) as session:
@@ -22,4 +22,5 @@ def session_with_maps(tmp_path_factory):
         tools.r_mapcalc(expression="dbl_max = 1.7976931348623157e308")
         tools.r_mapcalc(expression="minus_dbl_max = -1.7976931348623157e308")
         tools.r_mapcalc(expression="dbl_min = 2.2250738585072014e-308")
+        tools.r_mapcalc(expression="large_int = if(col() <= 5, 50000, -50000)")
         yield session

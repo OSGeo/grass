@@ -48,7 +48,7 @@ toolbar also allows easily switching between vector maps to be edited.
 An existing vector map selected in the digitizer toolbar in the "Select
 vector map" combobox. This map is then opened for editing and added to
 the current layer tree in the *Layer Manager*. This "Select vector map"
-combobox in the digitizer toolbar also allows to easily switch between
+combobox in the digitizer toolbar also allows easily switching between
 vector maps to be edited.
 
 ### USING A RASTER BACKGROUND MAP

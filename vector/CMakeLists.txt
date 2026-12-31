@@ -1006,7 +1006,6 @@ build_program_in_subdir(
         grass_gmath
         grass_lidar
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(
@@ -1020,12 +1019,12 @@ build_program_in_subdir(
         grass_gmath
         grass_lidar
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(
     v.lidar.growing
     DEPENDS
+        ${LIBM}
         grass_dbmibase
         grass_dbmiclient
         grass_dbmidriver
@@ -1033,7 +1032,6 @@ build_program_in_subdir(
         grass_gmath
         grass_raster
         grass_vector
-    PRIMARY_DEPENDS LIBLAS
 )
 
 build_program_in_subdir(

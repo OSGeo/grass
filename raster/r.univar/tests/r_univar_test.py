@@ -33,3 +33,10 @@ def test_extreme_value(session_with_maps, name, value):
     tools = Tools(session=session_with_maps)
     stats = tools.r_univar(map=name, format="json", nprocs=1)
     assert (stats["min"], stats["max"]) == (value, value)
+
+
+def test_large_integer_values(session_with_maps):
+    """An integer map with values whose square exceeds int has correct variance."""
+    tools = Tools(session=session_with_maps)
+    stats = tools.r_univar(map="large_int", format="json", nprocs=1)
+    assert (stats["variance"], stats["stddev"]) == (2.5e9, 50000)

@@ -549,7 +549,7 @@ def main():
             all_results.append(result)
             del result
         except KeyError as e:
-            print("File %s does not have right values (%s)" % (report, e.message))
+            print("File %s does not have right values (%s)" % (report, e))
 
     with open(
         os.path.join(output, "index.html"), "w", encoding="utf-8"

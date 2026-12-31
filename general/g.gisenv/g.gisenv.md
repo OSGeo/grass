@@ -181,8 +181,8 @@ Similarly *WX_DEBUG* controls debugging messages from [wxGUI](wxGUI.md).
 *[g.access](g.access.md), [g.filename](g.filename.md),
 [g.findfile](g.findfile.md), [g.mapsets](g.mapsets.md)*
 
-See also [list of selected GRASS gisenv
-variables](variables.md#list-of-selected-grass-gisenv-variables)
+See also [list of selected GRASS session
+variables](variables.md#list-of-selected-grass-session-variables)
 
 ## AUTHOR
 

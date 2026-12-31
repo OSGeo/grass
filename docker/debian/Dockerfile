@@ -1,4 +1,4 @@
-FROM debian:13.7-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+FROM debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build_deps
 
 # apt-get update && apt-get install lsb-release -y && lsb_release -a
 
@@ -128,7 +128,11 @@ RUN wget -q \
       -DWITH_LAZPERF=ON \
       -DWITH_TESTS=ON && \
     make -j $NUMTHREADS && \
-    make install
+    make install && \
+    cd /src && \
+    rm -rf "PDAL-${PDAL_VERSION}-src" "PDAL-${PDAL_VERSION}-src.tar.gz"
+
+FROM build_deps AS grass
 
 # copy grass gis source
 WORKDIR /src
@@ -191,7 +195,7 @@ ENV GRASS_SKIP_MAPSET_OWNER_CHECK=1
 ENV PROJ_NETWORK=ON
 
 # Create generic GRASS lib name regardless of version number
-RUN ln -sf /usr/local/grass86 /usr/local/grass
+RUN ln -sf /usr/local/grass87 /usr/local/grass
 
 # show GRASS, PROJ, GDAL etc versions
 RUN grass --tmp-project EPSG:4326 --exec g.version -rge && \

@@ -11,6 +11,7 @@ foreach(
     HDRS
     LIBS
     CTYPESGEN_PY
+    Python3_EXECUTABLE
     COMPILER
 )
     if(NOT DEFINED ${req} OR "${${req}}" STREQUAL "")
@@ -77,5 +78,8 @@ execute_process(
 )
 
 if(ctypesgen_RV)
-    message(FATAL_ERROR "${CTYPESGEN_PY}: ${ctypesgen_EV} \n ${ctypesgen_OV}")
+    message(
+        FATAL_ERROR
+        "${Python3_EXECUTABLE} ${CTYPESGEN_PY} failed (${ctypesgen_RV}): ${ctypesgen_EV} \n ${ctypesgen_OV}"
+    )
 endif()

@@ -32,13 +32,13 @@ int G_copy_file(const char *infile, const char *outfile)
     FILE *infp, *outfp;
     int inchar, outchar;
 
-    infp = fopen(infile, "r");
+    infp = fopen(infile, "rb");
     if (infp == NULL) {
         G_warning("Cannot open %s for reading: %s", infile, strerror(errno));
         return 0;
     }
 
-    outfp = fopen(outfile, "w");
+    outfp = fopen(outfile, "wb");
     if (outfp == NULL) {
         G_warning("Cannot open %s for writing: %s", outfile, strerror(errno));
         fclose(infp);

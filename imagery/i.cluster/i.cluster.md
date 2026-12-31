@@ -203,7 +203,7 @@ i.cluster group=lsat7_2002 subgroup=res_30m \
 To complete the unsupervised classification, *i.maxlik* is subsequently
 used. See example in its manual page.
 
-The signature file obtained in the example above will allow to classify
+The signature file obtained in the example above will allow classifying
 the current imagery group only (lsat7_2002). If the user would like to
 reuse the signature file for the classification of different imagery
 group(s), they can set semantic labels for each group member beforehand,

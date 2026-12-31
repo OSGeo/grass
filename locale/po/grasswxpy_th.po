@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: grasswxpy_th\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-14 20:04+0000\n"
+"POT-Creation-Date: 2026-12-26 19:37+0000\n"
 "PO-Revision-Date: 2008-01-05 15:19+0700\n"
 "Last-Translator: \n"
 "Language-Team: Thai <grass-translations@lists.osgeo.org>\n"
@@ -1140,6 +1140,10 @@ msgid "Failed to read temporal datasets from project <{l}>: {e}"
 msgstr ""
 
 #, python-brace-format
+msgid "The name <{name}> is already used by another map pasted to mapset <{mapset}>. Please choose another name."
+msgstr ""
+
+#, python-brace-format
 msgid "Space time dataset of type {elem} <{name}> already exists in mapset <{mapset}>."
 msgstr ""
 
@@ -1261,6 +1265,9 @@ msgid "Moving completed"
 msgstr ""
 
 msgid "Reprojection is not implemented for 3D rasters"
+msgstr ""
+
+msgid "Unable to read vector map <{}>, so it was not removed."
 msgstr ""
 
 msgid "g.remove completed"
@@ -7701,7 +7708,7 @@ msgstr ""
 msgid "Manage maps"
 msgstr "จัดการ projections"
 
-msgid "Creates copies of maps and other elements Copies available data files in the current mapset search path to the user's current mapset."
+msgid "Creates copies of maps and other elements. Copies available data files in the current mapset search path to the user's current mapset."
 msgstr ""
 
 msgid "List"
@@ -7725,7 +7732,7 @@ msgstr "เปลี่ยนชื่อไฟล์ชิ้นส่วนข
 msgid "Download project from web"
 msgstr "จัดการ projections"
 
-msgid "Download GRASS project from the web Get GRASS project from an URL or file path"
+msgid "Download GRASS project from the web. Get GRASS project from an URL or file path"
 msgstr ""
 
 msgid "Rebuild or remove all addons"
@@ -8250,7 +8257,7 @@ msgstr "ตัวอย่าง แผนที่เชิงภาพ ที�
 msgid "Query mask status"
 msgstr "ร้องขอข้อมูลจากตารางใดๆ"
 
-msgid "Reports presence or absence of a raster mask Provides information about the presence of a 2D raster mask as text output or return code"
+msgid "Reports presence or absence of a raster mask. Provides information about the presence of a 2D raster mask as text output or return code"
 msgstr ""
 
 #, fuzzy
@@ -8764,7 +8771,7 @@ msgstr "สร้าง random cell values ด้วย spatial dependence."
 msgid "Random cells and vector points"
 msgstr "เซลล์สุ่มและจุดเวคเตอร์"
 
-msgid "Creates randomly placed raster cells or vector points Creates a raster map and vector point map containing randomly located cells and points."
+msgid "Creates randomly placed raster cells or vector points. Creates a raster map and vector point map containing randomly located cells and points."
 msgstr ""
 
 msgid "Generate surfaces"
@@ -9089,7 +9096,7 @@ msgstr ""
 msgid "Decimate points"
 msgstr "สร้างจุด"
 
-msgid "Decimates a point cloud Copies points from one vector to another while applying different decimations"
+msgid "Decimates a point cloud. Copies points from one vector to another while applying different decimations"
 msgstr ""
 
 #, fuzzy
@@ -9784,13 +9791,13 @@ msgstr "สร้าง contextual image classification ใช้การปร
 msgid "Input for supervised SVM"
 msgstr "นำเข้า supervised SMAP"
 
-msgid "Train a SVM Train a Support Vector Machine"
+msgid "Train a SVM. Train a Support Vector Machine"
 msgstr ""
 
 msgid "Support Vector Machines classification (SVM)"
 msgstr ""
 
-msgid "Predict with a SVM Predict with a Support Vector Machine"
+msgid "Predict with a SVM. Predict with a Support Vector Machine"
 msgstr ""
 
 msgid "Manage signature files"

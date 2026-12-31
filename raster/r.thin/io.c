@@ -122,7 +122,7 @@ int open_file(char *name)
     work_file_name = G_tempfile();
 
     /* create the file and then open it for read and write */
-    int tmpfd = creat(work_file_name, 0666);
+    int tmpfd = open(work_file_name, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (tmpfd < 0) {
         G_fatal_error(_("Unable to create temporary file <%s>"),
                       work_file_name);

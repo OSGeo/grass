@@ -218,24 +218,66 @@ if(NOT WITH_FHS)
     )
     set_target_properties(build_check PROPERTIES FOLDER Man)
 
-    # The documentation site is built on demand (requires zensical installed),
-    # matching the Autotools build-mkdocs and serve-mkdocs targets. Unlike
-    # Autotools, the targets depend on build_check so that the markdown tree is
-    # generated before the site is rendered.
+    # The documentation site is part of the default build when zensical is
+    # found, so that the installation, which only copies the built tree,
+    # includes it. Otherwise, or with WITH_DOCS_SITE=OFF, the site is built
+    # only on demand with the build-mkdocs target. Unlike the Autotools
+    # build-mkdocs and serve-mkdocs targets, the targets here depend on
+    # build_check so that the markdown tree is generated before the site is
+    # rendered.
+    find_program(ZENSICAL_EXECUTABLE zensical)
+    if(ZENSICAL_EXECUTABLE)
+        set(zensical ${ZENSICAL_EXECUTABLE})
+    else()
+        # Resolved at build time, so that the on-demand targets work with
+        # zensical installed after configuring.
+        set(zensical zensical)
+    endif()
+    set(docs_site_all "")
+    if(WITH_DOCS_SITE)
+        if(ZENSICAL_EXECUTABLE)
+            message(STATUS "Found zensical: ${ZENSICAL_EXECUTABLE}")
+            set(docs_site_all ALL)
+        else()
+            message(
+                STATUS
+                "zensical not found, the documentation site will not be built"
+            )
+        endif()
+    endif()
+    # Targets outside of the build_check dependencies which also write pages
+    # and images into the markdown tree. Without depending on them, a parallel
+    # build can render the site before their files are there.
+    set(site_source_targets
+        ADD_DOC_DEV_DOCS
+        ADD_DOC_DOCS
+        ADD_INIT_DOCS
+        ALL_DATABASE_MODULES
+        ALL_DISPLAY_MODULES
+        ALL_IMAGERY_MODULES
+        ALL_RASTER3D_MODULES
+        ALL_RASTER_MODULES
+        ALL_TEMPORAL_MODULES
+        ALL_VECTOR_MODULES
+        r_colors_thumbnails
+    )
     # $<SEMICOLON> keeps the ; of &copy; from being parsed as a list separator.
     set(mkdocs_env
         ${CMAKE_COMMAND}
         -E
         env
-        "SITE_NAME=GRASS ${GRASS_VERSION_NUMBER} Documentation"
+        "SITE_NAME=GRASS ${GRASS_VERSION_MAJOR}.${GRASS_VERSION_MINOR} Documentation"
         "COPYRIGHT=&copy$<SEMICOLON> 2003-${GRASS_VERSION_DATE} GRASS Development Team, GRASS ${GRASS_VERSION_NUMBER} Documentation"
         "PYTHONPATH=${mkdocs_dir}/scripts"
     )
     add_custom_target(
         build-mkdocs
-        COMMAND ${mkdocs_env} zensical build
-        WORKING_DIRECTORY ${mkdocs_dir}
-        DEPENDS copy_mkdocs_files build_check
+        ${docs_site_all}
+        COMMAND
+            ${mkdocs_env} ${CMAKE_COMMAND} -DZENSICAL=${zensical}
+            -DDOCS_DIR=${mkdocs_dir} -P
+            ${CMAKE_SOURCE_DIR}/cmake/build_docs_site.cmake
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         VERBATIM
         COMMENT "Building the documentation site"
     )
@@ -243,9 +285,9 @@ if(NOT WITH_FHS)
 
     add_custom_target(
         serve-mkdocs
-        COMMAND ${mkdocs_env} zensical serve
+        COMMAND ${mkdocs_env} ${zensical} serve
         WORKING_DIRECTORY ${mkdocs_dir}
-        DEPENDS copy_mkdocs_files build_check
+        DEPENDS copy_mkdocs_files build_check ${site_source_targets}
         USES_TERMINAL
         VERBATIM
         COMMENT "Serving the documentation site"

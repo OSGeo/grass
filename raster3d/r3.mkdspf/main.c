@@ -81,11 +81,7 @@ int main(int argc, char *argv[])
     module->description = _("Creates a display file from an existing 3D raster "
                             "map according to specified threshold levels.");
 
-    name = G_define_option();
-    name->key = "input";
-    name->type = TYPE_STRING;
-    name->required = YES;
-    name->gisprompt = "old,grid3,3d-raster";
+    name = G_define_standard_option(G_OPT_R3_INPUT);
     /* should still find the DIRECTORY */
     name->description = _("Name of an existing 3D raster map");
 

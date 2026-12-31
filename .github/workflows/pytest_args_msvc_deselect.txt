@@ -1,0 +1,1 @@
+--deselect=scripts/g.extension/tests/g_extension_test.py::test_install

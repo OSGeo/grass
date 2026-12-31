@@ -26,6 +26,8 @@
 # % description: Show also 3D plot of spatio-temporal extents
 # %end
 
+import traceback
+
 import grass.script as gs
 
 
@@ -44,7 +46,7 @@ def main():
         # TODO: why do we need this special check here, the reason of error
         # is wrong installation or something, no need to report this to the
         # user in a nice way
-        gs.fatal(str(e))
+        gs.fatal("".join(traceback.format_exception_only(e)))
 
     datasets = options["inputs"].strip().split(",")
     datasets = [data for data in datasets if data]
