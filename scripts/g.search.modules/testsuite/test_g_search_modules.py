@@ -85,6 +85,15 @@ class TestSearchModule(TestCase):
         stdout = decode(module.outputs.stdout).split()
         self.assertEqual(stdout, ["db.execute"])
 
+    def test_manual_pages_with_wrapped_phrase(self) -> None:
+        """A phrase wrapped over two lines in the man page source is found"""
+        module = SimpleModule(
+            "g.search.modules", keyword="installed addons are considered", flags="gm"
+        )
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["g.search.modules"])
+
 
 if __name__ == "__main__":
     test()
