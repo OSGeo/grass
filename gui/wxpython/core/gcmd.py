@@ -589,15 +589,19 @@ class CommandThread(Thread):
         # this cannot be replaced it can be only improved
         # also unifying this with 3 other places in code would be nice
         # changing from one chdir to get_real_command function
-        args = self.cmd
+        args = list(self.cmd)
         if sys.platform == "win32":
-            if os.path.splitext(args[0])[1] == SCT_EXT:
-                args[0] = args[0][:-3]
+            root, ext = os.path.splitext(args[0])
             # using Python executable to run the module if it is a script
             # expecting at least module name at first position
             # cannot use make_command for this now because it is used in GUI
             # The same code is in grass.script.core already twice.
-            args[0] = grass.get_real_command(args[0])
+            if ext.lower() == SCT_EXT:
+                real_cmd = grass.get_real_command(root)
+                if real_cmd.endswith(".py"):
+                    args[0] = real_cmd
+            else:
+                args[0] = grass.get_real_command(args[0])
             if args[0].endswith(".py"):
                 args.insert(0, sys.executable)
 
