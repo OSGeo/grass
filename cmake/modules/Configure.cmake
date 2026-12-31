@@ -1,9 +1,3 @@
-list(
-    TRANSFORM GRASS_COMPILE_DEFINITIONS
-    PREPEND -D
-    OUTPUT_VARIABLE CMAKE_REQUIRED_DEFINITIONS
-)
-
 include(CheckIncludeFile)
 include(CheckSymbolExists)
 include(CheckCSourceCompiles)

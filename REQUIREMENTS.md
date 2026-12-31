@@ -92,7 +92,7 @@ Note: also the respective development packages (commonly named `xxx-dev` or
   [https://cran.r-project.org](https://cran.r-project.org)
 - **FreeType2** (for TrueType font support and `d.text.freetype`)
   [https://freetype.org/](https://freetype.org/)
-- **wxPython >= 2.8.10.1** (for wxGUI)
+- **wxPython >= 4.2.0** (for wxGUI)
   [https://www.wxpython.org](https://www.wxpython.org)
 - **NumPy >= 1.0.4** (for various wxGUI components and pyGRASS)
   [https://numpy.org](https://numpy.org)
@@ -100,6 +100,10 @@ Note: also the respective development packages (commonly named `xxx-dev` or
 - **Python dateutil Library** (`python-dateutil`, needed for the tgrass modules `t.*`)
   [https://pypi.org/project/python-dateutil/](https://pypi.org/project/python-dateutil/)
   [https://github.com/dateutil/dateutil](https://github.com/dateutil/dateutil)
+- **GDAL Python bindings** (Python package `osgeo`, for `r.in.wms` and some
+  wxGUI dialogs; the package name differs per platform, for example, `gdal`
+  or `python3-gdal`)
+  [https://gdal.org/en/stable/api/python/](https://gdal.org/en/stable/api/python/)
 - **Pillow (Python Imaging Library)** (highly recommended for wxGUI and
   necessary for wxGUI Cartographic Composer)
   [https://python-pillow.org/](https://python-pillow.org/)

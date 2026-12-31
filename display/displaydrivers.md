@@ -67,4 +67,4 @@ GRASS_RENDER_COMMAND redirection"*.
 ## SEE ALSO
 
 *[d.mon](d.mon.md),
-[variables](variables.md#list-of-selected-grass-environment-variables-for-rendering)*
+[variables](variables.md#list-of-selected-environment-variables-for-rendering)*

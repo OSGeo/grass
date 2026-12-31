@@ -67,7 +67,7 @@ The attribute table will contain the following attributes:
 
 Application of flag **-t** enables a turntable support. This flag
 requires additional parameters **turn_layer** and **turn_cat_layer**
-that are otherwise ignored. The turntable allows to model e.g. traffic
+that are otherwise ignored. The turntable allows modelling e.g. traffic
 code, where some turns may be prohibited. This means that the input
 layer is expanded by turntable with costs of every possible turn on any
 possible node (intersection) in both directions. Turntable can be

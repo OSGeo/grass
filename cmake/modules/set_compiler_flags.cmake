@@ -3,6 +3,4 @@ macro(set_compiler_flags)
     if(MSVC)
         list(APPEND GRASS_COMPILE_DEFINITIONS _CRT_SECURE_NO_WARNINGS NOMINMAX)
     endif()
-
-    add_compile_definitions(${GRASS_COMPILE_DEFINITIONS})
 endmacro()

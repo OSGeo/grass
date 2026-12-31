@@ -67,6 +67,8 @@ def do_doctest_gettext_workaround() -> None:
         return string
 
     sys.displayhook = new_displayhook
+    # Doctest sets sys.displayhook to sys.__displayhook__ before each example.
+    sys.__displayhook__ = new_displayhook
 
     import builtins
 

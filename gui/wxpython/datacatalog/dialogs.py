@@ -159,7 +159,7 @@ class CatalogReprojectionDialog(wx.Dialog):
         dialogSizer.Fit(self.panel)
 
         self.Layout()
-        self.SetSize(self.GetBestSize())
+        self.Fit()
 
     def _estimateResolution(self):
         output = RunCommand(
@@ -246,12 +246,9 @@ class CatalogReprojectionDialog(wx.Dialog):
             env=self.oEnv,
             compReg=False,
             addLayer=False,
-            onDone=self._onDone,
+            onDone=self.callback,
             userData=None,
             notification=Notification.MAKE_VISIBLE,
         )
 
         event.Skip()
-
-    def _onDone(self, event):
-        self.callback(event)

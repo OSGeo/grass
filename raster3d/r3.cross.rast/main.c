@@ -76,11 +76,7 @@ void close_output_map(int fd)
 /* ************************************************************************* */
 void set_params(void)
 {
-    param.input = G_define_option();
-    param.input->key = "input";
-    param.input->type = TYPE_STRING;
-    param.input->required = YES;
-    param.input->gisprompt = "old,grid3,3d-raster";
+    param.input = G_define_standard_option(G_OPT_R3_INPUT);
     param.input->description = _("Input 3D raster map for cross section");
 
     param.elevation = G_define_option();

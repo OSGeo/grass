@@ -109,13 +109,14 @@ jobs:
 
       - name: Set up Python
         if: ${{ matrix.config == 'ubuntu-24.04' }}
-        uses: actions/setup-python@f677139bbe7f9c59b41e40162b753c062f5d49a3 # v5.2.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: 3.13
           cache: pip # zizmor: ignore[cache-poisoning] This workflow is not used for release artifacts
           allow-prereleases: true
 
       - name: Get dependencies
+        timeout-minutes: 15
         run: |
           sudo apt-get update -y
           sudo apt-get install -y wget git gawk findutils
@@ -125,6 +126,7 @@ jobs:
               sudo apt-get install -y --no-install-recommends --no-install-suggests
 
       - name: Install Python dependencies
+        timeout-minutes: 10
         if: ${{ matrix.config == 'ubuntu-24.04' }}
         run: |
           python -m pip install --upgrade pip
@@ -205,17 +207,8 @@ jobs:
 
       - name: Make HTML test report available
         if: ${{ always() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: testreport-${{ matrix.os }}-${{ matrix.config }}-${{ matrix.extra-include }}
           path: testreport
           retention-days: 3
-
-  build-and-test-success:
-    name: Build & Test Result
-    needs:
-      - ubuntu
-    if: ${{ always() }}
-    uses: $/.github/workflows/verify-success.yml
-    with:
-      needs_context: ${{ toJson(needs) }}

@@ -1,6 +1,12 @@
 """Tests of v.colors.out"""
 
+import pytest
+
 import grass.script as gs
+from grass.tools import Tools, ToolError
+
+# Same as GNAME_MAX in include/grass/gis.h
+GNAME_MAX = 256
 
 
 def validate_plain_text_output(data):
@@ -187,3 +193,15 @@ def test_v_colors_out_json_with_hsv_option(vector_color_dataset):
         "default": "hsv(0, 0, 100)",
     }
     assert expected == data, f"test failed: expected {expected} but got {data}"
+
+
+@pytest.mark.parametrize("length", [GNAME_MAX, 10 * GNAME_MAX])
+def test_v_colors_out_name_too_long(vector_color_dataset, length):
+    """A name which does not fit with the terminating null byte is rejected
+
+    The check is in Vect_read_colors(). v.colors reports that the map is not
+    found before reaching it, so v.colors.out is used.
+    """
+    tools = Tools(session=vector_color_dataset)
+    with pytest.raises(ToolError, match="is too long"):
+        tools.v_colors_out(map="a" * length)
