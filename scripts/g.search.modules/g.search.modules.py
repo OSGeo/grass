@@ -35,7 +35,7 @@
 # %end
 # %flag
 # % key: m
-# % description: Search in manual pages too (can be slow)
+# % description: Search in manual pages too
 # % guisection: Output
 # %end
 # %flag
@@ -60,13 +60,15 @@
 # % guisection: Output
 # %end
 
+import bz2
+import gzip
 import os
+import re
 import sys
 import xml.etree.ElementTree as ET
 from operator import itemgetter
 from pathlib import Path
 
-from grass.exceptions import CalledModuleError
 from grass.script import core as grass
 
 COLORIZE = False
@@ -307,14 +309,69 @@ def _exact_search(keyword, module_keywords):
     return keyword in module_keywords
 
 
-def _manpage_search(pattern, name):
-    try:
-        manpage = grass.read_command("g.manual", flags="m", entry=name)
-    except CalledModuleError:
-        # in case man page is missing
+def _read_manpage(name: str) -> str | None:
+    """Return the source of the man page of a tool, or None if there is none
+
+    The man page is looked up in the same directories as g.manual -m does.
+    Reading it directly avoids starting g.manual and man for every tool.
+    """
+    directories = [Path(os.environ["GISBASE"], "docs", "man", "man1")]
+    if os.getenv("GRASS_ADDON_BASE"):
+        directories.append(Path(os.environ["GRASS_ADDON_BASE"], "docs", "man", "man1"))
+    for directory in directories:
+        for suffix, opener in (
+            (".1", open),
+            (".1.gz", gzip.open),
+            (".1.bz2", bz2.open),
+        ):
+            path = directory / f"{name}{suffix}"
+            if path.exists():
+                with opener(path, "rt", encoding="utf-8", errors="replace") as file:
+                    return file.read()
+    return None
+
+
+def _manpage_text(source: str) -> str:
+    """Return the text of a man page without the roff markup
+
+    This undoes what utils/g.html2man/ggroff.py writes, so that words with
+    hyphens or quotes can be found, and the markup itself is not found.
+    """
+    # The table options and column formats are on the two lines after .TS,
+    # and the text of each cell is between T{ and T}.
+    text = re.sub(r"^\.TS\n.*\n.*\n", "", source, flags=re.MULTILINE)
+    text = re.sub(r"T\{\n|^T\}", "", text, flags=re.MULTILINE)
+    # Keep the arguments of requests like .SH or .IP, without the quotes which
+    # group them and without the indentation, e.g., .IP "\fBinput\fR" 4m.
+    text = re.sub(
+        r"^\.[A-Za-z]+ *(.*)$",
+        lambda match: re.sub(r"(^| +)\d+[mn]$", "", match.group(1)).replace('"', ""),
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(r"\\f[BCIR]", "", text)
+    # The backslash, written as \(rs, is restored last, so that the text after
+    # it is not taken as an escape.
+    for escape, char in (
+        (r"\&", ""),
+        (r"\-", "-"),
+        (r"\(bu", ""),  # codespell:ignore bu
+        (r"\(ga", "`"),
+        (r"\(dq", '"'),
+        (r"\(cq", "'"),
+        (r"\(rs", "\\"),
+    ):
+        text = text.replace(escape, char)
+    # The source is wrapped, so join the lines to find phrases across a line break.
+    return " ".join(text.split())
+
+
+def _manpage_search(pattern: str, name: str) -> bool:
+    manpage = _read_manpage(name)
+    if manpage is None:
         return False
 
-    return manpage.lower().find(pattern) > -1
+    return _manpage_text(manpage).lower().find(pattern) > -1
 
 
 if __name__ == "__main__":

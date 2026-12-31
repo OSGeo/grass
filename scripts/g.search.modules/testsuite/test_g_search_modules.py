@@ -13,7 +13,6 @@ SPDX-License-Identifier: GPL-2.0-or-later
 from grass.gunittest.case import TestCase
 from grass.gunittest.main import test
 from grass.gunittest.gmodules import SimpleModule
-from grass.gunittest.utils import xfail_windows
 from grass.script.utils import decode
 
 import unittest
@@ -64,12 +63,36 @@ class TestSearchModule(TestCase):
         stdout = decode(module.outputs.stdout).split()
         self.assertEqual(stdout[0], termcolor.colored("r.basins.fill", attrs=["bold"]))
 
-    @xfail_windows
     def test_manual_pages(self):
         module = SimpleModule("g.search.modules", keyword="kapri", flags="gm")
         self.assertModule(module)
         stdout = decode(module.outputs.stdout).split()
         self.assertEqual(len(stdout), 2)
+
+    def test_manual_pages_with_hyphen(self) -> None:
+        """Text with a hyphen, escaped in the man page source, is found"""
+        module = SimpleModule(
+            "g.search.modules", keyword="modules -m keyword=kapri", flags="gm"
+        )
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["g.search.modules"])
+
+    def test_manual_pages_with_quotes(self) -> None:
+        """Text with quotes, escaped in the man page source, is found"""
+        module = SimpleModule("g.search.modules", keyword="kapri = 'hodne'", flags="gm")
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["db.execute"])
+
+    def test_manual_pages_with_wrapped_phrase(self) -> None:
+        """A phrase wrapped over two lines in the man page source is found"""
+        module = SimpleModule(
+            "g.search.modules", keyword="installed addons are considered", flags="gm"
+        )
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["g.search.modules"])
 
 
 if __name__ == "__main__":

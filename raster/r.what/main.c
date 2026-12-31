@@ -335,6 +335,7 @@ int main(int argc, char *argv[])
                         done = TRUE;
                     }
                     else {
+                        *(cache[point_cnt].lab_buf) = 0;
                         if (opt.points->answer) {
                             ltype = Vect_read_next_line(&Map, Points, Cats);
                             if (ltype == -1)
@@ -361,9 +362,8 @@ int main(int argc, char *argv[])
                             }
                         }
                         else {
-                            *(cache[point_cnt].lab_buf) =
-                                *(cache[point_cnt].east_buf) =
-                                    *(cache[point_cnt].north_buf) = 0;
+                            *(cache[point_cnt].east_buf) =
+                                *(cache[point_cnt].north_buf) = 0;
                             if (!opt.coords->answers)
                                 sscanf(buffer, "%s %s %[^\n]",
                                        cache[point_cnt].east_buf,
