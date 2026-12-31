@@ -355,7 +355,7 @@ def _manpage_text(source: str) -> str:
     for escape, char in (
         (r"\&", ""),
         (r"\-", "-"),
-        (r"\(bu", ""),
+        (r"\(bu", ""),  # codespell:ignore bu
         (r"\(ga", "`"),
         (r"\(dq", '"'),
         (r"\(cq", "'"),
