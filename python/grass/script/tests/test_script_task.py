@@ -52,3 +52,24 @@ def test_v_clip_from_scripts(xy_session_patched_env):
     actual = " ".join(task.get_cmd())
     expected = "v.clip -r input=map_name clip=clip_map_name output=output_map_name"
     assert actual == expected
+
+
+@pytest.mark.parametrize(
+    ("label", "description", "expected"),
+    [
+        ("Creates a copy", "Copies files.", "Creates a copy. Copies files."),
+        ("Creates a copy.", "Copies files.", "Creates a copy. Copies files."),
+        ("Creates a copy:", "Copies files.", "Creates a copy: Copies files."),
+        # Devanagari full stop as in a translated label
+        ("Creates a copy\u0964", "Copies files.", "Creates a copy\u0964 Copies files."),
+        ("", "Copies files.", "Copies files."),
+        ("Creates a copy", "", "Creates a copy"),
+    ],
+)
+def test_description_from_label_and_description(label, description, expected):
+    """Check that label and description are joined as two sentences"""
+    task = grassTask()
+    task.label = label
+    task.description = description
+    assert task.get_description() == expected
+    assert task.get_description(full=False) == (label or description)

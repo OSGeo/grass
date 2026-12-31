@@ -111,4 +111,9 @@ cmake --install build
 # Update shared library cache
 ldconfig
 
+# Remove tarball, sources and build tree to keep the layer small.
+SRC_DIR=$PWD
+cd ..
+rm -rf "${SRC_DIR}" "${SRC_DIR}".tar.*
+
 echo "${LIB_NAME_UPPER} ${LIB_VERSION} has been successfully installed."
