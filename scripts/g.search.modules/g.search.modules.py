@@ -362,7 +362,8 @@ def _manpage_text(source: str) -> str:
         (r"\(rs", "\\"),
     ):
         text = text.replace(escape, char)
-    return text
+    # The source is wrapped, so join the lines to find phrases across a line break.
+    return " ".join(text.split())
 
 
 def _manpage_search(pattern: str, name: str) -> bool:
