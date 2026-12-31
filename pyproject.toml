@@ -461,7 +461,7 @@ known-first-party = ["grass"]
 "python/grass/tools/support.py" = ["PLR6201"]
 "python/grass/utils/download.py" = ["PTH208"]
 "raster/**.py" = ["I001"]
-"raster/r.*/testsuite/*.py" = ["SIM115"]
+"raster/r.in.poly/testsuite/test_rinpoly.py" = ["SIM115"]
 "raster/r.mfilter/benchmark/benchmark_r_mfilter_nprocs.py" = ["PLW1514"]
 "raster/r.topidx/*.py" = ["SIM115"]
 "raster/r.topidx/arc_to_gridatb.py" = ["PLW1514"]
@@ -540,7 +540,7 @@ markers = [
     "needs_solo_run: marks tests that must be run without any other tests running in parallel",
     "needs_wx_app: marks tests that create the wx.App, which must be run in their own process",
 ]
-minversion = "8.2"
+minversion = "8.4"
 python_files = """
     */tests/*_test.py
     */tests/test_*.py
