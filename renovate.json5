@@ -221,5 +221,14 @@
             "enabled": true,
             "schedule": ["* * 22 * *"],
         },
+        {
+            // Python stays out of the maintenance group, so that it waits for
+            // approval on its own.
+            "matchBaseBranches": ["/^releasebranch_/"],
+            "matchManagers": ["github-actions"],
+            "matchDepNames": ["python"],
+            "matchUpdateTypes": ["minor"],
+            "enabled": true,
+        },
     ],
 }
