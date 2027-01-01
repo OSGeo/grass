@@ -256,6 +256,14 @@ int main(int argc, char *argv[])
         /* set up external memory mode */
         /* setup STREAM_DIR if not already set */
         char buf[GPATH_MAX + 256];
+        bool remove_streamdir = false;
+
+        if (viewOptions.streamdir[0] == '\0') {
+            strcpy(viewOptions.streamdir, G_tempfile());
+            if (G_mkdir(viewOptions.streamdir) == -1)
+                G_fatal_error(_("Unable to create temp dir"));
+            remove_streamdir = true;
+        }
 
         if (getenv(STREAM_TMPDIR) != NULL) {
             /*if already set */
@@ -376,6 +384,8 @@ int main(int argc, char *argv[])
             print_timings_external_memory(totalTime, sweepTime, outputTime,
                                           sortOutputTime);
         }
+        if (remove_streamdir)
+            G_recursive_remove(viewOptions.streamdir);
     }
     /*end external memory, distribution sweep */
 
@@ -567,15 +577,10 @@ void parse_args(int argc, char *argv[], int *vpRow, int *vpCol,
     strcpy(viewOptions->inputfname, inputOpt->answer);
     strcpy(viewOptions->outputfname, outputOpt->answer);
 
-    if (!streamdirOpt->answer) {
-        const char *tmpdir = G_tempfile();
-
-        if (G_mkdir(tmpdir) == -1)
-            G_fatal_error(_("Unable to create temp dir"));
-        strcpy(viewOptions->streamdir, tmpdir);
-    }
-    else
+    if (streamdirOpt->answer)
         strcpy(viewOptions->streamdir, streamdirOpt->answer);
+    else
+        viewOptions->streamdir[0] = '\0';
 
     viewOptions->obsElev = atof(obsElevOpt->answer);
     if (tgtElevOpt->answer)
