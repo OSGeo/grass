@@ -14,6 +14,7 @@ from grass.script.core import _make_val
         ("text", "text"),
         (123, "123"),
         (1.23, "1.23"),
+        (None, "None"),
         (("text", "text", 123, 1.23), "text,text,123,1.23"),
     ],
 )
