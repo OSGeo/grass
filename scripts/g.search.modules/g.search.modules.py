@@ -371,7 +371,8 @@ def _manpage_search(pattern: str, name: str) -> bool:
     if manpage is None:
         return False
 
-    return _manpage_text(manpage).lower().find(pattern) > -1
+    # With -k, the keyword is not lowercased, but the man page text is.
+    return _manpage_text(manpage).lower().find(pattern.lower()) > -1
 
 
 if __name__ == "__main__":
