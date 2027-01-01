@@ -135,7 +135,7 @@ jobs:
       - wait-all:
 
       - name: ccache (do not use for release artifacts)
-        uses: hendrikmuhs/ccache-action@c8eb9d11a6190c4bad1cf7dbe822b648672895ae # v1.2.27
+        uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
         if: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) }}
         with:
           create-symlink: true
@@ -143,7 +143,7 @@ jobs:
           evict-old-files: 7d
           key: ${{ github.workflow }}-${{ github.job }}-grass${{ env.MAJOR }}-${{ env.PYTHON_VERSION }}
 
-      - uses: rui314/setup-mold@339e96b4ff1f3bd865856ba4cbbe8818a7acb038 # v1
+      - uses: rui314/setup-mold@994fdadcbca47d3bda98b229de2e82f050bd4bdf # v1 # zizmor: ignore[ref-version-mismatch]
         if: ${{ contains(fromJSON('["push", "pull_request"]'), github.event_name) }}
 
       - name: Create installation directory

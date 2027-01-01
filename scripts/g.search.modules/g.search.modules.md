@@ -61,10 +61,9 @@ db.execute
     description: Executes any SQL statement. For SELECT statements use
                  'db.select'.
 
-db.select
-    keywords: database,attribute table,SQL
-    description: Selects data from attribute table. Performs SQL query
-                 statement(s).
+g.search.modules
+    keywords: general,modules,search
+    description: Search in GRASS modules using keywords
 ```
 
 ## SEE ALSO

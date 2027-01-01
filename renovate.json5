@@ -86,8 +86,10 @@
             "matchUpdateTypes": ["major"],
             "dependencyDashboardApproval": true,
         },
+        // Matched by name, as "python-version" inputs of actions/setup-python
+        // use another datasource than the "# renovate:" comments.
         {
-            "matchDatasources": ["python-version"],
+            "matchDepNames": ["python"],
             "matchUpdateTypes": ["minor"],
             "dependencyDashboardApproval": true,
         },
@@ -102,9 +104,12 @@
 
         // Groups on the default branch, on different days so that their CI
         // runs do not queue together.
+        // Python is left out of the github-actions groups, as a group with an
+        // update awaiting approval is held back as a whole.
         {
             "groupName": "CI actions",
             "matchManagers": ["github-actions"],
+            "matchDepNames": ["!python"],
             "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
             "schedule": ["* * 1 * *"],
         },
@@ -202,6 +207,7 @@
             "groupName": "release branch maintenance",
             "matchBaseBranches": ["/^releasebranch_/"],
             "matchManagers": ["github-actions"],
+            "matchDepNames": ["!python"],
             "matchUpdateTypes": ["minor", "patch", "digest"],
             "enabled": true,
             "schedule": ["* * 22 * *"],
@@ -214,6 +220,15 @@
             "matchUpdateTypes": ["patch", "digest"],
             "enabled": true,
             "schedule": ["* * 22 * *"],
+        },
+        {
+            // Python stays out of the maintenance group, so that it waits for
+            // approval on its own.
+            "matchBaseBranches": ["/^releasebranch_/"],
+            "matchManagers": ["github-actions"],
+            "matchDepNames": ["python"],
+            "matchUpdateTypes": ["minor"],
+            "enabled": true,
         },
     ],
 }
