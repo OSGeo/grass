@@ -60,8 +60,7 @@ void free_cursor(cursor *c)
 {
     db_drop_token(c->token);
 
-    /* TODO close results if any */
-
+    PQclear(c->res);
     G_free(c->cols);
     G_free(c);
 }
