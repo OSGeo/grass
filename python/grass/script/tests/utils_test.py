@@ -209,3 +209,60 @@ def test_legalize_vector_name_keywords(name):
 def test_legalize_vector_name_valid(name):
     """Preserve valid names, including names containing SQL keywords."""
     assert gs.legalize_vector_name(name) == name
+
+
+@pytest.fixture(params=[None, "C"], ids=["default_locale", "LC_ALL=C"])
+def lc_all(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Run tests both with the current locale and with LC_ALL=C."""
+    if request.param is not None:
+        monkeypatch.setenv("LC_ALL", request.param)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (b"text", b"text"),
+        ("text", b"text"),
+    ],
+)
+def test_encode(lc_all, value, expected):
+    """Check that encode converts str and bytes to bytes."""
+    assert gutils.encode(value) == expected
+
+
+@pytest.mark.xfail(
+    sys.platform == "win32",
+    reason="Encoding non-ASCII characters depends on Windows system locale",
+)
+def test_encode_non_ascii(lc_all):
+    """Check that encode encodes non-ASCII unicode text to UTF-8 bytes."""
+    assert (
+        gutils.encode("Příšerný kůň")
+        == b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88"
+    )
+
+
+@pytest.mark.parametrize("value", [1234567890, 12345.6789, None])
+def test_encode_invalid_type(lc_all, value):
+    """Check that encode raises TypeError for non-text inputs."""
+    with pytest.raises(TypeError):
+        gutils.encode(value)
+
+
+@pytest.mark.parametrize(
+    ("value", "expected"),
+    [
+        (b"text", "text"),
+        ("text", "text"),
+    ],
+)
+def test_decode(lc_all, value, expected):
+    """Check that decode converts bytes and str to str."""
+    assert gutils.decode(value) == expected
+
+
+@pytest.mark.parametrize("value", [1234567890, 12345.6789, None])
+def test_decode_invalid_type(lc_all, value):
+    """Check that decode raises TypeError for non-text inputs."""
+    with pytest.raises(TypeError):
+        gutils.decode(value)
