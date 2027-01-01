@@ -414,7 +414,9 @@ static int mk_attribs(int cat, struct field_info *Fi, dbDriver *Driver,
             print_escaped_for_xml(db_get_string(&dbstring));
             fprintf(fpsvg, "\" ");
         }
+        db_close_cursor(&cursor);
     }
+    db_free_string(&dbstring);
     return 1;
 }
 
