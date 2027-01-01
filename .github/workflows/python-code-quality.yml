@@ -152,7 +152,7 @@ jobs:
         run: |
           echo "MAKEFLAGS=-j$(nproc)" >> "${GITHUB_ENV}"
 
-      - uses: rui314/setup-mold@994fdadcbca47d3bda98b229de2e82f050bd4bdf
+      - uses: rui314/setup-mold@994fdadcbca47d3bda98b229de2e82f050bd4bdf # v1 # zizmor: ignore[ref-version-mismatch]
       - name: Build
         run: |
           ".github/workflows/build_${MATRIX_OS}.sh" "${HOME}/install"

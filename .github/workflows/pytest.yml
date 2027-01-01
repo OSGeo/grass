@@ -66,7 +66,7 @@ jobs:
           xargs -a <(awk '! /^ *(#|$)/' ".github/workflows/apt.txt" ".github/workflows/apt_wxgui.txt") -r -- \
               sudo apt-get install -y --no-install-recommends --no-install-suggests
 
-      - uses: rui314/setup-mold@994fdadcbca47d3bda98b229de2e82f050bd4bdf
+      - uses: rui314/setup-mold@994fdadcbca47d3bda98b229de2e82f050bd4bdf # v1 # zizmor: ignore[ref-version-mismatch]
         background: true
 
       - wait: [setup_python]
