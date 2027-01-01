@@ -42,7 +42,7 @@ jobs:
         with:
           persist-credentials: false
       - parallel:
-          - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+          - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
             timeout-minutes: 30
             with:
               path-type: inherit
@@ -222,7 +222,7 @@ jobs:
 
       - name: Upload test results to Codecov
         if: ${{ !cancelled() }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           exclude: gui
           flags: ${{ matrix.os }}-pytest-python
