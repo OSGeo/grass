@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("yaml")
+yaml = pytest.importorskip("yaml")
 
 UTILS = Path(__file__).parents[1]
 PR_URL = "https://github.com/OSGeo/grass/pull"
@@ -54,6 +54,17 @@ def test_changes_without_general_prefixes_kept(notes):
     categories = [{"title": "macOS", "regexp": "macOS: "}]
     changes = ["macOS: Fix"]
     assert notes.split_to_categories(changes, categories) == {"macOS": changes}
+
+
+def test_tool_manual_category(notes):
+    """Keep manual changes separate from changes to the tool itself."""
+    config = yaml.safe_load((UTILS / "release.yml").read_text(encoding="utf-8"))
+    manual = "r.li manual: Update references"
+    tool = "r.li: Fix output"
+    assert notes.split_to_categories([manual, tool], config["notes"]["categories"]) == {
+        "Documentation and Messages": [manual],
+        "Tools": [tool],
+    }
 
 
 def test_category_folded(notes, monkeypatch, capsys):
