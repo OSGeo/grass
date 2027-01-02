@@ -74,6 +74,14 @@ def float_or_dms(s) -> float:
     return -value if negative else value
 
 
+def _query_coordinates(coord) -> list[tuple[float, float]]:
+    """Keep full float precision when passing coordinate pairs to r.what and v.what."""
+    if isinstance(coord, tuple):
+        # A single point from grass.jupyter also includes the elevation.
+        coord = [coord[:2]]
+    return [(float(east), float(north)) for east, north in coord]
+
+
 def separator(sep: str) -> str:
     """Returns separator from G_OPT_F_SEP appropriately converted
     to character.

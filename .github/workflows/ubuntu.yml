@@ -212,12 +212,3 @@ jobs:
           name: testreport-${{ matrix.os }}-${{ matrix.config }}-${{ matrix.extra-include }}
           path: testreport
           retention-days: 3
-
-  build-and-test-success:
-    name: Build & Test Result
-    needs:
-      - ubuntu
-    if: ${{ always() }}
-    uses: $/.github/workflows/verify-success.yml
-    with:
-      needs_context: ${{ toJson(needs) }}

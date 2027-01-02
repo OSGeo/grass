@@ -485,7 +485,8 @@ int G_plot_polygon(const double *x, const double *y, int n)
     }
 
     /* sort the edge points by col(x) and then by row(y) */
-    qsort(st->P, st->np, sizeof(POINT), edge_order);
+    if (st->np > 0)
+        qsort(st->P, st->np, sizeof(POINT), edge_order);
 
     /* plot */
     for (i = 1; i < st->np; i += 2) {
@@ -624,7 +625,8 @@ int G_plot_area(double *const *xs, double *const *ys, int *rpnts, int rings)
     }
 
     /* sort the edge points by col(x) and then by row(y) */
-    qsort(st->P, st->np, sizeof(POINT), &edge_order);
+    if (st->np > 0)
+        qsort(st->P, st->np, sizeof(POINT), &edge_order);
 
     /* plot */
     for (j = 0; j < rings; j++) {

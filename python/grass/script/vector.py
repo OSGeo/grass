@@ -18,7 +18,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 import os
 
-from .utils import parse_key_val
+from .utils import _query_coordinates, parse_key_val
 from .core import (
     run_command,
     read_command,
@@ -409,13 +409,6 @@ def vector_what(
     else:
         layer_list = ["-1"] * len(map_list)
 
-    coord_list = []
-    if isinstance(coord, tuple):
-        coord_list.append("%f,%f" % (coord[0], coord[1]))
-    else:
-        for e, n in coord:
-            coord_list.append("%f,%f" % (e, n))
-
     flags = "j"
     if not skip_attributes:
         flags += "a"
@@ -426,7 +419,7 @@ def vector_what(
         "flags": flags,
         "map": ",".join(map_list),
         "layer": ",".join(layer_list),
-        "coordinates": ",".join(coord_list),
+        "coordinates": _query_coordinates(coord),
         "distance": float(distance),
     }
     if ttype:

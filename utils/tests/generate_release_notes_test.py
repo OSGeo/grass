@@ -8,7 +8,6 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("requests")
 pytest.importorskip("yaml")
 
 UTILS = Path(__file__).parents[1]
@@ -75,3 +74,13 @@ def test_warning_for_long_text(notes, capsys, extra, warns):
     """Check that only a text over the limit of GitHub gives a warning"""
     notes.check_length("x" * (notes.MAX_TEXT_LENGTH + extra))
     assert ("WARNING" in capsys.readouterr().err) == warns
+
+
+def test_support_section(notes, capsys):
+    """Check the support section with a placeholder for sponsors"""
+    notes.print_support()
+    output = capsys.readouterr().out
+    assert output.startswith("## Support GRASS\n")
+    assert "Partner sponsors" in output
+    assert "https://numfocus.org/donate-to-grass" in output
+    assert "https://grass.osgeo.org/contribute/sponsoring/" in output
