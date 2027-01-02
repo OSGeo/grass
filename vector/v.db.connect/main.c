@@ -223,10 +223,8 @@ int main(int argc, char **argv)
     if (print->answer || csv_print->answer || columns->answer) {
         num_dblinks = Vect_get_num_dblinks(&Map);
         if (num_dblinks <= 0) {
-            /* it is ok if a vector map is not connected o an attribute table */
-            G_message(_("Map <%s> is not connected to a database"), input);
-            Vect_close(&Map);
-            exit(EXIT_SUCCESS);
+            if (format != JSON)
+                G_message(_("Map <%s> is not connected to a database"), input);
         }
         else { /* num_dblinks > 0 */
 
@@ -417,23 +415,20 @@ int main(int argc, char **argv)
                 db_close_database(driver);
                 db_shutdown_driver(driver);
             }
+        } /* end else num_dblinks */
 
-            if (format == JSON) {
-                char *json_string =
-                    G_json_serialize_to_string_pretty(root_value);
-                if (!json_string) {
-                    G_json_value_free(root_value);
-                    G_fatal_error(
-                        _("Failed to serialize JSON to pretty format."));
-                }
-
-                puts(json_string);
-
-                G_json_free_serialized_string(json_string);
+        if (format == JSON) {
+            char *json_string = G_json_serialize_to_string_pretty(root_value);
+            if (!json_string) {
                 G_json_value_free(root_value);
+                G_fatal_error(_("Failed to serialize JSON to pretty format."));
             }
 
-        } /* end else num_dblinks */
+            puts(json_string);
+
+            G_json_free_serialized_string(json_string);
+            G_json_value_free(root_value);
+        }
     } /* end print/columns */
     else { /* define new dbln settings or delete */
 

@@ -190,9 +190,14 @@ int compact_list(struct Cell_stats *statf, DCELL dmin, DCELL dmax,
         }
     }
 
-    if (!Rast_next_cell_stat(&cat1, &count, statf))
+    if (!Rast_next_cell_stat(&cat1, &count, statf)) {
         /* map doesn't contain any non-null data */
+        if (format == JSON) {
+            G_json_object_set_value(root_object, "ranges", range_value);
+            output_pretty_json(root_value);
+        }
         return 1;
+    }
 
     cat2 = cat1;
     while (Rast_next_cell_stat(&temp, &count, statf)) {
