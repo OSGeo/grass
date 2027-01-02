@@ -203,6 +203,16 @@ def main():
             json.dump({"statistics": result}, sys.stdout)
             return
 
+    # Limited numerical precision can give a negative variance.
+    variance = max((sum2 - sum * sum / N) / N, 0)
+    stddev = math.sqrt(variance)
+    # The coefficient of variation is not defined for a mean of zero.
+    # Use the same values as r.univar, which relies on floating point division.
+    if sum == 0:
+        coeff_var = math.inf if stddev > 0 else math.nan
+    else:
+        coeff_var = stddev / abs(sum / N)
+
     if output_format == "plain":
         sys.stdout.write("Number of values: %d\n" % N)
         sys.stdout.write("Minimum: %.15g\n" % minv)
@@ -210,19 +220,9 @@ def main():
         sys.stdout.write("Range: %.15g\n" % (maxv - minv))
         sys.stdout.write("Mean: %.15g\n" % (sum / N))
         sys.stdout.write("Arithmetic mean of absolute values: %.15g\n" % (sum3 / N))
-        if not ((sum2 - sum * sum / N) / N) < 0:
-            sys.stdout.write("Variance: %.15g\n" % ((sum2 - sum * sum / N) / N))
-            sys.stdout.write(
-                "Standard deviation: %.15g\n" % (math.sqrt((sum2 - sum * sum / N) / N))
-            )
-            sys.stdout.write(
-                "Coefficient of variation: %.15g\n"
-                % ((math.sqrt((sum2 - sum * sum / N) / N)) / (math.sqrt(sum * sum) / N))
-            )
-        else:
-            sys.stdout.write("Variance: 0\n")
-            sys.stdout.write("Standard deviation: 0\n")
-            sys.stdout.write("Coefficient of variation: 0\n")
+        sys.stdout.write("Variance: %.15g\n" % variance)
+        sys.stdout.write("Standard deviation: %.15g\n" % stddev)
+        sys.stdout.write("Coefficient of variation: %.15g\n" % coeff_var)
         sys.stdout.write("Sum: %.15g\n" % sum)
     elif output_format == "json":
         result = {}
@@ -232,16 +232,9 @@ def main():
         result["range"] = maxv - minv
         result["mean"] = sum / N
         result["mean_abs"] = sum3 / N
-        if not ((sum2 - sum * sum / N) / N) < 0:
-            result["variance"] = (sum2 - sum * sum / N) / N
-            result["stddev"] = math.sqrt((sum2 - sum * sum / N) / N)
-            result["coeff_var"] = (math.sqrt((sum2 - sum * sum / N) / N)) / (
-                math.sqrt(sum * sum) / N
-            )
-        else:
-            result["variance"] = 0
-            result["stddev"] = 0
-            result["coeff_var"] = 0
+        result["variance"] = variance
+        result["stddev"] = stddev
+        result["coeff_var"] = coeff_var if math.isfinite(coeff_var) else None
         result["sum"] = sum
         if not extend:
             # for backward compatibility we include the statistics key
@@ -255,17 +248,9 @@ def main():
         sys.stdout.write("range=%.15g\n" % (maxv - minv))
         sys.stdout.write("mean=%.15g\n" % (sum / N))
         sys.stdout.write("mean_abs=%.15g\n" % (sum3 / N))
-        if not ((sum2 - sum * sum / N) / N) < 0:
-            sys.stdout.write("variance=%.15g\n" % ((sum2 - sum * sum / N) / N))
-            sys.stdout.write("stddev=%.15g\n" % (math.sqrt((sum2 - sum * sum / N) / N)))
-            sys.stdout.write(
-                "coeff_var=%.15g\n"
-                % ((math.sqrt((sum2 - sum * sum / N) / N)) / (math.sqrt(sum * sum) / N))
-            )
-        else:
-            sys.stdout.write("variance=0\n")
-            sys.stdout.write("stddev=0\n")
-            sys.stdout.write("coeff_var=0\n")
+        sys.stdout.write("variance=%.15g\n" % variance)
+        sys.stdout.write("stddev=%.15g\n" % stddev)
+        sys.stdout.write("coeff_var=%.15g\n" % coeff_var)
         sys.stdout.write("sum=%.15g\n" % sum)
     else:
         msg = f"Unknown output format {output_format}"
