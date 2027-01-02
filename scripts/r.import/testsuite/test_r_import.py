@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from grass.gunittest.case import TestCase
+from grass.gunittest.gmodules import SimpleModule
 from grass.gunittest.main import test
 
 import grass.script as gs
@@ -27,6 +28,24 @@ class TestRImportRegion(TestCase):
             flags="e",
         )
         self.assertRasterDoesNotExist(name=self.imported)
+
+    def test_import_estimate_same_proj(self):
+        """Test -e flag when input matches the current project CRS"""
+        mapset = gs.gisenv()["MAPSET"]
+        rasters_before = set(gs.list_strings("raster", mapset=mapset))
+        module = SimpleModule(
+            "r.import",
+            input="data/data1.tif",
+            output=self.imported,
+            flags="e",
+        )
+        self.assertModule(module)
+        self.assertRasterDoesNotExist(name=self.imported)
+        self.assertIn(
+            f"Estimated target resolution for input band <{self.imported}>: 10.0",
+            module.outputs.stderr,
+        )
+        self.assertEqual(rasters_before, set(gs.list_strings("raster", mapset=mapset)))
 
     def test_import_same_proj_tif(self):
         """Import tif in same proj, default params"""

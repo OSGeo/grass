@@ -155,6 +155,47 @@ def is_projection_matching(GDALdatasource):
         return False
 
 
+def estimate_same_crs(datasource, output, bands, memory):
+    """Report native resolution for each band without modifying the current mapset.
+
+    Imports the dataset into a temporary XY project that is removed afterwards.
+    """
+    gisdbase = gs.gisenv()["GISDBASE"]
+    tmp_project = gs.append_node_pid("tmp_r_import_location")
+    tmp_project_path = os.path.join(gisdbase, tmp_project)
+    src_gisrc, src_env = gs.create_environment(gisdbase, tmp_project, "PERMANENT")
+    created_project = False
+    try:
+        # The CRS is already known to match (or is overridden), so an XY project,
+        # which also accepts data without CRS, is enough to read the resolution.
+        gs.create_project(tmp_project_path)
+        created_project = True
+        parameters = {
+            "input": datasource,
+            "output": output,
+            "memory": memory,
+            "flags": "ako",
+        }
+        if bands:
+            parameters["band"] = bands
+        try:
+            gs.run_command("r.in.gdal", quiet=True, env=src_env, **parameters)
+        except CalledModuleError:
+            gs.fatal(_("Unable to read GDAL dataset '{}'.").format(datasource))
+        for raster_name in gs.list_grouped("raster", env=src_env)["PERMANENT"]:
+            raster_info = gs.raster_info(raster_name, env=src_env)
+            gs.message(
+                _("Estimated target resolution for input band <{out}>: {res}").format(
+                    out=raster_name,
+                    res=math.sqrt(raster_info["nsres"] * raster_info["ewres"]),
+                )
+            )
+    finally:
+        if created_project:
+            gs.try_rmdir(tmp_project_path)
+        gs.try_remove(src_gisrc)
+
+
 def main():
     global TMPLOC, SRCGISRC, GISDBASE, TMP_REG_NAME
 
@@ -191,6 +232,9 @@ def main():
     if options["extent"] == "region":
         region_flag += "r"
     if flags["o"] or is_projection_matching(GDALdatasource):
+        if flags["e"]:
+            estimate_same_crs(GDALdatasource, output, bands, memory)
+            return 0
         parameters = {
             "input": GDALdatasource,
             "output": output,
