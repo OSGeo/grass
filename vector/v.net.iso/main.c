@@ -678,6 +678,11 @@ int main(int argc, char **argv)
             }
             /* In case npnts2 == 0 add point at the end */
             if (npnts2 == 0) {
+                if (npnts1 == apnts1) {
+                    apnts1 += 1;
+                    pnts1 =
+                        (ISOPOINT *)G_realloc(pnts1, apnts1 * sizeof(ISOPOINT));
+                }
                 pnts1[npnts1].iso = 0; /* not used */
                 pnts1[npnts1].distance = l;
                 pnts1[npnts1].center = center1;
