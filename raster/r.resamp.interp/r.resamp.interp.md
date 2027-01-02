@@ -34,16 +34,26 @@ the integrity of the interpolation method.
 
 ### PERFORMANCE
 
-By specifying the number of parallel processes with **nprocs** option,
-*r.resamp.interp* can run significantly faster, see benchmarks below.
+*r.resamp.interp* computes blocks of output rows in parallel. Methods that
+compute more per cell, such as lanczos, gain the most. The **memory**
+option sets the size of the buffers, and `memory=0` uses the minimum.
 
-![benchmark for number of cells](r_resamp_interp_benchmark_size.png)  
-*Figure: Benchmark shows execution time for different number of cells.
-See benchmark scripts in source code.*
+![Run time, speedup, and memory of r.resamp.interp by number of threads.
+For the lanczos, one thread takes 20 seconds and 24 threads take 5.3
+seconds, 3.8 times faster. For the bilinear, 1.3 times faster at
+24 threads. For the bicubic, 1.7 times faster at 24 threads. Peak memory
+is up to 338 MB.](r_resamp_interp_benchmark_threads.png)
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to
-compiled with OpenMP enabled.
+**Lanczos gains most from threads, 3.8 times faster with 24 threads.**
+*Run time, speedup, and peak memory of bilinear, bicubic, and lanczos
+interpolation of the North Carolina sample elevation (10 m, interpolated
+to 3 m) to 1.5 m (90 million output cells). The gray bars show the
+uncompressed size of the output. Median of 3 runs on a node with 2× AMD
+EPYC 9654 (192 cores), with the data on an SSD. The lines end at
+24 threads, where the speedup levels off.*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLE
 

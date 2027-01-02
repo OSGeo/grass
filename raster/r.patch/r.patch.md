@@ -148,19 +148,36 @@ used instead of *r.patch*.
 
 ### PERFORMANCE
 
-By specifying the number of parallel processes with **nprocs** option,
-*r.patch* can run significantly faster, see benchmarks below.
+*r.patch* combines blocks of rows in parallel. The **memory** option sets
+the size of the buffers, and `memory=0` uses the minimum.
 
-![benchmark for number of cells](r_patch_benchmark_size.png)
-![benchmark for memory size](r_patch_benchmark_memory.png)  
-*Figure: Benchmark on the left shows execution time for different number
-of cells, benchmark on the right shows execution time for different
-memory size for 5000x5000 raster. See benchmark scripts in source code.
-(Intel Core i9-10940X CPU @ 3.30GHz x 28)*
+![Run time, speedup, and memory of r.patch by number of threads. For 8
+inputs, one thread takes 5.2 seconds and 16 threads take 1.9 seconds,
+2.7 times faster. For 2 inputs, 2.2 times faster at 16 threads. For 4
+inputs, 2.4 times faster at 16 threads.
+Peak memory is up to 358 MB.](r_patch_benchmark_threads.png)
 
-To reduce the memory requirements to minimum, set option **memory** to
-zero. To take advantage of the parallelization, GRASS needs to
-compiled with OpenMP enabled.
+**The best speedup is at 16 threads, 2.7 times faster for 8 inputs.**
+*Run time, speedup, and peak memory of patching 2, 4, and 8 rasters of
+100 million cells with holes. The gray bars show the uncompressed size
+of the inputs. Median of 3 runs on a node with 2× AMD EPYC 9654
+(192 cores), with the data on an SSD. The lines end at 16 threads, where
+the speedup levels off.*
+
+![Run time, speedup, and memory of r.patch by number of threads for five
+values of the memory option. At 16 threads, memory=0 takes 2.2 seconds
+with 30 MB of memory and
+memory=300 takes 1.8 seconds with 345 MB.](r_patch_benchmark_memory.png)
+
+**At 16 threads, `memory=0` takes 2.2 seconds with 30 MB of peak memory,
+and the default of 300 MB takes 1.8 seconds with 345 MB.**
+*Run time, speedup, and peak memory of patching 4 rasters of 100 million
+cells with the memory option set to 0, 5, 10, 100, and 300 MB (the
+default). The gray bars show the uncompressed size of the inputs. Median
+of 3 runs on a node with 2× AMD EPYC 9654 (192 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLES
 

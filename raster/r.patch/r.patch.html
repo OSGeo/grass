@@ -169,21 +169,38 @@ using the option <b>input</b>. In that case,
 <em>r.patch</em>.
 
 <h3>PERFORMANCE</h3>
-<p>By specifying the number of parallel processes with <b>nprocs</b> option,
-<em>r.patch</em> can run significantly faster, see benchmarks below.
+
+<p>
+<em>r.patch</em> combines blocks of rows in parallel. The <b>memory</b> option sets
+the size of the buffers, and <code>memory=0</code> uses the minimum.
 
 <div align="center" style="margin: 10px">
-     <img src="r_patch_benchmark_size.png" alt="benchmark for number of cells" border="0">
-     <img src="r_patch_benchmark_memory.png" alt="benchmark for memory size" border="0">
-     <br>
-     <i>Figure: Benchmark on the left shows execution time for different
-     number of cells, benchmark on the right shows execution time
-     for different memory size for 5000x5000 raster. See benchmark scripts in source code.
-     (Intel Core i9-10940X CPU @ 3.30GHz x 28) </i>
-     </div>
-<p>To reduce the memory requirements to minimum, set option <b>memory</b> to zero.
-To take advantage of the parallelization, GRASS
-needs to compiled with OpenMP enabled.
+  <a href="r_patch_benchmark_threads.png"><img src="r_patch_benchmark_threads.png"
+  width="682" height="413"
+  alt="Run time, speedup, and memory of r.patch by number of threads. For 8 inputs, one thread takes 5.2 seconds and 16 threads take 1.9 seconds, 2.7 times faster. For 2 inputs, 2.2 times faster at 16 threads. For 4 inputs, 2.4 times faster at 16 threads. Peak memory is up to 358 MB." border="0"></a>
+</div>
+
+<p>
+<b>The best speedup is at 16 threads, 2.7 times faster for 8 inputs.</b>
+<em>Run time, speedup, and peak memory of patching 2, 4, and 8 rasters of
+100 million cells with holes. The gray bars show the uncompressed size
+of the inputs. Median of 3 runs on a node with 2&times; AMD EPYC 9654
+(192 cores), with the data on an SSD. The lines end at 16 threads, where
+the speedup levels off.</em>
+
+<div align="center" style="margin: 10px">
+  <a href="r_patch_benchmark_memory.png"><img src="r_patch_benchmark_memory.png"
+  width="668" height="412"
+  alt="Run time, speedup, and memory of r.patch by number of threads for five values of the memory option. At 16 threads, memory=0 takes 2.2 seconds with 30 MB of memory and memory=300 takes 1.8 seconds with 345 MB." border="0"></a>
+</div>
+
+<p>
+<b>At 16 threads, <code>memory=0</code> takes 2.2 seconds with 30 MB of peak memory,
+and the default of 300 MB takes 1.8 seconds with 345 MB.</b>
+<em>Run time, speedup, and peak memory of patching 4 rasters of 100 million
+cells with the memory option set to 0, 5, 10, 100, and 300 MB (the
+default). The gray bars show the uncompressed size of the inputs. Median
+of 3 runs on a node with 2&times; AMD EPYC 9654 (192 cores).</em>
 
 <h2>EXAMPLES</h2>
 

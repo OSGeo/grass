@@ -241,20 +241,36 @@ cross-validation procedure.
 
 ### Performance
 
-The user can specify the number of
-threads to be used with the **nprocs** parameter. With more than one
+*v.surf.rst* interpolates the segments of the quadtree in parallel. It
+runs on one thread unless **nprocs** is set (default 1). Each thread
+keeps its own matrices, so memory grows with threads. With more than one
 thread, the results are the same, but the points of **deviations** and
-**cvdev** come out in a varying order and with varying categories. Figures 1
-and 2 show benchmark results running on Intel® Core™ i5-10210U CPU @
-1.60GHz × 8. See benchmark scripts in the source code for more details.
+**cvdev** come out in a varying order and with varying categories.
 
-![benchmark for v.surf.rst](vsurfrst_benchmark.png)  
-*Figure 1: Benchmark shows execution time for different number of cells
-(1M, 2M, 4M, and 8M).*
+![Run time, speedup, and memory of v.surf.rst by number of threads. For
+50,000 points, one thread takes 68 seconds and 8 threads take 14
+seconds, 4.8 times faster. For 2,000 points, 1.1 times faster at
+4 threads. For 10,000 points, 3.2 times faster at 8 threads. Peak memory
+is up to 71 MB.](v_surf_rst_benchmark_threads.png)
 
-![benchmark for cross-validation of v.surf.rst](vsurfrst_cv_benchmark.png)  
-*Figure 2: Benchmark shows execution time for running cross-validation
-on different number of cells (100k, 200k, 400k, and 800k).*
+**More points gain more from threads, 4.8 times faster with 8 threads
+for 50,000 points.**
+*Run time, speedup, and peak memory of interpolating 2,000, 10,000, and
+50,000 random elevation points to 10 m (2.0 million cells). Median of 3
+runs on a node with 2× AMD EPYC 9654 (192 cores). The lines end at
+8 threads, where the speedup levels off.*
+
+![Run time, speedup, and memory of v.surf.rst cross-validation (-c) by
+number of threads. For 5,000 points, one thread takes 79 seconds and
+96 threads take 3.1 seconds.](v_surf_rst_benchmark_cv.png)
+
+**Cross-validation of 5,000 points is 25 times faster with 96 threads.**
+*Run time, speedup, and peak memory of cross-validation (-c, cvdev
+output) of 1,000, 2,000, and 5,000 random elevation points at 10 m.
+Median of 3 runs on a node with 2× AMD EPYC 9654 (192 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
 
 ## EXAMPLE
 

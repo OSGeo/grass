@@ -51,23 +51,28 @@ map and uploads statistics to new attribute columns, see
 <h3>PERFORMANCE</h3>
 
 <p>
-<em>r.univar</em> supports parallel processing using OpenMP. The user
-can specify the number of threads to be used with the <b>nprocs</b> parameter.
-However, parallelization is disabled when the raster mask is set.
-
-<p>
-Due to the differences in summation order, users may encounter small floating points
-discrepancies when <em>r.univar</em> is run on very large raster files when different
-<b>nprocs</b> parameters are used. However, since the work allocation among threads
-is static, users should expect to have the same results when run with the same
-number of threads.
+<em>r.univar</em> reads and sums blocks of rows in parallel. The extended
+statistics (<b>-e</b>) sort all values at the end, which runs on one
+thread. When a raster mask is active, r.univar runs on one thread.
+Because the order of summation depends on the number of threads, results
+on very large rasters can differ slightly between thread counts, but
+they are the same for the same number of threads.
 
 <div align="center" style="margin: 10px">
-    <img src="r_univar_benchmark_size.png" alt="benchmark for number of cells" border="0">
-    <br>
-    <i>Figure: Benchmark shows execution time for different
-    number of cells and cores. See benchmark scripts in source code. </i>
-    </div>
+  <a href="r_univar_benchmark_threads.png"><img src="r_univar_benchmark_threads.png"
+  width="698" height="406"
+  alt="Run time, speedup, and memory of r.univar by number of threads. For basic statistics, one thread takes 9.3 seconds and 64 threads take under a second, 31 times faster. For extended statistics (-e), no faster with more threads. Peak memory is 49 MB to 2.2 GB." border="0"></a>
+</div>
+
+<p>
+<b>Basic statistics are 31 times faster with 64 threads, while extended
+statistics (-e) are slower with more threads than with one.</b>
+<em>Run time, speedup, and peak memory of basic and extended statistics
+(-e) of the North Carolina sample elevation (10 m, interpolated to 3 m
+and resampled to 0.75 m, 360 million cells). The gray bars show the
+uncompressed size of the raster. Median of 3 runs on a node with 2&times; AMD
+EPYC 9654 (192 cores), with the data on an SSD. The lines end at
+64 threads, where the speedup levels off.</em>
 
 <h2>EXAMPLES</h2>
 

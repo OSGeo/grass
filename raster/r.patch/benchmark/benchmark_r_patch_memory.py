@@ -1,83 +1,96 @@
-"""Benchmarking of r.patch memory parameter
+"""Benchmarking of r.patch with different memory sizes and numbers of threads
+
+Patches 4 integer rasters of 10,000 by 10,000 cells (100 million cells),
+each with a different pattern of holes (null cells), with the memory
+option set to 0, 5, 10, 100, and 300 MB, and with the number of threads
+(nprocs) doubling from 1 up to the number of available cores.
+
+Run in a temporary mapset of any projected project, for example:
+
+    grass --tmp-mapset ~/grassdata/nc_spm_08_grass7 \
+        --exec python benchmark_r_patch_memory.py
+
+Writes the results to r_patch_benchmark_memory.json and a figure like the
+one in the Performance section to r_patch_benchmark_memory.png in the
+current directory. The 4 inputs are 1.6 GB uncompressed.
 
 @author Aaron Saw Min Sern
 @author Anna Petrasova
 """
 
-from grass.exceptions import CalledModuleError
-from grass.pygrass.modules import Module
+import os
 from subprocess import DEVNULL
 
 import grass.benchmark as bm
+import grass.script as gs
+from grass.pygrass.modules import Module
+
+SIDE = 10000  # cells
+COUNT = 4
+MEMORY = [0, 5, 10, 100, 300]  # MB
+REPEAT = 3
+PREFIX = "benchmark_r_patch_memory_input_"
+
+
+def nprocs_values():
+    """Powers of two up to the number of available cores, and that number"""
+    if hasattr(os, "sched_getaffinity"):
+        cores = len(os.sched_getaffinity(0))
+    else:
+        cores = os.cpu_count() or 1
+    values = []
+    nprocs = 1
+    while nprocs < cores:
+        values.append(nprocs)
+        nprocs *= 2
+    values.append(cores)
+    return values
+
+
+def prepare():
+    """Create the input rasters and return the number of cells of each"""
+    gs.run_command("g.region", n=SIDE, s=0, e=SIDE, w=0, res=1)
+    for i in range(COUNT):
+        # One in eight cells is null, in a different pattern in each input.
+        gs.mapcalc(
+            f"{PREFIX}{i} = if((row() + {i} * col()) % 8 == {i}, null(), {i})",
+            overwrite=True,
+            quiet=True,
+        )
+    return gs.region()["cells"]
 
 
 def main():
+    cells = prepare()
+    nprocs = nprocs_values()
     results = []
-
-    references = ["r_patch_reference_map_{}".format(i) for i in range(4)]
-    generate_map(rows=5000, cols=5000, fname=references)
-    # Users can add more or modify existing reference maps
-    benchmark(0, "r.patch_0MB", references, results)
-    benchmark(5, "r.patch_5MB", references, results)
-    benchmark(10, "r.patch_10MB", references, results)
-    benchmark(100, "r.patch_100MB", references, results)
-    benchmark(300, "r.patch_300MB", references, results)
-    for r in references:
-        Module("g.remove", quiet=True, flags="f", type="raster", name=r)
-    bm.nprocs_plot(results, filename="rpatch_benchmark_memory.svg")
-
-
-def benchmark(memory, label, references, results):
-    output = "benchmark_r_patch"
-
-    module = Module(
-        "r.patch",
-        input=references,
-        output=output,
-        memory=memory,
-        run_=False,
-        stdout_=DEVNULL,
-        overwrite=True,
+    for memory in MEMORY:
+        module = Module(
+            "r.patch",
+            input=[f"{PREFIX}{i}" for i in range(COUNT)],
+            output="benchmark_r_patch_memory",
+            memory=memory,
+            overwrite=True,
+            run_=False,
+            stdout_=DEVNULL,
+            stderr_=DEVNULL,
+        )
+        result = bm.benchmark_nprocs(
+            module, label=f"memory={memory} MB", nprocs=nprocs, repeat=REPEAT
+        )
+        result.short_label = f"{memory} MB"
+        # The integer inputs, each with 4 bytes per cell.
+        result.data_size = COUNT * cells * 4 / 2**20
+        results.append(result)
+    gs.run_command(
+        "g.remove",
+        type="raster",
+        pattern="benchmark_r_patch_memory*",
+        flags="f",
+        quiet=True,
     )
-    results.append(bm.benchmark_nprocs(module, label=label, max_nprocs=24, repeat=10))
-    Module("g.remove", quiet=True, flags="f", type="raster", name=output)
-
-
-def generate_map(rows, cols, fname):
-    temp = "r_patch_reference_tmp"
-
-    Module("g.region", flags="p", s=0, n=rows, w=0, e=cols, res=1)
-    # Generate using r.random.surface if r.surf.fractal fails
-    try:
-        print("Generating reference map using r.surf.fractal...")
-        for r in fname:
-            Module(
-                "r.surf.fractal",
-                output=temp,
-                overwrite=True,
-            )
-            # Make approximate half of the reference map to be null
-            Module(
-                "r.mapcalc",
-                expression=f"{r} = if({temp}, {temp}, 0, null())",
-                overwrite=True,
-            )
-    except CalledModuleError:
-        print("r.surf.fractal fails, using r.random.surface instead...")
-        for r in fname:
-            Module(
-                "r.random.surface",
-                maximum=255,
-                output=temp,
-                overwrite=True,
-            )
-            Module(
-                "r.mapcalc",
-                expression=f"{r} = if({temp} - 128, {temp}, 0, null())",
-                overwrite=True,
-            )
-
-    Module("g.remove", quiet=True, flags="f", type="raster", name=temp)
+    bm.save_results_to_file(results, "r_patch_benchmark_memory.json")
+    bm.nprocs_overview_plot(results, filename="r_patch_benchmark_memory.png")
 
 
 if __name__ == "__main__":

@@ -114,6 +114,32 @@ r.sim.sediment elevation=elevation water_depth=water_depth detachment_coeff=deta
 }
 ```
 
+### Performance
+
+*r.sim.sediment* simulates the walkers in parallel as
+[r.sim.water](r.sim.water.md) does. Each thread moves its share of the
+walkers. The time step is derived from the cell size and the mean flow
+velocity, so the run time depends on the terrain as well as on the
+number of cells. Peak memory does not depend on **nprocs**.
+
+![Run time, speedup, and memory of r.sim.sediment by number of threads. On
+23 million cells, one thread takes 12 minutes and 64 threads take 26
+seconds. 16 threads give 8.0 to 12 times the speed of one. Memory is
+about 226 bytes per cell
+(5.1 GB for 23 million cells).](r_sim_sediment_benchmark_threads.png)
+
+***r.sim.sediment* runs 28 times faster with 64 threads on 23 million
+cells.**
+*Run time, speedup, and peak memory of the sediment flux simulation with
+default settings, constant water depth and coefficients, on the
+elevation of the North Carolina sample dataset at 12, 6, and 3 m (1.4,
+5.6, and 23 million cells, interpolated from 10 m). The gray bars show
+the uncompressed size of the rasters. Median of 3 runs on a node with 2×
+Intel Xeon Platinum 8462Y+ (64 cores).*
+
+How to choose **nprocs** and other options for large data is described
+in [Performance and large data processing](performance_large_data.md).
+
 ## REFERENCES
 
 [Mitasova, H., Thaxton, C., Hofierka, J., McLaughlin, R., Moore, A.,
