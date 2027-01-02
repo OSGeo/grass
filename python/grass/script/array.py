@@ -98,6 +98,9 @@ Usage:
 >>> # Write the result as new 3D raster map with name map3d_2
 ... map3d_2.write(mapname="map3d_2", overwrite=True)
 0
+>>>
+>>> # Return to the region used before
+... gs.del_temp_region()
 
 SPDX-FileCopyrightText: 2010-2021 Glynn Clements
 SPDX-FileCopyrightText: GRASS Development Team
