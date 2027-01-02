@@ -40,6 +40,12 @@
               echo " 2.  make -j$(nproc)"
               echo " 3.  make install"
               echo
+              echo "After editing a module, rebuild just its directory and run it without reinstalling."
+              echo "For example, from the repository root:"
+              echo
+              echo " 1.  make -C raster/r.info"
+              echo " 2.  ./bin.\$(app/bin/grass --config arch)/grass --tmp-project XY --exec r.info --help"
+              echo
               echo "Run tests:"
               echo
               echo " 1.  export PYTHONPATH=\$(app/bin/grass --config python_path):\$PYTHONPATH"
