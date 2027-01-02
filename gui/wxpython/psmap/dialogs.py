@@ -4632,7 +4632,7 @@ class MapinfoDialog(PsmapDialog):
             self.colors["borderColor"].SetColour(convertRGB("black"))
 
         if self.mapinfoDict["background"] is None:
-            self.mapinfoDict["background"] == "none"
+            self.mapinfoDict["background"] = "none"
         if self.mapinfoDict["background"] != "none":
             self.colors["backgroundCtrl"].SetValue(True)
             self.colors["backgroundColor"].SetColour(
