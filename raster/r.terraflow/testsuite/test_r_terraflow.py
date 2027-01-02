@@ -127,6 +127,59 @@ sum=8341670.75914752"""
         )
 
 
+class TestTerraflowNoPlateaus(TestCase):
+    """Regression tests for DEMs which produce no plateaus (see #3652)"""
+
+    testdir = os.path.join(tempfile.gettempdir(), "terraflow_no_plateaus_test")
+
+    @classmethod
+    def setUpClass(cls):
+        """Use a small temporary region"""
+        cls.use_temp_region()
+        cls.runModule("g.region", n=22.5, s=0, w=0, e=6.5, res=0.5)
+
+    @classmethod
+    def tearDownClass(cls):
+        """Remove the temporary region"""
+        cls.del_temp_region()
+
+    def setUp(self):
+        Path(self.testdir).mkdir(exist_ok=True)
+
+    def test_tilted_plane(self):
+        """A strictly tilted DEM has no two adjacent cells at equal
+        elevation, so no plateaus are detected."""
+        self.runModule(
+            "r.mapcalc",
+            expression="dem_no_plateaus = double(row() * 0.5 + col() * 0.0625)",
+            overwrite=True,
+        )
+        self.assertModule(
+            "r.terraflow",
+            overwrite=True,
+            elevation="dem_no_plateaus",
+            filled="terra_np_flooded",
+            direction="terra_np_flowdir",
+            accumulation="terra_np_flowaccum",
+            directory=self.testdir,
+        )
+        self.assertRasterExists("terra_np_flowaccum")
+
+    def test_all_null_elevation(self):
+        """All-NULL elevation reaches the same state, since nodata cells
+        return early before anything is written to the plateau stream."""
+        self.runModule("r.mapcalc", expression="dem_all_null = null()", overwrite=True)
+        self.assertModule(
+            "r.terraflow",
+            overwrite=True,
+            elevation="dem_all_null",
+            filled="terra_null_flooded",
+            direction="terra_null_flowdir",
+            accumulation="terra_null_flowaccum",
+            directory=self.testdir,
+        )
+
+
 if __name__ == "__main__":
     from grass.gunittest.main import test
 

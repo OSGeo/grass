@@ -93,7 +93,9 @@ public:
     bool hasSpill;
 
 public:
-    plateauStats() : label(LABEL_UNDEF) {}
+    plateauStats()
+        : iMin(dimension_type_max), iMax(0), jMin(dimension_type_max), jMax(0),
+          size(0), label(LABEL_UNDEF), hasSpill(false) {};
 
     plateauStats(cclabel_type l)
         : iMin(dimension_type_max), iMax(0), jMin(dimension_type_max), jMax(0),

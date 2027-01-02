@@ -393,9 +393,10 @@ void detectPlateaus::generateStats(AMI_STREAM<plateauStats> *statStr)
         }
         labelStats.add(*pt);
     }
-
-    ae = statStr->write_item(labelStats);
-    assert(ae == AMI_ERROR_NO_ERROR);
+    if (labelStats.label != LABEL_UNDEF) {
+        ae = statStr->write_item(labelStats);
+        assert(ae == AMI_ERROR_NO_ERROR);
+    }
 
     platStream = sortedStream;
 }
