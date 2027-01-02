@@ -26,8 +26,12 @@ def create_xy_project(path: Path | str) -> None:
     :raises: OSError on error related to the file system
     """
     _create_project_dir(path)
-    # create DEFAULT_WIND and WIND files
-    _add_computation_region_to_project_dir(path, crs_type_code=0)
+    try:
+        # create DEFAULT_WIND and WIND files
+        _add_computation_region_to_project_dir(path, crs_type_code=0)
+    except Exception:
+        shutil.rmtree(path, ignore_errors=True)
+        raise
 
 
 def _create_project_dir(path: Path | str) -> Path:
@@ -129,13 +133,17 @@ def get_default_mapset_name():
 
 
 def create_project_from_pack(
-    path: Path | str, filename: str, description: str | None = None
+    path: Path | str, filename: Path | str, description: str | None = None
 ):
     """Create project from a GRASS native raster file (aka pack file)"""
     _create_project_dir(path)
-    set_project_crs_from_pack(path, filename)
-    if description:
-        _set_project_description(path, description)
+    try:
+        set_project_crs_from_pack(path, filename)
+        if description:
+            _set_project_description(path, description)
+    except Exception:
+        shutil.rmtree(path, ignore_errors=True)
+        raise
 
 
 def set_project_crs_from_pack(path: Path | str, filename: Path | str):
@@ -149,7 +157,7 @@ def set_project_crs_from_pack(path: Path | str, filename: Path | str):
         ]
         try:
             tar_info = tar.getmember(data_names[0] + "/computational_region_crs.json")
-        except KeyError as error:
+        except (KeyError, IndexError) as error:
             msg = "Missing complete CRS info: Use pack from version 8.5 (2025) or above"
             raise ValueError(msg) from error
         data = json.loads(tar.extractfile(tar_info).read().decode("utf-8"))
