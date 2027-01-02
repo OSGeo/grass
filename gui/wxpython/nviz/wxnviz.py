@@ -25,7 +25,6 @@ from __future__ import annotations
 import locale
 import struct
 import sys
-from math import sqrt
 from typing import TYPE_CHECKING, Literal, TypedDict, overload
 
 import wx
@@ -238,7 +237,7 @@ try:
 except (ImportError, OSError, TypeError) as e:
     print("wxnviz.py: {}".format(e), file=sys.stderr)
 try:
-    from numpy import matrix
+    from nviz.rotation import rotation_parameters
 except ImportError:
     msg = _(
         "This module requires the NumPy module, which could not be "
@@ -2578,29 +2577,15 @@ class Nviz:
 
     def GetRotationParameters(
         self, dx: float, dy: float
-    ) -> tuple[float, float, float, float]:
-        """Get rotation parameters (angle, x, y, z axes)
+    ) -> tuple[float, float, float, float] | None:
+        """Return the angle and axis, or None for a singular modelview matrix.
 
         :param dx,dy: difference from previous mouse drag event
         """
         modelview = (c_double * 16)()
         Nviz_get_modelview(byref(modelview))
 
-        angle = sqrt(dx * dx + dy * dy) / float(self.width + 1) * 180.0
-        m = []
-        row = []
-        for i, item in enumerate(modelview):
-            row.append(item)
-            if (i + 1) % 4 == 0:
-                m.append(row)
-                row = []
-        inv = matrix(m).I
-        ax, ay, az = dy, dx, 0.0
-        x = inv[0, 0] * ax + inv[1, 0] * ay + inv[2, 0] * az
-        y = inv[0, 1] * ax + inv[1, 1] * ay + inv[2, 1] * az
-        z = inv[0, 2] * ax + inv[1, 2] * ay + inv[2, 2] * az
-
-        return angle, x, y, z
+        return rotation_parameters(modelview, dx, dy, self.width)
 
     def Rotate(self, angle: float, x: float, y: float, z: float) -> None:
         """Set rotation parameters
