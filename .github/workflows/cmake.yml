@@ -46,7 +46,7 @@ jobs:
   build-cmake:
     runs-on: ubuntu-24.04
     env:
-      CMAKE_VERSION: "3.22.0"
+      CMAKE_VERSION: "3.24.0"
       PYTHONWARNINGS: always
     steps:
       - name: Checkout GRASS
