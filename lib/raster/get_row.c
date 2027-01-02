@@ -15,6 +15,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <errno.h>
+#include <stdbool.h>
 
 #include <grass/config.h>
 #include <grass/raster.h>
@@ -111,14 +112,19 @@ static void read_data_fp_compressed(int fd, int row, unsigned char *data_buf,
                       row, fcb->name, ret);
 }
 
-static void rle_decompress(unsigned char *dst, const unsigned char *src,
-                           int nbytes, size_t size)
+/* Returns false if the runs do not add up to the number of cells in a row. */
+static bool rle_decompress(unsigned char *dst, const unsigned char *src,
+                           int nbytes, size_t size, int cells)
 {
     size_t pairs = size / ((size_t)nbytes + 1);
 
     for (size_t i = 0; i < pairs; i++) {
         int repeat = *src++;
         int j;
+
+        if (repeat > cells)
+            return false;
+        cells -= repeat;
 
         for (j = 0; j < repeat; j++) {
             memcpy(dst, src, nbytes);
@@ -127,6 +133,8 @@ static void rle_decompress(unsigned char *dst, const unsigned char *src,
 
         src += nbytes;
     }
+
+    return cells == 0;
 }
 
 static void read_data_compressed(int fd, int row, unsigned char *data_buf,
@@ -194,8 +202,12 @@ static void read_data_compressed(int fd, int row, unsigned char *data_buf,
 
     bufsize = (size_t)n * fcb->cellhd.cols;
     if (fcb->cellhd.compressed < 0 || readamount < bufsize) {
-        if (fcb->cellhd.compressed == 1)
-            rle_decompress(data_buf, cmp, n, readamount);
+        if (fcb->cellhd.compressed == 1) {
+            if (!rle_decompress(data_buf, cmp, n, readamount, fcb->cellhd.cols))
+                G_fatal_error(
+                    _("Error uncompressing raster data for row %d of <%s>"),
+                    row, fcb->name);
+        }
         else {
             if (readamount > INT_MAX || bufsize > INT_MAX)
                 G_fatal_error(_("Compressed raster row for <%s> is too large"),
