@@ -37,7 +37,7 @@ enum OutputFormat { PLAIN, SHELL, JSON };
 
 extern void bordwalk(const struct Cell_head *, struct Cell_head *,
                      const struct pj_info *, const struct pj_info *,
-                     const struct pj_info *, int);
+                     const struct pj_info *, int, int);
 extern void bordwalk_edge(const struct Cell_head *, struct Cell_head *,
                           const struct pj_info *, const struct pj_info *,
                           const struct pj_info *, int);

@@ -563,7 +563,7 @@ int main(int argc, char **argv)
         G_switch_env();
 
         /* update cellhead of input map */
-        bordwalk(&outcellhd, &incellhd, &oproj, &iproj, &tproj, PJ_FWD);
+        bordwalk(&outcellhd, &incellhd, &oproj, &iproj, &tproj, PJ_FWD, 0);
     }
 
     /* Add 2 cells on each side for bilinear/cubic & future interpolation
@@ -606,8 +606,8 @@ int main(int argc, char **argv)
         /* switch to output location */
         G_switch_env();
 
-        /* reduce output region */
-        bordwalk(&incellhd, &outcellhd, &iproj, &oproj, &tproj, PJ_FWD);
+        /* reduce output region, keeping the whole of the input edge cells */
+        bordwalk(&incellhd, &outcellhd, &iproj, &oproj, &tproj, PJ_FWD, 1);
     }
 
 #if 0
