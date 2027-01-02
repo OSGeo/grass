@@ -447,7 +447,8 @@ class VisibleMapset:
         :type mapsets: list
         """
         with open(self.spath, "w") as f:
-            ms = self.location.mapsets()
+            # The search path is for reading, so keep mapsets of other users.
+            ms = self.location.mapsets(permissions=False)
             for m in mapsets:
                 if m in ms:
                     f.write(m)
@@ -482,9 +483,8 @@ class VisibleMapset:
         :type mapsets: list
         """
         final = self.read()
-        final.extend(
-            [m for m in mapsets if m in self.location.mapsets() and m not in final]
-        )
+        available = self.location.mapsets(permissions=False)
+        final.extend([m for m in mapsets if m in available and m not in final])
         self._write(final)
 
     def reset(self):

@@ -10,6 +10,7 @@ import pytest
 
 import grass.script as gs
 from grass.pygrass.modules.grid import GridModule
+from grass.tools import Tools
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -294,3 +295,55 @@ def test_patching_error(tmp_path, processes, backend):
 
         info = gs.parse_command("r.univar", flags="g", map=surface)
         assert int(info["null_cells"]) == 0
+
+
+@pytest.mark.parametrize("move", [False, True])
+def test_input_name_also_in_permanent(tmp_path, move):
+    """Check that tiles read the map from the current mapset, not PERMANENT"""
+    project = tmp_path / "test"
+    gs.create_project(project)
+    with gs.setup.init(project):
+        tools = Tools()
+        tools.g_region(s=0, n=10, w=0, e=10, res=1, flags="s")
+        tools.r_mapcalc(expression="data = 1")
+        tools.g_mapset(mapset="user", flags="c")
+        tools.r_mapcalc(expression="data = 2")
+
+        run_in_subprocess(
+            "r.mapcalc.simple",
+            width=5,
+            height=5,
+            processes=max_processes(),
+            move=str(tmp_path / "moved") if move else None,
+            expression="A",
+            a="data",
+            output="output",
+        )
+
+        info = gs.raster_info("output")
+        assert (info["min"], info["max"]) == (2, 2)
+
+
+def test_move_with_input_in_permanent(tmp_path):
+    """Check that tiles in another project find an input copied from PERMANENT"""
+    project = tmp_path / "test"
+    gs.create_project(project)
+    with gs.setup.init(project):
+        tools = Tools()
+        tools.g_region(s=0, n=10, w=0, e=10, res=1, flags="s")
+        tools.r_mapcalc(expression="data = 1")
+        tools.g_mapset(mapset="user", flags="c")
+
+        run_in_subprocess(
+            "r.mapcalc.simple",
+            width=5,
+            height=5,
+            processes=max_processes(),
+            move=str(tmp_path / "moved"),
+            expression="A",
+            a="data",
+            output="output",
+        )
+
+        info = gs.raster_info("output")
+        assert (info["min"], info["max"]) == (1, 1)
