@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import locale
 import multiprocessing
 import os
 import sys
@@ -211,39 +212,43 @@ def test_legalize_vector_name_valid(name):
     assert gs.legalize_vector_name(name) == name
 
 
-@pytest.fixture(params=[None, "C"], ids=["default_locale", "LC_ALL=C"])
-def lc_all(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> None:
-    """Run tests both with the current locale and with LC_ALL=C."""
-    if request.param is not None:
-        monkeypatch.setenv("LC_ALL", request.param)
-
-
 @pytest.mark.parametrize(
     ("value", "expected"),
     [
         (b"text", b"text"),
         ("text", b"text"),
+        (b"\xff\xfe\xfd", b"\xff\xfe\xfd"),
     ],
 )
-def test_encode(lc_all, value, expected):
-    """Check that encode converts str and bytes to bytes."""
+def test_encode(value, expected):
+    """Check that encode converts str to bytes and leaves bytes untouched."""
     assert gutils.encode(value) == expected
 
 
-@pytest.mark.xfail(
-    sys.platform == "win32",
-    reason="Encoding non-ASCII characters depends on Windows system locale",
-)
-def test_encode_non_ascii(lc_all):
-    """Check that encode encodes non-ASCII unicode text to UTF-8 bytes."""
+@pytest.mark.parametrize("locale_encoding", ["UTF-8", ""])
+def test_encode_non_ascii_utf8(monkeypatch, locale_encoding):
+    """Check that encode encodes non-ASCII text to UTF-8 (including empty fallback)."""
+    monkeypatch.setattr(locale, "getencoding", lambda: locale_encoding)
     assert (
         gutils.encode("Příšerný kůň")
         == b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88"
     )
 
 
+def test_encode_ascii_locale(monkeypatch):
+    """Check that encode respects an ASCII locale and leaves bytes untouched."""
+    monkeypatch.setattr(locale, "getencoding", lambda: "ascii")
+    assert gutils.encode(b"\xff\xfe\xfd") == b"\xff\xfe\xfd"
+    with pytest.raises(UnicodeEncodeError):
+        gutils.encode("Příšerný kůň")
+    assert (
+        gutils.encode("Příšerný kůň", encoding="utf-8")
+        == b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88"
+    )
+
+
 @pytest.mark.parametrize("value", [1234567890, 12345.6789, None])
-def test_encode_invalid_type(lc_all, value):
+def test_encode_invalid_type(value):
     """Check that encode raises TypeError for non-text inputs."""
     with pytest.raises(TypeError):
         gutils.encode(value)
@@ -254,15 +259,41 @@ def test_encode_invalid_type(lc_all, value):
     [
         (b"text", "text"),
         ("text", "text"),
+        ("Příšerný kůň", "Příšerný kůň"),
     ],
 )
-def test_decode(lc_all, value, expected):
-    """Check that decode converts bytes and str to str."""
+def test_decode(value, expected):
+    """Check that decode converts bytes to str and leaves str untouched."""
     assert gutils.decode(value) == expected
 
 
+@pytest.mark.parametrize("locale_encoding", ["UTF-8", ""])
+def test_decode_non_ascii_utf8(monkeypatch, locale_encoding):
+    """Check that decode decodes UTF-8 bytes (including empty locale fallback)."""
+    monkeypatch.setattr(locale, "getencoding", lambda: locale_encoding)
+    assert (
+        gutils.decode(b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88")
+        == "Příšerný kůň"
+    )
+
+
+def test_decode_ascii_locale(monkeypatch):
+    """Check that decode respects an ASCII locale and leaves str untouched."""
+    monkeypatch.setattr(locale, "getencoding", lambda: "ascii")
+    assert gutils.decode("Příšerný kůň") == "Příšerný kůň"
+    with pytest.raises(UnicodeDecodeError):
+        gutils.decode(b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88")
+    assert (
+        gutils.decode(
+            b"P\xc5\x99\xc3\xad\xc5\xa1ern\xc3\xbd k\xc5\xaf\xc5\x88",
+            encoding="utf-8",
+        )
+        == "Příšerný kůň"
+    )
+
+
 @pytest.mark.parametrize("value", [1234567890, 12345.6789, None])
-def test_decode_invalid_type(lc_all, value):
+def test_decode_invalid_type(value):
     """Check that decode raises TypeError for non-text inputs."""
     with pytest.raises(TypeError):
         gutils.decode(value)
