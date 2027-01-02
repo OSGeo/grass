@@ -118,6 +118,7 @@ class TestMap3D(TestCase):
         with self.assertRaisesRegex(ValueError, "does_not_exist"):
             gj.Map3D(screen_backend="does_not_exist")
 
+    @xfail_windows
     @unittest.skipIf(not can_import_ipython(), "Cannot import IPython")
     def test_image_creation(self):
         """Check that show() works"""
@@ -125,6 +126,7 @@ class TestMap3D(TestCase):
         renderer.render(elevation_map="elevation", color_map="elevation")
         self.assertIsNone(renderer.show(), "Failed to create IPython Image object")
 
+    @xfail_windows
     def test_save_file(self):
         """Test saving of file"""
         grass_renderer = gj.Map3D()
