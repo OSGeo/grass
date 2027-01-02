@@ -219,26 +219,40 @@ def get_commands(*, env=None):
     cmd = []
     scripts = {".py": []} if sys.platform == "win32" else {}
 
-    def scan(gisbase, directory):
-        dir_path = os.path.join(gisbase, directory)
-        if Path(dir_path).exists():
-            for fname in os.listdir(os.path.join(gisbase, directory)):
-                if scripts:  # win32
-                    name, ext = os.path.splitext(fname)
-                    # Tools are executables and Python scripts. The other
-                    # files are not tools, for example, the batch files which
-                    # start the scripts, libraries and manifests.
-                    if ext in {".exe", ".py"}:
-                        cmd.append(name)
-                    if ext in scripts.keys():
-                        scripts[ext].append(name)
-                else:
-                    cmd.append(fname)
+    def scan(dir_path):
+        dir_path = Path(dir_path)
+        if not dir_path.is_dir():
+            return
+        for entry in dir_path.iterdir():
+            if not entry.is_file():
+                continue
+            fname = entry.name
+            if scripts:  # win32
+                name, ext = os.path.splitext(fname)
+                ext = ext.lower()
+                # Tools are executables and Python scripts. The other
+                # files are not tools, for example, the batch files which
+                # start the scripts, libraries and manifests.
+                if ext in {".exe", ".py"}:
+                    cmd.append(name)
+                if ext in scripts:
+                    scripts[ext].append(name)
+            else:
+                cmd.append(fname)
 
     for directory in ("bin", "scripts"):
-        scan(gisbase, directory)
+        scan(Path(gisbase, directory))
 
-    return set(cmd), scripts
+    if addon_base := env.get("GRASS_ADDON_BASE"):
+        for directory in ("bin", "scripts"):
+            scan(Path(addon_base, directory))
+
+    if addon_path := env.get("GRASS_ADDON_PATH"):
+        for path in addon_path.split(os.pathsep):
+            if path:
+                scan(path)
+
+    return set(cmd), {ext: list(dict.fromkeys(names)) for ext, names in scripts.items()}
 
 
 # Added because of scripts calling scripts on MS Windows.
