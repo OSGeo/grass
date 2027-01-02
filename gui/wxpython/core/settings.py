@@ -991,13 +991,11 @@ class Settings:
         if settings is None:
             settings = self.userSettings
 
-        dirPath = GetSettingsPath()
-        if not Path(dirPath).exists():
-            try:
-                Path(dirPath).mkdir()
-            except OSError:
-                GError(_("Unable to create settings directory"))
-                return None
+        try:
+            Path(self.filePath).parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            GError(_("Unable to create settings directory"))
+            return None
         try:
             with open(self.filePath, "w") as f:
                 json.dump(settings, f, indent=2, cls=SettingsJSONEncoder)
