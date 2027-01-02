@@ -20,6 +20,12 @@
 # % overwrite: yes
 # %End
 
+# %flag
+# % key: a
+# % label: Automatically detect column types in CSV files
+# % description: Sets GDAL dataset open option AUTODETECT_TYPE=YES; an accompanying .csvt file takes precedence
+# %end
+
 # %option G_OPT_F_BIN_INPUT
 # % description: Table file to be imported or DB connection string
 # %end
@@ -80,6 +86,10 @@ def main():
     input = options["input"]
     gdal_config = options["gdal_config"]
     gdal_doo = options["gdal_doo"]
+    if flags["a"]:
+        # GDAL uses the first occurrence of a repeated open option, so appending
+        # lets a value given explicitly by the user take precedence.
+        gdal_doo = ",".join(filter(None, [gdal_doo, "AUTODETECT_TYPE=YES"]))
     db_table = options["db_table"]
     output = options["output"]
     key = options["key"]
