@@ -162,11 +162,21 @@ class TCValidator(Validator):
         tc = self.GetWindow()
         val = tc.GetValue()
 
-        if self.flag == "DIGIT_ONLY":
+        if self.flag == "DIGIT_ONLY" and val:
             for x in val:
-                if x not in string.digits:
+                if x not in string.digits + ".-":
                     return False
+            try:
+                float(val)
+            except ValueError:
+                return False
         return True
+
+    def TransferToWindow(self):
+        return True  # Prevent wxDialog from complaining.
+
+    def TransferFromWindow(self):
+        return True  # Prevent wxDialog from complaining.
 
     def OnChar(self, event):
         key = event.GetKeyCode()
