@@ -24,6 +24,7 @@ import wx
 from core import globalvar
 
 from core.gcmd import GError, GException
+from core.settings import UserSettings
 from core.utils import (
     parse_mapcalc_cmd,
     replace_module_cmd_special_flags,
@@ -33,6 +34,7 @@ from gui_core.forms import GUI
 from core.treemodel import TreeModel, DictFilterNode
 from gui_core.treeview import CTreeView
 from gui_core.wrap import Menu
+from history.python_export import command_to_python, get_api_flavor
 
 from icons.icon import MetaIcon
 
@@ -217,6 +219,10 @@ class HistoryBrowserTree(CTreeView):
         copyItem = wx.MenuItem(menu, wx.ID_ANY, _("&Copy"))
         menu.AppendItem(copyItem)
         self.Bind(wx.EVT_MENU, self.OnCopyCmd, copyItem)
+
+        copyPythonItem = wx.MenuItem(menu, wx.ID_ANY, _("Copy as &Python"))
+        menu.AppendItem(copyPythonItem)
+        self.Bind(wx.EVT_MENU, self.OnCopyPythonCmd, copyPythonItem)
 
         item = wx.MenuItem(menu, wx.ID_ANY, _("&Remove"))
         menu.AppendItem(item)
@@ -660,6 +666,18 @@ class HistoryBrowserTree(CTreeView):
         else:
             self.ExpandNode(node, recursive=False)
 
+    def _copyToClipboard(self, text, success_msg):
+        """Copy text to the clipboard and emit a status notification."""
+        try:
+            if wx.TheClipboard.Open():
+                try:
+                    wx.TheClipboard.SetData(wx.TextDataObject(text))
+                    self.showNotification.emit(message=success_msg)
+                finally:
+                    wx.TheClipboard.Close()
+        except wx.PyWidgetError:
+            self.showNotification.emit(message=_("Failed to copy command to clipboard"))
+
     def OnCopyCmd(self, event):
         """Copy selected cmd to clipboard"""
         self.DefineItems(self.GetSelected())
@@ -668,16 +686,23 @@ class HistoryBrowserTree(CTreeView):
 
         selected_command = self.selected_command[0]
         command = selected_command.data["name"]
+        self._copyToClipboard(
+            command, _("Command <{}> copied to clipboard").format(command)
+        )
 
-        # Copy selected command to clipboard
+    def OnCopyPythonCmd(self, event):
+        """Copy selected command as Python code to clipboard"""
+        self.DefineItems(self.GetSelected())
+        if not self.selected_command:
+            return
+
+        selected_command = self.selected_command[0]
+        command = selected_command.data["name"]
+        api_index = UserSettings.Get(group="cmd", key="pythonAPI", subkey="selection")
         try:
-            if wx.TheClipboard.Open():
-                try:
-                    wx.TheClipboard.SetData(wx.TextDataObject(command))
-                    self.showNotification.emit(
-                        message=_("Command <{}> copied to clipboard").format(command)
-                    )
-                finally:
-                    wx.TheClipboard.Close()
-        except wx.PyWidgetError:
-            self.showNotification.emit(message=_("Failed to copy command to clipboard"))
+            py_cmd = command_to_python(command, api_flavor=get_api_flavor(api_index))
+        except ValueError:
+            self.showNotification.emit(message=_("Failed to convert command to Python"))
+            return
+        if py_cmd:
+            self._copyToClipboard(py_cmd, _("Python code copied to clipboard"))
