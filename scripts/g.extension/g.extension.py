@@ -485,8 +485,8 @@ def urlretrieve(url, filename, *args, **kwargs):
     define headers.
     """
     request = urlrequest.Request(url, headers=HEADERS)
-    response = urlrequest.urlopen(request, *args, **kwargs)
-    Path(filename).write_bytes(response.read())
+    with urlrequest.urlopen(request, *args, **kwargs) as response:
+        Path(filename).write_bytes(response.read())
 
 
 def urlopen(url, *args, **kwargs):
@@ -497,6 +497,16 @@ def urlopen(url, *args, **kwargs):
     # The URL comes from the user's own options and settings, and file:// is
     # intended for an addon server on a local or network drive.
     return urlrequest.urlopen(request, *args, **kwargs)  # nosec B310
+
+
+def close_http_error(error):
+    """Close the response held by an HTTPError, if the error is one
+
+    An HTTPError is also the response of the server, with its own connection,
+    so a caught one is to be closed like a response which was returned.
+    """
+    if isinstance(error, HTTPError):
+        error.close()
 
 
 def url_error(url):
@@ -513,6 +523,7 @@ def url_error(url):
     try:
         urlopen(url, timeout=30).close()
     except HTTPError as error:
+        error.close()
         if error.code in {403, 404, 410}:
             return error
         gs.fatal(_("Cannot open URL <{url}>: {error}").format(url=url, error=error))
@@ -576,14 +587,15 @@ def get_default_branch(full_url):
     # full_url does not belong to an implemented hosting service or b) if the rate
     # limit of the API is exceeded
     try:
-        req = urlrequest.urlopen(api_calls.get(url_parts.netloc))
-        content = json.loads(req.read())
+        with urlrequest.urlopen(api_calls.get(url_parts.netloc)) as req:
+            content = json.loads(req.read())
         # For github and gitlab
         default_branch = content.get("default_branch")
         # For bitbucket
         if not default_branch:
             default_branch = content.get("development").get("name")
-    except URLError:
+    except URLError as error:
+        close_http_error(error)
         default_branch = "main"
     return default_branch
 
@@ -597,7 +609,8 @@ def etree_fromurl(url):
     """Create XML element tree from a given URL"""
     try:
         file_ = urlopen(url)
-    except URLError:
+    except URLError as error:
+        close_http_error(error)
         gs.fatal(
             _(
                 "Download file from <{url}>,"
@@ -605,7 +618,8 @@ def etree_fromurl(url):
                 " check your internet connection."
             ).format(url=url),
         )
-    return ET.fromstring(file_.read())
+    with file_:
+        return ET.fromstring(file_.read())
 
 
 def check_progs():
@@ -978,11 +992,14 @@ def list_available_extensions_svn(url):
         gs.debug("url = %s" % file_url, debug=2)
         try:
             file_ = urlopen(url)
-        except (HTTPError, OSError):
+        except OSError as error:
+            close_http_error(error)
             gs.debug(_("Unable to fetch '%s'") % file_url, debug=1)
             continue
 
-        for line in file_.readlines():
+        with file_:
+            lines = file_.readlines()
+        for line in lines:
             # list extensions
             sline = pattern.search(line)
             if not sline:
@@ -1016,7 +1033,9 @@ def get_wxgui_extensions(url):
         gs.warning(_("Unable to fetch '%s'") % url)
         return None
 
-    for line in file_.readlines():
+    with file_:
+        lines = file_.readlines()
+    for line in lines:
         # list extensions
         sline = pattern.search(line)
         if not sline:
@@ -2047,7 +2066,8 @@ def download_source_code(
         zip_name = os.path.join(tmpdir, "extension.zip")
         try:
             response = urlopen(url)
-        except URLError:
+        except URLError as error:
+            close_http_error(error)
             # Try download add-on from 'master' branch if default "main" fails
             if not branch:
                 try:
@@ -2059,7 +2079,8 @@ def download_source_code(
                         ).format(url=url)
                     )
                     response = urlopen(url)
-                except URLError:
+                except URLError as error:
+                    close_http_error(error)
                     gs.fatal(
                         _(
                             "Extension <{name}> not found. Please check "
@@ -2069,7 +2090,7 @@ def download_source_code(
             else:
                 gs.fatal(_("Extension <{}> not found").format(name))
 
-        with open(zip_name, "wb") as out_file:
+        with response, open(zip_name, "wb") as out_file:
             shutil.copyfileobj(response, out_file)
         extract_zip(name=zip_name, directory=directory, tmpdir=tmpdir)
         fix_newlines(directory)
@@ -2754,23 +2775,23 @@ def validate_url(url):
         message = None
         if url.startswith("http"):
             try:
-                open_url = urlopen(url)
-                open_url.close()
+                urlopen(url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
         else:
             try:
-                open_url = urlopen("http://" + url)
-                open_url.close()
+                urlopen("http://" + url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
             try:
-                open_url = urlopen("https://" + url)
-                open_url.close()
+                urlopen("https://" + url).close()
                 url_validated = True
             except URLError as error:
+                close_http_error(error)
                 message = error
         if not url_validated:
             gs.fatal(
