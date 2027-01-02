@@ -284,7 +284,8 @@ int create_ogr_layer(struct Map_info *Map, int type)
     }
 
     /* check creation options */
-    Ogr_layer_options = ogr_info->layer_options;
+    /* CSLDestroy() below must not free the tokens owned by the map */
+    Ogr_layer_options = CSLDuplicate(ogr_info->layer_options);
     if (Vect_is_3d(Map)) {
         if (strcmp(ogr_info->driver_name, "PostgreSQL") == 0) {
             Ogr_layer_options = CSLSetNameValue(Ogr_layer_options, "DIM", "3");
