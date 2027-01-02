@@ -169,7 +169,7 @@ int solver_pcg(double **A, G_math_spvector **Asp, double *x, double *b,
     /*
      * residual calculation
      */
-#pragma omp parallel
+    #pragma omp parallel
     {
         if (Asp)
             G_math_Ax_sparse(Asp, x, v, rows);
@@ -183,7 +183,7 @@ int solver_pcg(double **A, G_math_spvector **Asp, double *x, double *b,
         G_math_Ax_sparse(M, r, p, rows);
 
         /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+        #pragma omp for schedule(static) private(i) reduction(+ : s)
         for (i = 0; i < rows; i++) {
             s += p[i] * r[i];
         }
@@ -196,7 +196,7 @@ int solver_pcg(double **A, G_math_spvector **Asp, double *x, double *b,
     /* start the iteration */
     /* ******************* */
     for (m = 0; m < maxit; m++) {
-#pragma omp parallel default(shared)
+        #pragma omp parallel default(shared)
         {
             if (Asp)
                 G_math_Ax_sparse(Asp, p, v, rows);
@@ -206,13 +206,13 @@ int solver_pcg(double **A, G_math_spvector **Asp, double *x, double *b,
                 G_math_d_Ax(A, p, v, rows, rows);
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+            #pragma omp for schedule(static) private(i) reduction(+ : s)
             for (i = 0; i < rows; i++) {
                 s += v[i] * p[i];
             }
 
             /* barrier */
-#pragma omp single
+            #pragma omp single
             {
                 tmp = s;
                 mygamma = a0 / tmp;
@@ -239,13 +239,13 @@ int solver_pcg(double **A, G_math_spvector **Asp, double *x, double *b,
             G_math_Ax_sparse(M, r, z, rows);
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+            #pragma omp for schedule(static) private(i) reduction(+ : s)
             for (i = 0; i < rows; i++) {
                 s += z[i] * r[i];
             }
 
             /* barrier */
-#pragma omp single
+            #pragma omp single
             {
                 a1 = s;
                 tmp = a1 / a0;
@@ -407,7 +407,7 @@ int solver_cg(double **A, G_math_spvector **Asp, double *x, double *b, int rows,
     /*
      * residual calculation
      */
-#pragma omp parallel
+    #pragma omp parallel
     {
         if (Asp)
             G_math_Ax_sparse(Asp, x, v, rows);
@@ -420,7 +420,7 @@ int solver_cg(double **A, G_math_spvector **Asp, double *x, double *b, int rows,
         G_math_d_copy(r, p, rows);
 
         /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+        #pragma omp for schedule(static) private(i) reduction(+ : s)
         for (i = 0; i < rows; i++) {
             s += r[i] * r[i];
         }
@@ -433,7 +433,7 @@ int solver_cg(double **A, G_math_spvector **Asp, double *x, double *b, int rows,
     /* start the iteration */
     /* ******************* */
     for (m = 0; m < maxit; m++) {
-#pragma omp parallel default(shared)
+        #pragma omp parallel default(shared)
         {
             if (Asp)
                 G_math_Ax_sparse(Asp, p, v, rows);
@@ -443,13 +443,13 @@ int solver_cg(double **A, G_math_spvector **Asp, double *x, double *b, int rows,
                 G_math_d_Ax(A, p, v, rows, rows);
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+            #pragma omp for schedule(static) private(i) reduction(+ : s)
             for (i = 0; i < rows; i++) {
                 s += v[i] * p[i];
             }
 
             /* barrier */
-#pragma omp single
+            #pragma omp single
             {
                 tmp = s;
                 mygamma = a0 / tmp;
@@ -473,13 +473,13 @@ int solver_cg(double **A, G_math_spvector **Asp, double *x, double *b, int rows,
             }
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s)
+            #pragma omp for schedule(static) private(i) reduction(+ : s)
             for (i = 0; i < rows; i++) {
                 s += r[i] * r[i];
             }
 
             /* barrier */
-#pragma omp single
+            #pragma omp single
             {
                 a1 = s;
                 tmp = a1 / a0;
@@ -614,7 +614,7 @@ int solver_bicgstab(double **A, G_math_spvector **Asp, double *x, double *b,
 
     error_break = 0;
 
-#pragma omp parallel
+    #pragma omp parallel
     {
         if (Asp)
             G_math_Ax_sparse(Asp, x, v, rows);
@@ -633,7 +633,7 @@ int solver_bicgstab(double **A, G_math_spvector **Asp, double *x, double *b,
     /* ******************* */
     for (m = 0; m < maxit; m++) {
 
-#pragma omp parallel default(shared)
+        #pragma omp parallel default(shared)
         {
             if (Asp)
                 G_math_Ax_sparse(Asp, p, v, rows);
@@ -641,14 +641,15 @@ int solver_bicgstab(double **A, G_math_spvector **Asp, double *x, double *b,
                 G_math_d_Ax(A, p, v, rows, rows);
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s1, s2, s3)
+            #pragma omp for schedule(static) private(i) \
+                reduction(+ : s1, s2, s3)
             for (i = 0; i < rows; i++) {
                 s1 += r[i] * r[i];
                 s2 += r[i] * r0[i];
                 s3 += v[i] * r0[i];
             }
 
-#pragma omp single
+            #pragma omp single
             {
                 error = s1;
 
@@ -672,13 +673,13 @@ int solver_bicgstab(double **A, G_math_spvector **Asp, double *x, double *b,
                 G_math_d_Ax(A, s, t, rows, rows);
 
             /* scalar product */
-#pragma omp for schedule(static) private(i) reduction(+ : s1, s2)
+            #pragma omp for schedule(static) private(i) reduction(+ : s1, s2)
             for (i = 0; i < rows; i++) {
                 s1 += t[i] * s[i];
                 s2 += t[i] * t[i];
             }
 
-#pragma omp single
+            #pragma omp single
             {
                 omega = s1 / s2;
                 s1 = s2 = 0.0;
@@ -688,12 +689,12 @@ int solver_bicgstab(double **A, G_math_spvector **Asp, double *x, double *b,
             G_math_d_ax_by(x, r, x, 1.0, 1.0, rows);
             G_math_d_ax_by(s, t, r, 1.0, -1.0 * omega, rows);
 
-#pragma omp for schedule(static) private(i) reduction(+ : s1)
+            #pragma omp for schedule(static) private(i) reduction(+ : s1)
             for (i = 0; i < rows; i++) {
                 s1 += r[i] * r0[i];
             }
 
-#pragma omp single
+            #pragma omp single
             {
                 beta = alpha / omega * s1 / rr0;
                 s1 = s2 = s3 = 0.0;
@@ -754,8 +755,8 @@ G_math_spvector **create_diag_precond_matrix(double **A, G_math_spvector **Asp,
     Msp = G_math_alloc_spmatrix(rows);
 
     if (A != NULL) {
-#pragma omp parallel for schedule(static) private(i, j, sum) \
-    shared(A, Msp, rows, cols, prec)
+        #pragma omp parallel for schedule(static) private(i, j, sum) \
+            shared(A, Msp, rows, cols, prec)
         for (i = 0; i < (unsigned int)rows; i++) {
             G_math_spvector *spvect = G_math_alloc_spvector(1);
 
@@ -785,8 +786,8 @@ G_math_spvector **create_diag_precond_matrix(double **A, G_math_spvector **Asp,
         }
     }
     else {
-#pragma omp parallel for schedule(static) private(i, j, sum) \
-    shared(Asp, Msp, rows, cols, prec)
+        #pragma omp parallel for schedule(static) private(i, j, sum) \
+            shared(Asp, Msp, rows, cols, prec)
         for (i = 0; i < (unsigned int)rows; i++) {
             G_math_spvector *spvect = G_math_alloc_spvector(1);
 

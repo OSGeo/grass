@@ -58,7 +58,7 @@ N_array_2d *create_status_array_2d(void)
 
     data = N_alloc_array_2d(TEST_N_NUM_COLS, TEST_N_NUM_ROWS, 1, CELL_TYPE);
 
-#pragma omp parallel for private(i, j) shared(data)
+    #pragma omp parallel for private(i, j) shared(data)
     for (j = 0; j < TEST_N_NUM_ROWS; j++) {
         for (i = 0; i < TEST_N_NUM_COLS; i++) {
 
@@ -83,7 +83,7 @@ N_array_2d *create_value_array_2d(void)
 
     data = N_alloc_array_2d(TEST_N_NUM_COLS, TEST_N_NUM_ROWS, 1, DCELL_TYPE);
 
-#pragma omp parallel for private(i, j) shared(data)
+    #pragma omp parallel for private(i, j) shared(data)
     for (j = 0; j < TEST_N_NUM_ROWS; j++) {
         for (i = 0; i < TEST_N_NUM_COLS; i++) {
 
@@ -109,7 +109,7 @@ N_array_3d *create_status_array_3d(void)
     data = N_alloc_array_3d(TEST_N_NUM_COLS, TEST_N_NUM_ROWS, TEST_N_NUM_DEPTHS,
                             1, FCELL_TYPE);
 
-#pragma omp parallel for private(i, j, k) shared(data)
+    #pragma omp parallel for private(i, j, k) shared(data)
     for (k = 0; k < TEST_N_NUM_DEPTHS; k++)
         for (j = 0; j < TEST_N_NUM_ROWS; j++) {
             for (i = 0; i < TEST_N_NUM_COLS; i++) {
@@ -138,7 +138,7 @@ N_array_3d *create_value_array_3d(void)
     data = N_alloc_array_3d(TEST_N_NUM_COLS, TEST_N_NUM_ROWS, TEST_N_NUM_DEPTHS,
                             1, DCELL_TYPE);
 
-#pragma omp parallel for private(i, j, k) shared(data)
+    #pragma omp parallel for private(i, j, k) shared(data)
     for (k = 0; k < TEST_N_NUM_DEPTHS; k++)
         for (j = 0; j < TEST_N_NUM_ROWS; j++) {
             for (i = 0; i < TEST_N_NUM_COLS; i++) {

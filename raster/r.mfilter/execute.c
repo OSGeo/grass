@@ -99,8 +99,8 @@ int execute_filter(ROWIO *r, int *out, FILTER *filter, DCELL **cell)
     int work = 0;
     DCELL *cellp = cell[MASTER];
 
-#pragma omp parallel firstprivate(starty, id, start, end, cellp) \
-    private(i, count, row, col, cp) if (nprocs > 1)
+    #pragma omp parallel firstprivate(starty, id, start, end, cellp) \
+        private(i, count, row, col, cp) if (nprocs > 1)
     {
 #if defined(_OPENMP)
         if (nprocs > 1) {
@@ -154,7 +154,7 @@ int execute_filter(ROWIO *r, int *out, FILTER *filter, DCELL **cell)
             /* write row */
             if (write(out[id], cellp, buflen) < 0)
                 G_fatal_error("Error writing temporary file");
-#pragma omp atomic update
+            #pragma omp atomic update
             work++;
         }
     }

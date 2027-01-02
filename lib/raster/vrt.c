@@ -181,7 +181,7 @@ int Rast_get_vrt_row(int fd, void *buf, int row, RASTER_MAP_TYPE data_type)
     // so we extract the vrt pointer under the same lock that protects the I/O
     // below. This expects callers to open the raster once per thread before
     // entering any parallel code.
-#pragma omp critical(raster_vrt_read)
+    #pragma omp critical(raster_vrt_read)
     {
         vrt = R__.fileinfo[fd].vrt;
     }
@@ -200,7 +200,7 @@ int Rast_get_vrt_row(int fd, void *buf, int row, RASTER_MAP_TYPE data_type)
      * enforce reading of the different rasters in only one thread
      * Serialize the entire open/read/close cycle for each tile
      * because they all access the non-thread-safe global R__.fileinfo array. */
-#pragma omp critical(raster_vrt_read)
+    #pragma omp critical(raster_vrt_read)
     for (i = 0; i < vrt->tlist->n_values; i++) {
         struct tileinfo *p = &ti[vrt->tlist->value[i]];
 

@@ -655,7 +655,7 @@ N_les *N_assemble_les_2d_param(int les_type, N_geom_data *geom,
     G_debug(2, "N_assemble_les_2d: starting the parallel assemble loop");
 
     /* Assemble the matrix in parallel */
-#pragma omp parallel for private(i, j, pos, count) schedule(static)
+    #pragma omp parallel for private(i, j, pos, count) schedule(static)
     for (count = 0; count < cell_type_count; count++) {
         i = index_ij[count][0];
         j = index_ij[count][1];
@@ -822,14 +822,14 @@ int N_les_integrate_dirichlet_2d(N_les *les, N_geom_data *geom,
         }
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         /*perform the matrix vector product and */
         if (les->type == N_SPARSE_LES)
             G_math_Ax_sparse(les->Asp, dvect1, dvect2, les->rows);
         else
             G_math_d_Ax(les->A, dvect1, dvect2, les->rows, les->cols);
-#pragma omp for schedule(static) private(i)
+        #pragma omp for schedule(static) private(i)
         for (i = 0; i < les->cols; i++)
             les->b[i] = les->b[i] - dvect2[i];
     }
@@ -1127,7 +1127,7 @@ N_les *N_assemble_les_3d_param(int les_type, N_geom_data *geom,
 
     G_debug(2, "N_assemble_les_3d: starting the parallel assemble loop");
 
-#pragma omp parallel for private(i, j, k, pos, count) schedule(static)
+    #pragma omp parallel for private(i, j, k, pos, count) schedule(static)
     for (count = 0; count < cell_type_count; count++) {
         i = index_ij[count][0];
         j = index_ij[count][1];
@@ -1284,14 +1284,14 @@ int N_les_integrate_dirichlet_3d(N_les *les, N_geom_data *geom,
         }
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         /*perform the matrix vector product and */
         if (les->type == N_SPARSE_LES)
             G_math_Ax_sparse(les->Asp, dvect1, dvect2, les->rows);
         else
             G_math_d_Ax(les->A, dvect1, dvect2, les->rows, les->cols);
-#pragma omp for schedule(static) private(i)
+        #pragma omp for schedule(static) private(i)
         for (i = 0; i < les->cols; i++)
             les->b[i] = les->b[i] - dvect2[i];
     }

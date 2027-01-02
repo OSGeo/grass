@@ -395,7 +395,7 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
     int computed = 0;
     int row;
 
-#pragma omp parallel private(row, c_sum, c_sumsq, c_sum_abs)
+    #pragma omp parallel private(row, c_sum, c_sumsq, c_sum_abs)
     {
         int t_id = 0;
         c_sum = 0;
@@ -422,7 +422,7 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
             zd->bucket.dcells = NULL;
         }
 
-#pragma omp for
+        #pragma omp for
         for (row = 0; row < rows; row++) {
             thread_workspace *w = &tw[t_id];
 
@@ -528,7 +528,7 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
                 zd->bucket.n++;
             } /* end column loop */
             if (format != SHELL) {
-#pragma omp atomic update
+                #pragma omp atomic update
                 computed++;
                 G_percent(computed, rows, 2);
             }
@@ -542,7 +542,7 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
         for (int z = 0; z < n_alloc; z++) {
             zone_workspace *zd = &zw[z];
             if (param.extended->answer) {
-#pragma omp critical
+                #pragma omp critical
                 {
                     /*
                        Transfers for each thread from local bucket to global
@@ -609,12 +609,12 @@ static void process_raster(univar_stat *stats, thread_workspace *tw,
                 }
             }
             else {
-#pragma omp atomic update
+                #pragma omp atomic update
                 stats[z].n += zd->bucket.n;
             }
-#pragma omp atomic update
+            #pragma omp atomic update
             stats[z].size += zd->size;
-#pragma omp critical
+            #pragma omp critical
             {
                 if ((map_type == DCELL_TYPE) || (map_type == FCELL_TYPE)) {
                     /* use Kahan sum for floating point */

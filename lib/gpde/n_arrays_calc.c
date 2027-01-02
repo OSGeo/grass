@@ -42,7 +42,7 @@ void N_copy_array_2d(N_array_2d *source, N_array_2d *target)
     int i;
     int null = 0;
 
-#pragma omp single
+    #pragma omp single
     {
         if (source->cols_intern != target->cols_intern)
             G_fatal_error("N_copy_array_2d: the arrays are not of equal size");
@@ -54,7 +54,7 @@ void N_copy_array_2d(N_array_2d *source, N_array_2d *target)
                 source->cols_intern * source->rows_intern);
     }
 
-#pragma omp for
+    #pragma omp for
     for (i = 0; i < source->cols_intern * source->rows_intern; i++) {
         null = 0;
         if (source->type == CELL_TYPE) {
@@ -303,7 +303,7 @@ N_array_2d *N_math_array_2d(N_array_2d *a, N_array_2d *b, N_array_2d *result,
     /*Set the pointer */
     c = result;
 
-#pragma omp single
+    #pragma omp single
     {
         /*Check the array sizes */
         if (a->cols_intern != b->cols_intern)
@@ -346,7 +346,7 @@ N_array_2d *N_math_array_2d(N_array_2d *a, N_array_2d *b, N_array_2d *result,
         }
     }
 
-#pragma omp for private(va, vb, vc, setnull)
+    #pragma omp for private(va, vb, vc, setnull)
     for (j = 0 - a->offset; j < a->rows + a->offset; j++) {
         for (i = 0 - a->offset; i < a->cols + a->offset; i++) {
             if (!N_is_array_2d_value_null(a, i, j) &&

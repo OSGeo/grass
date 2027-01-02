@@ -331,7 +331,7 @@ static void filter(void)
         int start = written_row;
         int end = written_row + range;
 
-#pragma omp parallel private(row)
+        #pragma omp parallel private(row)
         {
             int read_row = 0;
             int num_rows = 0;
@@ -341,7 +341,7 @@ static void filter(void)
             t_id = omp_get_thread_num();
 #endif
 
-#pragma omp for schedule(static, 1)
+            #pragma omp for schedule(static, 1)
             for (row = start; row < end; row++) {
                 int row0 = maprow0[row];
                 int row1 = maprow1[row];
@@ -385,7 +385,7 @@ static void filter(void)
 
                 v_filter(&outbuf[(size_t)(row - start) * dst_w.cols],
                          bufs[t_id], row, rows);
-#pragma omp atomic update
+                #pragma omp atomic update
                 computed_row++;
             }
         }

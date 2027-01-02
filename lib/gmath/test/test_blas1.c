@@ -122,19 +122,19 @@ int test_blas_level_1_double(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_ax_by(x, y, z, 1.0, 1.0, rows);
     }
     G_math_d_asum_norm(z, &a, rows);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_ax_by(x, y, z, 1.0, -1.0, rows);
     }
     G_math_d_asum_norm(z, &b, rows);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_ax_by(x, y, z, 2.0, 1.0, rows);
     }
@@ -157,7 +157,7 @@ int test_blas_level_1_double(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         /*scale x with 1 */
         G_math_d_ax_by(x, z, z, 1.0, 0.0, rows);
@@ -165,7 +165,7 @@ int test_blas_level_1_double(void)
     G_math_d_asum_norm(x, &a, rows);
     G_math_d_asum_norm(z, &b, rows);
     /*scale x with -1 */
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_ax_by(x, z, z, -1.0, 0.0, rows);
     }
@@ -297,17 +297,17 @@ int test_blas_level_1_float(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_ax_by(x, y, z, 1.0, 1.0, rows);
     }
     G_math_f_asum_norm(z, &a, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_ax_by(x, y, z, 1.0, -1.0, rows);
     }
     G_math_f_asum_norm(z, &b, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_ax_by(x, y, z, 2.0, 1.0, rows);
     }
@@ -330,7 +330,7 @@ int test_blas_level_1_float(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         /*scale x with 1 */
         G_math_f_ax_by(x, z, z, 1.0, 0.0, rows);
@@ -338,7 +338,7 @@ int test_blas_level_1_float(void)
     G_math_f_asum_norm(x, &a, rows);
     G_math_f_asum_norm(z, &b, rows);
     /*scale x with -1 */
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_ax_by(x, z, z, -1.0, 0.0, rows);
     }
@@ -448,17 +448,17 @@ int test_blas_level_1_int(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_i_ax_by(x, y, z, 1, 1, rows);
     }
     G_math_i_asum_norm(z, &a, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_i_ax_by(x, y, z, 1, -1, rows);
     }
     G_math_i_asum_norm(z, &b, rows);
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_i_ax_by(x, y, z, 2, 1, rows);
     }
@@ -481,7 +481,7 @@ int test_blas_level_1_int(void)
         sum++;
     }
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         /*scale x with 1 */
         G_math_i_ax_by(x, z, z, 1, 0, rows);
@@ -490,7 +490,7 @@ int test_blas_level_1_int(void)
     G_math_i_asum_norm(z, &b, rows);
 
     /*scale a with -1 */
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_i_ax_by(x, z, z, -1, 0, rows);
     }

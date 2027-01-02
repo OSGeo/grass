@@ -31,7 +31,7 @@ struct ppa_result *f_function(struct kdtree *tree, int num_random_points,
             window->south + (window->north - window->south) * G_drand48();
     }
 
-#pragma omp parallel for reduction(max : max_distance)
+    #pragma omp parallel for reduction(max : max_distance)
     for (i = 0; i < num_random_points; i++) {
         double coords[2] = {sample[i].x, sample[i].y};
         int uid;

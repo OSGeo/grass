@@ -504,7 +504,7 @@ int main(int argc, char *argv[])
         int start = written;
         int end = written + range;
 
-#pragma omp parallel if (threaded) private(row, col, i)
+        #pragma omp parallel if (threaded) private(row, col, i)
         {
             int t_id = 0;
 
@@ -522,7 +522,7 @@ int main(int argc, char *argv[])
                 val_w_tmp = values_w_tmp[t_id];
             }
 
-#pragma omp for schedule(static)
+            #pragma omp for schedule(static)
             for (row = start; row < end; row++) {
                 G_percent(computed, nrows, 2);
 

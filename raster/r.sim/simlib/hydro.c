@@ -89,7 +89,7 @@ void main_loop(const Setup *setup, const Geometry *geometry,
                     "of some walkers then repeat those of others shifted "
                     "by a constant"),
                   sim->max_walkers, setup->miter);
-#pragma omp parallel for
+    #pragma omp parallel for
     for (walker = 0; walker < sim->max_walkers; walker++)
         G_random_state_for_unit(&sim->w[walker].state, &layout, walker);
 
@@ -170,9 +170,9 @@ void main_loop(const Setup *setup, const Geometry *geometry,
             nwalka = 0;
             sim->nstack = 0;
 
-#pragma omp parallel firstprivate(l, k) reduction(+ : nwalka)
+            #pragma omp parallel firstprivate(l, k) reduction(+ : nwalka)
             {
-#pragma omp for schedule(static)
+                #pragma omp for schedule(static)
                 for (lw = 0; lw < sim->nwalk; lw++) {
                     if (sim->w[lw].m > EPS) { /* check the walker weight */
                         ++(nwalka);
@@ -200,11 +200,11 @@ void main_loop(const Setup *setup, const Geometry *geometry,
                         if (grids->zz[k][l] != UNDEF) {
                             /* Lock only cells which may have capacity left. */
                             double inf;
-#pragma omp atomic read
+                            #pragma omp atomic read
                             inf = grids->inf[k][l];
                             bool eliminated = false;
                             if (inf > 0) {
-#pragma omp critical(infiltration)
+                                #pragma omp critical(infiltration)
                                 if (grids->inf[k][l] != UNDEF &&
                                     grids->inf[k][l] > 0) {
                                     // Walker's contribution to water depth in
@@ -216,7 +216,7 @@ void main_loop(const Setup *setup, const Geometry *geometry,
                                         decr) {
                                         // The cell can absorb the full walker.
                                         // Reduce infiltration rate [m/s].
-#pragma omp atomic
+                                        #pragma omp atomic
                                         grids->inf[k][l] -=
                                             decr / setup->deltap;
                                         // Eliminate the walker
@@ -234,7 +234,7 @@ void main_loop(const Setup *setup, const Geometry *geometry,
                                                         setup->sisum;
                                         // Cell's infiltration capacity is fully
                                         // exhausted
-#pragma omp atomic write
+                                        #pragma omp atomic write
                                         grids->inf[k][l] = 0.;
                                         // Eliminate walker if needed
                                         if (sim->w[lw].m < 0.) {
@@ -251,7 +251,7 @@ void main_loop(const Setup *setup, const Geometry *geometry,
                              * concentration. The captured sum includes the
                              * weights added before on any thread. */
                             double gama;
-#pragma omp atomic capture
+                            #pragma omp atomic capture
                             {
                                 grids->gama[k][l] += addac * sim->w[lw].m;
                                 gama = grids->gama[k][l];

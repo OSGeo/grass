@@ -67,7 +67,7 @@ int test_blas_level_3_double(void)
     fill_d_vector_scalar(A[0], 1, rows * cols);
     fill_d_vector_scalar(B[0], 2, rows * cols);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aA_B(A, B, 1.0, C, rows, cols);
         G_math_d_Ax(C, x, y, rows, cols);
@@ -79,7 +79,7 @@ int test_blas_level_3_double(void)
                   (double)3 * rows * cols);
         sum++;
     }
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aA_B(A, B, -1.0, C, rows, cols);
         G_math_d_Ax(C, x, y, rows, cols);
@@ -90,7 +90,7 @@ int test_blas_level_3_double(void)
         G_message("Error in G_math_d_aA_B: %f != %f", b, (double)rows * cols);
         sum++;
     }
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_aA_B(A, B, 2.0, C, rows, cols);
         G_math_d_Ax(C, x, y, rows, cols);
@@ -120,7 +120,7 @@ int test_blas_level_3_double(void)
     fill_d_vector_scalar(A[0], 1, rows * cols);
     fill_d_vector_scalar(B[0], 2, rows * cols);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_d_AB(A, B, C, rows, cols, cols);
         G_math_d_Ax(C, x, y, rows, cols);
@@ -172,7 +172,7 @@ int test_blas_level_3_float(void)
     fill_f_vector_scalar(A[0], 1, rows * cols);
     fill_f_vector_scalar(B[0], 2, rows * cols);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aA_B(A, B, 1.0, C, rows, cols);
         G_math_f_Ax(C, x, y, rows, cols);
@@ -184,7 +184,7 @@ int test_blas_level_3_float(void)
                   (double)3 * rows * cols);
         sum++;
     }
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aA_B(A, B, -1.0, C, rows, cols);
         G_math_f_Ax(C, x, y, rows, cols);
@@ -195,7 +195,7 @@ int test_blas_level_3_float(void)
         G_message("Error in G_math_f_aA_B: %f != %f", b, (double)rows * cols);
         sum++;
     }
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_aA_B(A, B, 2.0, C, rows, cols);
         G_math_f_Ax(C, x, y, rows, cols);
@@ -225,7 +225,7 @@ int test_blas_level_3_float(void)
     fill_f_vector_scalar(A[0], 1, rows * cols);
     fill_f_vector_scalar(B[0], 2, rows * cols);
 
-#pragma omp parallel default(shared)
+    #pragma omp parallel default(shared)
     {
         G_math_f_AB(A, B, C, rows, cols, cols);
         G_math_f_Ax(C, x, y, rows, cols);

@@ -73,7 +73,7 @@ flake8 --ignore=E203,E266,E501 --max-line-length=88 python_file.py
 
 C and C++ code is formatted with
 [ClangFormat](https://clang.llvm.org/docs/ClangFormat.html). Contributions are
-expected to be formatted with `clang-format` (currently with version 18+). The
+expected to be formatted with `clang-format` (currently with version 22+). The
 most convenient method to install clang-format and format files is
 [using pre-commit](#using-pre-commit).
 

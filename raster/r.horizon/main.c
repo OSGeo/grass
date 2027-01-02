@@ -1177,7 +1177,7 @@ void calculate_raster_mode(const Settings *settings, const Geometry *geometry,
 
         int j;
 
-#pragma omp parallel for schedule(static, 1) default(shared)
+        #pragma omp parallel for schedule(static, 1) default(shared)
         for (j = hor_row_start; j < hor_row_end; j++) {
             G_percent(j - hor_row_start, hor_numrows - 1, 2);
             for (int i = hor_col_start; i < hor_col_end; i++) {

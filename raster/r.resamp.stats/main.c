@@ -169,7 +169,7 @@ static void resamp_unweighted(void)
         if (row_start + current_chunk_rows > dst_w.rows)
             current_chunk_rows = dst_w.rows - row_start;
 
-#pragma omp parallel for schedule(static)
+        #pragma omp parallel for schedule(static)
         for (i = 0; i < current_chunk_rows; i++) {
             int global_row = row_start + i;
             int maprow0 = row_map[global_row + 0];
@@ -217,7 +217,7 @@ static void resamp_unweighted(void)
                 else
                     (*method_fn)(&out_row_ptr[col], values, n, closure);
             }
-#pragma omp atomic update
+            #pragma omp atomic update
             computed_row++;
         }
 
@@ -289,7 +289,7 @@ static void resamp_weighted(void)
         if (row_start + current_chunk_rows > dst_w.rows)
             current_chunk_rows = dst_w.rows - row_start;
 
-#pragma omp parallel for schedule(static)
+        #pragma omp parallel for schedule(static)
         for (i = 0; i < current_chunk_rows; i++) {
             int global_row = row_start + i;
             double y0 = row_map[global_row + 0];
@@ -351,7 +351,7 @@ static void resamp_weighted(void)
                 else
                     (*method_fn)(&out_row_ptr[col], values, n, closure);
             }
-#pragma omp atomic update
+            #pragma omp atomic update
             computed_row++;
         }
 

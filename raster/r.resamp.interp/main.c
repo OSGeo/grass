@@ -205,7 +205,8 @@ int main(int argc, char *argv[])
         int start = written;
         int end = written + range;
 
-#pragma omp parallel private(row, col) firstprivate(cur_row) if (threads > 1)
+        #pragma omp parallel private(row, col) \
+            firstprivate(cur_row) if (threads > 1)
         {
             int t_id = FIRST_THREAD;
 
@@ -215,7 +216,7 @@ int main(int argc, char *argv[])
 
             switch (neighbors) {
             case 1: /* nearest */
-#pragma omp for schedule(static)
+                #pragma omp for schedule(static)
                 for (row = start; row < end; row++) {
                     double north = Rast_row_to_northing(row + 0.5, &dst_w);
                     double maprow_f = Rast_northing_to_row(north, &src_w) - 0.5;
@@ -245,13 +246,13 @@ int main(int argc, char *argv[])
                         }
                     }
 
-#pragma omp atomic update
+                    #pragma omp atomic update
                     computed++;
                 }
                 break;
 
             case 2: /* bilinear */
-#pragma omp for schedule(static)
+                #pragma omp for schedule(static)
                 for (row = start; row < end; row++) {
                     double north = Rast_row_to_northing(row + 0.5, &dst_w);
                     double maprow_f = Rast_northing_to_row(north, &src_w) - 0.5;
@@ -290,13 +291,13 @@ int main(int argc, char *argv[])
                         }
                     }
 
-#pragma omp atomic update
+                    #pragma omp atomic update
                     computed++;
                 }
                 break;
 
             case 4: /* bicubic */
-#pragma omp for schedule(static)
+                #pragma omp for schedule(static)
                 for (row = start; row < end; row++) {
                     double north = Rast_row_to_northing(row + 0.5, &dst_w);
                     double maprow_f = Rast_northing_to_row(north, &src_w) - 0.5;
@@ -368,13 +369,13 @@ int main(int argc, char *argv[])
                         }
                     }
 
-#pragma omp atomic update
+                    #pragma omp atomic update
                     computed++;
                 }
                 break;
 
             case 5: /* lanczos */
-#pragma omp for schedule(static)
+                #pragma omp for schedule(static)
                 for (row = start; row < end; row++) {
                     double north = Rast_row_to_northing(row + 0.5, &dst_w);
                     double maprow_f = Rast_northing_to_row(north, &src_w) - 0.5;
@@ -420,7 +421,7 @@ int main(int argc, char *argv[])
                         }
                     }
 
-#pragma omp atomic update
+                    #pragma omp atomic update
                     computed++;
                 }
                 break;

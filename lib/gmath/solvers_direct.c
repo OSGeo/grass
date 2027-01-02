@@ -73,26 +73,26 @@ int G_math_solver_lu(double **A, double *x, double *b, int rows)
 
     G_math_lu_decomposition(A, b, rows);
 
-#pragma omp parallel
+    #pragma omp parallel
     {
 
-#pragma omp for schedule(static) private(i)
+        #pragma omp for schedule(static) private(i)
         for (i = 0; i < rows; i++) {
             tmpv[i] = A[i][i];
             A[i][i] = 1;
         }
 
-#pragma omp single
+        #pragma omp single
         {
             G_math_forward_substitution(A, b, b, rows);
         }
 
-#pragma omp for schedule(static) private(i)
+        #pragma omp for schedule(static) private(i)
         for (i = 0; i < rows; i++) {
             A[i][i] = tmpv[i];
         }
 
-#pragma omp single
+        #pragma omp single
         {
             G_math_backward_substitution(A, x, b, rows);
         }
@@ -154,8 +154,8 @@ void G_math_gauss_elimination(double **A, double *b, int rows)
     double tmpval = 0.0;
 
     for (k = 0; k < rows - 1; k++) {
-#pragma omp parallel for schedule(static) private(i, j, tmpval) \
-    shared(k, A, b, rows)
+        #pragma omp parallel for schedule(static) private(i, j, tmpval) \
+            shared(k, A, b, rows)
         for (i = k + 1; i < rows; i++) {
             tmpval = A[i][k] / A[k][k];
             b[i] = b[i] - tmpval * b[k];
@@ -186,7 +186,8 @@ void G_math_lu_decomposition(double **A, double *b G_UNUSED, int rows)
     int i, j, k;
 
     for (k = 0; k < rows - 1; k++) {
-#pragma omp parallel for schedule(static) private(i, j) shared(k, A, rows)
+        #pragma omp parallel for schedule(static) private(i, j) \
+            shared(k, A, rows)
         for (i = k + 1; i < rows; i++) {
             A[i][k] = A[i][k] / A[k][k];
             for (j = k + 1; j < rows; j++) {
@@ -228,8 +229,8 @@ int G_math_cholesky_decomposition(double **A, int rows, int bandwidth)
     colsize = bandwidth;
 
     for (k = 0; k < rows; k++) {
-#pragma omp parallel for schedule(static) private(i, j, sum_2) shared(A, k) \
-    reduction(+ : sum_1)
+        #pragma omp parallel for schedule(static) private(i, j, sum_2) \
+            shared(A, k) reduction(+ : sum_1)
         for (j = 0; j < k; j++) {
             sum_1 += A[k][j] * A[k][j];
         }
@@ -248,8 +249,8 @@ int G_math_cholesky_decomposition(double **A, int rows, int bandwidth)
             colsize = k + bandwidth;
         }
 
-#pragma omp parallel for schedule(static) private(i, j, sum_2) \
-    shared(A, k, sum_1, colsize)
+        #pragma omp parallel for schedule(static) private(i, j, sum_2) \
+            shared(A, k, sum_1, colsize)
 
         for (i = k + 1; i < colsize; i++) {
             sum_2 = 0.0;
@@ -260,7 +261,7 @@ int G_math_cholesky_decomposition(double **A, int rows, int bandwidth)
         }
     }
     /* we need to copy the lower triangle matrix to the upper triangle */
-#pragma omp parallel for schedule(static) private(i, k) shared(A, rows)
+    #pragma omp parallel for schedule(static) private(i, k) shared(A, rows)
     for (k = 0; k < rows; k++) {
         for (i = k + 1; i < rows; i++) {
             A[k][i] = A[i][k];

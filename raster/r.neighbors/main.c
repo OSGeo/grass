@@ -512,7 +512,7 @@ int main(int argc, char *argv[])
         else {
             range = brows;
         }
-#pragma omp parallel private(row, col, n, i, t) if (ncb.threads > 1)
+        #pragma omp parallel private(row, col, n, i, t) if (ncb.threads > 1)
         {
 #if defined(_OPENMP)
             t = omp_get_thread_num();
@@ -576,7 +576,7 @@ int main(int argc, char *argv[])
                         }
                     }
                 }
-#pragma omp atomic update
+                #pragma omp atomic update
                 computed++;
             }
         }

@@ -184,7 +184,7 @@ double **G_math_Asp_to_A(G_math_spvector **Asp, int rows)
 
     A = G_alloc_matrix(rows, rows);
 
-#pragma omp parallel for schedule(static) private(i, j)
+    #pragma omp parallel for schedule(static) private(i, j)
     for (i = 0; i < rows; i++) {
         for (j = 0; j < Asp[i]->cols; j++) {
             A[i][Asp[i]->index[j]] = Asp[i]->values[j];
@@ -264,7 +264,7 @@ G_math_spvector **G_math_A_to_Asp(double **A, int rows, double epsilon)
 
     Asp = G_math_alloc_spmatrix(rows);
 
-#pragma omp parallel for schedule(static) private(i, j, nonull, count)
+    #pragma omp parallel for schedule(static) private(i, j, nonull, count)
     for (i = 0; i < rows; i++) {
         nonull = 0;
         /*Count the number of non zero entries */
@@ -370,7 +370,7 @@ void G_math_Ax_sparse(G_math_spvector **Asp, double *x, double *y, int rows)
 
     double tmp;
 
-#pragma omp for schedule(static) private(i, j, tmp)
+    #pragma omp for schedule(static) private(i, j, tmp)
     for (i = 0; i < rows; i++) {
         tmp = 0;
         for (j = 0; j < Asp[i]->cols; j++) {

@@ -138,7 +138,7 @@ void process(void)
             band_end = nrows - EDGE; /* exclusive */
         int band_count = band_end - band_start;
 
-#pragma omp parallel if (nprocs > 1)
+        #pragma omp parallel if (nprocs > 1)
         {
             int nthreads = 1;
             int tid = 0;
@@ -236,7 +236,7 @@ void process(void)
                         if (mparam == ELEV)
                             *(out_d + col) += centre;
                     }
-#pragma omp atomic update
+                    #pragma omp atomic update
                     computed++;
                 }
             }
