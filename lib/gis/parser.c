@@ -1776,32 +1776,27 @@ int check_overwrite(void)
     return (error);
 }
 
+/* Copy the next comma-separated part into dest, truncated to KEYLENGTH - 1,
+ * and return the position after its terminator (or the end of the string). */
+static const char *split_part(const char *src, char *dest)
+{
+    size_t len = strcspn(src, ",");
+    size_t copy = len < KEYLENGTH ? len : KEYLENGTH - 1;
+
+    memcpy(dest, src, copy);
+    dest[copy] = '\0';
+
+    src += len;
+    return *src ? src + 1 : src;
+}
+
+/* age, element and desc must each hold KEYLENGTH bytes */
 void G__split_gisprompt(const char *gisprompt, char *age, char *element,
                         char *desc)
 {
-    const char *ptr1;
-    char *ptr2;
-
-    for (ptr1 = gisprompt, ptr2 = age; *ptr1 != '\0'; ptr1++, ptr2++) {
-        if (*ptr1 == ',')
-            break;
-        *ptr2 = *ptr1;
-    }
-    *ptr2 = '\0';
-
-    for (ptr1++, ptr2 = element; *ptr1 != '\0'; ptr1++, ptr2++) {
-        if (*ptr1 == ',')
-            break;
-        *ptr2 = *ptr1;
-    }
-    *ptr2 = '\0';
-
-    for (ptr1++, ptr2 = desc; *ptr1 != '\0'; ptr1++, ptr2++) {
-        if (*ptr1 == ',')
-            break;
-        *ptr2 = *ptr1;
-    }
-    *ptr2 = '\0';
+    gisprompt = split_part(gisprompt, age);
+    gisprompt = split_part(gisprompt, element);
+    split_part(gisprompt, desc);
 }
 
 void append_error(const char *msg)
