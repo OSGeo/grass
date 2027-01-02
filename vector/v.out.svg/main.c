@@ -410,6 +410,9 @@ static int mk_attribs(int cat, struct field_info *Fi, dbDriver *Driver,
             Column = db_get_table_column(Table, attr_cols[i]);
             db_convert_column_value_to_string(Column, &dbstring);
             const char *name = db_get_column_name(Column);
+            /* The category is already written as gg:cat */
+            if (G_strcasecmp(name, "cat") == 0)
+                continue;
             if (G_strlcpy(buf, name, sizeof(buf)) >= sizeof(buf)) {
                 G_fatal_error(_("Column name <%s> is too long"), name);
             }
