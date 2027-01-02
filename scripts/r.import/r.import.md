@@ -26,11 +26,11 @@ e.g. 271.301. In case option **resolution** is set to *estimated*
 (default), this floating point number will be used as target resolution.
 Since the target resolution should be typically the rounded estimated
 resolution, e.g. 250 or 300 instead of 271.301, flag **-e** can be used
-first to obtain the estimate without importing the raster bands. Then
-the desired resolution is set with option **resolution_value** and
-option **resolution**=*value*. For latlong projects, the resolution
-might be set to arc seconds, e.g. 1, 3, 7.5, 15, and 30 arc seconds are
-commonly used resolutions.
+first to obtain the estimate without creating output raster maps in the
+current mapset. Then the desired resolution is set with option
+**resolution_value** and option **resolution**=*value*. For latlong
+projects, the resolution might be set to arc seconds, e.g. 1, 3, 7.5,
+15, and 30 arc seconds are commonly used resolutions.
 
 ### Resampling methods
 
