@@ -352,6 +352,8 @@ message rules:
   identifier that is conventionally lowercase (e.g., `r.info` or `gs`)
 - Use plain ASCII only, no double spaces after periods
 - Write in imperative mood (e.g., "Add support for X", not "Added" or "Adds")
-- Larger use of AI should be acknowledged in the commit message and/or PR
-  description, but not as a co-author, similarly to how a book or a
-  discussion with a human collaborator would be acknowledged.
+- Do not mention AI use in a commit message, neither in the body nor as a
+  co-author. This includes the squash merge commit message of a PR.
+- Larger use of AI should be acknowledged in the PR description, similarly
+  to how a book or a discussion with a human collaborator would be
+  acknowledged.
