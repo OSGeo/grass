@@ -57,7 +57,7 @@ if(WIN32)
 else()
     set(null_device /dev/null)
     set(search_command grep -v)
-    set(html_search_str "'</body>\|</html>\|</div>.<!--.end.container.-->'")
+    set(html_search_str "'</body>\\|</html>\\|</div>.<!--.end.container.-->'")
     set(sep ":")
 endif()
 
@@ -188,7 +188,7 @@ function(build_addon name)
     endif()
 
     set(_py_files ${G_SOURCES})
-    list(FILTER _py_files INCLUDE REGEX ".*\.py$")
+    list(FILTER _py_files INCLUDE REGEX ".*\\.py$")
     list(LENGTH _py_files _n_py_files)
     if(_n_py_files)
         set(_is_script ON)
@@ -337,7 +337,7 @@ function(_build_addon)
 
         list(FILTER html_doc INCLUDE REGEX "${G_NAME}.html$")
         list(FILTER md_doc INCLUDE REGEX "${G_NAME}.md$")
-        list(FILTER img_files INCLUDE REGEX ".*\.(jpg|png)$")
+        list(FILTER img_files INCLUDE REGEX ".*\\.(jpg|png)$")
 
         if(img_files)
             set(copy_images_command
