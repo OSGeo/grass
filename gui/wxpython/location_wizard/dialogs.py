@@ -639,7 +639,6 @@ class SelectTransformDialog(wx.Dialog):
         wx.Dialog.__init__(self, parent, wx.ID_ANY, title, pos, size, style)
 
         global transformlist
-        self.CentreOnParent()
 
         # default transform number
         self.transnum = 0
@@ -717,6 +716,7 @@ class SelectTransformDialog(wx.Dialog):
 
         self.SetSize(self.GetBestSize())
         self.Layout()
+        self.CentreOnParent()
 
     def ClickTrans(self, event):
         """Get the number of the datum transform to use in g.proj"""

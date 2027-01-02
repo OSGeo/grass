@@ -1145,7 +1145,7 @@ class DatumPage(TitledPage):
                 if ret != "":
                     dtrans = ""
                     # open a dialog to select datum transform number
-                    dlg = SelectTransformDialog(self.parent.parent, transforms=ret)
+                    dlg = SelectTransformDialog(self.GetParent(), transforms=ret)
 
                     if dlg.ShowModal() == wx.ID_OK:
                         dtrans = dlg.GetTransform()
@@ -1674,7 +1674,7 @@ class EPSGPage(TitledPage):
             if ret != "":
                 dtrans = ""
                 # open a dialog to select datum transform number
-                dlg = SelectTransformDialog(self.parent.parent, transforms=ret)
+                dlg = SelectTransformDialog(self.GetParent(), transforms=ret)
 
                 if dlg.ShowModal() == wx.ID_OK:
                     dtrans = dlg.GetTransform()
@@ -1898,7 +1898,7 @@ class IAUPage(TitledPage):
             if ret != "":
                 dtrans = ""
                 # open a dialog to select datum transform number
-                dlg = SelectTransformDialog(self.parent.parent, transforms=ret)
+                dlg = SelectTransformDialog(self.GetParent(), transforms=ret)
 
                 if dlg.ShowModal() == wx.ID_OK:
                     dtrans = dlg.GetTransform()
@@ -2118,7 +2118,7 @@ class CustomPage(TitledPage):
             if out:
                 dtrans = ""
                 # open a dialog to select datum transform number
-                dlg = SelectTransformDialog(self.parent.parent, transforms=out)
+                dlg = SelectTransformDialog(self.GetParent(), transforms=out)
 
                 if dlg.ShowModal() == wx.ID_OK:
                     dtrans = dlg.GetTransform()
