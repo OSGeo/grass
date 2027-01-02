@@ -163,6 +163,10 @@ int main(int argc, char **argv)
      * file */
     rowlist = row_lists(nrows, ncols, &datarows, &n, fd, cell);
     Rast_close(fd);
+    if (n == 0)
+        G_fatal_error(_("No non-NULL cells in raster map <%s> within the "
+                        "computational region"),
+                      input);
     if (npoints > n)
         npoints = n;
 
