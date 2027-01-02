@@ -4,7 +4,7 @@ I_cluster_exec() drives the whole algorithm end to end: initial means,
 assignment, iterative re-assignment, merging classes that are not
 distinct enough, and finally building the output signatures. It calls
 G_debug() internally, so it needs the same libgis_without_session
-fixture as lib_cluster_algorithm_ctypes_test.py; see conftest.py for why.
+fixture as lib_cluster_algorithm_ctypes_test.py; see lib/conftest.py for why.
 
 Before any of that, the function quietly replaces out-of-range arguments
 with defaults of its own, and most of the tests below pin those down.

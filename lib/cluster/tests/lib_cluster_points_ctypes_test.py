@@ -2,9 +2,9 @@
 
 I_cluster_begin(), I_cluster_point() and the point-set variants only
 allocate and fill the Cluster struct's own arrays; none of them call
-G_debug(), so unlike most of the clustering algorithm itself they need
+G_debug(), so unlike several steps of the clustering algorithm they need
 nothing from libgis' session environment and no fixture (see
-conftest.py and lib_cluster_algorithm_ctypes_test.py).
+lib/conftest.py and lib_cluster_algorithm_ctypes_test.py).
 """
 
 from ctypes import byref, c_double
