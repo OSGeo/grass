@@ -105,8 +105,6 @@ static int n_cross;
 static CROSS *cross = NULL;
 static int *use_cross = NULL;
 
-/* static double rethresh = 0.000001; */ /* TODO */
-
 static double d_ulp(double a, double b)
 {
     double fa = fabs(a);
@@ -121,7 +119,8 @@ static double d_ulp(double a, double b)
     /* unit in the last place (ULP):
      * smallest representable difference
      * shift of the exponent
-     * float: 23, double: 52, middle: 37.5 */
+     * float: 23, double: 52, middle: 37.5
+     * this is a relaxed ULP between the limits of float and double */
     result = frexp(dmax, &exp);
     exp -= 38;
     result = ldexp(result, exp);

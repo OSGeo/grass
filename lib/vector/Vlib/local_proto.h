@@ -57,4 +57,4 @@ off_t V2__write_area_sfa(struct Map_info *, const struct line_pnts **, int,
 off_t V2__write_area_ogr(struct Map_info *, const struct line_pnts **, int,
                          const struct line_cats *);
 
-#endif /* PG_LOCAL_PROTO_H__ */
+#endif /* __LOCAL_PROTO_H__ */
