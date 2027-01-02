@@ -2,7 +2,7 @@
  * Function added to r.proj
  * GNU GPL by Morten Hulden <morten@untamo.net>, August 2000
  *
- * bordwalk.c - projects the border cell centers of a map or region
+ * bordwalk.c - projects the border cell centers or edges of a map or region
  * to check whether they are inside the borders of another map/region
  * in a different location, and adjusts the cell header so
  * only overlapping areas are included. The function is called by main,
@@ -197,7 +197,7 @@ static void snap_to_grid(struct Cell_head *cur_hd,
 
 void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
               const struct pj_info *from_pj, const struct pj_info *to_pj,
-              const struct pj_info *trans_pj, int dir)
+              const struct pj_info *trans_pj, int dir, int use_edges)
 {
     struct Cell_head cur_hd;
 
@@ -207,7 +207,10 @@ void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
 
     /* Start walking */
 
-    bordwalk1(from_pj, to_pj, trans_pj, dir, from_hd, &cur_hd);
+    if (use_edges)
+        bordwalk_edge(from_hd, &cur_hd, from_pj, to_pj, trans_pj, dir);
+    else
+        bordwalk1(from_pj, to_pj, trans_pj, dir, from_hd, &cur_hd);
 
     intersect(&cur_hd, to_hd);
 
@@ -224,6 +227,21 @@ void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
 
     intersect(&cur_hd, to_hd);
 
+    if (use_edges) {
+        /* Snapping adds every cell which is touched, so first move in by half a
+         * cell to add only the cells with their center inside the edges. Keep
+         * a center on an edge, give or take rounding, and at least one cell. */
+        const double dx =
+            MIN((0.5 - 1e-6) * to_hd->ew_res, (cur_hd.east - cur_hd.west) / 2);
+        const double dy = MIN((0.5 - 1e-6) * to_hd->ns_res,
+                              (cur_hd.north - cur_hd.south) / 2);
+
+        cur_hd.west += dx;
+        cur_hd.east -= dx;
+        cur_hd.south += dy;
+        cur_hd.north -= dy;
+    }
+
     /* adjust to edges */
 
     snap_to_grid(&cur_hd, to_hd);
@@ -233,14 +251,22 @@ void bordwalk(const struct Cell_head *from_hd, struct Cell_head *to_hd,
     debug("Final check", to_hd);
 }
 
+/* Number of steps to walk along a side of a region. A straight side can be a
+ * curve in the other projection, so corners of a few large cells would miss
+ * its extremes. */
+static int side_steps(double length, double res)
+{
+    return MAX(1000, (int)ceil(length / res));
+}
+
 void bordwalk_edge(const struct Cell_head *from_hd, struct Cell_head *to_hd,
                    const struct pj_info *from_pj, const struct pj_info *to_pj,
                    const struct pj_info *trans_pj, int dir)
 {
-    double idx;
+    int i, steps;
     double hx, hy;
 
-    /* like bordwalk1, but use cell edges instead of cell centers */
+    /* like bordwalk1, but use the region edges instead of cell centers */
 
     /* start with cell head center */
     hx = (from_hd->west + from_hd->east) / 2.0;
@@ -255,35 +281,27 @@ void bordwalk_edge(const struct Cell_head *from_hd, struct Cell_head *to_hd,
     to_hd->north = hy;
     to_hd->south = hy;
 
-    /* Top */
-    for (idx = from_hd->west; idx < from_hd->east; idx += from_hd->ew_res)
-        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, idx, from_hd->north);
-    idx = from_hd->east;
-    proj_update(from_pj, to_pj, trans_pj, dir, to_hd, idx, from_hd->north);
+    /* Top and bottom */
+    steps = side_steps(from_hd->east - from_hd->west, from_hd->ew_res);
+    for (i = 0; i <= steps; i++) {
+        const double t = (double)i / steps;
+        const double x = from_hd->west * (1 - t) + from_hd->east * t;
 
-    debug("Top", to_hd);
+        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, x, from_hd->north);
+        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, x, from_hd->south);
+    }
 
-    /* Right */
-    for (idx = from_hd->north; idx > from_hd->south; idx -= from_hd->ns_res)
-        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->east, idx);
-    idx = from_hd->south;
-    proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->east, idx);
+    debug("Top and bottom", to_hd);
 
-    debug("Right", to_hd);
+    /* Left and right */
+    steps = side_steps(from_hd->north - from_hd->south, from_hd->ns_res);
+    for (i = 0; i <= steps; i++) {
+        const double t = (double)i / steps;
+        const double y = from_hd->south * (1 - t) + from_hd->north * t;
 
-    /* Bottom */
-    for (idx = from_hd->east; idx > from_hd->west; idx -= from_hd->ew_res)
-        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, idx, from_hd->south);
-    idx = from_hd->west;
-    proj_update(from_pj, to_pj, trans_pj, dir, to_hd, idx, from_hd->south);
+        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->west, y);
+        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->east, y);
+    }
 
-    debug("Bottom", to_hd);
-
-    /* Left */
-    for (idx = from_hd->south; idx < from_hd->north; idx += from_hd->ns_res)
-        proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->west, idx);
-    idx = from_hd->north;
-    proj_update(from_pj, to_pj, trans_pj, dir, to_hd, from_hd->west, idx);
-
-    debug("Left", to_hd);
+    debug("Left and right", to_hd);
 }
