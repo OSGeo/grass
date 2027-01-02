@@ -91,6 +91,20 @@ grass {project directory} --exec \
     r.slope.aspect elevation=elevation slope=slope aspect=aspect
 ```
 
+## Getting help
+
+In a GRASS session, use `g.region --help` to see the flags and parameters
+for [g.region](g.region.md). GRASS tools send `--help` output to standard
+error. To search the help text with a pipe, use `--help-text` immediately
+after the tool name. It writes to standard output and includes section
+markers such as `{{{USAGE}}}`.
+
+For example, to find the option for saving a region:
+
+```sh
+g.region --help-text | grep save
+```
+
 ## Scripting
 
 The *grass* command can also execute scripts. Here we create a Bash script,
