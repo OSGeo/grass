@@ -76,6 +76,46 @@ void free_univar_stat_struct(univar_stat *stats)
     return;
 }
 
+static int compare_positions(const void *a, const void *b)
+{
+    size_t x = *(const size_t *)a, y = *(const size_t *)b;
+
+    return (x > y) - (x < y);
+}
+
+/* Put the values for the median, the quartiles, and the percentiles where a
+ * sorted array would have them. */
+static void order_values(univar_stat *stat, size_t qpos_25, size_t qpos_75,
+                         const size_t *qpos_perc)
+{
+    size_t n_pos = 0;
+    size_t *pos = G_malloc((stat->n_perc + 4) * sizeof(size_t));
+
+    pos[n_pos++] = qpos_25;
+    pos[n_pos++] = qpos_75;
+    pos[n_pos++] = stat->n / 2;
+    if (stat->n % 2 == 0)
+        pos[n_pos++] = stat->n / 2 - 1;
+    for (unsigned int i = 0; i < stat->n_perc; i++)
+        pos[n_pos++] = qpos_perc[i];
+    qsort(pos, n_pos, sizeof(size_t), compare_positions);
+
+    switch (stat->map_type) {
+    case CELL_TYPE:
+        select_int(stat->cell_array, stat->n, pos, n_pos);
+        break;
+    case FCELL_TYPE:
+        select_float(stat->fcell_array, stat->n, pos, n_pos);
+        break;
+    case DCELL_TYPE:
+        select_double(stat->dcell_array, stat->n, pos, n_pos);
+        break;
+    default:
+        break;
+    }
+    G_free(pos);
+}
+
 /* *************************************************************** */
 /* **** compute and print univar statistics to stdout ************ */
 /* *************************************************************** */
@@ -281,10 +321,10 @@ int print_stats(univar_stat *stats, enum OutputFormat format)
                 qpos_25 = (size_t)(stats[z].n * 0.25 - 0.5);
                 qpos_75 = (size_t)(stats[z].n * 0.75 - 0.5);
 
+                order_values(&stats[z], qpos_25, qpos_75, qpos_perc);
+
                 switch (stats[z].map_type) {
                 case CELL_TYPE:
-                    heapsort_int(stats[z].cell_array, stats[z].n);
-
                     quartile_25 = (double)stats[z].cell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median =
@@ -302,8 +342,6 @@ int print_stats(univar_stat *stats, enum OutputFormat format)
                     break;
 
                 case FCELL_TYPE:
-                    heapsort_float(stats[z].fcell_array, stats[z].n);
-
                     quartile_25 = (double)stats[z].fcell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median =
@@ -321,8 +359,6 @@ int print_stats(univar_stat *stats, enum OutputFormat format)
                     break;
 
                 case DCELL_TYPE:
-                    heapsort_double(stats[z].dcell_array, stats[z].n);
-
                     quartile_25 = stats[z].dcell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median = stats[z].dcell_array[(int)(stats[z].n / 2)];
@@ -562,7 +598,7 @@ int print_stats_table(univar_stat *stats)
         /* for extended stats */
         double quartile_25 = 0.0, quartile_75 = 0.0, *quartile_perc;
         double median = 0.0;
-        int qpos_25, qpos_75, *qpos_perc;
+        size_t qpos_25, qpos_75, *qpos_perc;
 
         /* stats collected for this zone? */
         if (stats[z].size == 0)
@@ -625,7 +661,7 @@ int print_stats_table(univar_stat *stats)
 
         /* TODO: mode, skewness, kurtosis */
         if (param.extended->answer) {
-            qpos_perc = (int *)G_calloc(stats[z].n_perc, sizeof(int));
+            qpos_perc = (size_t *)G_calloc(stats[z].n_perc, sizeof(size_t));
             quartile_perc = (double *)G_calloc(stats[z].n_perc, sizeof(double));
 
             if (stats[z].n == 0) {
@@ -636,15 +672,15 @@ int print_stats_table(univar_stat *stats)
             else {
                 for (i = 0; i < stats[z].n_perc; i++) {
                     qpos_perc[i] =
-                        (int)(stats[z].n * 1e-2 * stats[z].perc[i] - 0.5);
+                        (size_t)(stats[z].n * 1e-2 * stats[z].perc[i] - 0.5);
                 }
-                qpos_25 = (int)(stats[z].n * 0.25 - 0.5);
-                qpos_75 = (int)(stats[z].n * 0.75 - 0.5);
+                qpos_25 = (size_t)(stats[z].n * 0.25 - 0.5);
+                qpos_75 = (size_t)(stats[z].n * 0.75 - 0.5);
+
+                order_values(&stats[z], qpos_25, qpos_75, qpos_perc);
 
                 switch (stats[z].map_type) {
                 case CELL_TYPE:
-                    heapsort_int(stats[z].cell_array, stats[z].n);
-
                     quartile_25 = (double)stats[z].cell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median =
@@ -662,8 +698,6 @@ int print_stats_table(univar_stat *stats)
                     break;
 
                 case FCELL_TYPE:
-                    heapsort_float(stats[z].fcell_array, stats[z].n);
-
                     quartile_25 = (double)stats[z].fcell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median =
@@ -681,8 +715,6 @@ int print_stats_table(univar_stat *stats)
                     break;
 
                 case DCELL_TYPE:
-                    heapsort_double(stats[z].dcell_array, stats[z].n);
-
                     quartile_25 = stats[z].dcell_array[qpos_25];
                     if (stats[z].n % 2) /* odd */
                         median = stats[z].dcell_array[(int)(stats[z].n / 2)];
