@@ -489,6 +489,12 @@ int main(int argc, char *argv[])
             /*              outbuf.c[col1]=1; */
             Rast_set_null_value(&outbuf.c[col1], 1, CELL_TYPE);
             OK = 1;
+            /* a cell without elevation can't be in shadow */
+            if (Rast_is_null_value(
+                    G_incr_void_ptr(elevbuf.v,
+                                    col1 * Rast_cell_size(data_type)),
+                    data_type))
+                OK = 0;
             east = Rast_col_to_easting(col1 + 0.5, &window);
             north = Rast_row_to_northing(row1 + 0.5, &window);
             east1 = east;
@@ -498,8 +504,12 @@ int main(int argc, char *argv[])
             while (OK == 1) {
                 east += estep;
                 north += nstep;
+                /* on the south or east edge, or next to it due to rounding,
+                   the row or column is already outside of the region */
                 if (north > window.north || north < window.south ||
-                    east > window.east || east < window.west)
+                    east > window.east || east < window.west ||
+                    Rast_northing_to_row(north, &window) >= window.rows ||
+                    Rast_easting_to_col(east, &window) >= window.cols)
                     OK = 0;
                 else {
                     maxh =
