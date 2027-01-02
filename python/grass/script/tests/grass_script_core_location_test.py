@@ -244,3 +244,37 @@ def test_location_description_setter_none(tmp_path):
     """Check None in place of text"""
     description_file = create_project_get_description_file(tmp_path, None)
     assert not description_file.exists()
+
+
+def test_create_project_with_mapset(tmp_path):
+    """Check that create_project creates an additional mapset when requested"""
+    project = tmp_path / "project_with_mapset"
+    gs.create_project(project, mapset="work")
+    assert (project / "PERMANENT").is_dir()
+    mapset_dir = project / "work"
+    assert mapset_dir.is_dir()
+    assert (mapset_dir / "WIND").is_file()
+    assert (mapset_dir / "VAR").is_file()
+    with gs.setup.init(mapset_dir, env=os.environ.copy()) as session:
+        assert gs.gisenv(env=session.env)["MAPSET"] == "work"
+
+
+def test_create_project_with_name_and_mapset(tmp_path):
+    """Check that create_project accepts both name and mapset"""
+    gs.create_project(tmp_path, name="named_project", mapset="analysis")
+    assert (tmp_path / "named_project" / "PERMANENT").is_dir()
+    assert (tmp_path / "named_project" / "analysis" / "WIND").is_file()
+
+
+@pytest.mark.parametrize("mapset", ["PERMANENT", "ogr", "OGR", "", "bad/name"])
+def test_create_project_invalid_mapset_preserves_existing(tmp_path, mapset):
+    """Invalid mapset raises ValueError without deleting an existing project"""
+    project = tmp_path / "existing_project"
+    gs.create_project(project)
+    marker = project / "PERMANENT" / "keep.txt"
+    marker.write_text("keep", encoding="utf-8")
+
+    with pytest.raises(ValueError, match=r"mapset|reserved"):
+        gs.create_project(project, overwrite=True, mapset=mapset)
+
+    assert marker.read_text(encoding="utf-8") == "keep"

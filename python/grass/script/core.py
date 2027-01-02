@@ -1957,6 +1957,7 @@ def create_project(
     description=None,
     desc=None,
     overwrite=False,
+    mapset=None,
 ):
     """Create new project
 
@@ -1976,10 +1977,17 @@ def create_project(
     :param desc: description of the project [deprecated]
     :param bool overwrite: True to overwrite project if exists (WARNING:
                            ALL DATA from existing project ARE DELETED!)
+    :param str mapset: optional name of an additional mapset to create in the
+                       new project
 
     :raises ~grass.exceptions.ScriptError:
         Raise :py:exc:`~grass.exceptions.ScriptError` on error
+    :raises ValueError: when *mapset* is not a valid mapset name, is
+        ``PERMANENT``, or is the reserved name ``ogr``
     """
+    if mapset is not None:
+        _validate_mapset_name(mapset)
+
     # Add default mapset to project path if needed
     if not name:
         path = os.path.join(path, "PERMANENT")
@@ -2142,6 +2150,26 @@ def create_project(
             mapset_path.location,
             description if description is not None else desc,
         )
+    if mapset is not None:
+        create_mapset(
+            Path(mapset_path.directory) / mapset_path.location,
+            name=mapset,
+        )
+
+
+def _validate_mapset_name(mapset: str) -> None:
+    """Validate that *mapset* is a legal, non-reserved mapset name."""
+    if not legal_name(mapset):
+        msg = f"Illegal mapset name <{mapset}>"
+        raise ValueError(msg)
+
+    if mapset == "PERMANENT":
+        msg = "Cannot create PERMANENT mapset (it is managed by the project)"
+        raise ValueError(msg)
+
+    if mapset.lower() == "ogr":
+        msg = f"Name <{mapset}> is reserved for direct read access to OGR layers"
+        raise ValueError(msg)
 
 
 def create_mapset(
@@ -2213,21 +2241,7 @@ def create_mapset(
         raise ValueError(msg)
 
     mapset_path = resolve_mapset_path(path=path)
-
-    if not legal_name(mapset_path.mapset):
-        msg = f"Illegal mapset name <{mapset_path.mapset}>"
-        raise ValueError(msg)
-
-    if mapset_path.mapset == "PERMANENT":
-        msg = "Cannot create PERMANENT mapset (it is managed by the project)"
-        raise ValueError(msg)
-
-    if mapset_path.mapset.lower() == "ogr":
-        msg = (
-            f"Name <{mapset_path.mapset}> is reserved for direct "
-            "read access to OGR layers"
-        )
-        raise ValueError(msg)
+    _validate_mapset_name(mapset_path.mapset)
 
     project_dir = mapset_path.path.parent
     if not project_dir.exists():
