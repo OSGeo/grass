@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2027 GRASS Development Team
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Tests of temporary directory handling in r.viewshed"""
 
 import os
