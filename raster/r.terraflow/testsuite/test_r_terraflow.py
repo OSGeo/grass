@@ -126,6 +126,29 @@ sum=8341670.75914752"""
             raster="terra_tci", reference=terra_tci_univar, precision=3
         )
 
+    def test_region_too_small(self):
+        """Test that r.terraflow fails with a clear error instead of aborting"""
+        for rows, cols in [(10, 1), (1, 10), (10, 2), (10, 3)]:
+            self.runModule(
+                "g.region",
+                raster=self.elevation,
+                n=220000,
+                s=220000 - rows * 10,
+                w=638000,
+                e=638000 + cols * 10,
+                res=10,
+            )
+            self.assertModuleFail(
+                "r.terraflow",
+                overwrite=True,
+                elevation=self.elevation,
+                filled="terra_flooded_small",
+                direction="terra_flowdir_small",
+                swatershed="terra_sink_small",
+                accumulation="terra_flowaccum_small",
+                tci="terra_tci_small",
+                directory=self.testdir,
+            )
 
 if __name__ == "__main__":
     from grass.gunittest.main import test
