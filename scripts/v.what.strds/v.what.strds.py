@@ -157,6 +157,7 @@ def main():
             samples.append(s)
     else:
         # Multiple space time raster datasets
+        datasets = [first_strds]
         for name in strds_names[1:]:
             dataset = tgis.open_old_stds(name, "strds", dbif)
             if dataset.get_temporal_type() != first_strds.get_temporal_type():
@@ -174,40 +175,25 @@ def main():
                         "type_b": dataset.get_temporal_type(),
                     }
                 )
+            datasets.append(dataset)
 
-        mapmatrizes = tgis.sample_stds_by_stds_topology(
-            "strds",
-            "strds",
-            strds_names,
-            strds_names[0],
-            False,
-            None,
-            "equal",
-            False,
-            False,
-        )
-        # TODO check granularity for multiple STRDS
-        for i in range(len(mapmatrizes[0])):
-            isvalid = True
-            mapname_list = []
-            for mapmatrix in mapmatrizes:
-                entry = mapmatrix[i]
-
-                if entry["samples"]:
-                    sample = entry["samples"][0]
-                    name = sample.get_id()
-                    if name is None:
-                        isvalid = False
-                        break
-                    mapname_list.append(name)
-
-            if isvalid:
-                entry = mapmatrizes[0][i]
-                map = entry["granule"]
-
-                start, end = map.get_temporal_extent_as_tuple()
-                s = Sample(start, end, mapname_list, name)
-                samples.append(s)
+        matrices = [
+            dataset.sample_by_dataset(
+                first_strds, method=["equal"], dbif=dbif, where=tempwhere
+            )
+            for dataset in datasets
+        ]
+        if not all(matrices):
+            dbif.close()
+            gs.fatal(_("No matching time intervals found"))
+        for entries in zip(*matrices, strict=True):
+            # Keep only time steps with a matching raster in every dataset.
+            raster_ids = [entry["samples"][0].get_id() for entry in entries]
+            if None in raster_ids:
+                continue
+            start, end = entries[0]["granule"].get_temporal_extent_as_tuple()
+            for dataset, raster_id in zip(datasets, raster_ids, strict=True):
+                samples.append(Sample(start, end, [raster_id], dataset.get_name()))
 
     # Get the layer and database connections of the input vector
     if output:
@@ -286,6 +272,7 @@ def main():
         msgr.percent(perc_curr, perc_tot, 1)
         perc_curr += 1
 
+    msgr.stop()
     dbif.close()
 
 
