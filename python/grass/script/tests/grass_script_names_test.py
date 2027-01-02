@@ -86,6 +86,7 @@ def test_append_random_positional_arg():
     [
         (("tmp_abc", 10, 10), {}, "not both"),
         (("tmp_abc",), {"total_length": 4}, "total_length"),
+        (("tmp_abc",), {}, "has to be provided"),
     ],
 )
 def test_append_random_invalid_args(args, kwargs, match):

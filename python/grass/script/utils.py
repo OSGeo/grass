@@ -735,7 +735,7 @@ def legalize_vector_name(name, fallback_prefix: str | None = "x") -> str:
     return name
 
 
-def append_node_pid(name):
+def append_node_pid(name: str) -> str:
     """Add node name and PID to a name (string)
 
     For the result to be unique, the name needs to be unique within a process.
@@ -766,7 +766,7 @@ def append_node_pid(name):
     return "{name}_{node}_{pid}".format(**locals())
 
 
-def append_uuid(name):
+def append_uuid(name: str) -> str:
     """Add UUID4 to a name (string)
 
     To generate a name of an temporary mapset element which is unique in a
@@ -789,7 +789,9 @@ def append_uuid(name):
     return "{name}_{suffix}".format(**locals())
 
 
-def append_random(name, suffix_length=None, total_length=None):
+def append_random(
+    name: str, suffix_length: int | None = None, total_length: int | None = None
+) -> str:
     """Add a random part to of a specified length to a name (string)
 
     >>> append_random("tmp", 8)
@@ -808,9 +810,6 @@ def append_random(name, suffix_length=None, total_length=None):
     if suffix_length and total_length:
         msg = "Either suffix_length or total_length can be provided, not both"
         raise ValueError(msg)
-    if not suffix_length and not total_length:
-        msg = "suffix_length or total_length has to be provided"
-        raise ValueError(msg)
     if total_length:
         # remove len of name and one underscore
         name_length = len(name)
@@ -822,6 +821,9 @@ def append_random(name, suffix_length=None, total_length=None):
                 " or name <{name}> ({name_length}) is too long".format(**locals())
             )
             raise ValueError(msg)
+    elif not suffix_length:
+        msg = "suffix_length or total_length has to be provided"
+        raise ValueError(msg)
     # We don't do lower and upper case because that could cause conflicts in
     # contexts which are case-insensitive.
     # We use lowercase because that's what is in UUID4 hex string.
