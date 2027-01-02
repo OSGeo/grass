@@ -4,7 +4,11 @@
 """Test that all wxPython GUI modules can be imported"""
 
 import importlib
+import shutil
+import sys
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import pytest
 
@@ -61,4 +65,32 @@ def test_module_imports(gui_session, wx_app, module_name):
     except ModuleNotFoundError as error:
         if error.name and error.name.split(".")[0] == "matplotlib":
             pytest.skip("Optional dependency matplotlib is not installed")
+        # The 3D view libraries are not built without OpenGL. The same is true
+        # for m.nviz.image, so when it is there, the missing module is an error.
+        if error.name == "grass.lib.nviz" and not shutil.which("m.nviz.image"):
+            pytest.skip("GRASS was built without OpenGL")
         raise
+
+
+@pytest.mark.parametrize("error_type", [ImportError, OSError, TypeError])
+def test_broken_3d_view_is_reported(gui_session, wx_app, error_type):
+    """GUI can start and has the reason when the 3D view fails to load"""
+    reason = "Broken 3D view library"
+
+    def find_spec(name, *_args):
+        if name == "grass.lib.nviz":
+            raise error_type(reason)
+
+    broken_library_finder = SimpleNamespace(find_spec=find_spec)
+    with (
+        patch.dict(sys.modules),
+        patch.object(sys, "meta_path", [broken_library_finder, *sys.meta_path]),
+    ):
+        # Import the modules again, even when another test already did.
+        for name in list(sys.modules):
+            if name.split(".")[0] == "nviz" or name == "grass.lib.nviz":
+                del sys.modules[name]
+        nviz = importlib.import_module("nviz.main")
+
+    assert not nviz.haveNviz
+    assert str(nviz.errorMsg) == reason
