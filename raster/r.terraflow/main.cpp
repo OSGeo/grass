@@ -185,9 +185,12 @@ void parse_args(int argc, char *argv[])
         if (G_mkdir(tmpdir) == -1)
             G_fatal_error(_("Unable to create temp dir"));
         opt->streamdir = G_store(tmpdir);
+        opt->remove_streamdir = true;
     }
-    else
+    else {
         opt->streamdir = streamdir->answer;
+        opt->remove_streamdir = false;
+    }
 
     opt->stats = stats_opt->answer;
 
@@ -624,6 +627,9 @@ int main(int argc, char *argv[])
     }
 
     G_done_msg(" ");
+
+    if (opt->remove_streamdir)
+        G_recursive_remove(opt->streamdir);
 
     /* free the globals */
     free(region);

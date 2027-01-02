@@ -38,6 +38,8 @@ typedef struct {
 
     int mem;         /* main memory, in MB */
     char *streamdir; /* location of temposary STREAMs */
+    /* true if r.terraflow created streamdir and has to remove it */
+    bool remove_streamdir;
 
     char *stats; /* stats file */
     int verbose; /* 1 if verbose, 0 otherwise */
