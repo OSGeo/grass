@@ -51,14 +51,7 @@ def main():
     # Get the current mapset to create the id of the space time dataset
     mapset = gs.gisenv()["MAPSET"]
 
-    inputs_split = inputs.split(",")
-    input_ids = []
-
-    for input in inputs_split:
-        if input.find("@") >= 0:
-            input_ids.append(input)
-        else:
-            input_ids.append(input + "@" + mapset)
+    input_ids = [tgis.qualify_id(input, mapset) for input in inputs.split(",")]
 
     # Set the output name correct
     if output.find("@") >= 0:
@@ -68,9 +61,7 @@ def main():
                 _("Output space time dataset <%s> must be located in this mapset")
                 % (output)
             )
-        output_id = output
-    else:
-        output_id = output + "@" + mapset
+    output_id = tgis.qualify_id(output, mapset)
 
     dbif = tgis.SQLDatabaseInterfaceConnection()
     dbif.connect()

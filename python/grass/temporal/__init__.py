@@ -190,7 +190,7 @@ from .univar_statistics import (
     print_gridded_dataset_univar_statistics,
     print_vector_dataset_univar_statistics,
 )
-from .utils import TemporalJSONEncoder
+from .utils import TemporalJSONEncoder, build_id, qualify_id, split_name
 
 __all__ = [
     "AbsoluteTemporalExtent",
@@ -275,6 +275,7 @@ __all__ = [
     "aggregate_by_topology",
     "aggregate_raster_maps",
     "assign_valid_time_to_map",
+    "build_id",
     "c_library_server",
     "check_datetime_string",
     "check_granularity_string",
@@ -341,6 +342,7 @@ __all__ = [
     "print_temporal_topology_relationships",
     "print_vector_dataset_univar_statistics",
     "profile_function",
+    "qualify_id",
     "register_map_object_list",
     "register_maps_in_space_time_dataset",
     "registered_maps_grouped",
@@ -353,6 +355,7 @@ __all__ = [
     "set_raise_on_error",
     "set_spatial_relationship",
     "set_temporal_relationship",
+    "split_name",
     "stop_subprocesses",
     "string_to_datetime",
     "time_delta_to_relative_time",

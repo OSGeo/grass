@@ -50,8 +50,8 @@ def main():
     # Get the current mapset to create the id of the space time dataset
     mapset = gs.gisenv()["MAPSET"]
 
-    old_id = input if input.find("@") >= 0 else input + "@" + mapset
-    new_id = output if output.find("@") >= 0 else output + "@" + mapset
+    old_id = tgis.qualify_id(input, mapset)
+    new_id = tgis.qualify_id(output, mapset)
 
     # Do not overwrite yourself
     if new_id == old_id:

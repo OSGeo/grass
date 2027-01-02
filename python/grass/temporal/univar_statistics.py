@@ -29,6 +29,7 @@ from grass.pygrass.modules import Module
 from .core import SQLDatabaseInterfaceConnection, get_current_mapset
 from .factory import dataset_factory
 from .open_stds import open_old_stds
+from .utils import qualify_id
 
 ###############################################################################
 
@@ -343,7 +344,7 @@ def print_vector_dataset_univar_statistics(
 
     mapset = get_current_mapset()
 
-    id = input if input.find("@") >= 0 else input + "@" + mapset
+    id = qualify_id(input, mapset)
 
     sp = dataset_factory("stvds", id)
 

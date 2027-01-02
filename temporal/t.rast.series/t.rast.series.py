@@ -182,11 +182,7 @@ def main():
 
             for out_map in output.split(","):
                 # Create the time range for the output map
-                if out_map.find("@") >= 0:
-                    id = out_map
-                else:
-                    mapset = gs.gisenv()["MAPSET"]
-                    id = out_map + "@" + mapset
+                id = tgis.qualify_id(out_map, tgis.get_current_mapset())
 
                 map = sp.get_new_map_instance(id)
                 map.load()

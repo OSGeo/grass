@@ -157,7 +157,7 @@ def main():
 
     mapset = tgis.get_current_mapset()
 
-    id = input if input.find("@") >= 0 else input + "@" + mapset
+    id = tgis.qualify_id(input, mapset)
     input_strds = tgis.SpaceTimeRasterDataset(id)
 
     if not input_strds.is_in_db():
@@ -182,10 +182,7 @@ def main():
                     )
                 )
 
-        if occurrence.find("@") >= 0:
-            occurrence_id = occurrence
-        else:
-            occurrence_id = occurrence + "@" + mapset
+        occurrence_id = tgis.qualify_id(occurrence, mapset)
 
         occurrence_strds = tgis.SpaceTimeRasterDataset(occurrence_id)
         if occurrence_strds.is_in_db(dbif):
@@ -217,10 +214,7 @@ def main():
                     " space time raster dataset"
                 )
             )
-        if indicator.find("@") >= 0:
-            indicator_id = indicator
-        else:
-            indicator_id = indicator + "@" + mapset
+        indicator_id = tgis.qualify_id(indicator, mapset)
 
         indicator_strds = tgis.SpaceTimeRasterDataset(indicator_id)
         if indicator_strds.is_in_db(dbif):
@@ -241,7 +235,7 @@ def main():
     # The minimum threshold space time raster dataset
     minimum_strds = None
     if minimum:
-        minimum_id = minimum if minimum.find("@") >= 0 else minimum + "@" + mapset
+        minimum_id = tgis.qualify_id(minimum, mapset)
 
         minimum_strds = tgis.SpaceTimeRasterDataset(minimum_id)
         if not minimum_strds.is_in_db():
@@ -259,7 +253,7 @@ def main():
     # The maximum threshold space time raster dataset
     maximum_strds = None
     if maximum:
-        maximum_id = maximum if maximum.find("@") >= 0 else maximum + "@" + mapset
+        maximum_id = tgis.qualify_id(maximum, mapset)
 
         maximum_strds = tgis.SpaceTimeRasterDataset(maximum_id)
         if not maximum_strds.is_in_db():

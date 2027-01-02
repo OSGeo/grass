@@ -12,6 +12,31 @@ import json
 from datetime import datetime
 
 
+def split_name(name: str, layer=None, mapset=None):
+    """Split a map name into its name, layer and mapset.
+
+    Layer and mapset in the name override the supplied defaults.
+    """
+    if "@" in name:
+        name, mapset = name.split("@")[0:2]
+    if ":" in name:
+        name, layer = name.split(":")[0:2]
+    return name, layer, mapset
+
+
+def build_id(name: str, mapset, layer=None) -> str:
+    """Build a map ID in the form name[:layer]@mapset."""
+    name, layer, mapset = split_name(name, layer=layer, mapset=mapset)
+    if layer is not None:
+        return f"{name}:{layer}@{mapset}"
+    return f"{name}@{mapset}"
+
+
+def qualify_id(name: str, mapset: str) -> str:
+    """Add a mapset to an unqualified ID, leaving qualified IDs unchanged."""
+    return name if "@" in name else name + "@" + mapset
+
+
 class TemporalJSONEncoder(json.JSONEncoder):
     """Custom JSON encoder with datetime support for GRASS GIS.
 
