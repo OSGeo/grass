@@ -235,11 +235,11 @@ def modify_datetime_by_string(
         # Split the increment string
         incparts = increment.split(",")
         for incpart in incparts:
-            inclist.append(incpart.strip().split(" "))
+            inclist.append(incpart.split())
 
         for inc in inclist:
             msgr = get_tgis_message_interface()
-            if len(inc) < 2:
+            if len(inc) != 2:
                 msgr.error(_("Wrong increment format: %s") % (increment))
                 return None
             if inc[1].find("seconds") >= 0 or inc[1].find("second") >= 0:
