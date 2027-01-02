@@ -94,6 +94,13 @@ class TestSearchModule(TestCase):
         stdout = decode(module.outputs.stdout).split()
         self.assertEqual(stdout, ["g.search.modules"])
 
+    def test_manual_pages_exact_keyword_with_capitals(self) -> None:
+        """With -k, a keyword with capital letters is still found in man pages"""
+        module = SimpleModule("g.search.modules", keyword="KAPRI", flags="gkm")
+        self.assertModule(module)
+        stdout = decode(module.outputs.stdout).split()
+        self.assertEqual(stdout, ["db.execute", "g.search.modules"])
+
 
 if __name__ == "__main__":
     test()
