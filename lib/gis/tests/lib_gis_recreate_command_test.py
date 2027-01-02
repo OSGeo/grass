@@ -117,21 +117,15 @@ def test_many_quotes_in_long_value_survive_split(xy_session_for_module):
     assert shlex.split(result) == ["testmod", f"text={value}"]
 
 
-# Not strict: the test passes before the fix when realloc grows the buffer in
-# place in a build without fortification.
-@pytest.mark.xfail(
-    raises=(AssertionError, subprocess.CalledProcessError),
-    reason="G_recreate_command() writes --overwrite to the buffer it just freed, "
-    "which fortified builds abort on",
-)
-def test_overwrite_after_long_program_name(xy_session_for_module):
-    """Adding --overwrite after the buffer grows keeps it in the result
+@pytest.mark.parametrize("flag", ["--overwrite", "--quiet", "--verbose"])
+def test_flag_after_long_program_name(xy_session_for_module, flag):
+    """Adding a flag after the buffer grows keeps it in the result
 
-    The program name is long enough that adding --overwrite reallocates the
+    The program name is long enough that adding the flag reallocates the
     buffer. A stale pointer to the old buffer goes unnoticed when realloc grows
-    the buffer in place, fortified builds abort on it, and AddressSanitizer
-    reports it.
+    the buffer in place, builds with _FORTIFY_SOURCE=3 abort on it, and
+    AddressSanitizer reports it.
     """
-    program = "m" * 1015
-    result = recreate(xy_session_for_module, "text=abc", "--overwrite", program=program)
-    assert result == f'{program} --overwrite text="abc"'
+    program = "m" * 1016
+    result = recreate(xy_session_for_module, "text=abc", flag, program=program)
+    assert result == f'{program} {flag} text="abc"'

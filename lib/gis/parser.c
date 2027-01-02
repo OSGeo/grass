@@ -712,6 +712,7 @@ char *recreate_command(int original_path)
         if (len + slen >= nalloced) {
             nalloced += (1024 > len) ? 1024 : len + 1;
             buff = G_realloc(buff, nalloced);
+            cur = buff + len;
         }
         strcpy(cur, " --overwrite");
         cur += slen;
@@ -730,6 +731,7 @@ char *recreate_command(int original_path)
         if (len + slen >= nalloced) {
             nalloced += (1024 > len) ? 1024 : len + 1;
             buff = G_realloc(buff, nalloced);
+            cur = buff + len;
         }
         strcpy(cur, sflg);
         cur += slen;
