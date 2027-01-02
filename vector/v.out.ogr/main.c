@@ -335,6 +335,11 @@ int main(int argc, char *argv[])
         if (Ogr_projection == NULL)
             G_fatal_error(_("Unable to create OGR spatial reference"));
 
+        /* GRASS coordinates are easting/northing (longitude/latitude), while
+         * GDAL defaults to the axis order of the CRS authority. Drivers which
+         * transform on write, such as KML, would swap the axes. */
+        OSRSetAxisMappingStrategy(Ogr_projection, OAMS_TRADITIONAL_GIS_ORDER);
+
         if (flags.esristyle->answer &&
             (strcmp(options.format->answer, "ESRI_Shapefile") == 0))
             OSRMorphToESRI(Ogr_projection);
