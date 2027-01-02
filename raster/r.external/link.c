@@ -26,13 +26,9 @@ void query_band(GDALRasterBandH hBand, const char *output,
         break;
 
     case GDT_Byte:
-        info->data_type = CELL_TYPE;
-        cellhd->format = 0;
-        break;
-
     case GDT_Int8:
         info->data_type = CELL_TYPE;
-        cellhd->format = 1;
+        cellhd->format = 0;
         break;
 
     case GDT_Int16:
