@@ -182,6 +182,8 @@ requests does not show their problems.
    Runs of the last commits are often still queued. When these commits are
    small, such as the version change, the results of the commit before them
    are enough.
+   On main, queued runs of outdated commits are cancelled, so look at the last
+   completed run of each workflow.
 
 2. The last runs of the macOS app and the Binder workflows on the branch
    pass. They run weekly on main, and for main, the last weekly runs are
