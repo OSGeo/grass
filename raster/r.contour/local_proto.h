@@ -17,7 +17,7 @@
 #define __LOCAL_PROTO_H__
 
 /* cont.c */
-void contour(double *, int, struct Map_info, DCELL **, struct Cell_head, int);
+void contour(double *, int, struct Map_info *, DCELL **, struct Cell_head, int);
 int checkedge(DCELL, DCELL, double);
 
 /* main.c */
