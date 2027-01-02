@@ -11,6 +11,7 @@ class TestRaster3dMapAssertions(TestCase):
     # pylint: disable=R0904
     constant_map = "raster3d_assertions_constant"
     rcd_increasing_map = "raster3d_assertions_rcd_increasing"
+    constant_with_null_map = "raster3d_assertions_constant_with_null"
 
     @classmethod
     def setUpClass(cls):
@@ -22,6 +23,13 @@ class TestRaster3dMapAssertions(TestCase):
             "r3.mapcalc",
             expression="%s = row() + col() + depth()" % cls.rcd_increasing_map,
         )
+        cls.runModule(
+            "r3.mapcalc",
+            expression=(
+                f"{cls.constant_with_null_map} = "
+                "if(row() == 1 && col() == 1 && depth() == 1, null(), 155)"
+            ),
+        )
 
     @classmethod
     def tearDownClass(cls):
@@ -31,7 +39,10 @@ class TestRaster3dMapAssertions(TestCase):
             "g.remove",
             flags="f",
             type="raster_3d",
-            name=f"{cls.constant_map},{cls.rcd_increasing_map}",
+            name=(
+                f"{cls.constant_map},{cls.rcd_increasing_map},"
+                f"{cls.constant_with_null_map}"
+            ),
         )
 
     def test_assertRaster3dFitsUnivar(self):
@@ -150,6 +161,27 @@ class TestRaster3dMapAssertions(TestCase):
             statistics={"mean": 0},
             msg="The difference of different maps should have huge mean",
         )
+
+    def test_assertRasters3dNoDifference_null_in_one(self):
+        """Test that a NULL cell in only one of the rasters is a difference"""
+        self.assertRasters3dNoDifference(
+            actual=self.constant_with_null_map,
+            reference=self.constant_with_null_map,
+            precision=0,
+        )
+        for actual, reference in (
+            (self.constant_with_null_map, self.constant_map),
+            (self.constant_map, self.constant_with_null_map),
+        ):
+            for statistics in (None, {"mean": 0}):
+                self.assertRaises(
+                    self.failureException,
+                    self.assertRasters3dNoDifference,
+                    actual=actual,
+                    reference=reference,
+                    precision=0,
+                    statistics=statistics,
+                )
 
 
 if __name__ == "__main__":
