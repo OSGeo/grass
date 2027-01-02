@@ -12,13 +12,14 @@ site towards the centre of the sun.
 The sun azimuth angle is here defined as the azimuth angle in degrees of
 the sun from due north in a clockwise direction.
 
-The time used here is defined such that 12:00 (high noon) is the time
-when the sun has reached its highest point in the sky at the current
-site, unless the *-t* flag is used in which case time is interpreted as
-Greenwich standard time.
+The time is interpreted as Greenwich standard time by default. To use
+local solar time where 12:00 (high noon) is the time when the sun has
+reached its highest point in the sky at the current site, use the *-s*
+and *-t* flags together. The *-t* flag alone has no effect because the
+SOLPOS algorithm requires Greenwich standard time.
 
 If a *sunhour* output map is specified, the module calculates sunshine
-hours for the given day. This option requires both Greenwhich standard
+hours for the given day. This option requires both Greenwich standard
 time and the use of the SOLPOS algorithm by NREL.
 
 ## NOTES
@@ -30,8 +31,8 @@ used.
 
 ### Calculating a sun elevation angle map
 
-Calculate the sun elevation angle map for 2010-10-11 at 14:00h solar
-time:
+Calculate the sun elevation angle map for 2010-10-11 at 14:00h Greenwich
+standard time:
 
 ```sh
 # set computational region to North Carolina state extent
@@ -47,7 +48,7 @@ d.legend sun_elev -s
 
 ![Sun angle map (in degree) of NC, USA](r_sunhours.png)  
 *Sun angle map (in degree) of North Carolina for the 2010-10-11 at
-14:00h solar time*
+14:00h Greenwich standard time*
 
 ### Calculate map of photoperiod (insolation time)
 
