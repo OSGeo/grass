@@ -4,13 +4,8 @@
 
 ### Prerequisites
 
-Install the following dependencies from the `requirements.txt` file: in
-`python/grass/docs` directory.
-
-* [sphinx (v8.1.3)](https://www.sphinx-doc.org/en/master/changes/8.1.html)
-* [sphinx-material (v0.0.36)](https://bashtage.github.io/sphinx-material/)
-* [sphinx-sitemap (v2.6.0)](https://sphinx-sitemap.readthedocs.io/en/latest/)
-* [sphinx-last-updated-by-git](https://github.com/mgeier/sphinx-last-updated-by-git/)
+From the repository root, install the documentation dependencies listed in
+[requirements.txt](requirements.txt).
 
 ```bash
 pip install -r python/grass/docs/requirements.txt
@@ -18,8 +13,7 @@ pip install -r python/grass/docs/requirements.txt
 
 ### Build the Documentation
 
-To build the documentation, run the following command in the `python/grass/docs`
-directory:
+Run the following command from the repository root.
 
 ```bash
 make sphinxdoclib
