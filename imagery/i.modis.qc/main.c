@@ -450,15 +450,13 @@ int main(int argc, char *argv[])
         G_fatal_error(_(
             "This bit flag is only available for mod09CMGi @ 5000m products"));
 
-    /*mod13A2 */
-    if (strcmp(product, "mod13A2") /*if not mod13A2 but its qcflag was entered,
-                                      issue error */
-        &&
+    /* These flags exist only in MOD13A2 and MOD13Q1 products. */
+    if (strcmp(product, "mod13A2") && strcmp(product, "mod13Q1") &&
         (!strcmp(qcflag, "vi_usefulness") || !strcmp(qcflag, "mixed_clouds") ||
          !strcmp(qcflag, "possible_snow_ice") ||
          !strcmp(qcflag, "possible_shadow")))
-        G_fatal_error(
-            _("This bit flag is only available for MOD13A2 @ 1km products"));
+        G_fatal_error(_("This bit flag is only available for MOD13A2 @ 1km "
+                        "and MOD13Q1 @ 250m products"));
 
     /*mcd43B2 */
     if (strcmp(product, "mcd43B2") /*if not mcd43B2 but its qcflag was entered,
@@ -471,16 +469,6 @@ int main(int argc, char *argv[])
     /*mcd43B2q */
     if (!strcmp(product, "mcd43B2q") && (bandno < 1 || bandno > 7))
         G_fatal_error(_("Band number out of allowed range [1-7]"));
-
-    /*mod13Q1 */
-    if (strcmp(product, "mod13Q1") /*if not mod13Q1 but its qcflag was entered,
-                                      issue error */
-        &&
-        (!strcmp(qcflag, "vi_usefulness") || !strcmp(qcflag, "mixed_clouds") ||
-         !strcmp(qcflag, "possible_snow_ice") ||
-         !strcmp(qcflag, "possible_shadow")))
-        G_fatal_error(
-            _("This bit flag is only available for MOD13Q1 @ 250m products"));
 
     infd = Rast_open_old(qcchan, "");
 
