@@ -15,7 +15,6 @@ build_program_in_subdir(
 )
 add_dependencies(g.mkfontcap fonts)
 
-# TODO(FHS): rewire ${OUTDIR} path to ${PREFIX} in installed version of fontcap
 set(fontcap_file ${OUTDIR}/${GRASS_INSTALL_ETCDIR}/fontcap)
 
 add_custom_command(
@@ -29,6 +28,12 @@ add_custom_command(
 add_custom_target(generate_fontcap ALL DEPENDS ${fontcap_file})
 
 install(FILES ${fontcap_file} DESTINATION ${GRASS_INSTALL_ETCDIR})
+configure_file(
+    g.mkfontcap/install_fontcap.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/install_fontcap.cmake
+    @ONLY
+)
+install(SCRIPT ${CMAKE_CURRENT_BINARY_DIR}/install_fontcap.cmake)
 
 build_program_in_subdir(g.parser DEPENDS grass_gis)
 build_program_in_subdir(g.pnmcomp DEPENDS grass_gis)

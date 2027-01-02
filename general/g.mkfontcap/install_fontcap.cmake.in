@@ -1,0 +1,37 @@
+file(READ "@fontcap_file@" fontcap)
+
+set(build_font_prefix "|@OUTDIR@/@GRASS_INSTALL_FONTSDIR@/")
+get_filename_component(
+    install_font_dir
+    "@GRASS_INSTALL_FONTSDIR@"
+    ABSOLUTE
+    BASE_DIR "${CMAKE_INSTALL_PREFIX}"
+)
+set(install_font_prefix "|${install_font_dir}/")
+if(WIN32)
+    string(REPLACE "/" "\\" build_font_prefix "${build_font_prefix}")
+    string(REPLACE "/" "\\" install_font_prefix "${install_font_prefix}")
+endif()
+string(
+    REPLACE "${build_font_prefix}"
+    "${install_font_prefix}"
+    fontcap
+    "${fontcap}"
+)
+
+get_filename_component(
+    install_etc_dir
+    "@GRASS_INSTALL_ETCDIR@"
+    ABSOLUTE
+    BASE_DIR "${CMAKE_INSTALL_PREFIX}"
+)
+set(installed_fontcap "$ENV{DESTDIR}${install_etc_dir}/fontcap")
+# Do not rewrite the build-tree file when CMAKE_INSTALL_MODE uses symlinks.
+if(IS_SYMLINK "${installed_fontcap}")
+    file(REMOVE "${installed_fontcap}")
+endif()
+file(WRITE "${installed_fontcap}" "${fontcap}")
+file(
+    CHMOD "${installed_fontcap}"
+    PERMISSIONS OWNER_READ OWNER_WRITE GROUP_READ WORLD_READ
+)
