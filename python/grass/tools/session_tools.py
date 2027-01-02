@@ -258,6 +258,7 @@ class Tools:
         capture_stderr=None,
         consistent_return_value=False,
         use_cache=None,
+        prefix=None,
     ):
         """
         If session is provided and has an env attribute, it is used to execute tools.
@@ -309,6 +310,15 @@ class Tools:
         explicit `use_cache=True` requires explicit call to *cleanup* to remove
         the data from the current mapset.
 
+        If *prefix* is provided, the object represents only the tools whose names
+        start with that prefix and the tools are accessed without it. For example,
+        with `prefix="r"`, the *r.info* tool is accessed as *info*, and with
+        `prefix="r.sim"`, the *r.sim.water* tool is accessed as *water*. The prefix
+        is the start of a tool name without the trailing dot. A name which
+        is a Python keyword can be used with a trailing underscore (e.g., *import_*
+        for *v.import* with `prefix="v"`). The prefix applies only to the access
+        through attributes, not to the functions which take a tool name or a command.
+
         If *env* or other *Popen* arguments are provided to one of the tool running
         functions, the constructor parameters except *errors* are ignored.
         """
@@ -330,6 +340,7 @@ class Tools:
         else:
             self._capture_stderr = capture_stderr
         self._name_resolver = None
+        self._prefix = prefix
         self._consistent_return_value = consistent_return_value
         self._importer_exporter = None
         # Decides if we delete at each run or only at the end of context.
@@ -604,12 +615,14 @@ class Tools:
         """Get a function representing a GRASS tool.
 
         Attribute should be in the form 'r_example_name'. For example, 'r.slope.aspect'
-        is used through attribute 'r_slope_aspect'.
+        is used through attribute 'r_slope_aspect'. If the object was created with
+        a prefix, the attribute is without it (e.g., 'slope_aspect' with prefix 'r').
         """
         if not self._name_resolver:
             self._name_resolver = ToolFunctionResolver(
                 run_function=self.run,
                 env=self._original_env,
+                prefix=self._prefix,
             )
         return self._name_resolver.get_function(name, exception_type=AttributeError)
 
@@ -619,6 +632,7 @@ class Tools:
             self._name_resolver = ToolFunctionResolver(
                 run_function=self.run,
                 env=self._original_env,
+                prefix=self._prefix,
             )
         # Collect instance and class attributes
         static_attrs = set(dir(type(self))) | set(self.__dict__.keys())
