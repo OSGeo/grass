@@ -107,29 +107,28 @@ def main():
     if merging:
         files.sort()
         filename = "%s.cat.%s.e00" % (e00name, e00tmp)
-        outf = open(filename, "wb")
-        for f in files:
-            inf = open(f, "rb")
-            shutil.copyfileobj(inf, outf)
-            inf.close()
-        outf.close()
+        with open(filename, "wb") as outf:
+            for f in files:
+                with open(f, "rb") as inf:
+                    shutil.copyfileobj(inf, outf)
 
-    nuldev = open(os.devnull, "w+")
-
-    gcore.message(_("An error may appear next which will be ignored..."))
-    if (
-        gcore.call(["avcimport", filename, e00shortname], stdout=nuldev, stderr=nuldev)
-        == 1
-    ):
-        gcore.message(
-            _("E00 ASCII found and converted to Arc Coverage in current directory")
-        )
-    else:
-        gcore.message(_("E00 Compressed ASCII found. Will uncompress first..."))
-        try_remove(e00shortname)
-        gcore.call(["e00conv", filename, e00tmp + ".e00"])
-        gcore.message(_("...converted to Arc Coverage in current directory"))
-        gcore.call(["avcimport", e00tmp + ".e00", e00shortname], stderr=nuldev)
+    with open(os.devnull, "w+", encoding="utf-8") as nuldev:
+        gcore.message(_("An error may appear next which will be ignored..."))
+        if (
+            gcore.call(
+                ["avcimport", filename, e00shortname], stdout=nuldev, stderr=nuldev
+            )
+            == 1
+        ):
+            gcore.message(
+                _("E00 ASCII found and converted to Arc Coverage in current directory")
+            )
+        else:
+            gcore.message(_("E00 Compressed ASCII found. Will uncompress first..."))
+            try_remove(e00shortname)
+            gcore.call(["e00conv", filename, e00tmp + ".e00"])
+            gcore.message(_("...converted to Arc Coverage in current directory"))
+            gcore.call(["avcimport", e00tmp + ".e00", e00shortname], stderr=nuldev)
 
     # SQL name fix:
     name = name.replace("-", "_")
