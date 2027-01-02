@@ -12,6 +12,13 @@ install(FILES ${data_files} DESTINATION ${GRASS_INSTALL_DOCDIR})
 
 # TODO(FHS): remove this if condition
 if(NOT WITH_FHS)
+    # GUI_WXPYTHON exists only with WITH_GUI=ON. Naming a missing target in
+    # DEPENDS makes it a file dependency, which breaks the build.
+    set(gui_wxpython_target)
+    if(TARGET GUI_WXPYTHON)
+        set(gui_wxpython_target GUI_WXPYTHON)
+    endif()
+
     string(TIMESTAMP YEAR %Y)
     add_custom_target(
         build_full_index
@@ -19,7 +26,7 @@ if(NOT WITH_FHS)
             ${grass_env_command} ${Python3_EXECUTABLE}
             ${CMAKE_CURRENT_SOURCE_DIR}/build_full_index.py ${YEAR}
         BYPRODUCTS ${OUTDIR}/${GRASS_INSTALL_DOCDIR}/full_index.html
-        DEPENDS ALL_MODULES LIB_PYTHON GUI_WXPYTHON
+        DEPENDS ALL_MODULES LIB_PYTHON ${gui_wxpython_target}
         COMMENT "man generation: build full index"
     )
     set_target_properties(build_full_index PROPERTIES FOLDER Man)
@@ -213,7 +220,7 @@ if(NOT WITH_FHS)
             copy_mkdocs_files
             ALL_MODULES
             LIB_PYTHON
-            GUI_WXPYTHON
+            ${gui_wxpython_target}
         COMMENT "man generation: check output"
     )
     set_target_properties(build_check PROPERTIES FOLDER Man)
