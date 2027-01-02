@@ -446,18 +446,23 @@ def vector_what(
         except ImportError:
             orderedDict = dict
 
-    kwargs = {}
-    kwargs["object_pairs_hook"] = orderedDict
-
+    # The legacy v.what -j format writes one JSON object per query location.
+    decoder = json.JSONDecoder(object_pairs_hook=orderedDict)
+    maps = []
+    position = 0
     try:
-        result = json.loads(ret, **kwargs)
+        while position < len(ret):
+            result, position = decoder.raw_decode(ret, position)
+            maps.extend(result["Maps"])
+            while position < len(ret) and ret[position].isspace():
+                position += 1
     except ValueError as err:
         raise ScriptError(
             _("v.what output is not valid JSON format:\n {ret}").format(ret=ret)
         ) from err
 
     if multiple:
-        for vmap in result["Maps"]:
+        for vmap in maps:
             features = vmap.pop("Features", None)
             if features:
                 for feature in features:
@@ -470,7 +475,7 @@ def vector_what(
                             tmp2.update(tmp)
                             data.append(tmp2)
     else:
-        for vmap in result["Maps"]:
+        for vmap in maps:
             cats = vmap.pop("Categories", None)
             if cats:
                 for cat in cats:
