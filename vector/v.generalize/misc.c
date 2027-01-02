@@ -219,7 +219,7 @@ static int check_side(struct Map_info *Out, int line, struct line_pnts *Points,
 {
     static struct line_pnts *BPoints = NULL, *Polygon = NULL;
     static struct ilist *BList = NULL;
-    double cx, cy, cz;
+    double cx, cy;
     int i, ret;
 
     if (centr <= 0)
@@ -234,9 +234,8 @@ static int check_side(struct Map_info *Out, int line, struct line_pnts *Points,
     Vect_read_line(Out, BPoints, NULL, centr);
     cx = BPoints->x[0];
     cy = BPoints->y[0];
-    cz = BPoints->z[0];
-    if (!Vect_point_in_box(cx, cy, cz, box) &&
-        !Vect_point_in_box(cx, cy, cz, abox))
+    if (!Vect_point_in_box_2d(cx, cy, box) &&
+        !Vect_point_in_box_2d(cx, cy, abox))
         return 1;
 
     if (isle)
