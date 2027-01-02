@@ -2,7 +2,11 @@
 ; branch = True
 ; dynamic_context = test_function
 concurrency = multiprocessing,thread
+patch = subprocess
 parallel = True
+; The optional /usr/local installation may be absent. Don't write a warning
+; to every Python child's stderr when its glob matches nothing.
+disable_warnings = source-glob-no-match
 data_file = ${INITIAL_PWD-.}/.coverage
 omit =
     ${INITIAL_PWD-.}/testreport
@@ -12,11 +16,16 @@ omit =
     **/gui/wxpython/*/**
     **/OBJ.*/*
 source =
-    .
     ${INITIAL_PWD-.}/
     ${INITIAL_GISBASE-/usr/local/grass??}/
 
 [paths]
+; Keep installed scripts intact for utils/coverage_mapper.py. Otherwise the
+; root rule can map an executable like g.manual to its source directory.
+installed_scripts =
+    ${INITIAL_GISBASE-.}/scripts/
+    ${INITIAL_GISBASE-.}/scripts/
+    /home/*/install/grass??/scripts/
 root =
     ./
     ${INITIAL_GISBASE-/usr/local/grass??}/
