@@ -10,8 +10,6 @@ import pytest
 
 pytest.importorskip("wx")
 
-pytestmark = pytest.mark.needs_solo_run
-
 
 class FakePopen:
     """Minimal subprocess stand-in recording launch arguments."""
@@ -48,12 +46,7 @@ def _record_popen(launched):
         (
             ["r.mask.bat", "-r"],
             {"r.mask": r"C:\grass\scripts\r.mask.py"},
-            [sys.executable, r"C:\grass\scripts\r.mask.py", "-r"],
-        ),
-        (
-            ["r.mask.BAT", "-r"],
-            {"r.mask": r"C:\grass\scripts\r.mask.py"},
-            [sys.executable, r"C:\grass\scripts\r.mask.py", "-r"],
+            ["r.mask.bat", "-r"],
         ),
         (
             ["mytool.bat", "arg"],
@@ -62,7 +55,7 @@ def _record_popen(launched):
         ),
         (
             [r"C:\grass\bin\r.mask.bat", "-r"],
-            {},
+            {r"C:\grass\bin\r.mask": r"C:\grass\bin\r.mask.py"},
             [r"C:\grass\bin\r.mask.bat", "-r"],
         ),
         (
@@ -85,13 +78,12 @@ def _record_popen(launched):
 def test_command_thread_win32_preserves_cmd(
     gui_session, monkeypatch, cmd, resolved, expected_args
 ):
-    """Windows script resolution does not mutate cmd and keeps non-GRASS .bat intact."""
+    """Windows script resolution does not mutate cmd and leaves .bat commands intact."""
     from core import gcmd  # noqa: PLC0415
 
     launched = []
     monkeypatch.setenv("GRASS_MESSAGE_FORMAT", "standard")
     monkeypatch.setattr(sys, "platform", "win32")
-    monkeypatch.setattr(gcmd, "SCT_EXT", ".bat")
     monkeypatch.setattr(
         gcmd.grass, "get_real_command", lambda name: resolved.get(name, name)
     )
@@ -153,7 +145,6 @@ def test_command_thread_with_popen_win32_preserves_cmd(gui_session, monkeypatch)
     monkeypatch.setenv("GRASS_MESSAGE_FORMAT", "standard")
     monkeypatch.setattr(sys, "platform", "win32")
     monkeypatch.setattr(gcmd, "is_mswindows", True)
-    monkeypatch.setattr(gcmd, "SCT_EXT", ".bat")
     monkeypatch.setattr(
         gcmd.grass,
         "get_real_command",

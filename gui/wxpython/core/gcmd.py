@@ -38,7 +38,6 @@ from typing import TYPE_CHECKING, AnyStr, TextIO, overload
 
 import wx
 from core.debug import Debug
-from core.globalvar import SCT_EXT
 
 from grass.script import core as grass
 from grass.script.utils import decode, encode
@@ -591,17 +590,11 @@ class CommandThread(Thread):
         # changing from one chdir to get_real_command function
         args = list(self.cmd)
         if sys.platform == "win32":
-            root, ext = os.path.splitext(args[0])
             # using Python executable to run the module if it is a script
             # expecting at least module name at first position
             # cannot use make_command for this now because it is used in GUI
             # The same code is in grass.script.core already twice.
-            if ext.lower() == SCT_EXT:
-                real_cmd = grass.get_real_command(root)
-                if real_cmd.endswith(".py"):
-                    args[0] = real_cmd
-            else:
-                args[0] = grass.get_real_command(args[0])
+            args[0] = grass.get_real_command(args[0])
             if args[0].endswith(".py"):
                 args.insert(0, sys.executable)
 
