@@ -128,6 +128,10 @@ If nearest neighbor assignment is used, the output map has the same
 raster format as the input map. If any of the interpolations is used,
 the output map is written as floating point.
 <p>
+With <b>method=nearest</b>, the output map also gets the category labels
+and the title of the input map. The other methods change the cell values,
+so the output map gets no category labels.
+<p>
 Note that, following normal GRASS conventions, the coverage and
 resolution of the resulting grid is set by the current region
 settings, which may be adjusted
